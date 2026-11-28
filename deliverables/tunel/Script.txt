@@ -1,0 +1,39 @@
+Dünyanın İçinden Geçen Tünele Atlasan Ne Olur? 🌍
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 44.1 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.10 – 00:04.24]  Dünya'nın içinden geçen bir tünele atlasaydın, karşı taraftan çıkabilir miydin?
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+      okunuş (TTS): Dünyanın içinden geçen bir tünele atlasaydın, karşı taraftan çıkabilir miydin?
+[00:04.38 – 00:06.26]  Tünelin kusursuz olduğunu varsayalım.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:06.40 – 00:08.18]  Atladığın an düşmeye başlardın.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:08.32 – 00:12.11]  Kabuğu, mantoyu, dış çekirdeği ve iç çekirdeği geçerdin.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:12.25 – 00:16.74]  Yerçekimi seni sürekli merkeze çekeceği için, hızın her saniye artardı.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:16.88 – 00:19.84]  En yüksek hızına, tam merkezden geçerken ulaşırdın.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:19.98 – 00:24.80]  Ama merkezi geçtiğin an, yerçekimi bu kez ters yönde çeker, seni yavaşlatırdı.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:24.94 – 00:27.61]  Yani karşı taraftan fırlayıp uzaya çıkamazdın.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:27.75 – 00:32.60]  Enerji kaybı olmayan kusursuz bir dünyada, tünelin içinde ileri geri sallanırdın.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:32.74 – 00:37.77]  Ama gerçekte, hava direnci ve sürtünme yüzünden, sonunda merkeze yakın bir yerde dururdun.
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+[00:37.91 – 00:43.64]  Ve tam bu yüzden, Dünya'nın içinden geçen bir tünele atlasaydın, sandığın gibi diğer taraftan çıkamazdın...
+      sahne: tunel — Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+      okunuş (TTS): Ve tam bu yüzden, Dünyanın içinden geçen bir tünele atlasaydın, sandığın gibi diğer taraftan çıkamazdın...
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:44.07  tunel           [world3d]  geçiş: cut  Tek plan: Dünya kesiti, kutuptan kutba tünel, merkeze düşüş, salınım ve başa bağlanan loop
+
+SES
+============================================================
+Anlatıcı: Piper TTS · tr_TR-fahrettin-medium (CC0) · length 1.0 · noise 0.667 · noise_w 0.8
+Müzik: özgün prosedürel kompozisyon · 96 BPM · Re minör
+Miks: {"integrated_lufs": -14.0, "true_peak_dbtp": -1.37, "voice_lufs": -16.0, "music_under_voice_db": 10.3}
