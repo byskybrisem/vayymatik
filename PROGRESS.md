@@ -155,3 +155,21 @@ Kırılma testi, buzlu cam malzemeli önceden çizilmiş 12 parçalı bir levha 
 - 2b1e145 sürümünde dikey çıktı 23/23 geçti. Yatayda aynı 23 kontrolden 22’si geçti; 18–21. saniyelerde birer saniyelik dört pencerede hareket yetersizdi. Eşik değiştirilmedi.
 - Son planda kamera tezgâhtaki parmaklardan duran topa iniyor. Bırakma/sekme anlatımı olay zamanına yaklaştırıldı ve kapanış repliği eklendi. Yatay 1920×1080 yerel kare 540, 615 ve 675 incelendi. Yeni miksin son repliği 21,44 sn’de bitiyor. Tam video ve ASR sonucu ayrıca doğrulanacak.
 - Son ses düzeltmesinde anlatıcı sekme seslerine kısa bir boşluk bırakıyor. Yerel AAC'de altı adım ve beş sekmenin hepsi 0 ms ofsetle bulundu. Nihai görsel karar, iki formatın tam render QA’sına bağlı.
+
+### Blender test paketi
+GitHub Actions 46139195758 başarılı. Artifact indirildi; altı MP4’ün 0, 15 ve 35. kareleri incelendi. Her klip 384×512, 36 kare, 30 FPS. Cam zemine 15., su engele 7. karede ulaştı; alev alanı ilk karede etkin. Teslim AAC’sindeki üç olayın ölçülen kayması 0 ms. Diğer üç klip fabrika, tünel kesiti ve rotor kamerasını gösterir. Paket içindeki Environment.json Ubuntu runner’da 4 mantıksal CPU, 15,6 GiB toplam RAM, yalnız CPU Cycles aygıtı kaydetti. Bunlar test koşullarıdır; asgari donanım ölçülmedi.
+[Altı MP4, olay ölçümleri ve ortam raporu](https://github.com/byskybrisem/vayymatik/actions/runs/46139195758/artifacts/15261417159)
+
+### Atölye kabul sonucu
+Kaynak commit `3570ba6` ile iki bağımsız, temiz Ubuntu runner'ında standart build komutu ve teslim zinciri tamamlandı. İki arşiv indirildi; ikisinde de MP4, altyazı, kapak, manifest, ortam ve QA raporu var. MP4’lerden yerelde kareler çıkarıldı ve yürüyüş, kavrama, sekme, tezgâha dokunma ve kapanış incelendi.
+
+| Çıktı | Gerçek kaynak ve teslim | QA | İndir |
+|---|---|---|---|
+| Atölye Shorts | 1080×1920, 30 FPS, 690 kare, 23 sn | Geçti, 23/24 | [MP4 ve QA](https://github.com/byskybrisem/vayymatik/actions/runs/46167739127/artifacts/15273116073) |
+| Atölye yatay | 1920×1080, 30 FPS, 690 kare, 23 sn | Geçti, 23/24 | [MP4 ve QA](https://github.com/byskybrisem/vayymatik/actions/runs/46167741652/artifacts/15273225447) |
+
+İki raporda da kritik hata sıfır. ASR 37/40 kelimeyi eşledi (WER %7,5), medyan mutlak altyazı sapması 30,5 ms ve p90 81,5 ms. Altı adım ve beş sekmenin tamamında kareye göre ölçülen AAC kayması 0 ms. Ses Türkçe Piper; bu test için ElevenLabs çağrılmadı. Karakterin yaklaştığı açılış ve duran topun yakın planı farklı olduğu için isteğe bağlı döngü benzerliği her iki kurguda da geçmedi.
+
+Aynı işi üretmek için Claude'da `python -m vayy build atolye` veya `python -m vayy build atolye@wide` çalıştırılır. Cache regresyonu ve 90 karelik ayak teması testi iki CI koşusunda da başarılı. GitHub Actions artifact saklama süresi 30 gündür. Geri dönüş için PR açıkken dal değiştirilebilir; kontrol noktası `3570ba6`, V2 öncesi motor main'de. Claude'un kendi makinesinde doğrudan sınama yapılmadı. Referans karşılaştırması fiilen izlenen üç Zack D. Films örneğiyle sınırlıdır.
+
+Aynı kaynak commit’iyle eski redbull konusunun regresyon render'ı ve QA da geçti. [CI sonucu](https://github.com/byskybrisem/vayymatik/actions/runs/46167744526)
