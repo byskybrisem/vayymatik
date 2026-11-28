@@ -1,0 +1,75 @@
+1
+00:00:00,100 --> 00:00:02,586
+Dünya'nın içinden geçen
+bir tünele atlasaydın,
+
+2
+00:00:02,606 --> 00:00:04,359
+karşı taraftan çıkabilir miydin?
+
+3
+00:00:04,379 --> 00:00:06,382
+Tünelin kusursuz olduğunu varsayalım.
+
+4
+00:00:06,402 --> 00:00:08,302
+Atladığın an düşmeye başlardın.
+
+5
+00:00:08,322 --> 00:00:12,234
+Kabuğu, mantoyu, dış çekirdeği
+ve iç çekirdeği geçerdin.
+
+6
+00:00:12,254 --> 00:00:15,223
+Yerçekimi seni sürekli
+merkeze çekeceği için,
+
+7
+00:00:15,243 --> 00:00:16,859
+hızın her saniye artardı.
+
+8
+00:00:16,879 --> 00:00:19,960
+En yüksek hızına, tam
+merkezden geçerken ulaşırdın.
+
+9
+00:00:19,980 --> 00:00:23,664
+Ama merkezi geçtiğin an,
+yerçekimi bu kez ters yönde çeker,
+
+10
+00:00:23,684 --> 00:00:24,921
+seni yavaşlatırdı.
+
+11
+00:00:24,941 --> 00:00:27,730
+Yani karşı taraftan
+fırlayıp uzaya çıkamazdın.
+
+12
+00:00:27,750 --> 00:00:30,246
+Enerji kaybı olmayan kusursuz bir dünyada,
+
+13
+00:00:30,266 --> 00:00:32,722
+tünelin içinde ileri geri sallanırdın.
+
+14
+00:00:32,742 --> 00:00:35,578
+Ama gerçekte, hava direnci
+ve sürtünme yüzünden,
+
+15
+00:00:35,598 --> 00:00:37,887
+sonunda merkeze yakın bir yerde dururdun.
+
+16
+00:00:37,907 --> 00:00:41,484
+Ve tam bu yüzden, Dünya'nın içinden
+geçen bir tünele atlasaydın,
+
+17
+00:00:41,504 --> 00:00:43,943
+sandığın gibi diğer taraftan çıkamazdın...
