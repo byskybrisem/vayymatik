@@ -7,6 +7,8 @@ import {City, Tower} from './env/City';
 import {Sky} from './env/Sky';
 import {Dust, LightCone, MoneySwirl} from './fx/Particles';
 import {GrowthChart3D} from './charts/GrowthChart3D';
+import {EarthCut} from './env/EarthCut';
+import {Dashes, Faller, GravArrows, Shock, Stars} from './objects/Explorer';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const OBJECTS: Record<string, React.FC<any>> = {
@@ -31,4 +33,10 @@ export const OBJECTS: Record<string, React.FC<any>> = {
 	moneySwirl: MoneySwirl,
 	lightCone: LightCone,
 	chart: GrowthChart3D,
+	earthCut: EarthCut,
+	faller: Faller,
+	gravArrows: GravArrows,
+	shock: Shock,
+	dashes: Dashes,
+	stars: Stars,
 };

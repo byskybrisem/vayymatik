@@ -5,14 +5,17 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Stage3D, StageProps} from './core/Stage3D';
-import {CameraRig, CameraSpec} from './camera/CameraRig';
+import {CameraRig, CameraSpec, sample} from './camera/CameraRig';
 import {LightRig, LightSpec} from './lighting/LightRig';
 import {Animated, Transform} from './objects/Animated';
 import {OBJECTS} from './registry';
-import {num, NumKey} from './core/math';
+import {easeFn, num, NumKey} from './core/math';
 import {Titles, TitleSpec} from '../components/Titles';
+import {Callouts, CalloutSpec} from '../components/Callouts';
+import {HudSpec, TunnelHud} from '../components/TunnelHud';
+import {MotionProvider, MotionSpec, motionAt} from './physics/motion';
 
 export type ObjectSpec = Transform & {kind: string; id?: string; children?: ObjectSpec[]; [k: string]: unknown};
 export type ColorKey = {t: number; v: string};
@@ -24,6 +27,10 @@ export type World3DProps = {
 	lights?: LightSpec[];
 	objects?: ObjectSpec[];
 	titles?: TitleSpec[];
+	/** Tünel hareketi (karakter/kamera takibi/HUD ortak kaynağı) */
+	motion?: MotionSpec;
+	callouts?: CalloutSpec[];
+	hud?: HudSpec;
 	/** Renk düzenleme + ışık sızıntısı (2D katman, ucuz) */
 	grade?: {saturate?: number; contrast?: number; leak?: string; leakOpacity?: number | NumKey[]; flash?: NumKey[]};
 };
@@ -65,20 +72,39 @@ const Obj: React.FC<{o: ObjectSpec}> = ({o}) => {
 	);
 };
 
-export const World3DScene: React.FC<World3DProps> = ({stage, fog, camera, lights = [], objects = [], titles, grade}) => {
+export const World3DScene: React.FC<World3DProps> = ({stage, fog, camera, lights = [], objects = [], titles, grade, motion, callouts, hud}) => {
 	const frame = useCurrentFrame();
+	const {width, height, fps} = useVideoConfig();
+	const projCam = useMemo(() => new THREE.PerspectiveCamera(), []);
+	// 3D → ekran (etiketler için): kamera yolunun aynısını yeniden hesaplar
+	const project = (p: [number, number, number], follow?: boolean): [number, number] => {
+		const py = follow && motion ? p[1] + motionAt(frame / fps, motion).y : p[1];
+		const s = sample(camera.keys, frame, easeFn(camera.ease ?? 'cine'), camera.interp);
+		const yF = motion ? motionAt(frame / fps, motion).y * s.f : 0;
+		projCam.position.set(s.pos[0], s.pos[1] + yF, s.pos[2]);
+		projCam.up.set(Math.sin(s.roll), Math.cos(s.roll), 0);
+		projCam.lookAt(s.target[0], s.target[1] + yF, s.target[2]);
+		projCam.fov = s.fov;
+		projCam.aspect = width / height;
+		projCam.updateProjectionMatrix();
+		projCam.updateMatrixWorld();
+		const v = new THREE.Vector3(p[0], py, p[2]).project(projCam);
+		return [((v.x + 1) / 2) * width, ((1 - v.y) / 2) * height];
+	};
 	const leak = grade?.leak;
 	const flash = grade?.flash ? num(frame, grade.flash, 0) : 0;
 	return (
 		<AbsoluteFill style={{background: stage?.bg ?? '#05070D'}}>
 			<AbsoluteFill style={{filter: `saturate(${grade?.saturate ?? 1.08}) contrast(${grade?.contrast ?? 1.06})`}}>
 				<Stage3D {...stage}>
-					{fog ? <FogRig fog={fog} /> : null}
-					<CameraRig spec={camera} />
-					<LightRig lights={lights} />
-					{objects.map((o, i) => (
-						<Obj key={o.id ?? i} o={o} />
-					))}
+					<MotionProvider spec={motion}>
+						{fog ? <FogRig fog={fog} /> : null}
+						<CameraRig spec={camera} />
+						<LightRig lights={lights} />
+						{objects.map((o, i) => (
+							<Obj key={o.id ?? i} o={o} />
+						))}
+					</MotionProvider>
 				</Stage3D>
 			</AbsoluteFill>
 			{leak ? (
@@ -92,6 +118,8 @@ export const World3DScene: React.FC<World3DProps> = ({stage, fog, camera, lights
 				/>
 			) : null}
 			{flash > 0 ? <AbsoluteFill style={{background: '#fff6e0', opacity: flash, pointerEvents: 'none'}} /> : null}
+			{motion && hud ? <TunnelHud spec={motion} hud={hud} /> : null}
+			{callouts ? <Callouts items={callouts} project={project} /> : null}
 			{titles ? <Titles titles={titles} /> : null}
 		</AbsoluteFill>
 	);
