@@ -1,9 +1,16 @@
-# PROGRESS — VAYYMATİK main (2026-11-28)
+# PROGRESS — VAYYMATİK V2 güncel kontrol noktası (2026-11-28)
 
-Sadece devam eden geliştirme için oku. Tam eski kayıt, kaynaklar ve test geçmişi: [arşiv](docs/archive/PROGRESS-main-2026-11-28.md). Yeni kayıtları kısa tut; eski işleri tekrar yürütme.
+Bu kısa kayıt yalnız geliştirmeye devam ederken okunur. Tam geçmiş, kaynaklar, CI ölçümleri ve eski görevler: [V2 arşivi](docs/archive/PROGRESS-2026-11-28.md), [main arşivi](docs/archive/PROGRESS-main-2026-11-28.md). Yeni kayıtlar kısa tutulur; eski ayrıntıları arşivle.
 
-- Mevcut motor: Remotion + Three.js, Python ses/timeline, prosedürel müzik/SFX, FFmpeg, QA ve teslim. 3D world3d, 2D kayıtlı sahneler ve EconScene mevcut.
-- Topic örnekleri: zirve, redbull, milyon. Piper fonem süreleri; harici MP3 sağlayıcısı vayy/voice.py içinde, milyon ses kayıtları korunur.
-- Tarihsel Red Bull kaydı: 51,4 sn, QA 22/22. Bu önceki testtir, güncel tüm motorun yeniden doğrulaması değildir.
-- Kullanım CLAUDE.md ve AGENTS.md; yalnız gereken şema/skill'i oku. V2 hibrit Blender motoru ayrı studio/cinematic-v2 dalındadır; bu main sürümünde V2'ye ait komut/özellikleri varsayma.
-- Yeni konu için mevcut motorla üret, örnek kare ve gerçek QA ile doğrula. Bu belge optimizasyonunda render yapılmadı.
+## Mevcut motor
+- V2: studio/cinematic-v2 (main ile belge çakışmaları bu dalda giderildi); ana motor Remotion/Three.js + Python ses, timeline, Foley/müzik, FFmpeg, QA. Blender Cycles hibrit klipler, içerik adresli cache, manifest, checkpoint, yatay/dikey build mevcut.
+- ElevenLabs/Furkan kayıtları korunur; harici MP3 sağlayıcısı vayy/voice.py, Piper yedek. Topic örnekleri: zirve, redbull, milyon, atolye ve rotor-benchmark. Blender şablonları: rotor-section, fracture, water-baffle, fire-plume, underground-section, factory-bay. Parametrik varlıklar, rig/IK, fizik/Foley olayları mevcut.
+- Kullanım: CLAUDE.md, AGENTS.md, docs/production-reference.md. Motoru yeniden kurma; mevcut topic JSON'larını kullan.
+
+## Son kayıtlı kabul sonuçları (kaynak commit 3570ba6)
+- Atölye 23 sn, 30 FPS, 690 kare: [dikey 1080×1920](https://github.com/byskybrisem/vayymatik/actions/runs/46167739127/artifacts/15273116073), [yatay 1920×1080](https://github.com/byskybrisem/vayymatik/actions/runs/46167741652/artifacts/15273225447). Her biri QA 23/24, kritik hata yok; isteğe bağlı döngü benzerliği geçmedi. ASR 37/40; medyan altyazı farkı 30,5 ms; 11 Foley olayı AAC'de 0 ms. Bu test Piper kullandı.
+- [Altı Blender test klibi](https://github.com/byskybrisem/vayymatik/actions/runs/46139195758/artifacts/15261417159); resmi Blender 4.2.5 LTS ile su/ateş bake'i, sınırlı kırılma ve diğer şablonlar. [Red Bull regresyonu](https://github.com/byskybrisem/vayymatik/actions/runs/46167744526) geçti. Artifact erişimi/süresi yeniden kontrol edilmeli.
+
+## Sınırlar / sonraki adım
+- Claude çalışma ortamında doğrudan doğrulanmadı; ihtiyaçta doctor çalıştır. CPU render uzun sürebilir; fotogerçekçilik, genel anatomik çözücü, gerçek çatlak yayılımı doğrulanmış değil; su/ateş benchmark'ları kaba çözünürlükte. Referans karşılaştırması üç videoyla sınırlı.
+- Sonraki yeni konu: mevcut motorla üret, örnek kareleri ve gerçek QA'yı kontrol et; kesintide cache/checkpoint kullan. Yeni motor özelliği yalnız gerekirse. Geçmiş işleri tekrar yürütme.

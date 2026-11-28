@@ -1,21 +1,21 @@
 # CLAUDE.md — VAYYMATİK
 
-## Çalışma
-- Motoru yeniden yazma. Konu verildiğinde araştırma, senaryo, sahne, ses, render, QA ve gerçek teslimi mevcut topic JSON ve motorla tamamla.
-- Teknik sohbet Türkçe Caveman: kısa, dolgusuz; kod, hata, sayı, birim ve olumsuzluklar aynen. Ultracave yalnız açık istekle; normal mode ile kapat. Senaryo, seslendirme, altyazı, yayın metni ve dosya içeriği tam ve doğal. Kalite, doğruluk, güvenlik ve testlerden ödün verme.
-- Normal video üretiminde varsayılan eforu kullan; Max isteme. Alt ajan yalnız istenirse veya geniş tarama gerçekten gerekirse.
-- Tüm depoyu/belgeleri başlangıçta tarama. AGENTS.md yalnız gerekli üretim ayrıntısı, PROGRESS.md yalnız devam eden geliştirme için. README, 3D README, eski konular, arşiv ve referanslardan sadece ilgili bölümü oku. Değişmedikçe tekrar okuma; yalnız gereken skill'i yükle.
+## Çalışma sözleşmesi
+- Motoru yeniden yazma. Mevcut konu JSON'u, sahne kayıtları ve üretim hattını kullan. Kullanıcı sadece konuyu verirse araştırma, senaryo, sahne, ses, render, QA ve gerçek teslimi tamamla.
+- Teknik sohbet Türkçe Caveman: kısa, dolgusuz; kod, hata, sayı, birim ve olumsuzlukları aynen koru. Ultracave yalnız açık istekle; normal mode ile kapat. Senaryo, seslendirme, altyazı, yayın metni ve dosya içeriği tam ve doğal olsun. Kalite, doğruluk, güvenlik ve testleri kısaltma.
+- Normal video işinde varsayılan düşünme/efor seviyesini kullan; Max isteme. Geniş geliştirme gerekiyorsa kapsamı belirle. Alt ajan yalnız istenirse veya geniş tarama gerçekten gerekirse.
+- Başlangıçta tüm depoyu veya belgeleri tarama. `AGENTS.md` yalnız gerekli üretim ayrıntısı için, `PROGRESS.md` yalnız devam eden geliştirme için. README, 3D README, eski konular, arşiv ve referanslar yalnız ilgili bölüm gerektiğinde. Aynı dosyayı değişmedikçe yeniden okuma. Skill'leri görev bazında yükle; hepsini körlemesine çağırma.
 
-## Araçlar
-- Yapı sorusu: yerel `graphify query "<soru>" --budget 1500`, explain/path. Grafik yoksa/eskiyse `graphify update .` (yalnız AST, API yok); gerekirse pip install graphifyy. Cloud Graphify, graphify_* MCP, extract ve semantik tarama yok. graphify-out/ git'e girmez.
-- Sonuç yetmezse Grep ve dar Read offset/limit. node_modules, build, cache, deliverables, medya ve eski topic/arşivleri gereksiz tarama. Bağımsız okumaları paralelleştir.
-- Yeni/değişen API için Context7: resolve-library-id bir kez, dar query-docs; gerekirse web. Bilinen JSON üretimi için gereksiz sorgu yok.
-- RTK 1.2.1 kontrolü oturumda bir kez; yoksa scripts/setup-rtk.sh, başarısızsa ham komut. Telemetri kapalı, global hook yok. İzinli komutlar ve ham hata kuralları: docs/rtk-reference.md. Render/ses/QA komutlarına RTK uygulama.
-- Uzun render/kurulum logunu eksiksiz dosyada sakla; tekrar tekrar bağlama basma. Seyrek ilerleme ve exit code; hatada ilgili ham logu, gerekirse tamamını oku. QA başarısızlıklarını gizleme.
+## Araçlar ve bağlam
+- Yapı sorusu: yerel `graphify query "<soru>" --budget 1500`, explain/path; yoksa/eskiyse kod değişikliğinden sonra `graphify update .` (graphifyy, yalnız AST, API yok). Kurulu değilse pip install graphifyy. Cloud Graphify, graphify_* MCP, extract ve semantik tarama yok. `graphify-out/` git'e girmez.
+- Sonuç yetmezse Grep, dar Read offset/limit. Gereksiz node_modules, build, cache, deliverables, medya, eski topic ve arşiv taraması yok. Bağımsız okumaları paralelleştir.
+- Yeni/değişen API gerektiğinde Context7: resolve-library-id bir kez, dar query-docs; gerekirse web. Mevcut JSON üretiminde sırf formalite için doküman sorgulama.
+- RTK 1.2.1 kontrolü oturumda bir kez; yoksa scripts/setup-rtk.sh (kurulum başarısızsa ham komut). Telemetri kapalı, global hook yok. İzinli komutlar ve ham hata kuralları: docs/production-reference.md#rtk--komut-çıktısı-sıkıştırma-proje-bazlı-hook-yok. Render/ses/QA komutlarında RTK yok.
+- Uzun render/kurulum logunu dosyada eksiksiz sakla; bağlama tekrar tekrar basma. Seyrek ilerleme ve son durum/exit code yeterli; başarısızlıkta ilgili ham hata ve çevresini oku, gerekirse tam loga dön. QA raporunu gerçek sonuçtan doğrula. Hata veya başarısız testleri gizleme.
 
-## Üretim
-- Konu: topics/<konu>/topic.json. Var olan sahne kayıtlarını kullan; kod yalnız gerçekten gerekli olduğunda. `python3 -m vayy stills <konu> 0,60,120` → kareleri incele → `python3 -m vayy build <konu>`. Yalnız ses değiştiyse audio/remux; doğrulanmış çıktıları gereksiz üretme.
-- Skill: shorts-script-to-scenes, three-scene-builder, remotion-video-creation, render-qa; ilgili olanları kendin çağır, araç yoksa SKILL.md'yi oku. Referansın metnini/karakterini kopyalama.
-- Mevcut ElevenLabs hesabı yalnız seslendirme için izinli; Furkan tercih, milyon konusunun kayıtlarını koru. Main harici MP3 seslendirmeyi destekler (vayy/voice.py); Piper yedek. Başka ücretli API yok; anahtar yalnız ortam/CI secret.
-- Sahne, kamera, ses, altyazı, kalite kontrolleri ve final render kalitesini koru. Gerçek MP4 veya erişilebilir artifact ve yayın metadata'sını kullanıcıya gönder. Gerçek QA olmadan tamamlandı deme.
-- 3D şema: engine/src/three/README.md, 2D: engine/src/scenes/registry.ts. Kod değişirse ilgili testler/tsc. MP4/WAV/build git'e girmez; küçük commit; kullanıcı açıkça istemedikçe main'e doğrudan push/merge veya PR açma.
+## Üretim ve teslim
+- `python3 -m vayy stills <konu> 0,60,120` ile örnek kareleri incele; `python3 -m vayy build <konu>`; yatay V2 için `<konu>@wide`. Aynı çalışma kopyasında build'leri paralel başlatma. Kesilirse aynı komutla mevcut checkpoint/cache üzerinden sürdür; doğrulanmış çıktıları gereksiz üretme. Yalnız ses değiştiyse audio/remux; ayrı QA için `python3 -m vayy qa <konu>`.
+- Konu: topics/<konu>/topic.json. Skill: shorts-script-to-scenes (senaryo), three-scene-builder (3D), remotion-video-creation (uygulama), render-qa (kontrol/teslim). Skill aracı yoksa ilgili SKILL.md'yi oku.
+- ElevenLabs yalnız seslendirme için izinli, mevcut Furkan profili tercih; milyon konusundaki kayıtları koru. Harici MP3 seslendirme vayy/voice.py içinde desteklenir. Piper ücretsiz yedek; başka ücretli API yok, anahtar yalnız ortam/CI secret.
+- Sahne, kamera, fizik, Foley, altyazı ve kalite kontrollerini koru. Örnek kareleri incele; final render ölçeğini düşürme. Gerçek MP4/erişilebilir artifact ve yayın metadata'sını kullanıcıya gönder; QA olmadan tamamlandı deme.
+- Blender/3D ayrıntıları gerekirse docs/production-reference.md#blender-kesitleri ve engine/src/three/README.md. Kod değişirse ilgili testler/tsc; git'e MP4/WAV/build koyma. Küçük commit; main'e doğrudan push/merge veya PR yalnız açık kullanıcı isteğiyle.
