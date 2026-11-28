@@ -46,7 +46,7 @@ def _resample(x: np.ndarray, sr: int) -> np.ndarray:
     return resample_poly(x, SR_OUT // g, sr // g).astype(np.float32)
 
 
-def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dict]]:
+def _external_line(path: Path, parsed: ParsedLine, word_offset: float = 0.0) -> tuple[np.ndarray, list[dict]]:
     """Harici (ör. ElevenLabs) ses dosyası: 48 kHz'e çevir, baş/son sessizliği bul, kelime
     zamanlarını heceye (ünlü sayısı) + virgül duraklarına göre konuşma aralığına dağıt."""
     import subprocess, tempfile
@@ -76,7 +76,7 @@ def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dic
     scale = avail / sum(wts)
     for w, wt, pz in zip(parsed.spoken, wts, pause):
         d = wt * scale
-        words.append({"text": w, "start": round(t, 4), "end": round(t + d, 4)})
+        words.append({"text": w, "start": round(t + word_offset, 4), "end": round(t + d + word_offset, 4)})
         t += d + pz
     return audio, words
 
@@ -89,7 +89,7 @@ def synth_lines(topic: dict, cache_dir: Path, log=print) -> list[LineAudio]:
         for line in topic["lines"]:
             parsed = parse_line(line["text"])
             src = TOPICS / topic["id"] / "voice" / f"{line['id']}.mp3"
-            audio, words = _external_line(src, parsed)
+            audio, words = _external_line(src, parsed, float(v.get("word_offset", 0.0)))
             out.append(LineAudio(id=line["id"], parsed=parsed, audio=audio, words=words, pause_after=line.get("pause_after", v.get("gap", 0.25))))
         log(f"  [ses] harici ses ({v.get('name', 'external')}): {len(out)} satır")
         return out

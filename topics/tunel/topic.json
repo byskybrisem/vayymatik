@@ -6,7 +6,8 @@
   "provider": "external",
   "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV), eleven_v4, 1.12x",
   "lead_in": 0.1,
-  "tail": 0.4
+  "tail": 0.4,
+  "word_offset": 0.07
  },
  "foreign_words": [],
  "lines": [
@@ -898,11 +899,20 @@
      {
       "text": "İleri · geri",
       "from": 28.4,
-      "dur": 3.3,
+      "dur": 1.95,
       "kind": "rise",
       "y": 470,
       "size": 130,
       "color": "gold"
+     },
+     {
+      "text": "Karşı uçta hız sıfır",
+      "from": 30.5,
+      "dur": 1.85,
+      "kind": "rise",
+      "y": 470,
+      "size": 96,
+      "color": "white"
      },
      {
       "text": "Hava direnci + sürtünme",
@@ -1348,23 +1358,18 @@
   }
  },
  "sources": [
-  {
-   "claim": "Kusursuz (sürtünmesiz, havasız) tünelde kütle çekimi altında merkez etrafında salınım (harmonik salınım) ve merkezde net yerçekiminin sıfır olması: klasik mekanik düşünce deneyi (Newton'un kabuk teoremi)",
-   "title": "Wikipedia: Gravity tunnel",
-   "url": "https://en.wikipedia.org/wiki/Gravity_tunnel",
-   "accessed": "2026-11-28"
-  },
-  {
-   "claim": "Dünya'nın katmanları (kabuk, manto, dış çekirdek, iç çekirdek)",
-   "title": "Wikipedia: Structure of Earth",
-   "url": "https://en.wikipedia.org/wiki/Internal_structure_of_Earth",
-   "accessed": "2026-11-28"
-  }
+  "Kusursuz (sürtünmesiz, hava boşluğu) tünelde kütle çekimi altında harmonik salınım: klasik mekanik düşünce deneyi; kabuk teoremi (Newton): merkezde net yerçekimi sıfır."
  ],
  "assets_credits": [
   "Dünya yüzeyi: NASA Blue Marble Next Generation (kamu malı). 3D sahneler, kâşif karakter, kesit shader'ı ve HUD: VAYYMATİK motorunda koddan üretilmiş özgün içerik (Three.js, MIT).",
   "Seslendirme: ElevenLabs — 'Furkan - Bilingual Turkish Narrator' (kullanıcının mevcut hesabı), model eleven_v4; ses 1,12x hızlandırıldı.",
   "Müzik ve ses efektleri: VAYYMATİK üretim hattında prosedürel olarak sentezlenmiş özgün içerik.",
   "Yazı tipleri: Anton, Montserrat (SIL Open Font License)."
- ]
+ ],
+ "qa": {
+  "duration_range": [
+   40,
+   45
+  ]
+ }
 }
