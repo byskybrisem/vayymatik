@@ -4,8 +4,8 @@ Tüm sayısal ve tarihsel iddialar aşağıdaki kaynaklardan doğrulanmıştır 
 
 | # | Videodaki bilgi | Kaynak | Erişim |
 |---|---|---|---|
-| 1 | Kusursuz (sürtünmesiz, havasız) tünelde kütle çekimi altında merkez etrafında salınım (harmonik salınım) ve merkezde net yerçekiminin sıfır olması: klasik mekanik düşünce deneyi (Newton'un kabuk teoremi) | [Wikipedia: Gravity tunnel](https://en.wikipedia.org/wiki/Gravity_tunnel) | 2026-11-28 |
-| 2 | Dünya'nın katmanları (kabuk, manto, dış çekirdek, iç çekirdek) | [Wikipedia: Structure of Earth](https://en.wikipedia.org/wiki/Internal_structure_of_Earth) | 2026-11-28 |
+| 1 | Kusursuz (sürtünmesiz, havasız) tünelde kütle çekimi altında merkez etrafında salınım ve merkezde net yerçekiminin sıfır olması: klasik mekanik düşünce deneyi (Newton'un kabuk teoremi) | [Wikipedia: Gravity tunnel](https://en.wikipedia.org/wiki/Gravity_tunnel) | 2026-11-28 |
+| 2 | Dünya'nın katmanları (kabuk, manto, dış çekirdek, iç çekirdek) | [Wikipedia: Internal structure of Earth](https://en.wikipedia.org/wiki/Internal_structure_of_Earth) | 2026-11-28 |
 
 ## Notlar
 

@@ -1358,7 +1358,18 @@
   }
  },
  "sources": [
-  "Kusursuz (sürtünmesiz, hava boşluğu) tünelde kütle çekimi altında harmonik salınım: klasik mekanik düşünce deneyi; kabuk teoremi (Newton): merkezde net yerçekimi sıfır."
+  {
+   "claim": "Kusursuz (sürtünmesiz, havasız) tünelde kütle çekimi altında merkez etrafında salınım ve merkezde net yerçekiminin sıfır olması: klasik mekanik düşünce deneyi (Newton'un kabuk teoremi)",
+   "title": "Wikipedia: Gravity tunnel",
+   "url": "https://en.wikipedia.org/wiki/Gravity_tunnel",
+   "accessed": "2026-11-28"
+  },
+  {
+   "claim": "Dünya'nın katmanları (kabuk, manto, dış çekirdek, iç çekirdek)",
+   "title": "Wikipedia: Internal structure of Earth",
+   "url": "https://en.wikipedia.org/wiki/Internal_structure_of_Earth",
+   "accessed": "2026-11-28"
+  }
  ],
  "assets_credits": [
   "Dünya yüzeyi: NASA Blue Marble Next Generation (kamu malı). 3D sahneler, kâşif karakter, kesit shader'ı ve HUD: VAYYMATİK motorunda koddan üretilmiş özgün içerik (Three.js, MIT).",
