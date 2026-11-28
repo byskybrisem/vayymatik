@@ -14,8 +14,8 @@
 - Uzun render/kurulum logunu dosyada eksiksiz sakla; bağlama tekrar tekrar basma. Seyrek ilerleme ve son durum/exit code yeterli; başarısızlıkta ilgili ham hata ve çevresini oku, gerekirse tam loga dön. QA raporunu gerçek sonuçtan doğrula. Hata veya başarısız testleri gizleme.
 
 ## Üretim ve teslim
-- `python3 -m vayy build <konu>`; yatay V2 için `<konu>@wide`. Aynı çalışma kopyasında build'leri paralel başlatma. Kesilirse aynı komutla mevcut checkpoint/cache üzerinden sürdür; doğrulanmış çıktıları gereksiz üretme.
+- `python3 -m vayy stills <konu> 0,60,120` ile örnek kareleri incele; `python3 -m vayy build <konu>`; yatay V2 için `<konu>@wide`. Aynı çalışma kopyasında build'leri paralel başlatma. Kesilirse aynı komutla mevcut checkpoint/cache üzerinden sürdür; doğrulanmış çıktıları gereksiz üretme. Yalnız ses değiştiyse audio/remux; ayrı QA için `python3 -m vayy qa <konu>`.
 - Konu: topics/<konu>/topic.json. Skill: shorts-script-to-scenes (senaryo), three-scene-builder (3D), remotion-video-creation (uygulama), render-qa (kontrol/teslim). Skill aracı yoksa ilgili SKILL.md'yi oku.
-- ElevenLabs yalnız seslendirme için izinli, mevcut Furkan profili tercih; milyon konusundaki kayıtları koru. Piper ücretsiz yedek; başka ücretli API yok, anahtar yalnız ortam/CI secret.
+- ElevenLabs yalnız seslendirme için izinli, mevcut Furkan profili tercih; milyon konusundaki kayıtları koru. Harici MP3 seslendirme vayy/voice.py içinde desteklenir. Piper ücretsiz yedek; başka ücretli API yok, anahtar yalnız ortam/CI secret.
 - Sahne, kamera, fizik, Foley, altyazı ve kalite kontrollerini koru. Örnek kareleri incele; final render ölçeğini düşürme. Gerçek MP4/erişilebilir artifact ve yayın metadata'sını kullanıcıya gönder; QA olmadan tamamlandı deme.
-- Blender/3D ayrıntıları gerekirse docs/production-reference.md#blender-kesitleri ve engine/src/three/README.md. Kod değişirse ilgili testler/tsc; git'e MP4/WAV/build koyma. Küçük commit; main'e doğrudan push/merge ve istenmeden PR yok.
+- Blender/3D ayrıntıları gerekirse docs/production-reference.md#blender-kesitleri ve engine/src/three/README.md. Kod değişirse ilgili testler/tsc; git'e MP4/WAV/build koyma. Küçük commit; main'e doğrudan push/merge veya PR yalnız açık kullanıcı isteğiyle.

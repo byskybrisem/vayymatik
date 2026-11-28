@@ -1,10 +1,10 @@
 # PROGRESS — VAYYMATİK V2 güncel kontrol noktası (2026-11-28)
 
-Bu kısa kayıt yalnız geliştirmeye devam ederken okunur. Tam geçmiş, kaynaklar, CI ölçümleri ve eski görevler: [arşiv](docs/archive/PROGRESS-2026-11-28.md). Yeni kayıtlar kısa tutulur; eski ayrıntıları arşivle.
+Bu kısa kayıt yalnız geliştirmeye devam ederken okunur. Tam geçmiş, kaynaklar, CI ölçümleri ve eski görevler: [V2 arşivi](docs/archive/PROGRESS-2026-11-28.md), [main arşivi](docs/archive/PROGRESS-main-2026-11-28.md). Yeni kayıtlar kısa tutulur; eski ayrıntıları arşivle.
 
 ## Mevcut motor
-- V2: studio/cinematic-v2; ana motor Remotion/Three.js + Python ses, timeline, Foley/müzik, FFmpeg, QA. Blender Cycles hibrit klipler, içerik adresli cache, manifest, checkpoint, yatay/dikey build mevcut.
-- ElevenLabs/Furkan kayıtları korunur; Piper yedek. Blender şablonları: rotor-section, fracture, water-baffle, fire-plume, underground-section, factory-bay. Parametrik varlıklar, rig/IK, fizik/Foley olayları mevcut.
+- V2: studio/cinematic-v2 (main ile belge çakışmaları bu dalda giderildi); ana motor Remotion/Three.js + Python ses, timeline, Foley/müzik, FFmpeg, QA. Blender Cycles hibrit klipler, içerik adresli cache, manifest, checkpoint, yatay/dikey build mevcut.
+- ElevenLabs/Furkan kayıtları korunur; harici MP3 sağlayıcısı vayy/voice.py, Piper yedek. Topic örnekleri: zirve, redbull, milyon, atolye ve rotor-benchmark. Blender şablonları: rotor-section, fracture, water-baffle, fire-plume, underground-section, factory-bay. Parametrik varlıklar, rig/IK, fizik/Foley olayları mevcut.
 - Kullanım: CLAUDE.md, AGENTS.md, docs/production-reference.md. Motoru yeniden kurma; mevcut topic JSON'larını kullan.
 
 ## Son kayıtlı kabul sonuçları (kaynak commit 3570ba6)
