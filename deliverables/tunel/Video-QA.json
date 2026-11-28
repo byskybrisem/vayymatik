@@ -1,0 +1,257 @@
+{
+  "video": "VAYYMATIK0_Dunyanin_Icinden_Tunel.mp4",
+  "generated_at": "2026-11-28T20:00:02Z",
+  "overall_pass": true,
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "critical_failed": []
+  },
+  "specs": {
+    "duration_s": 44.067,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_bitrate_kbps": 5595,
+    "size_mb": 32.7
+  },
+  "checks": [
+    {
+      "check": "Çözünürlük 1080×1920 (9:16)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    {
+      "check": "Süre 40–45 sn",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "seconds": 44.067
+      }
+    },
+    {
+      "check": "FPS 30 veya 60",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "fps": 30.0
+      }
+    },
+    {
+      "check": "Video codec H.264 yuv420p",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High"
+      }
+    },
+    {
+      "check": "Ses akışı AAC 48 kHz stereo",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "faststart (moov başta)",
+      "pass": true,
+      "critical": false,
+      "detail": {}
+    },
+    {
+      "check": "Baştan sona tam çözme (oynatılabilirlik)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "errors": ""
+      }
+    },
+    {
+      "check": "Siyah kare yok",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "black_segments": []
+      }
+    },
+    {
+      "check": "Donmuş görüntü yok (>1,2 sn)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "freezes": []
+      }
+    },
+    {
+      "check": "Statik slayt değil (her 1 sn'de hareket)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "mean_frame_diff": 8.98,
+        "min_1s_window": 2.35,
+        "windows_below_0.6": 0,
+        "windows": 43
+      }
+    },
+    {
+      "check": "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "max_gap_s": 3.4,
+        "events": 40
+      }
+    },
+    {
+      "check": "Ölçülen sahne kesmeleri (ffmpeg scene>0.18)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "cuts": 0,
+        "max_gap_s": 44.07
+      }
+    },
+    {
+      "check": "Loudness −14 LUFS ±1",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "integrated_lufs": -14.0,
+        "lra_lu": 1.4,
+        "true_peak_dbfs": -1.7
+      }
+    },
+    {
+      "check": "Gerçek tepe ≤ −1,0 dBTP",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "true_peak_dbtp": -1.7
+      }
+    },
+    {
+      "check": "Müzik konuşmanın en az 8 dB altında",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "music_under_voice_db": 10.3
+      }
+    },
+    {
+      "check": "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "script_tokens": 100,
+        "asr_tokens": 102,
+        "matched_tokens": 97,
+        "match_ratio": 0.96,
+        "wer": 0.05,
+        "sync_pairs": 97,
+        "offset_median_ms": 12.0,
+        "offset_abs_median_ms": 67.0,
+        "offset_abs_p90_ms": 168.8
+      }
+    },
+    {
+      "check": "Seslendirme anlaşılırlığı (ASR WER ≤ %25, kuru ses)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer": 0.05,
+        "match_ratio": 0.96
+      }
+    },
+    {
+      "check": "Müzik altında anlaşılırlık (ASR WER, final miks)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer_mix": 0.05,
+        "wer_dry": 0.05
+      }
+    },
+    {
+      "check": "Satır başı zamanları ses enerjisiyle uyumlu (≤ 100 ms)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "max_abs_ms": 67.0,
+        "median_abs_ms": 64.0,
+        "lines": 11
+      }
+    },
+    {
+      "check": "Altyazı sayfaları kelime zamanlarını kapsıyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "words": 100,
+        "outside": 0
+      }
+    },
+    {
+      "check": "Taşan/güvenli alan dışı metin yok (yerleşmiş karelerde)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "frames_checked": 441,
+        "issues": 0,
+        "frames": [],
+        "examples": []
+      }
+    },
+    {
+      "check": "Tekrar izleme döngüsü (ilk/son kare benzerliği)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "mean_abs_diff": 6.19
+      }
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Kusursuz (sürtünmesiz, havasız) tünelde kütle çekimi altında merkez etrafında salınım ve merkezde net yerçekiminin sıfır olması: klasik mekanik düşünce deneyi (Newton'un kabuk teoremi)",
+      "source": "https://en.wikipedia.org/wiki/Gravity_tunnel",
+      "accessed": "2026-11-28",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Dünya'nın katmanları (kabuk, manto, dış çekirdek, iç çekirdek)",
+      "source": "https://en.wikipedia.org/wiki/Internal_structure_of_Earth",
+      "accessed": "2026-11-28",
+      "status": "doğrulandı"
+    }
+  ],
+  "frame_samples_s": [
+    1.22,
+    3.67,
+    6.12,
+    8.57,
+    11.02,
+    13.46,
+    15.91,
+    18.36,
+    20.81,
+    23.26,
+    25.71,
+    28.15,
+    30.6,
+    33.05,
+    35.5,
+    37.95,
+    40.39,
+    42.84
+  ],
+  "qa_seconds": 1011.7
+}
