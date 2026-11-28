@@ -17,17 +17,17 @@
     {
       "id": "s2",
       "text": "Şimdi parmakları açılacak. Topun düşeceği yere bakın.",
-      "pause_after": 1.15
+      "pause_after": 2.55
     },
     {
       "id": "s3",
       "text": "Her sekmede biraz daha az yükseliyor.",
-      "pause_after": 1.35
+      "pause_after": 0.6
     },
     {
       "id": "s4",
       "text": "Top durdu. Ustanın eli yeniden tezgâha dönüyor.",
-      "pause_after": 1.1
+      "pause_after": 0.78
     },
     {
       "id": "s5",

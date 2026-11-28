@@ -154,3 +154,4 @@ Kırılma testi, buzlu cam malzemeli önceden çizilmiş 12 parçalı bir levha 
 ### Yatay kurgu düzeltmesi
 - 2b1e145 sürümünde dikey çıktı 23/23 geçti. Yatayda aynı 23 kontrolden 22’si geçti; 18–21. saniyelerde birer saniyelik dört pencerede hareket yetersizdi. Eşik değiştirilmedi.
 - Son planda kamera tezgâhtaki parmaklardan duran topa iniyor. Bırakma/sekme anlatımı olay zamanına yaklaştırıldı ve kapanış repliği eklendi. Yatay 1920×1080 yerel kare 540, 615 ve 675 incelendi. Yeni miksin son repliği 21,44 sn’de bitiyor. Tam video ve ASR sonucu ayrıca doğrulanacak.
+- Son ses düzeltmesinde anlatıcı sekme seslerine kısa bir boşluk bırakıyor. Yerel AAC'de altı adım ve beş sekmenin hepsi 0 ms ofsetle bulundu. Nihai görsel karar, iki formatın tam render QA’sına bağlı.
