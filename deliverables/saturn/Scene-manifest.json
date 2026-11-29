@@ -1,0 +1,3719 @@
+{
+  "schema": 1,
+  "topic": "saturn",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "sehir",
+      "from_frame": 0,
+      "until_frame": 268,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#02040d",
+          "exposure": 1.1,
+          "shadows": false
+        },
+        "fog": {
+          "color": "#0a1020",
+          "near": 120,
+          "far": 900
+        },
+        "camera": {
+          "ease": "linear",
+          "shake": 0.006,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0,
+                1.8,
+                45
+              ],
+              "target": [
+                0,
+                95,
+                -300
+              ],
+              "fov": 56
+            },
+            {
+              "t": 90,
+              "pos": [
+                0,
+                6,
+                32
+              ],
+              "target": [
+                0,
+                150,
+                -500
+              ],
+              "fov": 55
+            },
+            {
+              "t": 180,
+              "pos": [
+                0,
+                14,
+                20
+              ],
+              "target": [
+                0,
+                200,
+                -600
+              ],
+              "fov": 52
+            },
+            {
+              "t": 270,
+              "pos": [
+                0,
+                24,
+                8
+              ],
+              "target": [
+                0,
+                232,
+                -610
+              ],
+              "fov": 50
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a4a78",
+            "intensity": 0.6
+          },
+          {
+            "type": "hemi",
+            "color": "#7a86c0",
+            "ground": "#10131c",
+            "intensity": 0.55
+          },
+          {
+            "type": "dir",
+            "color": "#ffe0b0",
+            "pos": [
+              -60,
+              120,
+              200
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 1.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#02040d",
+            "horizon": "#1b2447",
+            "horizonFar": "#0b1126",
+            "bottom": "#05070d",
+            "sun": "#000000",
+            "sunDir": [
+              0,
+              -1,
+              0
+            ],
+            "sunSize": 1,
+            "stars": 0
+          },
+          {
+            "kind": "stars",
+            "density": 1.0
+          },
+          {
+            "kind": "city",
+            "seed": 11,
+            "radius": 7,
+            "cell": 24,
+            "maxHeight": 80,
+            "lit": 0.4,
+            "traffic": 140,
+            "clear": 2.4,
+            "tower": false,
+            "baseY": 0,
+            "groundColor": "#111726",
+            "roadColor": "#1b2236",
+            "roadGlow": 0.0
+          },
+          {
+            "kind": "planet",
+            "body": "saturn",
+            "pos": [
+              0,
+              230,
+              -600
+            ],
+            "radius": 97,
+            "tilt": [
+              0.85,
+              0.22
+            ],
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "spin": [
+              {
+                "t": 0,
+                "v": 0
+              },
+              {
+                "t": 270,
+                "v": 0.14
+              }
+            ],
+            "atmo": 0.5
+          }
+        ],
+        "grade": {
+          "saturate": 1.12,
+          "contrast": 1.08,
+          "leak": "rgba(255,190,110,0.35)",
+          "leakOpacity": 0.22
+        }
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.1,
+          "end": 4.7614,
+          "text": "Bir gece gökyüzüne baktığında Ay’ın yerinde Satürn’ü görseydin ne olurdu?",
+          "tts": "Bir gece gökyüzüne baktığında Ayın yerinde Satürnü görseydin ne olurdu?",
+          "words": [
+            {
+              "text": "Bir",
+              "start": 0.1,
+              "end": 0.322
+            },
+            {
+              "text": "gece",
+              "start": 0.322,
+              "end": 0.696
+            },
+            {
+              "text": "gökyüzüne",
+              "start": 0.696,
+              "end": 1.376
+            },
+            {
+              "text": "baktığında",
+              "start": 1.376,
+              "end": 2.056
+            },
+            {
+              "text": "Ayın",
+              "start": 2.056,
+              "end": 2.431
+            },
+            {
+              "text": "yerinde",
+              "start": 2.431,
+              "end": 2.958
+            },
+            {
+              "text": "Satürnü",
+              "start": 2.958,
+              "end": 3.485
+            },
+            {
+              "text": "görseydin",
+              "start": 3.485,
+              "end": 4.012
+            },
+            {
+              "text": "ne",
+              "start": 4.012,
+              "end": 4.234
+            },
+            {
+              "text": "olurdu?",
+              "start": 4.234,
+              "end": 4.761
+            }
+          ]
+        },
+        {
+          "id": "gokyuzu",
+          "start": 4.8614,
+          "end": 8.642199999999999,
+          "text": "Halkalarıyla birlikte gökyüzünün devasa bir bölümünü kaplardı.",
+          "tts": "Halkalarıyla birlikte gökyüzünün devasa bir bölümünü kaplardı.",
+          "words": [
+            {
+              "text": "Halkalarıyla",
+              "start": 4.861,
+              "end": 5.649
+            },
+            {
+              "text": "birlikte",
+              "start": 5.649,
+              "end": 6.148
+            },
+            {
+              "text": "gökyüzünün",
+              "start": 6.148,
+              "end": 6.791
+            },
+            {
+              "text": "devasa",
+              "start": 6.791,
+              "end": 7.29
+            },
+            {
+              "text": "bir",
+              "start": 7.29,
+              "end": 7.5
+            },
+            {
+              "text": "bölümünü",
+              "start": 7.5,
+              "end": 8.143
+            },
+            {
+              "text": "kaplardı.",
+              "start": 8.143,
+              "end": 8.642
+            }
+          ]
+        },
+        {
+          "id": "tehlike",
+          "start": 8.742199999999999,
+          "end": 12.7564,
+          "text": "Ama bu muhteşem manzaranın ardında büyük bir tehlike olurdu.",
+          "tts": "Ama bu muhteşem manzaranın ardında büyük bir tehlike olurdu.",
+          "words": [
+            {
+              "text": "Ama",
+              "start": 8.742,
+              "end": 9.12
+            },
+            {
+              "text": "bu",
+              "start": 9.12,
+              "end": 9.343
+            },
+            {
+              "text": "muhteşem",
+              "start": 9.343,
+              "end": 9.875
+            },
+            {
+              "text": "manzaranın",
+              "start": 9.875,
+              "end": 10.56
+            },
+            {
+              "text": "ardında",
+              "start": 10.56,
+              "end": 11.092
+            },
+            {
+              "text": "büyük",
+              "start": 11.092,
+              "end": 11.47
+            },
+            {
+              "text": "bir",
+              "start": 11.47,
+              "end": 11.693
+            },
+            {
+              "text": "tehlike",
+              "start": 11.693,
+              "end": 12.225
+            },
+            {
+              "text": "olurdu.",
+              "start": 12.225,
+              "end": 12.756
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 39,
+          "words": [
+            {
+              "text": "Bir",
+              "from": 3,
+              "to": 10,
+              "style": "plain"
+            },
+            {
+              "text": "gece",
+              "from": 10,
+              "to": 21,
+              "style": "plain"
+            },
+            {
+              "text": "gökyüzüne",
+              "from": 21,
+              "to": 41,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 39,
+          "to": 86,
+          "words": [
+            {
+              "text": "baktığında",
+              "from": 41,
+              "to": 62,
+              "style": "plain"
+            },
+            {
+              "text": "Ay’ın",
+              "from": 62,
+              "to": 73,
+              "style": "accent"
+            },
+            {
+              "text": "yerinde",
+              "from": 73,
+              "to": 89,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 86,
+          "to": 118,
+          "words": [
+            {
+              "text": "Satürn’ü",
+              "from": 89,
+              "to": 105,
+              "style": "accent"
+            },
+            {
+              "text": "görseydin",
+              "from": 105,
+              "to": 120,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 118,
+          "to": 143,
+          "words": [
+            {
+              "text": "ne",
+              "from": 120,
+              "to": 127,
+              "style": "accent"
+            },
+            {
+              "text": "olurdu?",
+              "from": 127,
+              "to": 143,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 143,
+          "to": 167,
+          "words": [
+            {
+              "text": "Halkalarıyla",
+              "from": 146,
+              "to": 169,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 167,
+          "to": 182,
+          "words": [
+            {
+              "text": "birlikte",
+              "from": 169,
+              "to": 184,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 182,
+          "to": 216,
+          "words": [
+            {
+              "text": "gökyüzünün",
+              "from": 184,
+              "to": 204,
+              "style": "plain"
+            },
+            {
+              "text": "devasa",
+              "from": 204,
+              "to": 219,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 216,
+          "to": 242,
+          "words": [
+            {
+              "text": "bir",
+              "from": 219,
+              "to": 225,
+              "style": "plain"
+            },
+            {
+              "text": "bölümünü",
+              "from": 225,
+              "to": 244,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 242,
+          "to": 260,
+          "words": [
+            {
+              "text": "kaplardı.",
+              "from": 244,
+              "to": 259,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 260,
+          "to": 294,
+          "words": [
+            {
+              "text": "Ama",
+              "from": 262,
+              "to": 274,
+              "style": "plain"
+            },
+            {
+              "text": "bu",
+              "from": 274,
+              "to": 280,
+              "style": "plain"
+            },
+            {
+              "text": "muhteşem",
+              "from": 280,
+              "to": 296,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "wind",
+          "t": 0.0
+        },
+        {
+          "type": "whoosh",
+          "t": 0.05
+        },
+        {
+          "type": "heartbeat",
+          "t": 3.2
+        },
+        {
+          "type": "impact",
+          "t": 6.791
+        },
+        {
+          "type": "whoosh",
+          "t": 8.392
+        },
+        {
+          "type": "riser",
+          "t": 8.642
+        }
+      ]
+    },
+    {
+      "id": "uzay",
+      "from_frame": 259,
+      "until_frame": 391,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#000206",
+          "exposure": 1.15,
+          "shadows": false
+        },
+        "camera": {
+          "ease": "inOut",
+          "shake": 0.006,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                -40,
+                5,
+                4
+              ],
+              "target": [
+                384.4,
+                0,
+                0
+              ],
+              "fov": 34
+            },
+            {
+              "t": 39,
+              "pos": [
+                -44,
+                5.4,
+                4.5
+              ],
+              "target": [
+                384.4,
+                0,
+                0
+              ],
+              "fov": 15
+            },
+            {
+              "t": 48,
+              "pos": [
+                -45,
+                5.5,
+                4.6
+              ],
+              "target": [
+                384.4,
+                0,
+                0
+              ],
+              "fov": 16
+            },
+            {
+              "t": 66,
+              "pos": [
+                -70,
+                12,
+                6
+              ],
+              "target": [
+                384.4,
+                0,
+                0
+              ],
+              "fov": 38
+            },
+            {
+              "t": 129,
+              "pos": [
+                -120,
+                20,
+                10
+              ],
+              "target": [
+                384.4,
+                6,
+                0
+              ],
+              "fov": 40
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#1c2540",
+            "intensity": 0.5
+          },
+          {
+            "type": "hemi",
+            "color": "#9db4ff",
+            "ground": "#14121c",
+            "intensity": 0.35
+          },
+          {
+            "type": "dir",
+            "color": "#fff1d6",
+            "pos": [
+              -60,
+              40,
+              90
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 3.0
+          }
+        ],
+        "objects": [
+          {
+            "kind": "stars",
+            "density": 1.0
+          },
+          {
+            "kind": "planet",
+            "body": "earth",
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "radius": 6.371,
+            "tilt": [
+              0,
+              0.41
+            ],
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "spinRate": 0.12
+          },
+          {
+            "kind": "planet",
+            "body": "moon",
+            "pos": [
+              384.4,
+              0,
+              0
+            ],
+            "radius": 1.737,
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "show": {
+              "from": 0,
+              "dur": 0,
+              "in": "none",
+              "to": 45,
+              "out": 4,
+              "outFx": "none"
+            }
+          },
+          {
+            "kind": "planet",
+            "body": "saturn",
+            "pos": [
+              384.4,
+              0,
+              0
+            ],
+            "radius": 60.268,
+            "tilt": [
+              0.42,
+              0.28
+            ],
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "atmo": 0.5,
+            "show": {
+              "from": 45,
+              "dur": 18,
+              "in": "grow"
+            }
+          }
+        ],
+        "titles": [
+          {
+            "text": "AY",
+            "kicker": "384.400 km",
+            "from": 8,
+            "dur": 36,
+            "kind": "rise",
+            "y": 540,
+            "size": 120,
+            "color": "white"
+          },
+          {
+            "text": "SATÜRN",
+            "kicker": "aynı mesafe",
+            "from": 66,
+            "dur": 60,
+            "kind": "slam",
+            "y": 540,
+            "size": 130,
+            "color": "gold"
+          }
+        ],
+        "grade": {
+          "saturate": 1.1,
+          "contrast": 1.08,
+          "flash": [
+            {
+              "t": 41,
+              "v": 0
+            },
+            {
+              "t": 45,
+              "v": 0.55,
+              "e": "out"
+            },
+            {
+              "t": 60,
+              "v": 0
+            }
+          ]
+        }
+      },
+      "narration": [
+        {
+          "id": "gokyuzu",
+          "start": 4.8614,
+          "end": 8.642199999999999,
+          "text": "Halkalarıyla birlikte gökyüzünün devasa bir bölümünü kaplardı.",
+          "tts": "Halkalarıyla birlikte gökyüzünün devasa bir bölümünü kaplardı.",
+          "words": [
+            {
+              "text": "Halkalarıyla",
+              "start": 4.861,
+              "end": 5.649
+            },
+            {
+              "text": "birlikte",
+              "start": 5.649,
+              "end": 6.148
+            },
+            {
+              "text": "gökyüzünün",
+              "start": 6.148,
+              "end": 6.791
+            },
+            {
+              "text": "devasa",
+              "start": 6.791,
+              "end": 7.29
+            },
+            {
+              "text": "bir",
+              "start": 7.29,
+              "end": 7.5
+            },
+            {
+              "text": "bölümünü",
+              "start": 7.5,
+              "end": 8.143
+            },
+            {
+              "text": "kaplardı.",
+              "start": 8.143,
+              "end": 8.642
+            }
+          ]
+        },
+        {
+          "id": "tehlike",
+          "start": 8.742199999999999,
+          "end": 12.7564,
+          "text": "Ama bu muhteşem manzaranın ardında büyük bir tehlike olurdu.",
+          "tts": "Ama bu muhteşem manzaranın ardında büyük bir tehlike olurdu.",
+          "words": [
+            {
+              "text": "Ama",
+              "start": 8.742,
+              "end": 9.12
+            },
+            {
+              "text": "bu",
+              "start": 9.12,
+              "end": 9.343
+            },
+            {
+              "text": "muhteşem",
+              "start": 9.343,
+              "end": 9.875
+            },
+            {
+              "text": "manzaranın",
+              "start": 9.875,
+              "end": 10.56
+            },
+            {
+              "text": "ardında",
+              "start": 10.56,
+              "end": 11.092
+            },
+            {
+              "text": "büyük",
+              "start": 11.092,
+              "end": 11.47
+            },
+            {
+              "text": "bir",
+              "start": 11.47,
+              "end": 11.693
+            },
+            {
+              "text": "tehlike",
+              "start": 11.693,
+              "end": 12.225
+            },
+            {
+              "text": "olurdu.",
+              "start": 12.225,
+              "end": 12.756
+            }
+          ]
+        },
+        {
+          "id": "agir",
+          "start": 12.856399999999999,
+          "end": 16.7606,
+          "text": "Çünkü Satürn, Dünya’dan yaklaşık 95 kat daha ağır.",
+          "tts": "Çünkü Satürn, Dünyadan yaklaşık doksan beş kat daha ağır.",
+          "words": [
+            {
+              "text": "Çünkü",
+              "start": 12.856,
+              "end": 13.277
+            },
+            {
+              "text": "Satürn,",
+              "start": 13.277,
+              "end": 13.697
+            },
+            {
+              "text": "Dünyadan",
+              "start": 13.817,
+              "end": 14.409
+            },
+            {
+              "text": "yaklaşık",
+              "start": 14.409,
+              "end": 15.002
+            },
+            {
+              "text": "doksan",
+              "start": 15.002,
+              "end": 15.422
+            },
+            {
+              "text": "beş",
+              "start": 15.422,
+              "end": 15.671
+            },
+            {
+              "text": "kat",
+              "start": 15.671,
+              "end": 15.92
+            },
+            {
+              "text": "daha",
+              "start": 15.92,
+              "end": 16.34
+            },
+            {
+              "text": "ağır.",
+              "start": 16.34,
+              "end": 16.761
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 242,
+          "to": 260,
+          "words": [
+            {
+              "text": "kaplardı.",
+              "from": 244,
+              "to": 259,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 260,
+          "to": 294,
+          "words": [
+            {
+              "text": "Ama",
+              "from": 262,
+              "to": 274,
+              "style": "plain"
+            },
+            {
+              "text": "bu",
+              "from": 274,
+              "to": 280,
+              "style": "plain"
+            },
+            {
+              "text": "muhteşem",
+              "from": 280,
+              "to": 296,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 294,
+          "to": 330,
+          "words": [
+            {
+              "text": "manzaranın",
+              "from": 296,
+              "to": 317,
+              "style": "plain"
+            },
+            {
+              "text": "ardında",
+              "from": 317,
+              "to": 333,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 330,
+          "to": 364,
+          "words": [
+            {
+              "text": "büyük",
+              "from": 333,
+              "to": 344,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 344,
+              "to": 351,
+              "style": "plain"
+            },
+            {
+              "text": "tehlike",
+              "from": 351,
+              "to": 367,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 364,
+          "to": 383,
+          "words": [
+            {
+              "text": "olurdu.",
+              "from": 367,
+              "to": 383,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 383,
+          "to": 412,
+          "words": [
+            {
+              "text": "Çünkü",
+              "from": 386,
+              "to": 398,
+              "style": "plain"
+            },
+            {
+              "text": "Satürn,",
+              "from": 398,
+              "to": 411,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "riser",
+          "t": 8.642
+        },
+        {
+          "type": "impact",
+          "t": 10.242
+        },
+        {
+          "type": "whoosh",
+          "t": 12.556
+        }
+      ]
+    },
+    {
+      "id": "kutle",
+      "from_frame": 383,
+      "until_frame": 512,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#000206",
+          "exposure": 1.1,
+          "shadows": false
+        },
+        "camera": {
+          "ease": "inOut",
+          "shake": 0.006,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0,
+                2,
+                62
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "fov": 32
+            },
+            {
+              "t": 48,
+              "pos": [
+                18,
+                6,
+                28
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "fov": 32
+            },
+            {
+              "t": 96,
+              "pos": [
+                14,
+                8,
+                17
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "fov": 34
+            },
+            {
+              "t": 126,
+              "pos": [
+                -10,
+                7,
+                15
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "fov": 34
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#1c2540",
+            "intensity": 0.5
+          },
+          {
+            "type": "hemi",
+            "color": "#9db4ff",
+            "ground": "#14121c",
+            "intensity": 0.35
+          },
+          {
+            "type": "dir",
+            "color": "#fff1d6",
+            "pos": [
+              -60,
+              40,
+              90
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 3.0
+          }
+        ],
+        "objects": [
+          {
+            "kind": "stars",
+            "density": 1.0
+          },
+          {
+            "kind": "massCluster",
+            "count": 95,
+            "radius": 1,
+            "from": 3,
+            "dur": 84
+          }
+        ],
+        "titles": [
+          {
+            "text": "",
+            "kicker": "KÜTLE",
+            "count": {
+              "v0": 1,
+              "v1": 95,
+              "prefix": "×",
+              "suffix": " DÜNYA",
+              "dur": 78
+            },
+            "from": 6,
+            "dur": 117,
+            "kind": "count",
+            "y": 520,
+            "size": 138,
+            "color": "gold",
+            "sub": "kütle karşılaştırması · hacim değil"
+          }
+        ],
+        "grade": {
+          "saturate": 1.1,
+          "contrast": 1.08
+        }
+      },
+      "narration": [
+        {
+          "id": "agir",
+          "start": 12.856399999999999,
+          "end": 16.7606,
+          "text": "Çünkü Satürn, Dünya’dan yaklaşık 95 kat daha ağır.",
+          "tts": "Çünkü Satürn, Dünyadan yaklaşık doksan beş kat daha ağır.",
+          "words": [
+            {
+              "text": "Çünkü",
+              "start": 12.856,
+              "end": 13.277
+            },
+            {
+              "text": "Satürn,",
+              "start": 13.277,
+              "end": 13.697
+            },
+            {
+              "text": "Dünyadan",
+              "start": 13.817,
+              "end": 14.409
+            },
+            {
+              "text": "yaklaşık",
+              "start": 14.409,
+              "end": 15.002
+            },
+            {
+              "text": "doksan",
+              "start": 15.002,
+              "end": 15.422
+            },
+            {
+              "text": "beş",
+              "start": 15.422,
+              "end": 15.671
+            },
+            {
+              "text": "kat",
+              "start": 15.671,
+              "end": 15.92
+            },
+            {
+              "text": "daha",
+              "start": 15.92,
+              "end": 16.34
+            },
+            {
+              "text": "ağır.",
+              "start": 16.34,
+              "end": 16.761
+            }
+          ]
+        },
+        {
+          "id": "gelgit",
+          "start": 16.8606,
+          "end": 22.6945,
+          "text": "Ay ile aynı uzaklıkta bulunduğunda gelgit etkisi yaklaşık 7 bin 700 kat güçlenirdi.",
+          "tts": "Ay ile aynı uzaklıkta bulunduğunda gelgit etkisi yaklaşık yedi bin yedi yüz kat güçlenirdi.",
+          "words": [
+            {
+              "text": "Ay",
+              "start": 16.861,
+              "end": 17.076
+            },
+            {
+              "text": "ile",
+              "start": 17.076,
+              "end": 17.44
+            },
+            {
+              "text": "aynı",
+              "start": 17.44,
+              "end": 17.803
+            },
+            {
+              "text": "uzaklıkta",
+              "start": 17.803,
+              "end": 18.464
+            },
+            {
+              "text": "bulunduğunda",
+              "start": 18.464,
+              "end": 19.273
+            },
+            {
+              "text": "gelgit",
+              "start": 19.273,
+              "end": 19.636
+            },
+            {
+              "text": "etkisi",
+              "start": 19.636,
+              "end": 20.149
+            },
+            {
+              "text": "yaklaşık",
+              "start": 20.149,
+              "end": 20.661
+            },
+            {
+              "text": "yedi",
+              "start": 20.661,
+              "end": 21.025
+            },
+            {
+              "text": "bin",
+              "start": 21.025,
+              "end": 21.24
+            },
+            {
+              "text": "yedi",
+              "start": 21.24,
+              "end": 21.603
+            },
+            {
+              "text": "yüz",
+              "start": 21.603,
+              "end": 21.819
+            },
+            {
+              "text": "kat",
+              "start": 21.819,
+              "end": 22.034
+            },
+            {
+              "text": "güçlenirdi.",
+              "start": 22.034,
+              "end": 22.694
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 383,
+          "to": 412,
+          "words": [
+            {
+              "text": "Çünkü",
+              "from": 386,
+              "to": 398,
+              "style": "plain"
+            },
+            {
+              "text": "Satürn,",
+              "from": 398,
+              "to": 411,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 412,
+          "to": 448,
+          "words": [
+            {
+              "text": "Dünya’dan",
+              "from": 415,
+              "to": 432,
+              "style": "plain"
+            },
+            {
+              "text": "yaklaşık",
+              "from": 432,
+              "to": 450,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 448,
+          "to": 488,
+          "words": [
+            {
+              "text": "95",
+              "from": 450,
+              "to": 470,
+              "style": "gold"
+            },
+            {
+              "text": "kat",
+              "from": 470,
+              "to": 478,
+              "style": "gold"
+            },
+            {
+              "text": "daha",
+              "from": 478,
+              "to": 490,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 488,
+          "to": 503,
+          "words": [
+            {
+              "text": "ağır.",
+              "from": 490,
+              "to": 503,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 503,
+          "to": 532,
+          "words": [
+            {
+              "text": "Ay",
+              "from": 506,
+              "to": 512,
+              "style": "plain"
+            },
+            {
+              "text": "ile",
+              "from": 512,
+              "to": 523,
+              "style": "plain"
+            },
+            {
+              "text": "aynı",
+              "from": 523,
+              "to": 534,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "ticks",
+          "t": 13.056
+        },
+        {
+          "type": "impact",
+          "t": 15.671
+        }
+      ]
+    },
+    {
+      "id": "gelgit",
+      "from_frame": 503,
+      "until_frame": 690,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#000206",
+          "exposure": 1.15,
+          "shadows": false
+        },
+        "camera": {
+          "ease": "inOut",
+          "shake": 0.006,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                -120,
+                15,
+                18
+              ],
+              "target": [
+                384.4,
+                0,
+                0
+              ],
+              "fov": 40
+            },
+            {
+              "t": 60,
+              "pos": [
+                -70,
+                12,
+                22
+              ],
+              "target": [
+                250,
+                2,
+                0
+              ],
+              "fov": 38
+            },
+            {
+              "t": 120,
+              "pos": [
+                -30,
+                7,
+                24
+              ],
+              "target": [
+                10,
+                0,
+                0
+              ],
+              "fov": 40
+            },
+            {
+              "t": 183,
+              "pos": [
+                -18,
+                8,
+                18
+              ],
+              "target": [
+                2,
+                0,
+                0
+              ],
+              "fov": 42
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#1c2540",
+            "intensity": 0.5
+          },
+          {
+            "type": "hemi",
+            "color": "#9db4ff",
+            "ground": "#14121c",
+            "intensity": 0.35
+          },
+          {
+            "type": "dir",
+            "color": "#fff1d6",
+            "pos": [
+              -60,
+              40,
+              90
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 3.0
+          }
+        ],
+        "objects": [
+          {
+            "kind": "stars",
+            "density": 1.0
+          },
+          {
+            "kind": "planet",
+            "body": "saturn",
+            "pos": [
+              384.4,
+              0,
+              0
+            ],
+            "radius": 60.268,
+            "tilt": [
+              0.42,
+              0.28
+            ],
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "atmo": 0.5
+          },
+          {
+            "kind": "planet",
+            "body": "earth",
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "radius": 6.371,
+            "tilt": [
+              0,
+              0.41
+            ],
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "spinRate": 0.25,
+            "tide": {
+              "dir": [
+                1,
+                0,
+                0
+              ],
+              "amp": [
+                {
+                  "t": 0,
+                  "v": 0.0
+                },
+                {
+                  "t": 42,
+                  "v": 0.03
+                },
+                {
+                  "t": 132,
+                  "v": 0.24,
+                  "e": "inOut"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "tideArrows",
+            "radius": 6.371,
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "growth": [
+              {
+                "t": 18,
+                "v": 0.0
+              },
+              {
+                "t": 48,
+                "v": 0.18
+              },
+              {
+                "t": 132,
+                "v": 1.0,
+                "e": "inOut"
+              }
+            ],
+            "shell": 1.3,
+            "len": 0.5
+          }
+        ],
+        "titles": [
+          {
+            "text": "",
+            "kicker": "BAŞLANGIÇ GELGİT KUVVETİ",
+            "count": {
+              "v0": 1,
+              "v1": 7700,
+              "suffix": " KAT",
+              "dur": 45
+            },
+            "from": 102,
+            "dur": 87,
+            "kind": "count",
+            "y": 520,
+            "size": 150,
+            "color": "gold",
+            "sub": "kuvvet oranı · dalga yüksekliği değil"
+          }
+        ],
+        "grade": {
+          "saturate": 1.1,
+          "contrast": 1.08
+        }
+      },
+      "narration": [
+        {
+          "id": "gelgit",
+          "start": 16.8606,
+          "end": 22.6945,
+          "text": "Ay ile aynı uzaklıkta bulunduğunda gelgit etkisi yaklaşık 7 bin 700 kat güçlenirdi.",
+          "tts": "Ay ile aynı uzaklıkta bulunduğunda gelgit etkisi yaklaşık yedi bin yedi yüz kat güçlenirdi.",
+          "words": [
+            {
+              "text": "Ay",
+              "start": 16.861,
+              "end": 17.076
+            },
+            {
+              "text": "ile",
+              "start": 17.076,
+              "end": 17.44
+            },
+            {
+              "text": "aynı",
+              "start": 17.44,
+              "end": 17.803
+            },
+            {
+              "text": "uzaklıkta",
+              "start": 17.803,
+              "end": 18.464
+            },
+            {
+              "text": "bulunduğunda",
+              "start": 18.464,
+              "end": 19.273
+            },
+            {
+              "text": "gelgit",
+              "start": 19.273,
+              "end": 19.636
+            },
+            {
+              "text": "etkisi",
+              "start": 19.636,
+              "end": 20.149
+            },
+            {
+              "text": "yaklaşık",
+              "start": 20.149,
+              "end": 20.661
+            },
+            {
+              "text": "yedi",
+              "start": 20.661,
+              "end": 21.025
+            },
+            {
+              "text": "bin",
+              "start": 21.025,
+              "end": 21.24
+            },
+            {
+              "text": "yedi",
+              "start": 21.24,
+              "end": 21.603
+            },
+            {
+              "text": "yüz",
+              "start": 21.603,
+              "end": 21.819
+            },
+            {
+              "text": "kat",
+              "start": 21.819,
+              "end": 22.034
+            },
+            {
+              "text": "güçlenirdi.",
+              "start": 22.034,
+              "end": 22.694
+            }
+          ]
+        },
+        {
+          "id": "okyanus",
+          "start": 22.794500000000003,
+          "end": 27.921400000000002,
+          "text": "Okyanuslar şiddetli hareketlere, kıyılar büyük su baskınlarına maruz kalabilirdi.",
+          "tts": "Okyanuslar şiddetli hareketlere, kıyılar büyük su baskınlarına maruz kalabilirdi.",
+          "words": [
+            {
+              "text": "Okyanuslar",
+              "start": 22.795,
+              "end": 23.449
+            },
+            {
+              "text": "şiddetli",
+              "start": 23.449,
+              "end": 23.956
+            },
+            {
+              "text": "hareketlere,",
+              "start": 23.956,
+              "end": 24.758
+            },
+            {
+              "text": "kıyılar",
+              "start": 24.878,
+              "end": 25.385
+            },
+            {
+              "text": "büyük",
+              "start": 25.385,
+              "end": 25.745
+            },
+            {
+              "text": "su",
+              "start": 25.745,
+              "end": 25.958
+            },
+            {
+              "text": "baskınlarına",
+              "start": 25.958,
+              "end": 26.76
+            },
+            {
+              "text": "maruz",
+              "start": 26.76,
+              "end": 27.12
+            },
+            {
+              "text": "kalabilirdi.",
+              "start": 27.12,
+              "end": 27.921
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 503,
+          "to": 532,
+          "words": [
+            {
+              "text": "Ay",
+              "from": 506,
+              "to": 512,
+              "style": "plain"
+            },
+            {
+              "text": "ile",
+              "from": 512,
+              "to": 523,
+              "style": "plain"
+            },
+            {
+              "text": "aynı",
+              "from": 523,
+              "to": 534,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 532,
+          "to": 552,
+          "words": [
+            {
+              "text": "uzaklıkta",
+              "from": 534,
+              "to": 554,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 552,
+          "to": 576,
+          "words": [
+            {
+              "text": "bulunduğunda",
+              "from": 554,
+              "to": 578,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 576,
+          "to": 602,
+          "words": [
+            {
+              "text": "gelgit",
+              "from": 578,
+              "to": 589,
+              "style": "accent"
+            },
+            {
+              "text": "etkisi",
+              "from": 589,
+              "to": 604,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 602,
+          "to": 652,
+          "words": [
+            {
+              "text": "yaklaşık",
+              "from": 604,
+              "to": 620,
+              "style": "plain"
+            },
+            {
+              "text": "7",
+              "from": 620,
+              "to": 631,
+              "style": "gold"
+            },
+            {
+              "text": "bin",
+              "from": 631,
+              "to": 637,
+              "style": "gold"
+            },
+            {
+              "text": "700",
+              "from": 637,
+              "to": 655,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 652,
+          "to": 681,
+          "words": [
+            {
+              "text": "kat",
+              "from": 655,
+              "to": 661,
+              "style": "gold"
+            },
+            {
+              "text": "güçlenirdi.",
+              "from": 661,
+              "to": 681,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 681,
+          "to": 701,
+          "words": [
+            {
+              "text": "Okyanuslar",
+              "from": 684,
+              "to": 703,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "riser",
+          "t": 18.461
+        },
+        {
+          "type": "ticks",
+          "t": 20.149
+        },
+        {
+          "type": "impact",
+          "t": 22.034
+        },
+        {
+          "type": "whoosh",
+          "t": 22.495
+        },
+        {
+          "type": "wind",
+          "t": 22.694
+        }
+      ]
+    },
+    {
+      "id": "kiyi",
+      "from_frame": 681,
+      "until_frame": 847,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04060d",
+          "exposure": 1.05,
+          "shadows": false
+        },
+        "fog": {
+          "color": "#0a1226",
+          "near": 200,
+          "far": 1500
+        },
+        "camera": {
+          "ease": "inOut",
+          "shake": 0.05,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                -60,
+                6,
+                640
+              ],
+              "target": [
+                0,
+                25,
+                150
+              ],
+              "fov": 46
+            },
+            {
+              "t": 48,
+              "pos": [
+                -20,
+                5,
+                470
+              ],
+              "target": [
+                0,
+                30,
+                100
+              ],
+              "fov": 44
+            },
+            {
+              "t": 90,
+              "pos": [
+                40,
+                16,
+                330
+              ],
+              "target": [
+                -10,
+                20,
+                60
+              ],
+              "fov": 52
+            },
+            {
+              "t": 126,
+              "pos": [
+                30,
+                22,
+                230
+              ],
+              "target": [
+                0,
+                12,
+                -20
+              ],
+              "fov": 56
+            },
+            {
+              "t": 162,
+              "pos": [
+                10,
+                60,
+                200
+              ],
+              "target": [
+                0,
+                10,
+                -60
+              ],
+              "fov": 60
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a4a78",
+            "intensity": 0.6
+          },
+          {
+            "type": "hemi",
+            "color": "#7a86c0",
+            "ground": "#10131c",
+            "intensity": 0.55
+          },
+          {
+            "type": "dir",
+            "color": "#ffe0b0",
+            "pos": [
+              -60,
+              120,
+              200
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 1.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#02040d",
+            "horizon": "#1b2447",
+            "horizonFar": "#0b1126",
+            "bottom": "#05070d",
+            "sun": "#000000",
+            "sunDir": [
+              0,
+              -1,
+              0
+            ],
+            "sunSize": 1,
+            "stars": 0
+          },
+          {
+            "kind": "stars",
+            "density": 1.0
+          },
+          {
+            "kind": "city",
+            "seed": 7,
+            "radius": 7,
+            "cell": 24,
+            "maxHeight": 80,
+            "lit": 0.4,
+            "traffic": 140,
+            "clear": 2.4,
+            "tower": false,
+            "baseY": 0,
+            "groundColor": "#111726",
+            "roadColor": "#1b2236",
+            "roadGlow": 0.0
+          },
+          {
+            "kind": "planet",
+            "body": "saturn",
+            "pos": [
+              0,
+              230,
+              -560
+            ],
+            "radius": 88,
+            "tilt": [
+              0.85,
+              0.22
+            ],
+            "sun": [
+              -0.3,
+              0.35,
+              0.9
+            ],
+            "atmo": 0.5
+          },
+          {
+            "kind": "ocean",
+            "quay": 249,
+            "half": 249,
+            "sunDir": [
+              0,
+              0.19,
+              -1
+            ],
+            "level": [
+              {
+                "t": 0,
+                "v": -2.5
+              },
+              {
+                "t": 45,
+                "v": -1.6
+              },
+              {
+                "t": 90,
+                "v": -0.4
+              },
+              {
+                "t": 162,
+                "v": 0.4
+              }
+            ],
+            "amp": [
+              {
+                "t": 0,
+                "v": 0.5
+              },
+              {
+                "t": 60,
+                "v": 1.1
+              },
+              {
+                "t": 162,
+                "v": 1.6
+              }
+            ],
+            "surge": [
+              {
+                "t": 0,
+                "v": 0.3
+              },
+              {
+                "t": 42,
+                "v": 1.5
+              },
+              {
+                "t": 90,
+                "v": 2.4
+              },
+              {
+                "t": 162,
+                "v": 2.9
+              }
+            ],
+            "front": [
+              {
+                "t": 0,
+                "v": 330
+              },
+              {
+                "t": 36,
+                "v": 300
+              },
+              {
+                "t": 66,
+                "v": 215
+              },
+              {
+                "t": 102,
+                "v": 120
+              },
+              {
+                "t": 162,
+                "v": 10
+              }
+            ]
+          }
+        ],
+        "grade": {
+          "saturate": 1.1,
+          "contrast": 1.1,
+          "leak": "rgba(120,160,255,0.3)",
+          "leakOpacity": 0.2
+        }
+      },
+      "narration": [
+        {
+          "id": "okyanus",
+          "start": 22.794500000000003,
+          "end": 27.921400000000002,
+          "text": "Okyanuslar şiddetli hareketlere, kıyılar büyük su baskınlarına maruz kalabilirdi.",
+          "tts": "Okyanuslar şiddetli hareketlere, kıyılar büyük su baskınlarına maruz kalabilirdi.",
+          "words": [
+            {
+              "text": "Okyanuslar",
+              "start": 22.795,
+              "end": 23.449
+            },
+            {
+              "text": "şiddetli",
+              "start": 23.449,
+              "end": 23.956
+            },
+            {
+              "text": "hareketlere,",
+              "start": 23.956,
+              "end": 24.758
+            },
+            {
+              "text": "kıyılar",
+              "start": 24.878,
+              "end": 25.385
+            },
+            {
+              "text": "büyük",
+              "start": 25.385,
+              "end": 25.745
+            },
+            {
+              "text": "su",
+              "start": 25.745,
+              "end": 25.958
+            },
+            {
+              "text": "baskınlarına",
+              "start": 25.958,
+              "end": 26.76
+            },
+            {
+              "text": "maruz",
+              "start": 26.76,
+              "end": 27.12
+            },
+            {
+              "text": "kalabilirdi.",
+              "start": 27.12,
+              "end": 27.921
+            }
+          ]
+        },
+        {
+          "id": "kati",
+          "start": 28.021400000000003,
+          "end": 31.220400000000005,
+          "text": "Dünya’nın katı yüzeyi bile bu kuvvetlerden etkilenirdi.",
+          "tts": "Dünyanın katı yüzeyi bile bu kuvvetlerden etkilenirdi.",
+          "words": [
+            {
+              "text": "Dünyanın",
+              "start": 28.021,
+              "end": 28.498
+            },
+            {
+              "text": "katı",
+              "start": 28.498,
+              "end": 28.837
+            },
+            {
+              "text": "yüzeyi",
+              "start": 28.837,
+              "end": 29.313
+            },
+            {
+              "text": "bile",
+              "start": 29.313,
+              "end": 29.652
+            },
+            {
+              "text": "bu",
+              "start": 29.652,
+              "end": 29.852
+            },
+            {
+              "text": "kuvvetlerden",
+              "start": 29.852,
+              "end": 30.467
+            },
+            {
+              "text": "etkilenirdi.",
+              "start": 30.467,
+              "end": 31.22
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 681,
+          "to": 701,
+          "words": [
+            {
+              "text": "Okyanuslar",
+              "from": 684,
+              "to": 703,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 701,
+          "to": 716,
+          "words": [
+            {
+              "text": "şiddetli",
+              "from": 703,
+              "to": 719,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 716,
+          "to": 744,
+          "words": [
+            {
+              "text": "hareketlere,",
+              "from": 719,
+              "to": 743,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 744,
+          "to": 776,
+          "words": [
+            {
+              "text": "kıyılar",
+              "from": 746,
+              "to": 762,
+              "style": "accent"
+            },
+            {
+              "text": "büyük",
+              "from": 762,
+              "to": 772,
+              "style": "plain"
+            },
+            {
+              "text": "su",
+              "from": 772,
+              "to": 779,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 776,
+          "to": 811,
+          "words": [
+            {
+              "text": "baskınlarına",
+              "from": 779,
+              "to": 803,
+              "style": "plain"
+            },
+            {
+              "text": "maruz",
+              "from": 803,
+              "to": 814,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 811,
+          "to": 838,
+          "words": [
+            {
+              "text": "kalabilirdi.",
+              "from": 814,
+              "to": 838,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 838,
+          "to": 877,
+          "words": [
+            {
+              "text": "Dünya’nın",
+              "from": 841,
+              "to": 855,
+              "style": "plain"
+            },
+            {
+              "text": "katı",
+              "from": 855,
+              "to": 865,
+              "style": "accent"
+            },
+            {
+              "text": "yüzeyi",
+              "from": 865,
+              "to": 879,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "water_baffle",
+          "t": 23.694
+        },
+        {
+          "type": "water_baffle",
+          "t": 24.295
+        },
+        {
+          "type": "water_baffle",
+          "t": 24.995
+        },
+        {
+          "type": "impact",
+          "t": 25.095
+        },
+        {
+          "type": "water_baffle",
+          "t": 25.795
+        },
+        {
+          "type": "water_baffle",
+          "t": 26.694
+        },
+        {
+          "type": "water_baffle",
+          "t": 27.495
+        },
+        {
+          "type": "whoosh",
+          "t": 27.671
+        },
+        {
+          "type": "heartbeat",
+          "t": 28.221
+        }
+      ]
+    },
+    {
+      "id": "kesit",
+      "from_frame": 838,
+      "until_frame": 947,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#000206",
+          "exposure": 1.15,
+          "shadows": false
+        },
+        "camera": {
+          "ease": "inOut",
+          "shake": 0.006,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                -10,
+                7,
+                28
+              ],
+              "target": [
+                2,
+                0,
+                0
+              ],
+              "fov": 36
+            },
+            {
+              "t": 51,
+              "pos": [
+                4,
+                11,
+                27
+              ],
+              "target": [
+                3,
+                0,
+                0
+              ],
+              "fov": 36
+            },
+            {
+              "t": 104,
+              "pos": [
+                15,
+                4,
+                21
+              ],
+              "target": [
+                4,
+                0,
+                0
+              ],
+              "fov": 38
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#1c2540",
+            "intensity": 0.5
+          },
+          {
+            "type": "hemi",
+            "color": "#9db4ff",
+            "ground": "#14121c",
+            "intensity": 0.35
+          },
+          {
+            "type": "dir",
+            "color": "#fff1d6",
+            "pos": [
+              -60,
+              40,
+              90
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 3.0
+          }
+        ],
+        "objects": [
+          {
+            "kind": "stars",
+            "density": 1.0
+          },
+          {
+            "kind": "planet",
+            "body": "saturn",
+            "pos": [
+              241.2,
+              8,
+              -10
+            ],
+            "radius": 37.84,
+            "tilt": [
+              0.42,
+              0.28
+            ],
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "atmo": 0.5
+          },
+          {
+            "kind": "earthSection",
+            "radius": 4.0,
+            "spin0": 1.5708,
+            "spinRate": 0.28,
+            "deform": [
+              {
+                "t": 0,
+                "v": 0.0
+              },
+              {
+                "t": 30,
+                "v": 0.03
+              },
+              {
+                "t": 96,
+                "v": 0.2,
+                "e": "inOut"
+              }
+            ]
+          },
+          {
+            "kind": "tideArrows",
+            "radius": 4.0,
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "growth": [
+              {
+                "t": 6,
+                "v": 0.0
+              },
+              {
+                "t": 36,
+                "v": 0.2
+              },
+              {
+                "t": 96,
+                "v": 0.9,
+                "e": "inOut"
+              }
+            ],
+            "shell": 1.45,
+            "len": 0.34,
+            "count": 44
+          }
+        ],
+        "grade": {
+          "saturate": 1.1,
+          "contrast": 1.08
+        }
+      },
+      "narration": [
+        {
+          "id": "kati",
+          "start": 28.021400000000003,
+          "end": 31.220400000000005,
+          "text": "Dünya’nın katı yüzeyi bile bu kuvvetlerden etkilenirdi.",
+          "tts": "Dünyanın katı yüzeyi bile bu kuvvetlerden etkilenirdi.",
+          "words": [
+            {
+              "text": "Dünyanın",
+              "start": 28.021,
+              "end": 28.498
+            },
+            {
+              "text": "katı",
+              "start": 28.498,
+              "end": 28.837
+            },
+            {
+              "text": "yüzeyi",
+              "start": 28.837,
+              "end": 29.313
+            },
+            {
+              "text": "bile",
+              "start": 29.313,
+              "end": 29.652
+            },
+            {
+              "text": "bu",
+              "start": 29.652,
+              "end": 29.852
+            },
+            {
+              "text": "kuvvetlerden",
+              "start": 29.852,
+              "end": 30.467
+            },
+            {
+              "text": "etkilenirdi.",
+              "start": 30.467,
+              "end": 31.22
+            }
+          ]
+        },
+        {
+          "id": "uydu",
+          "start": 31.320400000000006,
+          "end": 37.69950000000001,
+          "text": "Üstelik artık Satürn Dünya’nın değil, Dünya Satürn’ün çevresinde hareket eden bir uydu gibi davranırdı.",
+          "tts": "Üstelik artık Satürn Dünyanın değil, Dünya Satürnün çevresinde hareket eden bir uydu gibi davranırdı.",
+          "words": [
+            {
+              "text": "Üstelik",
+              "start": 31.32,
+              "end": 31.843
+            },
+            {
+              "text": "artık",
+              "start": 31.843,
+              "end": 32.215
+            },
+            {
+              "text": "Satürn",
+              "start": 32.215,
+              "end": 32.586
+            },
+            {
+              "text": "Dünyanın",
+              "start": 32.586,
+              "end": 33.109
+            },
+            {
+              "text": "değil,",
+              "start": 33.109,
+              "end": 33.48
+            },
+            {
+              "text": "Dünya",
+              "start": 33.6,
+              "end": 33.971
+            },
+            {
+              "text": "Satürnün",
+              "start": 33.971,
+              "end": 34.494
+            },
+            {
+              "text": "çevresinde",
+              "start": 34.494,
+              "end": 35.169
+            },
+            {
+              "text": "hareket",
+              "start": 35.169,
+              "end": 35.692
+            },
+            {
+              "text": "eden",
+              "start": 35.692,
+              "end": 36.063
+            },
+            {
+              "text": "bir",
+              "start": 36.063,
+              "end": 36.283
+            },
+            {
+              "text": "uydu",
+              "start": 36.283,
+              "end": 36.654
+            },
+            {
+              "text": "gibi",
+              "start": 36.654,
+              "end": 37.025
+            },
+            {
+              "text": "davranırdı.",
+              "start": 37.025,
+              "end": 37.7
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 838,
+          "to": 877,
+          "words": [
+            {
+              "text": "Dünya’nın",
+              "from": 841,
+              "to": 855,
+              "style": "plain"
+            },
+            {
+              "text": "katı",
+              "from": 855,
+              "to": 865,
+              "style": "accent"
+            },
+            {
+              "text": "yüzeyi",
+              "from": 865,
+              "to": 879,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 877,
+          "to": 893,
+          "words": [
+            {
+              "text": "bile",
+              "from": 879,
+              "to": 890,
+              "style": "plain"
+            },
+            {
+              "text": "bu",
+              "from": 890,
+              "to": 896,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 893,
+          "to": 912,
+          "words": [
+            {
+              "text": "kuvvetlerden",
+              "from": 896,
+              "to": 914,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 912,
+          "to": 937,
+          "words": [
+            {
+              "text": "etkilenirdi.",
+              "from": 914,
+              "to": 937,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 937,
+          "to": 964,
+          "words": [
+            {
+              "text": "Üstelik",
+              "from": 940,
+              "to": 955,
+              "style": "plain"
+            },
+            {
+              "text": "artık",
+              "from": 955,
+              "to": 966,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "t": 28.221
+        },
+        {
+          "type": "heartbeat",
+          "t": 29.121
+        },
+        {
+          "type": "impact",
+          "t": 28.498
+        },
+        {
+          "type": "whoosh",
+          "t": 31.02
+        }
+      ]
+    },
+    {
+      "id": "yorunge",
+      "from_frame": 937,
+      "until_frame": 1143,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#000206",
+          "exposure": 1.2,
+          "shadows": false
+        },
+        "camera": {
+          "ease": "linear",
+          "shake": 0.01,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0,
+                700,
+                80
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "fov": 60,
+              "roll": 1.5708
+            },
+            {
+              "t": 60,
+              "pos": [
+                20,
+                560,
+                120
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "fov": 56,
+              "roll": 1.2
+            },
+            {
+              "t": 99,
+              "pos": [
+                110,
+                70,
+                150
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "fov": 42,
+              "roll": 0.1
+            },
+            {
+              "t": 135,
+              "pos": [
+                161.82163598591058,
+                12,
+                404.2141654009374
+              ],
+              "target": [
+                141.38034301158126,
+                0,
+                353.1538722022333
+              ],
+              "fov": 42,
+              "roll": 0.0
+            },
+            {
+              "t": 206,
+              "pos": [
+                -55.725655252946034,
+                6,
+                406.60159854401644
+              ],
+              "target": [
+                -51.652167214902875,
+                0,
+                376.8794402239361
+              ],
+              "fov": 38,
+              "roll": 0.0
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#1c2540",
+            "intensity": 0.5
+          },
+          {
+            "type": "hemi",
+            "color": "#9db4ff",
+            "ground": "#14121c",
+            "intensity": 0.35
+          },
+          {
+            "type": "dir",
+            "color": "#fff1d6",
+            "pos": [
+              -60,
+              40,
+              90
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 3.0
+          }
+        ],
+        "objects": [
+          {
+            "kind": "stars",
+            "density": 1.0
+          },
+          {
+            "kind": "baryOrbit",
+            "th0": 0.2,
+            "omega": 0.22,
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "trail": 1.5,
+            "path": [
+              {
+                "t": 0,
+                "v": 0.0
+              },
+              {
+                "t": 24,
+                "v": 1.0
+              }
+            ],
+            "marker": [
+              {
+                "t": 0,
+                "v": 0.0
+              },
+              {
+                "t": 36,
+                "v": 1.0
+              }
+            ]
+          }
+        ],
+        "titles": [
+          {
+            "text": "ORTAK KÜTLE MERKEZİ",
+            "kicker": "Satürn'ün içinde",
+            "from": 87,
+            "dur": 48,
+            "kind": "rise",
+            "y": 540,
+            "size": 84,
+            "color": "white"
+          }
+        ],
+        "grade": {
+          "saturate": 1.1,
+          "contrast": 1.08
+        }
+      },
+      "narration": [
+        {
+          "id": "uydu",
+          "start": 31.320400000000006,
+          "end": 37.69950000000001,
+          "text": "Üstelik artık Satürn Dünya’nın değil, Dünya Satürn’ün çevresinde hareket eden bir uydu gibi davranırdı.",
+          "tts": "Üstelik artık Satürn Dünyanın değil, Dünya Satürnün çevresinde hareket eden bir uydu gibi davranırdı.",
+          "words": [
+            {
+              "text": "Üstelik",
+              "start": 31.32,
+              "end": 31.843
+            },
+            {
+              "text": "artık",
+              "start": 31.843,
+              "end": 32.215
+            },
+            {
+              "text": "Satürn",
+              "start": 32.215,
+              "end": 32.586
+            },
+            {
+              "text": "Dünyanın",
+              "start": 32.586,
+              "end": 33.109
+            },
+            {
+              "text": "değil,",
+              "start": 33.109,
+              "end": 33.48
+            },
+            {
+              "text": "Dünya",
+              "start": 33.6,
+              "end": 33.971
+            },
+            {
+              "text": "Satürnün",
+              "start": 33.971,
+              "end": 34.494
+            },
+            {
+              "text": "çevresinde",
+              "start": 34.494,
+              "end": 35.169
+            },
+            {
+              "text": "hareket",
+              "start": 35.169,
+              "end": 35.692
+            },
+            {
+              "text": "eden",
+              "start": 35.692,
+              "end": 36.063
+            },
+            {
+              "text": "bir",
+              "start": 36.063,
+              "end": 36.283
+            },
+            {
+              "text": "uydu",
+              "start": 36.283,
+              "end": 36.654
+            },
+            {
+              "text": "gibi",
+              "start": 36.654,
+              "end": 37.025
+            },
+            {
+              "text": "davranırdı.",
+              "start": 37.025,
+              "end": 37.7
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "start": 37.79950000000001,
+          "end": 42.40380000000001,
+          "text": "Bu yüzden gökyüzünde görmek isteyeceğin son manzaralardan biri şu olurdu…",
+          "tts": "Bu yüzden gökyüzünde görmek isteyeceğin son manzaralardan biri şu olurdu…",
+          "words": [
+            {
+              "text": "Bu",
+              "start": 37.8,
+              "end": 38.018
+            },
+            {
+              "text": "yüzden",
+              "start": 38.018,
+              "end": 38.388
+            },
+            {
+              "text": "gökyüzünde",
+              "start": 38.388,
+              "end": 39.06
+            },
+            {
+              "text": "görmek",
+              "start": 39.06,
+              "end": 39.43
+            },
+            {
+              "text": "isteyeceğin",
+              "start": 39.43,
+              "end": 40.253
+            },
+            {
+              "text": "son",
+              "start": 40.253,
+              "end": 40.472
+            },
+            {
+              "text": "manzaralardan",
+              "start": 40.472,
+              "end": 41.294
+            },
+            {
+              "text": "biri",
+              "start": 41.294,
+              "end": 41.664
+            },
+            {
+              "text": "şu",
+              "start": 41.664,
+              "end": 41.883
+            },
+            {
+              "text": "olurdu…",
+              "start": 41.883,
+              "end": 42.404
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 937,
+          "to": 964,
+          "words": [
+            {
+              "text": "Üstelik",
+              "from": 940,
+              "to": 955,
+              "style": "plain"
+            },
+            {
+              "text": "artık",
+              "from": 955,
+              "to": 966,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 964,
+          "to": 1006,
+          "words": [
+            {
+              "text": "Satürn",
+              "from": 966,
+              "to": 978,
+              "style": "accent"
+            },
+            {
+              "text": "Dünya’nın",
+              "from": 978,
+              "to": 993,
+              "style": "accent"
+            },
+            {
+              "text": "değil,",
+              "from": 993,
+              "to": 1004,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 1006,
+          "to": 1032,
+          "words": [
+            {
+              "text": "Dünya",
+              "from": 1008,
+              "to": 1019,
+              "style": "plain"
+            },
+            {
+              "text": "Satürn’ün",
+              "from": 1019,
+              "to": 1035,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1032,
+          "to": 1068,
+          "words": [
+            {
+              "text": "çevresinde",
+              "from": 1035,
+              "to": 1055,
+              "style": "plain"
+            },
+            {
+              "text": "hareket",
+              "from": 1055,
+              "to": 1071,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1068,
+          "to": 1097,
+          "words": [
+            {
+              "text": "eden",
+              "from": 1071,
+              "to": 1082,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 1082,
+              "to": 1088,
+              "style": "plain"
+            },
+            {
+              "text": "uydu",
+              "from": 1088,
+              "to": 1100,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 1097,
+          "to": 1132,
+          "words": [
+            {
+              "text": "gibi",
+              "from": 1100,
+              "to": 1111,
+              "style": "plain"
+            },
+            {
+              "text": "davranırdı.",
+              "from": 1111,
+              "to": 1131,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1132,
+          "to": 1149,
+          "words": [
+            {
+              "text": "Bu",
+              "from": 1134,
+              "to": 1141,
+              "style": "plain"
+            },
+            {
+              "text": "yüzden",
+              "from": 1141,
+              "to": 1152,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "pop",
+          "t": 34.32
+        },
+        {
+          "type": "whoosh",
+          "t": 34.92
+        },
+        {
+          "type": "riser",
+          "t": 36.8
+        },
+        {
+          "type": "whoosh",
+          "t": 37.5
+        },
+        {
+          "type": "wind",
+          "t": 37.8
+        }
+      ]
+    },
+    {
+      "id": "doner",
+      "from_frame": 1131,
+      "until_frame": 1281,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#02040d",
+          "exposure": 1.1,
+          "shadows": false
+        },
+        "fog": {
+          "color": "#0a1020",
+          "near": 120,
+          "far": 900
+        },
+        "camera": {
+          "ease": "cine",
+          "shake": 0.0,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                -20,
+                110,
+                90
+              ],
+              "target": [
+                10,
+                160,
+                -500
+              ],
+              "fov": 46
+            },
+            {
+              "t": 66,
+              "pos": [
+                -6,
+                55,
+                60
+              ],
+              "target": [
+                5,
+                190,
+                -560
+              ],
+              "fov": 50
+            },
+            {
+              "t": 138,
+              "pos": [
+                0,
+                1.8,
+                45
+              ],
+              "target": [
+                0,
+                95,
+                -300
+              ],
+              "fov": 56
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a4a78",
+            "intensity": 0.6
+          },
+          {
+            "type": "hemi",
+            "color": "#7a86c0",
+            "ground": "#10131c",
+            "intensity": 0.55
+          },
+          {
+            "type": "dir",
+            "color": "#ffe0b0",
+            "pos": [
+              -60,
+              120,
+              200
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 1.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#02040d",
+            "horizon": "#1b2447",
+            "horizonFar": "#0b1126",
+            "bottom": "#05070d",
+            "sun": "#000000",
+            "sunDir": [
+              0,
+              -1,
+              0
+            ],
+            "sunSize": 1,
+            "stars": 0
+          },
+          {
+            "kind": "stars",
+            "density": 1.0
+          },
+          {
+            "kind": "city",
+            "seed": 11,
+            "radius": 7,
+            "cell": 24,
+            "maxHeight": 80,
+            "lit": 0.4,
+            "traffic": 140,
+            "clear": 2.4,
+            "tower": false,
+            "baseY": 0,
+            "groundColor": "#111726",
+            "roadColor": "#1b2236",
+            "roadGlow": 0.0
+          },
+          {
+            "kind": "planet",
+            "body": "saturn",
+            "pos": [
+              0,
+              230,
+              -600
+            ],
+            "radius": 97,
+            "tilt": [
+              0.85,
+              0.22
+            ],
+            "sun": [
+              -0.55,
+              0.4,
+              0.75
+            ],
+            "spin": [
+              {
+                "t": 0,
+                "v": 0.22
+              },
+              {
+                "t": 138,
+                "v": 0
+              }
+            ],
+            "atmo": 0.5
+          }
+        ],
+        "titles": [
+          {
+            "text": "Ay’ın yerinde hangi gezegen olsun?",
+            "from": 48,
+            "dur": 84,
+            "kind": "rise",
+            "y": 520,
+            "size": 88,
+            "color": "white",
+            "font": "sans",
+            "upper": false,
+            "maxWidth": 780,
+            "plate": true
+          }
+        ],
+        "grade": {
+          "saturate": 1.12,
+          "contrast": 1.08,
+          "leak": "rgba(255,190,110,0.35)",
+          "leakOpacity": 0.22
+        }
+      },
+      "narration": [
+        {
+          "id": "final",
+          "start": 37.79950000000001,
+          "end": 42.40380000000001,
+          "text": "Bu yüzden gökyüzünde görmek isteyeceğin son manzaralardan biri şu olurdu…",
+          "tts": "Bu yüzden gökyüzünde görmek isteyeceğin son manzaralardan biri şu olurdu…",
+          "words": [
+            {
+              "text": "Bu",
+              "start": 37.8,
+              "end": 38.018
+            },
+            {
+              "text": "yüzden",
+              "start": 38.018,
+              "end": 38.388
+            },
+            {
+              "text": "gökyüzünde",
+              "start": 38.388,
+              "end": 39.06
+            },
+            {
+              "text": "görmek",
+              "start": 39.06,
+              "end": 39.43
+            },
+            {
+              "text": "isteyeceğin",
+              "start": 39.43,
+              "end": 40.253
+            },
+            {
+              "text": "son",
+              "start": 40.253,
+              "end": 40.472
+            },
+            {
+              "text": "manzaralardan",
+              "start": 40.472,
+              "end": 41.294
+            },
+            {
+              "text": "biri",
+              "start": 41.294,
+              "end": 41.664
+            },
+            {
+              "text": "şu",
+              "start": 41.664,
+              "end": 41.883
+            },
+            {
+              "text": "olurdu…",
+              "start": 41.883,
+              "end": 42.404
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1097,
+          "to": 1132,
+          "words": [
+            {
+              "text": "gibi",
+              "from": 1100,
+              "to": 1111,
+              "style": "plain"
+            },
+            {
+              "text": "davranırdı.",
+              "from": 1111,
+              "to": 1131,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1132,
+          "to": 1149,
+          "words": [
+            {
+              "text": "Bu",
+              "from": 1134,
+              "to": 1141,
+              "style": "plain"
+            },
+            {
+              "text": "yüzden",
+              "from": 1141,
+              "to": 1152,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1149,
+          "to": 1180,
+          "words": [
+            {
+              "text": "gökyüzünde",
+              "from": 1152,
+              "to": 1172,
+              "style": "plain"
+            },
+            {
+              "text": "görmek",
+              "from": 1172,
+              "to": 1183,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1180,
+          "to": 1212,
+          "words": [
+            {
+              "text": "isteyeceğin",
+              "from": 1183,
+              "to": 1208,
+              "style": "plain"
+            },
+            {
+              "text": "son",
+              "from": 1208,
+              "to": 1214,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 1212,
+          "to": 1248,
+          "words": [
+            {
+              "text": "manzaralardan",
+              "from": 1214,
+              "to": 1239,
+              "style": "accent"
+            },
+            {
+              "text": "biri",
+              "from": 1239,
+              "to": 1250,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 1248,
+          "to": 1283,
+          "words": [
+            {
+              "text": "şu",
+              "from": 1250,
+              "to": 1256,
+              "style": "plain"
+            },
+            {
+              "text": "olurdu…",
+              "from": 1256,
+              "to": 1272,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "pop",
+          "t": 39.5
+        },
+        {
+          "type": "wind",
+          "t": 37.8
+        }
+      ]
+    }
+  ]
+}
