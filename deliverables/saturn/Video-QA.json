@@ -1,0 +1,275 @@
+{
+  "video": "VAYYMATIK_Saturn_Shorts.mp4",
+  "generated_at": "2026-11-29T01:36:25Z",
+  "overall_pass": false,
+  "summary": {
+    "total": 23,
+    "passed": 22,
+    "critical_failed": [
+      "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)"
+    ]
+  },
+  "specs": {
+    "duration_s": 42.7,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_bitrate_kbps": 7149,
+    "size_mb": 39.99
+  },
+  "checks": [
+    {
+      "check": "Format ile çözünürlük eşleşiyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    {
+      "check": "Süre 40–45 sn",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "seconds": 42.7
+      }
+    },
+    {
+      "check": "FPS konu ayarıyla eşleşiyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "fps": 30.0
+      }
+    },
+    {
+      "check": "Beklenen kare sayısı ve ortalama FPS",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "expected": 1281,
+        "encoded": "1281",
+        "duration_s": "42.700000"
+      }
+    },
+    {
+      "check": "Video codec H.264 yuv420p",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High"
+      }
+    },
+    {
+      "check": "Ses akışı AAC 48 kHz stereo",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "faststart (moov başta)",
+      "pass": true,
+      "critical": false,
+      "detail": {}
+    },
+    {
+      "check": "Baştan sona tam çözme (oynatılabilirlik)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "errors": ""
+      }
+    },
+    {
+      "check": "Siyah kare yok",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "black_segments": []
+      }
+    },
+    {
+      "check": "Donmuş görüntü yok (>1,2 sn)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "freezes": []
+      }
+    },
+    {
+      "check": "Statik slayt değil (her 1 sn'de hareket)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "mean_frame_diff": 16.74,
+        "min_1s_window": 1.63,
+        "windows_below_0.6": 0,
+        "windows": 42
+      }
+    },
+    {
+      "check": "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "max_gap_s": 3.0,
+        "events": 40
+      }
+    },
+    {
+      "check": "Ölçülen sahne kesmeleri (ffmpeg scene>0.18)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "cuts": 8,
+        "max_gap_s": 9.77
+      }
+    },
+    {
+      "check": "Loudness −14 LUFS ±1",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "integrated_lufs": -14.0,
+        "lra_lu": 1.2,
+        "true_peak_dbfs": -1.7
+      }
+    },
+    {
+      "check": "Gerçek tepe ≤ −1,0 dBTP",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "true_peak_dbtp": -1.7
+      }
+    },
+    {
+      "check": "Müzik konuşmanın en az 8 dB altında",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "music_under_voice_db": 10.3
+      }
+    },
+    {
+      "check": "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)",
+      "pass": false,
+      "critical": true,
+      "detail": {
+        "script_tokens": 89,
+        "asr_tokens": 91,
+        "matched_tokens": 85,
+        "match_ratio": 0.944,
+        "wer": 0.067,
+        "sync_pairs": 85,
+        "offset_median_ms": 104.0,
+        "offset_abs_median_ms": 137.0,
+        "offset_abs_p90_ms": 352.8
+      }
+    },
+    {
+      "check": "Seslendirme anlaşılırlığı (ASR WER ≤ %25, kuru ses)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer": 0.067,
+        "match_ratio": 0.944
+      }
+    },
+    {
+      "check": "Müzik altında anlaşılırlık (ASR WER, final miks)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer_mix": 0.09,
+        "wer_dry": 0.067
+      }
+    },
+    {
+      "check": "Satır başı zamanları ses enerjisiyle uyumlu (≤ 100 ms)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "max_abs_ms": 39.0,
+        "median_abs_ms": 8.0,
+        "lines": 9
+      }
+    },
+    {
+      "check": "Altyazı sayfaları kelime zamanlarını kapsıyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "words": 87,
+        "outside": 0
+      }
+    },
+    {
+      "check": "Taşan/güvenli alan dışı metin yok (yerleşmiş karelerde)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "frames_checked": 427,
+        "issues": 0,
+        "frames": [],
+        "examples": []
+      }
+    },
+    {
+      "check": "Tekrar izleme döngüsü (ilk/son kare benzerliği)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "mean_abs_diff": 2.38
+      }
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Satürn'ün kütlesi ≈ 568,3×10²⁴ kg (Dünya'nın ≈ 95 katı); ekvator yarıçapı 60.268 km",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+      "accessed": "2026-11-29",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Ay'ın kütlesi ≈ 0,07346×10²⁴ kg; ortalama yörünge uzaklığı 384.400 km (kütle oranı ≈ 7.700)",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+      "accessed": "2026-11-29",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Gelgitler, bir gök cisminin kütle çekim kuvvetinin Dünya üzerinde yarattığı fark (gelgit kuvveti) nedeniyle oluşur; kuvvet kütleyle doğru, uzaklığın küpüyle ters orantılıdır",
+      "source": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+      "accessed": "2026-11-29",
+      "status": "doğrulandı"
+    }
+  ],
+  "frame_samples_s": [
+    1.19,
+    3.56,
+    5.93,
+    8.3,
+    10.68,
+    13.05,
+    15.42,
+    17.79,
+    20.16,
+    22.54,
+    24.91,
+    27.28,
+    29.65,
+    32.03,
+    34.4,
+    36.77,
+    39.14,
+    41.51
+  ],
+  "qa_seconds": 1678.3
+}

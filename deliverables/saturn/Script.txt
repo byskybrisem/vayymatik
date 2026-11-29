@@ -1,0 +1,45 @@
+Ay’ın Yerinde Satürn Olsaydı Dünya’ya Ne Olurdu? 🪐
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 42.7 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.10 – 00:04.76]  Bir gece gökyüzüne baktığında Ay’ın yerinde Satürn’ü görseydin ne olurdu?
+      sahne: sehir — Gece şehri, sokak seviyesinden yükselen kamera; devasa Satürn ve halkaları (merkezler arası 384.400 km varsayımı)
+      okunuş (TTS): Bir gece gökyüzüne baktığında Ayın yerinde Satürnü görseydin ne olurdu?
+[00:04.86 – 00:08.64]  Halkalarıyla birlikte gökyüzünün devasa bir bölümünü kaplardı.
+      sahne: sehir — Gece şehri, sokak seviyesinden yükselen kamera; devasa Satürn ve halkaları (merkezler arası 384.400 km varsayımı)
+[00:08.74 – 00:12.76]  Ama bu muhteşem manzaranın ardında büyük bir tehlike olurdu.
+      sahne: uzay — Dünya, Ay ve Satürn: gerçek oranlı büyüklük; Satürn Ay'ın yerine geçer
+[00:12.86 – 00:16.76]  Çünkü Satürn, Dünya’dan yaklaşık 95 kat daha ağır.
+      sahne: kutle — Satürn'ün kütlesi ≈ 95 Dünya kütlesi: 95 Dünya kümelenir (kütle karşılaştırması, hacim değil)
+      okunuş (TTS): Çünkü Satürn, Dünyadan yaklaşık doksan beş kat daha ağır.
+[00:16.86 – 00:22.69]  Ay ile aynı uzaklıkta bulunduğunda gelgit etkisi yaklaşık 7 bin 700 kat güçlenirdi.
+      sahne: gelgit — Satürn'ün gelgit kuvveti: Dünya okyanus kabarması + gelgit kuvveti okları (ölçek dışı, temsili)
+      okunuş (TTS): Ay ile aynı uzaklıkta bulunduğunda gelgit etkisi yaklaşık yedi bin yedi yüz kat güçlenirdi.
+[00:22.79 – 00:27.92]  Okyanuslar şiddetli hareketlere, kıyılar büyük su baskınlarına maruz kalabilirdi.
+      sahne: kiyi — Kıyı şehrinde temsili su baskını: yükselen deniz, ilerleyen su cephesi (belirli yükseklik/süre iddiası yok)
+[00:28.02 – 00:31.22]  Dünya’nın katı yüzeyi bile bu kuvvetlerden etkilenirdi.
+      sahne: kesit — Dünya'nın katı yüzeyi: temsili kesit; Satürn yönünde ölçek dışı uzayan katı gelgit
+      okunuş (TTS): Dünyanın katı yüzeyi bile bu kuvvetlerden etkilenirdi.
+[00:31.32 – 00:37.70]  Üstelik artık Satürn Dünya’nın değil, Dünya Satürn’ün çevresinde hareket eden bir uydu gibi davranırdı.
+      sahne: yorunge — Dünya ve Satürn ortak kütle merkezi çevresinde: barycenter Satürn'ün içinde (~4.000 km merkezden)
+      okunuş (TTS): Üstelik artık Satürn Dünyanın değil, Dünya Satürnün çevresinde hareket eden bir uydu gibi davranırdı.
+[00:37.80 – 00:42.40]  Bu yüzden gökyüzünde görmek isteyeceğin son manzaralardan biri şu olurdu…
+      sahne: doner — Kamera açılıştaki şehir manzarasına döner; son kare = ilk kare (loop)
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:08.93  sehir           [world3d]  geçiş: cut  Gece şehri, sokak seviyesinden yükselen kamera; devasa Satürn ve halkaları (merkezler arası 384.400 km varsayımı)
+00:08.63 – 00:13.03  uzay            [world3d]  geçiş: whip  Dünya, Ay ve Satürn: gerçek oranlı büyüklük; Satürn Ay'ın yerine geçer
+00:12.77 – 00:17.07  kutle           [world3d]  geçiş: flash  Satürn'ün kütlesi ≈ 95 Dünya kütlesi: 95 Dünya kümelenir (kütle karşılaştırması, hacim değil)
+00:16.77 – 00:23.00  gelgit          [world3d]  geçiş: zoom  Satürn'ün gelgit kuvveti: Dünya okyanus kabarması + gelgit kuvveti okları (ölçek dışı, temsili)
+00:22.70 – 00:28.23  kiyi            [world3d]  geçiş: whip  Kıyı şehrinde temsili su baskını: yükselen deniz, ilerleyen su cephesi (belirli yükseklik/süre iddiası yok)
+00:27.93 – 00:31.57  kesit           [world3d]  geçiş: blur  Dünya'nın katı yüzeyi: temsili kesit; Satürn yönünde ölçek dışı uzayan katı gelgit
+00:31.23 – 00:38.10  yorunge         [world3d]  geçiş: fade  Dünya ve Satürn ortak kütle merkezi çevresinde: barycenter Satürn'ün içinde (~4.000 km merkezden)
+00:37.70 – 00:42.70  doner           [world3d]  geçiş: zoom  Kamera açılıştaki şehir manzarasına döner; son kare = ilk kare (loop)
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 90 BPM · Re minör
+Miks: {"integrated_lufs": -14.0, "true_peak_dbtp": -1.61, "voice_lufs": -16.0, "music_under_voice_db": 10.3}
