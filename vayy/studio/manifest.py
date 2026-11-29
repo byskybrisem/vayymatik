@@ -6,7 +6,7 @@ def manifest(topic, timeline, narration, events):
     for scene in timeline["scenes"]:
         start, end = scene["from"], scene["from"] + scene["dur"]
         kind = scene["type"]
-        backend = {"cinematic": "blender-cycles-cpu", "world3d": "three-r3f"}.get(kind, "remotion")
+        backend = {"cinematic": scene["props"].get("renderBackend","blender"), "world3d": "three-r3f"}.get(kind, "remotion")
         notes = specs[scene["id"]].get("direction", {})
         result.append({
             "id": scene["id"], "from_frame": start, "until_frame": end,

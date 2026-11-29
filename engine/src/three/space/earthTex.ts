@@ -30,29 +30,17 @@ const load = (): Promise<THREE.Texture> => {
 	return pending;
 };
 
-// paket yüklenirken dokuyu hemen çekmeye başla: sahne bağlanana dek hazır olur (ilk çizimde doku mevcut)
-if (typeof window !== 'undefined') void load();
-
-export const useEarthTextureShared = (): THREE.Texture | null => {
-	const [t, setT] = useState<THREE.Texture | null>(memo);
-	const invalidate = useThree((st) => st.invalidate);
-	// delayRender ilk çizimde alınır: Remotion kareyi doku gelene dek bekletir
-	const [handle] = useState<number | null>(() => (memo ? null : delayRender('earth texture')));
-	useEffect(() => {
-		if (handle === null) return;
-		load()
-			.then((tx) => {
-				setT(tx);
-				// React yeniden çizsin + R3F bir sonraki rAF'ta tuvale yazsın; ardından kareyi serbest bırak
-				const raf = (n: number) => (n <= 0 ? continueRender(handle) : requestAnimationFrame(() => raf(n - 1)));
-				raf(4);
-				setTimeout(() => undefined, 0);
-			})
-			.catch((e) => cancelRender(e));
-	}, [handle]);
-	// doku gelince tuvali açıkça yeniden çizdir (frameloop=demand)
-	useEffect(() => {
-		if (t) invalidate();
-	}, [t, invalidate]);
-	return t;
+export const useEarthTextureShared = (needed: boolean): THREE.Texture | null => {
+    const [texture,setTexture]=useState(memo);
+    const invalidate=useThree(s=>s.invalidate);
+    useEffect(()=>{
+        if(!needed || texture) return;
+        const handle=delayRender('earth texture');
+        let active=true;
+        load().then(tx=>{
+            if(active){setTexture(tx);invalidate();}
+        }).catch(cancelRender);
+        return ()=>{active=false;continueRender(handle);};
+    },[needed,texture,invalidate]);
+    return needed ? texture : null;
 };

@@ -39,3 +39,15 @@ def validate(path, wide, frames):
         else:
             raise ValueError("MP4 moov eksik")
     subprocess.run(["ffmpeg","-v","error","-xerror","-i",str(path),"-map","0:v:0","-map","0:a:0","-f","null","-"],check=True)
+
+
+def native_sources(timeline, wide):
+    expected=[1920,1080] if wide else [1080,1920]
+    if [timeline["width"],timeline["height"]]!=expected or timeline["fps"]!=30:
+        raise ValueError("Önizleme zaman çizelgesi teslim edilemez")
+    for scene in timeline["scenes"]:
+        p=scene["props"]
+        if scene["type"]=="cinematic" and (p.get("sourceSize")!=expected or p.get("renderProfile")=="PREVIEW"):
+            raise ValueError("Blender kaynak klibi doğal Full HD olmalı")
+        if scene["type"]=="world3d" and p.get("stage",{}).get("scale",1)<1:
+            raise ValueError("ThreeCanvas önizleme ölçeğiyle teslim edilemez")

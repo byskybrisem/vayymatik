@@ -16,10 +16,19 @@ def setup_render(scene, job):
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.adaptive_threshold = .025
     scene.cycles.use_denoising = job.get("dn", True)
-    scene.cycles.denoiser = "OPENIMAGEDENOISE"
-    scene.cycles.denoising_quality = job.get("dq", "BALANCED")
-    scene.cycles.denoising_input_passes = job.get("di", "RGB_ALBEDO_NORMAL")
-    scene.cycles.denoising_prefilter = job.get("dp", "FAST")
+    if scene.cycles.use_denoising:
+        try:
+            scene.cycles.denoiser = "OPENIMAGEDENOISE"
+        except TypeError:
+            # Some distribution builds ship Cycles without any denoiser.
+            scene.cycles.use_denoising = False
+            scene.cycles.samples = max(64, scene.cycles.samples)
+            print("VAYY: OIDN unavailable; using", scene.cycles.samples, "native samples")
+        else:
+            for attr,value in (("denoising_quality","BALANCED"),("denoising_input_passes","RGB_ALBEDO_NORMAL"),
+                               ("denoising_prefilter","FAST")):
+                if hasattr(scene.cycles,attr):
+                    setattr(scene.cycles,attr,value)
     scene.cycles.max_bounces = 3
     scene.cycles.glossy_bounces = 3
     scene.cycles.transmission_bounces = 2

@@ -57,7 +57,14 @@ class Session:
         for name in ("package-lock.json","render.mjs","lib.mjs"):
             deps.update((ENGINE/name).read_bytes())
         browser=os.environ.get("REMOTION_BROWSER")
-        if browser:
+        if not browser:
+            # Include the installed headless-shell revision when using Remotion discovery.
+            for directory in [Path("/opt/pw-browsers"),ENGINE/"node_modules/.remotion"]:
+                if directory.exists():
+                    for binary in sorted(directory.rglob("chrome-headless-shell")):
+                        if binary.is_file():
+                            deps.update(subprocess.check_output([str(binary),"--version"]))
+        else:
             deps.update(subprocess.check_output([browser,"--version"]))
         for s in scenes:
             props=dict(s["props"])

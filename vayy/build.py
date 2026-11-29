@@ -168,7 +168,7 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
            (render or stills or s["props"].get("template") in physics) for s in scenes):
         from .studio import prepare
         with stage(bdir,"scene-preparation"):
-            prepare(timeline, cur, preview=not render)
+            prepare(timeline, cur, preview=bool(stills))
 
     # 3) Müzik
     log("3/8 Müzik (prosedürel, özgün)")
@@ -257,6 +257,13 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     # QA and thumbnail tools use the authored timeline.
     (cur / "timeline.json").write_text(json.dumps(timeline,ensure_ascii=False))
 
+    import hashlib
+    with raw.open("rb") as stream:
+        digest=hashlib.file_digest(stream,"sha256").hexdigest()
+    proof=bdir/"picture-origin.json"
+    temporary=proof.with_suffix(".tmp")
+    temporary.write_text(json.dumps(dict(sha256=digest,timeline={k:timeline[k] for k in ("fps","width","height","scenes")})))
+    temporary.replace(proof)
     # 8) Mux
     out["video"] = str(mux(topic_id))
     log(f"Video: {out['video']} · toplam {time.time() - t_start:.0f} sn")
@@ -271,7 +278,17 @@ def mux(topic_id: str) -> Path:
     log("8/8 Mux (AAC 320k, faststart)")
     final = ddir / f"{topic['output_name']}.mp4"
     from tempfile import TemporaryDirectory
-    from .studio.delivery import validate
+    from .studio.delivery import validate, native_sources
+    import hashlib
+    proof=bdir/"picture-origin.json"
+    if proof.exists():
+        origin=json.loads(proof.read_text())
+        with raw.open("rb") as stream:
+            if hashlib.file_digest(stream,"sha256").hexdigest()!=origin["sha256"]:
+                raise ValueError("Görüntü değişmiş; doğrulanmış render gerekli")
+        native_sources(origin["timeline"],topic_id.endswith("@wide"))
+    else:
+        raise ValueError("Kaynak çözünürlük kaydı eksik. Önce doğal çözünürlükte build çalıştırın.")
     from .studio.performance import stage
     with TemporaryDirectory(dir=ddir) as tmp:
         candidate=Path(tmp)/"candidate.mp4"

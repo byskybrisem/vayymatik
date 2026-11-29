@@ -2,6 +2,7 @@
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import bpy
@@ -40,7 +41,9 @@ steel = alloy("Machined steel", (.33, .41, .48), .91, .23)
 slate = alloy("Graphite", (.025, .044, .058), .35, .38)
 
 
+started=time.monotonic()
 events = []
+physics_seconds=0.0
 if job["template"] == "tape-measure":
     from tape_shots import build as build_tape
     events = build_tape(scene, job)
@@ -62,10 +65,14 @@ elif job["template"] == "fracture":
     shader = glass.node_tree.nodes.get("Principled BSDF")
     shader.inputs["IOR"].default_value = 1.52
     shader.inputs["Transmission Weight"].default_value = .77
-    events = fracture(scene, glass)
+    tick=time.monotonic()
+    events = fracture(scene, glass, job.get("physicsCache"))
+    physics_seconds=time.monotonic()-tick
 elif job["template"] in ("water-baffle", "fire-plume"):
     from experiment import fluid
+    tick=time.monotonic()
     events = fluid(scene, job, job["template"] == "water-baffle", alloy("Water", (.03,.30,.51),.08,.16))
+    physics_seconds=time.monotonic()-tick
 else:
     ring("Sectioned housing", 1.36, 1.18, .87, .12, slate, arc=math.pi*1.23)
     ring("Lower bearing", 1.22, .31, .13, .06, steel)
@@ -109,4 +116,8 @@ else:
     place(scene, cam, job)
 scene.render.filepath = job["prefix"]
 scene.render.image_settings.file_format = "PNG"
+tick=time.monotonic()
 bpy.ops.render.render(animation=True)
+Path(job["prefix"]).with_suffix(".timing").write_text(json.dumps(dict(
+    modeling_seconds=tick-started-physics_seconds, physics_seconds=physics_seconds,
+    render_seconds=time.monotonic()-tick)))

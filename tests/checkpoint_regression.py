@@ -22,3 +22,38 @@ subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=64x64:rat
     run()
     assert script.with_suffix('.calls').read_text().splitlines()==['0','3','6','3']
     print('PASS: cold, warm and corrupt-chunk recovery')
+
+# Simulate a cancelled process between verified ranges, then edit one caption.
+with tempfile.TemporaryDirectory(dir=BUILD) as temp:
+    d=Path(temp)
+    script=d/'fixture.py'
+    script.write_text("""import sys,subprocess
+args=sys.argv
+a,b=map(int,args[args.index('--frames')+1].split('-'))
+subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=64x64:rate=30','-frames:v',str(b-a+1),'-c:v','libx264',args[args.index('--out')+1]],check=True)
+""")
+    import subprocess
+    from vayy.paths import ENGINE
+    seen=[]
+    cmd=['python',str(script),'--out',str(d/'result.mp4')]
+    timeline=dict(width=64,height=64,fps=30,durationInFrames=9,captions=[])
+    def interrupted(args):
+        if seen:
+            raise InterruptedError("test interruption")
+        seen.append(args[-1])
+        subprocess.run(args,cwd=ENGINE,check=True)
+    def record(args):
+        seen.append(args[-1])
+        subprocess.run(args,cwd=ENGINE,check=True)
+    def run_with(runner):
+        render_chunks(cmd,timeline,d/'cache',d/'result.mp4',3,runner=runner)
+    try:
+        run_with(interrupted)
+    except InterruptedError:
+        pass
+    run_with(record)
+    assert seen==['0-2','3-5','6-8'], seen
+    timeline['captions']=[{'from':4,'to':6,'words':[]}]
+    run_with(record)
+    assert seen[-1]=='3-5' and len(seen)==4,seen
+    print('PASS: interrupted continuation and selective invalidation')

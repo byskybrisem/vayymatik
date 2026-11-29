@@ -122,6 +122,9 @@ def _freezedetect(path: Path) -> list[dict]:
     r = _run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf", "freezedetect=n=-55dB:d=1.2", "-an", "-f", "null", "-"])
     starts = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", r.stderr)]
     durs = [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
+    if len(starts)>len(durs):
+        duration=float(ffprobe(path)["format"]["duration"])
+        durs.append(duration-starts[-1])
     return [{"start": s, "dur": d} for s, d in zip(starts, durs)]
 
 
@@ -218,6 +221,13 @@ def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
     blacks = _blackdetect(video)
     add("Siyah kare yok", len(blacks) == 0, {"black_segments": blacks})
     freezes = _freezedetect(video)
+    # Keep the numerical motion gate; attach author intent for diagnosis.
+    timeline=json.loads((bdir/"timeline.json").read_text())
+    intent={s["id"]:s.get("direction",{}).get("holdReason") for s in topic["scenes"]}
+    for freeze in freezes:
+        freeze["declared_hold"]=next((intent.get(s["id"]) for s in timeline["scenes"]
+            if intent.get(s["id"]) and s["from"]<=freeze["start"]*fps
+            and (freeze["start"]+freeze["dur"])*fps<=s["from"]+s["dur"]),None)
     add("Donmuş görüntü yok (>1,2 sn)", len(freezes) == 0, {"freezes": freezes})
     motion = _motion_profile(video, fps)
     add("Statik slayt değil (her 1 sn'de hareket)", motion["windows_below_0.6"] == 0, motion)

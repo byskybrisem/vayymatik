@@ -161,8 +161,7 @@ const v3 = (a: V3) => new THREE.Vector3(a[0], a[1], a[2]).normalize();
 export const Planet: React.FC<PlanetProps> = ({body, radius = 1, tilt = [0, 0], spin = 0, spinRate = 0, sun = [1, 0.2, 0.4], rings, atmo, ambient = 0.02, tide, lights = 0.8}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const earthTexAll = useEarthTextureShared();
-	const earthTex = body === 'earth' ? earthTexAll : null;
+	const earthTex = useEarthTextureShared(body === 'earth');
 	const withRings = body === 'saturn' && rings !== false;
 	const a = num(frame, atmo, body === 'earth' ? 1 : body === 'saturn' ? 0.35 : 0);
 	const sp = num(frame, spin, 0) + (spinRate * frame) / fps;

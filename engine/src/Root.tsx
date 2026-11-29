@@ -25,6 +25,8 @@ const calculateMetadata: CalculateMetadataFunction<ShortProps> = async ({props, 
 export const RemotionRoot: React.FC = () => {
 	return (
 		<>
+            <Composition id="WorldPlate" component={Plate} durationInFrames={1} fps={30} width={1080} height={1920}
+                defaultProps={{topic:"current",timeline:null} as ShortProps} calculateMetadata={calculateMetadata} />
 		<Composition
 			id="Thumbnail"
 			component={Thumbnail}

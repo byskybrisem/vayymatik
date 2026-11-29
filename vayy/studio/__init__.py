@@ -31,7 +31,7 @@ def check_clip(path, job):
                     "-f", "null", "-"], check=True)
 
 
-def render(props, width, height, fps, frames):
+def render(props, width, height, fps, frames, *, cpu_only=False):
     catalog = asset_catalog()
     template = props.get("template")
     if template not in catalog:
@@ -42,7 +42,7 @@ def render(props, width, height, fps, frames):
     version = subprocess.check_output([blender, "-v"], text=True).splitlines()[0]
     job = dict(size=[width, height], fps=fps, frames=frames,
                samples=int(props.get("samples", 16)), seed=int(props.get("seed", 7)))
-    job.update(renderer(template, props, accelerator(blender), props.get("profile", "PRODUCTION")))
+    job.update(renderer(template, props, {} if cpu_only else accelerator(blender), props.get("profile", "PRODUCTION")))
     if min(width, height, frames, fps, job["samples"]) < 1 or width % 2 or height % 2:
         raise ValueError("Boyutlar pozitif ve çift, örnek ve kare sayıları pozitif olmalı")
     profile = props.get("cameraProfile", "original")
@@ -56,7 +56,7 @@ def render(props, width, height, fps, frames):
             raise ValueError(f"{name}: {limits['min']}–{limits['max']} arasında bir tam sayı gerekli")
         job[name] = value
     sources = b"".join(SCRIPT.with_name(name).read_bytes() for name in catalog[template]["dependencies"])
-    key = hashlib.sha256(sources + CATALOG.read_bytes() + version.encode() +
+    key = hashlib.sha256(sources + json.dumps(catalog[template],sort_keys=True).encode() + version.encode() +
                          json.dumps(job, sort_keys=True).encode()).hexdigest()
     cache = CACHE / "cinema"
     cache.mkdir(parents=True, exist_ok=True)
@@ -64,11 +64,17 @@ def render(props, width, height, fps, frames):
     beats = clip.with_suffix(".json")
     if clip.exists() and beats.exists():
         try:
-            json.loads(beats.read_text())
+            events=json.loads(beats.read_text())
+            if not isinstance(events,list) or not all(isinstance(b,dict) and type(b.get("frame")) is int and 0<=b["frame"]<frames and isinstance(b.get("type"),str) for b in events):
+                raise ValueError("Bozuk fizik olayları")
             check_clip(clip, job)
-            return clip
+            with stage(cache,"blender-cache",hit=True,key=key):
+                return clip
         except (ValueError, KeyError, IndexError, subprocess.CalledProcessError):
             pass
+    if template=="fracture":
+        bake=hashlib.sha256(sources+version.encode()+json.dumps([template,fps,frames,job["seed"]]).encode()).hexdigest()
+        job["physicsCache"]=str(CACHE/"physics"/(bake+".json"))
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
         root = Path(tmp)
         job["prefix"] = str(root / "frame")
@@ -81,12 +87,22 @@ def render(props, width, height, fps, frames):
                 shutil.copyfile(root / "render.log", cache / (key + ".error.log"))
                 log.seek(0)
                 from collections import deque
-                raise RuntimeError("".join(deque(log, maxlen=14)))
+                error="".join(deque(log,maxlen=24))
+                if job["device"]!="CPU" and any(word in error.lower() for word in (
+                    "egl","cuda error","out of memory","unable to create","failed to create opengl","optix error","hip error")):
+                    return render(props,width,height,fps,frames,cpu_only=True)
+                raise RuntimeError(error)
         out = root / "clip.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-framerate", str(fps), "-start_number", "1",
                         "-i", str(root / "frame%04d.png"), "-c:v", "libx264", "-crf", "17",
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
         check_clip(out, job)
+        metrics=root/"frame.timing"
+        if metrics.exists():
+            metrics.replace(clip.with_suffix(".timing"))
+        settings=root/"render-info.json"
+        settings.write_text(json.dumps({k:job[k] for k in ("engine","device","profile","samples")}))
+        settings.replace(clip.with_suffix(".settings"))
         (root / "frame.json").replace(beats)
         out.replace(clip)
     return clip
@@ -96,15 +112,19 @@ def prepare(timeline, current, preview=False):
     for scene in timeline["scenes"]:
         if scene["type"] == "cinematic":
             props = scene["props"]
-            scale = props.get("renderScale", 1)
+            scale = props.get("renderScale", .5 if preview else 1)
             if not isinstance(scale, (int, float)) or isinstance(scale, bool) or not 0.25 <= scale <= 1:
                 raise ValueError("Blender renderScale, 0.25–1 arasında olmalı")
             if not preview:
                 scale = 1
             width = 2 * round(timeline["width"] * scale / 2)
             height = 2 * round(timeline["height"] * scale / 2)
-            clip = render(props, width, height, timeline["fps"], scene["dur"])
+            plan=dict(props, profile="PREVIEW" if preview else props.get("profile", "CINEMATIC" if props.get("photoreal") else "PRODUCTION"))
+            clip = render(plan, width, height, timeline["fps"], scene["dur"])
             props["bakedEvents"] = json.loads(clip.with_suffix(".json").read_text())
+            plan=json.loads(clip.with_suffix(".settings").read_text()) if clip.with_suffix(".settings").exists() else renderer(props["template"], props, accelerator(shutil.which("blender")),plan["profile"])
+            props["renderBackend"]=f'blender-{plan["engine"].lower()}-{plan["device"].lower()}'
+            props["renderProfile"]=plan["profile"]
             props["sourceSize"] = [width, height]
             shutil.copyfile(clip, current / clip.name)
             scene["props"]["src"] = "current/" + clip.name

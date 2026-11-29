@@ -7,6 +7,7 @@ import resource
 import shutil
 import subprocess
 import time
+import threading
 from pathlib import Path
 
 
@@ -48,9 +49,20 @@ def renderer(template, props, devices, profile):
     # Glass, fluid, depth of field and metallic macro reflections require path tracing.
     cinematic = profile == "CINEMATIC" or template in {"tape-measure", "fracture", "fire-plume", "water-baffle", "rotor-section"}
     # Only opaque architectural templates opt in to raster lighting. Other scenes keep authored lighting.
-    engine = "EEVEE" if devices and not cinematic and props.get("lighting") == "raster" else "CYCLES"
+    if profile not in {"PREVIEW","PRODUCTION","CINEMATIC"}:
+        raise ValueError(f"Bilinmeyen profil: {profile}")
+    engine = "EEVEE" if devices and not cinematic and template in {"factory-bay","underground-section"} and props.get("lighting", "raster") == "raster" else "CYCLES"
     return dict(engine=engine, device=next(iter(devices),"CPU"), devices=devices,
-                profile=profile, samples=int(props.get("samples",32 if profile=="CINEMATIC" else 16)))
+                profile=profile, samples=int(props.get("samples",{"PREVIEW":6,"PRODUCTION":16,"CINEMATIC":32}[profile])))
+
+
+def disk_io():
+    try:
+        rows=Path("/sys/fs/cgroup/io.stat").read_text().splitlines()
+        fields=[dict(x.split("=") for x in row.split()[1:]) for row in rows]
+        return {k:sum(int(d.get(k,0)) for d in fields) for k in ("rbytes","wbytes")}
+    except (ValueError,OSError):
+        return {}
 
 
 @contextlib.contextmanager
@@ -58,16 +70,46 @@ def stage(folder, name, **extra):
     folder.mkdir(parents=True, exist_ok=True)
     tick=time.monotonic()
     before=os.times()
+    io=disk_io()
     ok=False
+    samples=[]
+    gpu_busy=[]
+    nvidia=shutil.which("nvidia-smi")
+    finished=threading.Event()
+    def poll():
+        while True:
+            try:
+                samples.append(int(Path("/sys/fs/cgroup/memory.current").read_text()))
+            except (ValueError,OSError):
+                return
+            if nvidia:
+                try:
+                    reading=subprocess.run([nvidia,"--query-gpu=utilization.gpu","--format=csv,noheader,nounits"],
+                                           capture_output=True,text=True,timeout=2)
+                    gpu_busy.extend(int(v.strip()) for v in reading.stdout.splitlines() if v.strip().isdigit())
+                except (OSError,subprocess.TimeoutExpired):
+                    pass
+            if finished.wait(.5):
+                return
+    watcher=threading.Thread(target=poll,daemon=True)
+    watcher.start()
     try:
         yield
         ok=True
     finally:
+        finished.set()
+        watcher.join()
         after=os.times()
         usage=resource.getrusage(resource.RUSAGE_CHILDREN)
-        row=dict(stage=name,seconds=time.monotonic()-tick,
+        end_io=disk_io()
+        seconds=time.monotonic()-tick
+        row=dict(stage=name,seconds=seconds,cgroup_peak_bytes=max(samples,default=None),
+                 sampled_gpu_busy_percent=max(gpu_busy,default=None),
+                 cgroup_io_delta={k:end_io[k]-v for k,v in io.items() if k in end_io},
                  cpu_seconds=sum(after[:4])-sum(before[:4]),success=ok,
                  child_peak_rss_kib_so_far=usage.ru_maxrss,
                  disk_free_bytes=shutil.disk_usage(folder).free,**extra)
+        if extra.get("frames"):
+            row["seconds_per_frame"]=seconds/extra["frames"]
         with (folder/"performance.jsonl").open("a") as stream:
             stream.write(json.dumps(row)+"\n")

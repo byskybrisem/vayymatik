@@ -48,7 +48,8 @@
       "experiment.py",
       "mechanical.py",
       "blender_scene.py",
-      "cinematography.py"
+      "cinematography.py",
+      "bake_cache.py"
     ]
   },
   "water-baffle": {
