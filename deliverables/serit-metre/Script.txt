@@ -35,4 +35,4 @@ SES
 ============================================================
 Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
 Müzik: özgün prosedürel kompozisyon · 96 BPM · Re minör
-Miks: {"integrated_lufs": -14.02, "true_peak_dbtp": -1.41, "voice_lufs": -16.0, "music_under_voice_db": 9.6}
+Miks: {"integrated_lufs": -14.03, "true_peak_dbtp": -1.41, "voice_lufs": -16.0, "music_under_voice_db": 9.6}

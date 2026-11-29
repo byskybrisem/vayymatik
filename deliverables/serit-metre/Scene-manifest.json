@@ -107,56 +107,56 @@
             {
               "text": "Şerit",
               "start": 0.2,
-              "end": 0.52
+              "end": 0.72
             },
             {
               "text": "metrenin",
-              "start": 0.52,
-              "end": 0.971
+              "start": 0.72,
+              "end": 1.239
             },
             {
               "text": "ucundaki",
-              "start": 0.971,
-              "end": 1.553
+              "start": 1.239,
+              "end": 1.759
             },
             {
               "text": "metal",
-              "start": 1.553,
-              "end": 1.874
+              "start": 1.759,
+              "end": 2.119
             },
             {
               "text": "parçanın",
-              "start": 1.874,
-              "end": 2.325
+              "start": 2.119,
+              "end": 2.638
             },
             {
               "text": "neden",
-              "start": 2.325,
-              "end": 2.645
+              "start": 2.638,
+              "end": 2.898
             },
             {
               "text": "oynadığını",
-              "start": 2.645,
-              "end": 3.358
+              "start": 2.898,
+              "end": 3.418
             },
             {
               "text": "hiç",
-              "start": 3.358,
-              "end": 3.547
+              "start": 3.418,
+              "end": 3.638
             },
             {
               "text": "merak",
-              "start": 3.547,
-              "end": 3.868
+              "start": 3.638,
+              "end": 3.938
             },
             {
               "text": "ettin",
-              "start": 3.868,
-              "end": 4.188
+              "start": 3.938,
+              "end": 4.258
             },
             {
               "text": "mi?",
-              "start": 4.188,
+              "start": 4.258,
               "end": 4.378
             }
           ]
@@ -165,95 +165,95 @@
       "captions": [
         {
           "from": 4,
-          "to": 27,
+          "to": 35,
           "words": [
             {
               "text": "Şerit",
               "from": 6,
-              "to": 16,
+              "to": 22,
               "style": "plain"
             },
             {
               "text": "metrenin",
-              "from": 16,
-              "to": 29,
+              "from": 22,
+              "to": 37,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 27,
-          "to": 54,
+          "from": 35,
+          "to": 61,
           "words": [
             {
               "text": "ucundaki",
-              "from": 29,
-              "to": 47,
+              "from": 37,
+              "to": 53,
               "style": "plain"
             },
             {
               "text": "metal",
-              "from": 47,
-              "to": 56,
+              "from": 53,
+              "to": 64,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 54,
-          "to": 77,
+          "from": 61,
+          "to": 85,
           "words": [
             {
               "text": "parçanın",
-              "from": 56,
-              "to": 70,
+              "from": 64,
+              "to": 79,
               "style": "plain"
             },
             {
               "text": "neden",
-              "from": 70,
-              "to": 79,
+              "from": 79,
+              "to": 87,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 77,
-          "to": 104,
+          "from": 85,
+          "to": 107,
           "words": [
             {
               "text": "oynadığını",
-              "from": 79,
-              "to": 101,
+              "from": 87,
+              "to": 103,
               "style": "plain"
             },
             {
               "text": "hiç",
-              "from": 101,
-              "to": 106,
+              "from": 103,
+              "to": 109,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 104,
+          "from": 107,
           "to": 142,
           "words": [
             {
               "text": "merak",
-              "from": 106,
-              "to": 116,
+              "from": 109,
+              "to": 118,
               "style": "plain"
             },
             {
               "text": "ettin",
-              "from": 116,
-              "to": 126,
+              "from": 118,
+              "to": 128,
               "style": "plain"
             },
             {
               "text": "mi?",
-              "from": 126,
+              "from": 128,
               "to": 131,
               "style": "plain"
             }
@@ -403,36 +403,36 @@
             {
               "text": "İlk",
               "start": 4.978,
-              "end": 5.167
+              "end": 5.258
             },
             {
               "text": "bakışta",
-              "start": 5.167,
-              "end": 5.618
+              "start": 5.258,
+              "end": 5.759
             },
             {
               "text": "gevşemiş",
-              "start": 5.618,
-              "end": 6.07
+              "start": 5.759,
+              "end": 6.301
             },
             {
               "text": "veya",
-              "start": 6.07,
-              "end": 6.39
+              "start": 6.301,
+              "end": 6.541
             },
             {
               "text": "bozulmuş",
-              "start": 6.39,
-              "end": 6.842
+              "start": 6.541,
+              "end": 7.042
             },
             {
               "text": "gibi",
-              "start": 6.842,
-              "end": 7.162
+              "start": 7.042,
+              "end": 7.223
             },
             {
               "text": "görünüyor.",
-              "start": 7.162,
+              "start": 7.223,
               "end": 7.744
             }
           ]
@@ -447,31 +447,31 @@
             {
               "text": "Ama",
               "start": 8.244,
-              "end": 8.527
+              "end": 8.533
             },
             {
               "text": "mühendisler",
-              "start": 8.527,
-              "end": 9.041
+              "start": 8.533,
+              "end": 9.093
             },
             {
               "text": "onu",
-              "start": 9.041,
-              "end": 9.324
+              "start": 9.093,
+              "end": 9.286
             },
             {
               "text": "özellikle",
-              "start": 9.324,
-              "end": 9.839
+              "start": 9.286,
+              "end": 9.787
             },
             {
               "text": "böyle",
-              "start": 9.839,
-              "end": 10.122
+              "start": 9.787,
+              "end": 10.076
             },
             {
               "text": "tasarladı.",
-              "start": 10.122,
+              "start": 10.076,
               "end": 10.636
             }
           ]
@@ -480,65 +480,65 @@
       "captions": [
         {
           "from": 147,
-          "to": 166,
+          "to": 170,
           "words": [
             {
               "text": "İlk",
               "from": 149,
-              "to": 155,
+              "to": 158,
               "style": "plain"
             },
             {
               "text": "bakışta",
-              "from": 155,
-              "to": 169,
+              "from": 158,
+              "to": 173,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 166,
-          "to": 189,
+          "from": 170,
+          "to": 194,
           "words": [
             {
               "text": "gevşemiş",
-              "from": 169,
-              "to": 182,
+              "from": 173,
+              "to": 189,
               "style": "plain"
             },
             {
               "text": "veya",
-              "from": 182,
-              "to": 192,
+              "from": 189,
+              "to": 196,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 189,
-          "to": 212,
+          "from": 194,
+          "to": 214,
           "words": [
             {
               "text": "bozulmuş",
-              "from": 192,
-              "to": 205,
+              "from": 196,
+              "to": 211,
               "style": "plain"
             },
             {
               "text": "gibi",
-              "from": 205,
-              "to": 215,
+              "from": 211,
+              "to": 217,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 212,
+          "from": 214,
           "to": 243,
           "words": [
             {
               "text": "görünüyor.",
-              "from": 215,
+              "from": 217,
               "to": 232,
               "style": "plain"
             }
@@ -546,7 +546,7 @@
         },
         {
           "from": 245,
-          "to": 269,
+          "to": 270,
           "words": [
             {
               "text": "Ama",
@@ -557,42 +557,42 @@
             {
               "text": "mühendisler",
               "from": 256,
-              "to": 271,
+              "to": 273,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 269,
-          "to": 293,
+          "from": 270,
+          "to": 291,
           "words": [
             {
               "text": "onu",
-              "from": 271,
-              "to": 280,
+              "from": 273,
+              "to": 279,
               "style": "plain"
             },
             {
               "text": "özellikle",
-              "from": 280,
-              "to": 295,
+              "from": 279,
+              "to": 294,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 293,
+          "from": 291,
           "to": 330,
           "words": [
             {
               "text": "böyle",
-              "from": 295,
-              "to": 304,
+              "from": 294,
+              "to": 302,
               "style": "plain"
             },
             {
               "text": "tasarladı.",
-              "from": 304,
+              "from": 302,
               "to": 319,
               "style": "plain"
             }
@@ -600,24 +600,24 @@
         },
         {
           "from": 344,
-          "to": 370,
+          "to": 375,
           "words": [
             {
               "text": "Bir",
               "from": 346,
-              "to": 352,
+              "to": 357,
               "style": "plain"
             },
             {
               "text": "tahtanın",
-              "from": 352,
-              "to": 366,
+              "from": 357,
+              "to": 371,
               "style": "plain"
             },
             {
               "text": "dış",
-              "from": 366,
-              "to": 372,
+              "from": 371,
+              "to": 378,
               "style": "plain"
             }
           ]
@@ -683,6 +683,13 @@
             "tone": "amber"
           }
         ],
+        "beats": [
+          122,
+          204,
+          35,
+          64,
+          198
+        ],
         "bakedEvents": [
           {
             "frame": 35,
@@ -701,12 +708,7 @@
           1080,
           1920
         ],
-        "src": "current/53f672665dc43acf917fd47058904dff0f17e5ee4151152b35540e590f2e27e9.mp4",
-        "beats": [
-          35,
-          64,
-          198
-        ]
+        "src": "current/53f672665dc43acf917fd47058904dff0f17e5ee4151152b35540e590f2e27e9.mp4"
       },
       "narration": [
         {
@@ -719,51 +721,51 @@
             {
               "text": "Bir",
               "start": 11.536,
-              "end": 11.735
+              "end": 11.915
             },
             {
               "text": "tahtanın",
-              "start": 11.735,
-              "end": 12.208
+              "start": 11.915,
+              "end": 12.354
             },
             {
               "text": "dış",
-              "start": 12.208,
-              "end": 12.407
+              "start": 12.354,
+              "end": 12.593
             },
             {
               "text": "uzunluğunu",
-              "start": 12.407,
-              "end": 13.154
+              "start": 12.593,
+              "end": 13.112
             },
             {
               "text": "ölçerken",
-              "start": 13.154,
-              "end": 13.627
+              "start": 13.112,
+              "end": 13.77
             },
             {
               "text": "metal",
-              "start": 13.627,
-              "end": 13.963
+              "start": 13.77,
+              "end": 14.11
             },
             {
               "text": "uç",
-              "start": 13.963,
-              "end": 14.162
+              "start": 14.11,
+              "end": 14.429
             },
             {
               "text": "dışarı",
-              "start": 14.162,
-              "end": 14.635
+              "start": 14.429,
+              "end": 14.728
             },
             {
               "text": "doğru",
-              "start": 14.635,
-              "end": 14.971
+              "start": 14.728,
+              "end": 14.967
             },
             {
               "text": "kayar.",
-              "start": 14.971,
+              "start": 14.967,
               "end": 15.307
             }
           ]
@@ -778,31 +780,31 @@
             {
               "text": "Böylece",
               "start": 15.907,
-              "end": 16.344
+              "end": 16.435
             },
             {
               "text": "ölçüm,",
-              "start": 16.344,
-              "end": 16.655
+              "start": 16.435,
+              "end": 16.767
             },
             {
               "text": "metalin",
-              "start": 16.775,
-              "end": 17.213
+              "start": 16.767,
+              "end": 17.236
             },
             {
               "text": "iç",
-              "start": 17.213,
-              "end": 17.397
+              "start": 17.236,
+              "end": 17.413
             },
             {
               "text": "yüzeyinden",
-              "start": 17.397,
-              "end": 17.962
+              "start": 17.413,
+              "end": 17.862
             },
             {
               "text": "başlar.",
-              "start": 17.962,
+              "start": 17.862,
               "end": 18.273
             }
           ]
@@ -811,77 +813,77 @@
       "captions": [
         {
           "from": 344,
-          "to": 370,
+          "to": 375,
           "words": [
             {
               "text": "Bir",
               "from": 346,
-              "to": 352,
+              "to": 357,
               "style": "plain"
             },
             {
               "text": "tahtanın",
-              "from": 352,
-              "to": 366,
+              "from": 357,
+              "to": 371,
               "style": "plain"
             },
             {
               "text": "dış",
-              "from": 366,
-              "to": 372,
+              "from": 371,
+              "to": 378,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 370,
-          "to": 392,
+          "from": 375,
+          "to": 391,
           "words": [
             {
               "text": "uzunluğunu",
-              "from": 372,
-              "to": 395,
+              "from": 378,
+              "to": 393,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 392,
-          "to": 422,
+          "from": 391,
+          "to": 430,
           "words": [
             {
               "text": "ölçerken",
-              "from": 395,
-              "to": 409,
+              "from": 393,
+              "to": 413,
               "style": "plain"
             },
             {
               "text": "metal",
-              "from": 409,
-              "to": 419,
+              "from": 413,
+              "to": 423,
               "style": "plain"
             },
             {
               "text": "uç",
-              "from": 419,
-              "to": 425,
+              "from": 423,
+              "to": 433,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 422,
+          "from": 430,
           "to": 447,
           "words": [
             {
               "text": "dışarı",
-              "from": 425,
-              "to": 439,
+              "from": 433,
+              "to": 442,
               "style": "plain"
             },
             {
               "text": "doğru",
-              "from": 439,
+              "from": 442,
               "to": 449,
               "style": "plain"
             }
@@ -906,13 +908,13 @@
             {
               "text": "Böylece",
               "from": 477,
-              "to": 490,
+              "to": 493,
               "style": "plain"
             },
             {
               "text": "ölçüm,",
-              "from": 490,
-              "to": 500,
+              "from": 493,
+              "to": 503,
               "style": "plain"
             }
           ]
@@ -924,12 +926,12 @@
             {
               "text": "metalin",
               "from": 503,
-              "to": 516,
+              "to": 517,
               "style": "plain"
             },
             {
               "text": "iç",
-              "from": 516,
+              "from": 517,
               "to": 522,
               "style": "plain"
             }
@@ -942,12 +944,12 @@
             {
               "text": "yüzeyinden",
               "from": 522,
-              "to": 539,
+              "to": 536,
               "style": "plain"
             },
             {
               "text": "başlar.",
-              "from": 539,
+              "from": 536,
               "to": 548,
               "style": "plain"
             }
@@ -1024,6 +1026,12 @@
             "tone": "amber"
           }
         ],
+        "beats": [
+          152,
+          79,
+          103,
+          242
+        ],
         "bakedEvents": [
           {
             "frame": 79,
@@ -1042,12 +1050,7 @@
           1080,
           1920
         ],
-        "src": "current/94838378d81e5610a8b9aab7d794f346184b763a6ddec7a9af5edfd9b28dd69f.mp4",
-        "beats": [
-          79,
-          103,
-          242
-        ]
+        "src": "current/94838378d81e5610a8b9aab7d794f346184b763a6ddec7a9af5edfd9b28dd69f.mp4"
       },
       "narration": [
         {
@@ -1119,46 +1122,46 @@
             {
               "text": "Bu",
               "start": 24.579,
-              "end": 24.759
+              "end": 24.799
             },
             {
               "text": "hareket",
-              "start": 24.759,
-              "end": 25.187
+              "start": 24.799,
+              "end": 25.22
             },
             {
               "text": "mesafesi,",
-              "start": 25.187,
-              "end": 25.74
+              "start": 25.22,
+              "end": 25.941
             },
             {
               "text": "metal",
-              "start": 25.86,
-              "end": 26.164
+              "start": 25.941,
+              "end": 26.342
             },
             {
               "text": "parçanın",
-              "start": 26.164,
-              "end": 26.592
+              "start": 26.342,
+              "end": 26.823
             },
             {
               "text": "kendi",
-              "start": 26.592,
-              "end": 26.896
+              "start": 26.823,
+              "end": 27.103
             },
             {
               "text": "kalınlığını",
-              "start": 26.896,
-              "end": 27.573
+              "start": 27.103,
+              "end": 27.644
             },
             {
               "text": "telafi",
-              "start": 27.573,
-              "end": 28.001
+              "start": 27.644,
+              "end": 28.145
             },
             {
               "text": "eder.",
-              "start": 28.001,
+              "start": 28.145,
               "end": 28.305
             }
           ]
@@ -1257,83 +1260,83 @@
         },
         {
           "from": 735,
-          "to": 753,
+          "to": 754,
           "words": [
             {
               "text": "Bu",
               "from": 737,
-              "to": 743,
+              "to": 744,
               "style": "plain"
             },
             {
               "text": "hareket",
-              "from": 743,
-              "to": 756,
+              "from": 744,
+              "to": 757,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 753,
-          "to": 773,
+          "from": 754,
+          "to": 776,
           "words": [
             {
               "text": "mesafesi,",
-              "from": 756,
-              "to": 772,
+              "from": 757,
+              "to": 778,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 773,
-          "to": 795,
+          "from": 776,
+          "to": 802,
           "words": [
             {
               "text": "metal",
-              "from": 776,
-              "to": 785,
+              "from": 778,
+              "to": 790,
               "style": "plain"
             },
             {
               "text": "parçanın",
-              "from": 785,
-              "to": 798,
+              "from": 790,
+              "to": 805,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 795,
-          "to": 825,
+          "from": 802,
+          "to": 827,
           "words": [
             {
               "text": "kendi",
-              "from": 798,
-              "to": 807,
+              "from": 805,
+              "to": 813,
               "style": "plain"
             },
             {
               "text": "kalınlığını",
-              "from": 807,
-              "to": 827,
+              "from": 813,
+              "to": 829,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 825,
+          "from": 827,
           "to": 860,
           "words": [
             {
               "text": "telafi",
-              "from": 827,
-              "to": 840,
+              "from": 829,
+              "to": 844,
               "style": "plain"
             },
             {
               "text": "eder.",
-              "from": 840,
+              "from": 844,
               "to": 849,
               "style": "plain"
             }
@@ -1424,46 +1427,46 @@
             {
               "text": "Eğer",
               "start": 29.705,
-              "end": 29.995
+              "end": 30.046
             },
             {
               "text": "parça",
-              "start": 29.995,
-              "end": 30.285
+              "start": 30.046,
+              "end": 30.366
             },
             {
               "text": "sabit",
-              "start": 30.285,
-              "end": 30.575
+              "start": 30.366,
+              "end": 30.726
             },
             {
               "text": "olsaydı,",
-              "start": 30.575,
-              "end": 30.984
+              "start": 30.726,
+              "end": 31.227
             },
             {
               "text": "iki",
-              "start": 31.104,
-              "end": 31.394
+              "start": 31.367,
+              "end": 31.447
             },
             {
               "text": "ölçümden",
-              "start": 31.394,
-              "end": 31.802
+              "start": 31.447,
+              "end": 31.928
             },
             {
               "text": "biri",
-              "start": 31.802,
-              "end": 32.092
+              "start": 31.928,
+              "end": 32.088
             },
             {
               "text": "hatalı",
-              "start": 32.092,
-              "end": 32.501
+              "start": 32.088,
+              "end": 32.469
             },
             {
               "text": "çıkardı.",
-              "start": 32.501,
+              "start": 32.469,
               "end": 32.909
             }
           ]
@@ -1478,81 +1481,81 @@
             {
               "text": "Yani",
               "start": 33.809,
-              "end": 34.133
+              "end": 34.162
             },
             {
               "text": "doğru",
-              "start": 34.133,
-              "end": 34.457
+              "start": 34.162,
+              "end": 34.437
             },
             {
               "text": "ölçüm",
-              "start": 34.457,
-              "end": 34.782
+              "start": 34.437,
+              "end": 34.81
             },
             {
               "text": "yapabilmen",
-              "start": 34.782,
-              "end": 35.37
+              "start": 34.81,
+              "end": 35.36
             },
             {
               "text": "için",
-              "start": 35.37,
+              "start": 35.36,
               "end": 35.694
             },
             {
               "text": "tasarlanan",
               "start": 35.694,
-              "end": 36.283
+              "end": 36.243
             },
             {
               "text": "şey,",
-              "start": 36.283,
-              "end": 36.475
+              "start": 36.243,
+              "end": 36.498
             },
             {
               "text": "aslında",
-              "start": 36.595,
-              "end": 37.051
+              "start": 36.498,
+              "end": 37.264
             },
             {
               "text": "sana",
-              "start": 37.051,
-              "end": 37.376
+              "start": 37.264,
+              "end": 37.5
             },
             {
               "text": "bozukmuş",
-              "start": 37.376,
-              "end": 37.832
+              "start": 37.5,
+              "end": 37.99
             },
             {
               "text": "gibi",
-              "start": 37.832,
-              "end": 38.156
+              "start": 37.99,
+              "end": 38.226
             },
             {
               "text": "görünen",
-              "start": 38.156,
-              "end": 38.612
+              "start": 38.226,
+              "end": 38.579
             },
             {
               "text": "o",
-              "start": 38.612,
-              "end": 38.804
+              "start": 38.579,
+              "end": 38.854
             },
             {
               "text": "küçük",
-              "start": 38.804,
-              "end": 39.128
+              "start": 38.854,
+              "end": 39.031
             },
             {
               "text": "metal",
-              "start": 39.128,
-              "end": 39.452
+              "start": 39.031,
+              "end": 39.364
             },
             {
               "text": "parça.",
-              "start": 39.452,
+              "start": 39.364,
               "end": 39.777
             }
           ]
@@ -1561,59 +1564,59 @@
       "captions": [
         {
           "from": 889,
-          "to": 915,
+          "to": 919,
           "words": [
             {
               "text": "Eğer",
               "from": 891,
-              "to": 900,
+              "to": 901,
               "style": "plain"
             },
             {
               "text": "parça",
-              "from": 900,
-              "to": 909,
+              "from": 901,
+              "to": 911,
               "style": "plain"
             },
             {
               "text": "sabit",
-              "from": 909,
-              "to": 917,
+              "from": 911,
+              "to": 922,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 915,
-          "to": 931,
+          "from": 919,
+          "to": 939,
           "words": [
             {
               "text": "olsaydı,",
-              "from": 917,
-              "to": 930,
+              "from": 922,
+              "to": 937,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 931,
+          "from": 939,
           "to": 960,
           "words": [
             {
               "text": "iki",
-              "from": 933,
-              "to": 942,
+              "from": 941,
+              "to": 943,
               "style": "plain"
             },
             {
               "text": "ölçümden",
-              "from": 942,
-              "to": 954,
+              "from": 943,
+              "to": 958,
               "style": "plain"
             },
             {
               "text": "biri",
-              "from": 954,
+              "from": 958,
               "to": 963,
               "style": "plain"
             }
@@ -1626,12 +1629,12 @@
             {
               "text": "hatalı",
               "from": 963,
-              "to": 975,
+              "to": 974,
               "style": "plain"
             },
             {
               "text": "çıkardı.",
-              "from": 975,
+              "from": 974,
               "to": 987,
               "style": "plain"
             }
@@ -1639,35 +1642,35 @@
         },
         {
           "from": 1012,
-          "to": 1041,
+          "to": 1042,
           "words": [
             {
               "text": "Yani",
               "from": 1014,
-              "to": 1024,
+              "to": 1025,
               "style": "plain"
             },
             {
               "text": "doğru",
-              "from": 1024,
-              "to": 1034,
+              "from": 1025,
+              "to": 1033,
               "style": "plain"
             },
             {
               "text": "ölçüm",
-              "from": 1034,
-              "to": 1043,
+              "from": 1033,
+              "to": 1044,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 1041,
+          "from": 1042,
           "to": 1068,
           "words": [
             {
               "text": "yapabilmen",
-              "from": 1043,
+              "from": 1044,
               "to": 1061,
               "style": "plain"
             },
@@ -1692,6 +1695,10 @@
         {
           "type": "metal_click",
           "t": 34.8
+        },
+        {
+          "type": "metal_click",
+          "t": 30.4
         }
       ]
     },
@@ -1717,7 +1724,7 @@
         "labels": [
           {
             "text": "Bunu daha önce biliyor muydun?",
-            "from": 108,
+            "from": 109,
             "to": 192,
             "x": 0.5,
             "y": 0.17,
@@ -1771,81 +1778,81 @@
             {
               "text": "Yani",
               "start": 33.809,
-              "end": 34.133
+              "end": 34.162
             },
             {
               "text": "doğru",
-              "start": 34.133,
-              "end": 34.457
+              "start": 34.162,
+              "end": 34.437
             },
             {
               "text": "ölçüm",
-              "start": 34.457,
-              "end": 34.782
+              "start": 34.437,
+              "end": 34.81
             },
             {
               "text": "yapabilmen",
-              "start": 34.782,
-              "end": 35.37
+              "start": 34.81,
+              "end": 35.36
             },
             {
               "text": "için",
-              "start": 35.37,
+              "start": 35.36,
               "end": 35.694
             },
             {
               "text": "tasarlanan",
               "start": 35.694,
-              "end": 36.283
+              "end": 36.243
             },
             {
               "text": "şey,",
-              "start": 36.283,
-              "end": 36.475
+              "start": 36.243,
+              "end": 36.498
             },
             {
               "text": "aslında",
-              "start": 36.595,
-              "end": 37.051
+              "start": 36.498,
+              "end": 37.264
             },
             {
               "text": "sana",
-              "start": 37.051,
-              "end": 37.376
+              "start": 37.264,
+              "end": 37.5
             },
             {
               "text": "bozukmuş",
-              "start": 37.376,
-              "end": 37.832
+              "start": 37.5,
+              "end": 37.99
             },
             {
               "text": "gibi",
-              "start": 37.832,
-              "end": 38.156
+              "start": 37.99,
+              "end": 38.226
             },
             {
               "text": "görünen",
-              "start": 38.156,
-              "end": 38.612
+              "start": 38.226,
+              "end": 38.579
             },
             {
               "text": "o",
-              "start": 38.612,
-              "end": 38.804
+              "start": 38.579,
+              "end": 38.854
             },
             {
               "text": "küçük",
-              "start": 38.804,
-              "end": 39.128
+              "start": 38.854,
+              "end": 39.031
             },
             {
               "text": "metal",
-              "start": 39.128,
-              "end": 39.452
+              "start": 39.031,
+              "end": 39.364
             },
             {
               "text": "parça.",
-              "start": 39.452,
+              "start": 39.364,
               "end": 39.777
             }
           ]
@@ -1853,12 +1860,12 @@
       ],
       "captions": [
         {
-          "from": 1041,
+          "from": 1042,
           "to": 1068,
           "words": [
             {
               "text": "yapabilmen",
-              "from": 1043,
+              "from": 1044,
               "to": 1061,
               "style": "plain"
             },
@@ -1872,95 +1879,95 @@
         },
         {
           "from": 1068,
-          "to": 1095,
+          "to": 1093,
           "words": [
             {
               "text": "tasarlanan",
               "from": 1071,
-              "to": 1088,
+              "to": 1087,
               "style": "plain"
             },
             {
               "text": "şey,",
-              "from": 1088,
-              "to": 1094,
+              "from": 1087,
+              "to": 1095,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 1095,
-          "to": 1119,
+          "from": 1093,
+          "to": 1123,
           "words": [
             {
               "text": "aslında",
-              "from": 1098,
-              "to": 1112,
+              "from": 1095,
+              "to": 1118,
               "style": "plain"
             },
             {
               "text": "sana",
-              "from": 1112,
-              "to": 1121,
+              "from": 1118,
+              "to": 1125,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 1119,
-          "to": 1142,
+          "from": 1123,
+          "to": 1144,
           "words": [
             {
               "text": "bozukmuş",
-              "from": 1121,
-              "to": 1135,
+              "from": 1125,
+              "to": 1140,
               "style": "plain"
             },
             {
               "text": "gibi",
-              "from": 1135,
-              "to": 1145,
+              "from": 1140,
+              "to": 1147,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 1142,
-          "to": 1171,
+          "from": 1144,
+          "to": 1169,
           "words": [
             {
               "text": "görünen",
-              "from": 1145,
-              "to": 1158,
+              "from": 1147,
+              "to": 1157,
               "style": "plain"
             },
             {
               "text": "o",
-              "from": 1158,
-              "to": 1164,
+              "from": 1157,
+              "to": 1166,
               "style": "plain"
             },
             {
               "text": "küçük",
-              "from": 1164,
-              "to": 1174,
+              "from": 1166,
+              "to": 1171,
               "style": "plain"
             }
           ]
         },
         {
-          "from": 1171,
+          "from": 1169,
           "to": 1204,
           "words": [
             {
               "text": "metal",
-              "from": 1174,
-              "to": 1184,
+              "from": 1171,
+              "to": 1181,
               "style": "plain"
             },
             {
               "text": "parça.",
-              "from": 1184,
+              "from": 1181,
               "to": 1193,
               "style": "plain"
             }
