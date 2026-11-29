@@ -1,0 +1,489 @@
+{
+  "video": "VAYYMATIK_Serit_Metre_Shorts.mp4",
+  "generated_at": "2026-11-29T16:15:16Z",
+  "overall_pass": false,
+  "summary": {
+    "total": 24,
+    "passed": 20,
+    "critical_failed": [
+      "Süre 45–55 sn",
+      "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
+      "Temas karesi ile teslim AAC içindeki Foley (≤1 kare)",
+      "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)"
+    ]
+  },
+  "specs": {
+    "duration_s": 41.7,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_bitrate_kbps": 9617,
+    "size_mb": 51.9
+  },
+  "checks": [
+    {
+      "check": "Format ile çözünürlük eşleşiyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    {
+      "check": "Süre 45–55 sn",
+      "pass": false,
+      "critical": true,
+      "detail": {
+        "seconds": 41.7
+      }
+    },
+    {
+      "check": "FPS konu ayarıyla eşleşiyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "fps": 30.0
+      }
+    },
+    {
+      "check": "Beklenen kare sayısı ve ortalama FPS",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "expected": 1251,
+        "encoded": "1251",
+        "duration_s": "41.700000"
+      }
+    },
+    {
+      "check": "Video codec H.264 yuv420p",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High"
+      }
+    },
+    {
+      "check": "Ses akışı AAC 48 kHz stereo",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "faststart (moov başta)",
+      "pass": true,
+      "critical": false,
+      "detail": {}
+    },
+    {
+      "check": "Baştan sona tam çözme (oynatılabilirlik)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "errors": ""
+      }
+    },
+    {
+      "check": "Siyah kare yok",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "black_segments": []
+      }
+    },
+    {
+      "check": "Donmuş görüntü yok (>1,2 sn)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "freezes": []
+      }
+    },
+    {
+      "check": "Statik slayt değil (her 1 sn'de hareket)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "mean_frame_diff": 10.06,
+        "min_1s_window": 1.09,
+        "windows_below_0.6": 0,
+        "windows": 41
+      }
+    },
+    {
+      "check": "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
+      "pass": false,
+      "critical": true,
+      "detail": {
+        "max_gap_s": 4.63,
+        "events": 49
+      }
+    },
+    {
+      "check": "Ölçülen sahne kesmeleri (ffmpeg scene>0.18)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "cuts": 5,
+        "max_gap_s": 11.27
+      }
+    },
+    {
+      "check": "Loudness −14 LUFS ±1",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "integrated_lufs": -14.0,
+        "lra_lu": 2.1,
+        "true_peak_dbfs": -1.4
+      }
+    },
+    {
+      "check": "Gerçek tepe ≤ −1,0 dBTP",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "true_peak_dbtp": -1.4
+      }
+    },
+    {
+      "check": "Müzik konuşmanın en az 8 dB altında",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "music_under_voice_db": 9.6
+      }
+    },
+    {
+      "check": "Temas karesi ile teslim AAC içindeki Foley (≤1 kare)",
+      "pass": false,
+      "critical": true,
+      "detail": [
+        {
+          "type": "metal_slide",
+          "visual_frame": 3,
+          "offset_ms": 0.0,
+          "correlation": 1.0
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 8,
+          "offset_ms": 0.0,
+          "correlation": 0.441
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 19,
+          "offset_ms": 0.0,
+          "correlation": 0.99
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 24,
+          "offset_ms": 0.0,
+          "correlation": 0.957
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 34,
+          "offset_ms": 0.0,
+          "correlation": 0.999
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 39,
+          "offset_ms": 0.0,
+          "correlation": 0.886
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 46,
+          "offset_ms": 0.0,
+          "correlation": 0.596
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 52,
+          "offset_ms": 0.0,
+          "correlation": 0.989
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 69,
+          "offset_ms": 0.0,
+          "correlation": 0.947
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 92,
+          "offset_ms": 0.0,
+          "correlation": 0.904
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 108,
+          "offset_ms": 0.0,
+          "correlation": 0.974
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 130,
+          "offset_ms": 0.0,
+          "correlation": 0.977
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 153,
+          "offset_ms": 0.0,
+          "correlation": 0.785
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 288,
+          "offset_ms": 0.0,
+          "correlation": 0.96
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 286,
+          "offset_ms": 0.0,
+          "correlation": 0.904
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 310,
+          "offset_ms": 0.0,
+          "correlation": 0.716
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 322,
+          "offset_ms": 0.0,
+          "correlation": 0.999
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 340,
+          "offset_ms": 0.0,
+          "correlation": 0.993
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 372,
+          "offset_ms": 0.0,
+          "correlation": 0.555
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 401,
+          "offset_ms": 0.0,
+          "correlation": 0.412
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 535,
+          "offset_ms": 0.0,
+          "correlation": 0.612
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 663,
+          "offset_ms": 0.0,
+          "correlation": 0.998
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 687,
+          "offset_ms": 0.0,
+          "correlation": 0.404
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 826,
+          "offset_ms": 0.0,
+          "correlation": 0.998
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 912,
+          "offset_ms": 48.33,
+          "correlation": 0.579
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 1005,
+          "offset_ms": 0.0,
+          "correlation": 1.0
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 1044,
+          "offset_ms": 0.0,
+          "correlation": 0.975
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 1132,
+          "offset_ms": 0.0,
+          "correlation": 0.995
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 1140,
+          "offset_ms": 0.0,
+          "correlation": 0.914
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 1161,
+          "offset_ms": 0.0,
+          "correlation": 0.988
+        },
+        {
+          "type": "metal_slide",
+          "visual_frame": 1175,
+          "offset_ms": 0.0,
+          "correlation": 0.916
+        },
+        {
+          "type": "metal_click",
+          "visual_frame": 1199,
+          "offset_ms": 0.0,
+          "correlation": 0.999
+        }
+      ]
+    },
+    {
+      "check": "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)",
+      "pass": false,
+      "critical": true,
+      "detail": {
+        "script_tokens": 84,
+        "asr_tokens": 84,
+        "matched_tokens": 84,
+        "match_ratio": 1.0,
+        "wer": 0.0,
+        "sync_pairs": 84,
+        "offset_median_ms": 57.0,
+        "offset_abs_median_ms": 80.5,
+        "offset_abs_p90_ms": 204.9
+      }
+    },
+    {
+      "check": "Seslendirme anlaşılırlığı (ASR WER ≤ %25, kuru ses)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer": 0.0,
+        "match_ratio": 1.0
+      }
+    },
+    {
+      "check": "Müzik altında anlaşılırlık (ASR WER, final miks)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer_mix": 0.0,
+        "wer_dry": 0.0
+      }
+    },
+    {
+      "check": "Satır başı zamanları ses enerjisiyle uyumlu (≤ 100 ms)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "max_abs_ms": 10.0,
+        "median_abs_ms": 6.0,
+        "lines": 9
+      }
+    },
+    {
+      "check": "Altyazı sayfaları kelime zamanlarını kapsıyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "words": 84,
+        "outside": 0
+      }
+    },
+    {
+      "check": "Taşan/güvenli alan dışı metin yok (yerleşmiş karelerde)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "frames_checked": 417,
+        "issues": 0,
+        "frames": [],
+        "examples": []
+      }
+    },
+    {
+      "check": "Tekrar izleme döngüsü (ilk/son kare benzerliği)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "mean_abs_diff": 0.61
+      }
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Metal uç, kendi kalınlığı kadar kayar; dış ölçüde dışarı, iç ölçüde içeri (kaynak: kullanıcı tarafından verilen Stanley destek makalesi; erişim 403 verdiği için sayfa metni doğrudan okunamadı, bilgi aşağıdaki bağımsız kaynaklarla doğrulandı)",
+      "source": "https://support.stanleytools.com/hc/en-us/articles/360012682938-Why-does-the-hook-on-the-end-of-the-Stanley-tape-rule-move",
+      "accessed": "2026-11-29 (okunamadı: HTTP 403)",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Stanley PowerLock ürün sayfası (kullanıcı kaynağı); sayfada kanca/özellik ayrıntısı bulunamadı, videoda ürün özelliği iddiası yapılmadı",
+      "source": "https://www.stanleytools.co.uk/product/0-33-443/stanley-powerlock-tape-measure",
+      "accessed": "2026-11-29",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Kayma payı kancanın kalınlığına eşittir (~1/16 inç); dışarıda dışarı, içeride içeri kayar, aksi halde iki ölçümden biri hatalı olur",
+      "source": "https://www.protoolreviews.com/why-does-a-tape-measure-hook-move-ask-ptr/",
+      "accessed": "2026-11-29",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Aynı mekanizma: uç hareketi sıfır noktasını ölçüm tipine göre telafi eder",
+      "source": "https://www.thisoldhouse.com/tools/21015038/what-makes-it-wiggle",
+      "accessed": "2026-11-29",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Kayma mesafesi kanca kalınlığıyla eşleşir (true zero mantığı)",
+      "source": "https://patents.google.com/patent/US4466194A/GUID-C5D7CC26-194C-43D0-91A1-9AE8C70A9BFF.html",
+      "accessed": "2026-11-29",
+      "status": "doğrulandı"
+    }
+  ],
+  "frame_samples_s": [
+    1.16,
+    3.48,
+    5.79,
+    8.11,
+    10.43,
+    12.74,
+    15.06,
+    17.38,
+    19.69,
+    22.01,
+    24.33,
+    26.64,
+    28.96,
+    31.28,
+    33.59,
+    35.91,
+    38.23,
+    40.54
+  ],
+  "qa_seconds": 800.1
+}

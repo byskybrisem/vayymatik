@@ -39,11 +39,11 @@ Eğer parça sabit olsaydı, iki
 ölçümden biri hatalı çıkardı.
 
 9
-00:00:33,809 --> 00:00:36,575
+00:00:33,809 --> 00:00:36,498
 Yani doğru ölçüm yapabilmen
 için tasarlanan şey,
 
 10
-00:00:36,595 --> 00:00:40,077
+00:00:36,498 --> 00:00:40,077
 aslında sana bozukmuş gibi
 görünen o küçük metal parça.
