@@ -1,0 +1,335 @@
+{
+ "id": "serit-metre-prev",
+ "output_name": "PREV_Serit_Metre",
+ "language": "tr",
+ "voice": {
+  "provider": "external",
+  "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+  "lead_in": 0.2,
+  "tail": 1.9
+ },
+ "watermark": {
+  "show": false
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Şerit metrenin ucundaki metal parçanın neden oynadığını hiç merak ettin mi?",
+   "pause_after": 0.6
+  },
+  {
+   "id": "bozuk",
+   "text": "İlk bakışta gevşemiş veya bozulmuş gibi görünüyor.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "tasarim",
+   "text": "Ama mühendisler onu özellikle böyle tasarladı.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "dis",
+   "text": "Bir tahtanın dış uzunluğunu ölçerken metal uç dışarı doğru kayar.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "ic",
+   "text": "Böylece ölçüm, metalin iç yüzeyinden başlar.",
+   "pause_after": 1.5
+  },
+  {
+   "id": "duvar",
+   "text": "Bir duvara dayayarak ölçüm yaptığındaysa metal uç içeri doğru kayar.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "kalinlik",
+   "text": "Bu hareket mesafesi, metal parçanın kendi kalınlığını telafi eder.",
+   "pause_after": 1.4
+  },
+  {
+   "id": "sabit",
+   "text": "Eğer parça sabit olsaydı, iki ölçümden biri hatalı çıkardı.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "final",
+   "text": "Yani doğru ölçüm yapabilmen için tasarlanan şey, aslında sana bozukmuş gibi görünen o küçük metal parça."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "makro",
+   "type": "cinematic",
+   "start": "@start",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "direction": {
+    "purpose": "İlk karede merak uyandır",
+    "camera": "Yavaş yaklaşma, odak kaydırma",
+    "qa": [
+     "Metal uç ve boşluk ilk karede görünür"
+    ]
+   },
+   "note": "Şerit metrenin metal ucuna aşırı yakın makro; uç ileri geri oynuyor.",
+   "props": {
+    "template": "tape-measure",
+    "shot": 1,
+    "seed": 7,
+    "samples": 2,
+    "renderScale": 0.25,
+    "step": 1
+   }
+  },
+  {
+   "id": "teknik",
+   "type": "cinematic",
+   "start": "@bozuk.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "direction": {
+    "purpose": "Metal uç, perçinler ve uzun delikler ayrıştırılmış teknik görünüm."
+   },
+   "note": "Metal uç, perçinler ve uzun delikler ayrıştırılmış teknik görünüm.",
+   "props": {
+    "template": "tape-measure",
+    "shot": 2,
+    "seed": 7,
+    "samples": 2,
+    "renderScale": 0.25,
+    "step": 1,
+    "labels": [
+     {
+      "text": "Metal uç",
+      "from": 1.3,
+      "to": 2.7,
+      "x": 0.5,
+      "y": 0.3,
+      "tone": "cyan"
+     },
+     {
+      "text": "Uzun delik",
+      "from": 2.9,
+      "to": 4.3,
+      "x": 0.5,
+      "y": 0.3,
+      "tone": "amber"
+     },
+     {
+      "text": "Perçin",
+      "from": 4.4,
+      "to": 5.4,
+      "x": 0.5,
+      "y": 0.3,
+      "tone": "cyan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dis",
+   "type": "cinematic",
+   "start": "@dis.start-0.3",
+   "transition": {
+    "type": "blur",
+    "dur": 0.3
+   },
+   "direction": {
+    "purpose": "Tahtanın dıştan ölçümü; metal uç ağır çekimde dışarı kayar."
+   },
+   "note": "Tahtanın dıştan ölçümü; metal uç ağır çekimde dışarı kayar.",
+   "props": {
+    "template": "tape-measure",
+    "shot": 3,
+    "seed": 7,
+    "samples": 2,
+    "renderScale": 0.25,
+    "step": 2,
+    "labels": [
+     {
+      "text": "Dış ölçü",
+      "from": 0.2,
+      "to": 2.0,
+      "x": 0.5,
+      "y": 0.2,
+      "tone": "cyan"
+     },
+     {
+      "text": "Uç dışarı kayar: 1,6 mm",
+      "from": 2.4,
+      "to": 6.2,
+      "x": 0.5,
+      "y": 0.2,
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "duvar",
+   "type": "cinematic",
+   "start": "@duvar.start-0.3",
+   "transition": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "direction": {
+    "purpose": "Duvara dayalı ölçüm; metal uç içeri kayar, sıfır noktası telafi edilir."
+   },
+   "note": "Duvara dayalı ölçüm; metal uç içeri kayar, sıfır noktası telafi edilir.",
+   "props": {
+    "template": "tape-measure",
+    "shot": 4,
+    "seed": 7,
+    "samples": 2,
+    "renderScale": 0.25,
+    "step": 2,
+    "labels": [
+     {
+      "text": "İç ölçü",
+      "from": 0.2,
+      "to": 2.2,
+      "x": 0.5,
+      "y": 0.2,
+      "tone": "cyan"
+     },
+     {
+      "text": "Uç içeri kayar: 1,6 mm",
+      "from": 3.0,
+      "to": 7.4,
+      "x": 0.5,
+      "y": 0.2,
+      "tone": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fark",
+   "type": "cinematic",
+   "start": "@sabit.start-0.6",
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3
+   },
+   "direction": {
+    "purpose": "Sabit uç ile hareketli uç karşılaştırması; hata kalınlığa eşit."
+   },
+   "note": "Sabit uç ile hareketli uç karşılaştırması; hata kalınlığa eşit.",
+   "props": {
+    "template": "tape-measure",
+    "shot": 5,
+    "seed": 7,
+    "samples": 2,
+    "renderScale": 0.25,
+    "step": 2,
+    "labels": [
+     {
+      "text": "Hareketli uç",
+      "from": 0.4,
+      "to": 2.0,
+      "x": 0.5,
+      "y": 0.2,
+      "tone": "green"
+     },
+     {
+      "text": "Sabit uç: 1,6 mm hata",
+      "from": 4.5,
+      "to": 6.0,
+      "x": 0.5,
+      "y": 0.2,
+      "tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dongu",
+   "type": "cinematic",
+   "start": "@final.start+1.4",
+   "transition": {
+    "type": "blur",
+    "dur": 0.3
+   },
+   "direction": {
+    "purpose": "Döngü",
+    "camera": "Başlangıç makro kadrajına dönüş",
+    "qa": [
+     "Son kare ilk kareyle eşleşir"
+    ]
+   },
+   "note": "Mekanizma yeniden birleşir; kamera açılıştaki makro çekime döner.",
+   "props": {
+    "template": "tape-measure",
+    "shot": 6,
+    "seed": 7,
+    "samples": 2,
+    "renderScale": 0.25,
+    "step": 1
+   }
+  }
+ ],
+ "disclaimers": [
+  {
+   "text": "Bunu daha önce biliyor muydun?",
+   "start": "@final.word:küçük",
+   "end": "@end-0.1"
+  }
+ ],
+ "music": {
+  "style": "story",
+  "seed": 7,
+  "sections": {
+   "dark": 0,
+   "build": 5,
+   "peak": 30,
+   "end": 38
+  }
+ },
+ "sfx": [],
+ "checkpoints": true,
+ "qa": {
+  "require_asr": true
+ },
+ "metadata": {
+  "title": "Şerit metrenin ucundaki metal parça neden oynuyor?",
+  "description": [
+   "Şerit metrenin ucundaki metal parçanın gevşek görünmesinin sebebi: kayma mesafesi kendi kalınlığına eşit."
+  ],
+  "hashtags": [
+   "#VAYYMATIK",
+   "#Mühendislik"
+  ],
+  "thumbnail": {
+   "scene": "makro",
+   "frame": 20,
+   "kicker": "MÜHENDİSLİK",
+   "lines": [
+    {
+     "text": "Şerit Metre"
+    },
+    {
+     "text": "Neden Oynuyor?",
+     "color": "gold"
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Stanley Tools Support — Why does the hook on the end of the Stanley tape rule move?",
+   "url": "https://support.stanleytools.com/hc/en-us/articles/360012682938-Why-does-the-hook-on-the-end-of-the-Stanley-tape-rule-move"
+  },
+  {
+   "title": "Stanley PowerLock Tape Measure",
+   "url": "https://www.stanleytools.co.uk/product/0-33-443/stanley-powerlock-tape-measure"
+  }
+ ],
+ "assets_credits": [
+  "Şerit metre modeli, malzemeler ve ses tasarımı VAYYMATİK üretim hattında parametrik olarak oluşturuldu."
+ ]
+}
