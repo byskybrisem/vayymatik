@@ -1,3 +1,4 @@
+import {Anatomy} from './aero/Anatomy';
 import {FighterJet} from './aero/Jet';
 import {Planet} from './space/Planet';
 import {EarthCut} from './env/EarthCut';
@@ -19,6 +20,7 @@ export const OBJECTS: Record<string, React.FC<any>> = {
 	earthCut: EarthCut,
 	planet: Planet,
 	fighterJet: FighterJet,
+	anatomy: Anatomy,
 	dropBench: DropBench,
 	character: Character,
 	desk: Desk,

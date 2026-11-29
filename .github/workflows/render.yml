@@ -100,22 +100,37 @@ jobs:
           node --experimental-strip-types tests/contacts.mjs
 
       - name: Önceki kare aralıklarını geri al
-        if: startsWith(env.TOPIC, 'atolye')
         uses: actions/cache/restore@v4
         with:
-          path: build/${{ env.TOPIC }}/checkpoints
-          key: shots-v1-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: shots-v1-${{ runner.os }}-${{ env.TOPIC }}-
+          path: |
+            build/${{ env.TOPIC }}/checkpoints
+            .cache/cinema/*.mp4
+            .cache/cinema/*.json
+            .cache/cinema/*.settings
+            .cache/physics
+            .cache/world3d/*.mp4
+          key: shots-v21-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: shots-v21-${{ runner.os }}-${{ env.TOPIC }}-
 
       - name: Video üret (tek komut) + QA
         run: python -m vayy build "$TOPIC" --concurrency "$(nproc)"
 
       - name: Tamamlanan kare aralıklarını sakla
-        if: always() && startsWith(env.TOPIC, 'atolye')
+        if: always()
         uses: actions/cache/save@v4
         with:
-          path: build/${{ env.TOPIC }}/checkpoints
-          key: shots-v1-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/${{ env.TOPIC }}/checkpoints
+            .cache/cinema/*.mp4
+            .cache/cinema/*.json
+            .cache/cinema/*.settings
+            .cache/physics
+            .cache/world3d/*.mp4
+          key: shots-v21-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Üretim performans kaydı
+        if: success()
+        run: cp "build/$TOPIC/performance.jsonl" "deliverables/$TOPIC/Performance.jsonl"
 
       - name: Teslim dosyalarını yükle
         if: success()

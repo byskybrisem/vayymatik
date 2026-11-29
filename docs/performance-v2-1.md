@@ -51,3 +51,18 @@ Bu CPU’da ilk native dikey temel ölçümde yalnızca dört rotor karesi 122,0
 Soğuk kısa kompozisyonda ayrı 3D katman ek süre getirdi. Tekrar kullanıldığında karakter/kamera yeniden çizilmedi. Dikey SSIM 0,997514, yatay SSIM 0,997906. İki AAC akışında ses başlangıcı 0,200042 sn; altyazı başlangıcı 0,200000 sn. Her yön için 18 gerçek kare ve 17 sıfırdan büyük kare farkı ölçüldü. Test amaçlı sahnenin oyuncusu idle hareketi ve kamera yolu kullanıyor. Kırılma testi iki kamera yolu için aynı 15. karede zemin teması verdi. OIDN sunmayan yerel Blender paketinde şerit metre, artırılmış yerel örnek bütçesiyle üç kare olarak ayrıca render edildi.
 
 Ortak başlangıç belgeleri UTF-8 bayt hesabıyla 8.394 → 8.378, o200k_base ile aynı birleştirme kuralında 2.392 → 2.378 token. Tek şerit metre arama sonucu 69 token. Bu arama isteğe bağlı bir araç çıktısıdır. Görevin tamamında gerçek token tasarrufu için üretim oturumu izleri gerekir. RTK kurulumu bu makinede cargo eksikliği nedeniyle tamamlanamadı. Yerel Graphify AST güncellemesi ve 150 token bütçeli World3DScene sorgusu çalıştı.
+
+### Özgün şerit metre planlarında CPU sınırı
+
+d99b0fc dalındaki altı planın gerçek sahne süreleriyle, her planın ortasından ardışık iki kare doğal 1080×1920 ölçüldü. Resmi Blender 4.2.5 LTS, CPU, özgün ışıklar, kamera, malzemeler ve plan başına 4 veya 6 örnek kullanıldı. Geçiş bindirmeleri 1.251 final karesi için 1.287 ayrı Blender karesi gerektiriyor.
+
+| Plan | Sahne karesi | Ölçülen ikinci kare (sn) |
+|---|---:|---:|
+| Makro | 146 | 36,88 |
+| Teknik | 200 | 20,01 |
+| Dış | 256 | 25,13 |
+| Duvar | 298 | 33,18 |
+| Fark | 192 | 30,72 |
+| Döngü | 195 | 27,39 |
+
+Her ikinci kare süresini aynı planın uzunluğuyla çarparak elde edilen tahmin yalnız Blender için **10,26 saat**. İlk makro örneğinde başka test yükü de vardı. Ölçüm tüm videoyu kapsamadığı için bu bir tamamlanma süresi garantisi değildir. Bu cihazda aynı metalik makroları soğuk cache ile 15–30 dakikada teslim etme hedefi desteklenmiyor. Rigid-body deneyi aynı kamera ve aynı tohumla tekrarlandığında cache’den oynatılan kliple yeni simülasyon arasında SSIM 1,000 ölçüldü.

@@ -16,9 +16,10 @@ export const Dust: React.FC<{count?: number; size?: V3; color?: string; opacity?
 		g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
 		const m = new THREE.PointsMaterial({map: glowTexture(), color, size: scale, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false});
 		const p = new THREE.Points(g, m);
-		p.frustumCulled = false;
+		// Conservative bounds valid for every seed and frame, including lateral drift.
+        g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), Math.hypot(size[0]/2+.06,size[1]/2,size[2]/2+.06)+scale);
 		return p;
-	}, [count, color, scale]);
+	}, [count, color, scale, size[0], size[1], size[2]]);
 	useEffect(() => () => {pts.geometry.dispose(); pts.material.dispose();}, [pts]);
 	(pts.material as THREE.PointsMaterial).opacity = o;
 	const arr = (pts.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;

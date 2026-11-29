@@ -119,7 +119,7 @@ def prepare(timeline, current, preview=False):
                 scale = 1
             width = 2 * round(timeline["width"] * scale / 2)
             height = 2 * round(timeline["height"] * scale / 2)
-            plan=dict(props, profile="PREVIEW" if preview else props.get("profile", "CINEMATIC" if props.get("photoreal") else "PRODUCTION"))
+            plan=dict(props, profile="PREVIEW" if preview else props.get("profile", "CINEMATIC" if props.get("photoreal") or props["template"]=="tape-measure" else "PRODUCTION"))
             clip = render(plan, width, height, timeline["fps"], scene["dur"])
             props["bakedEvents"] = json.loads(clip.with_suffix(".json").read_text())
             plan=json.loads(clip.with_suffix(".settings").read_text()) if clip.with_suffix(".settings").exists() else renderer(props["template"], props, accelerator(shutil.which("blender")),plan["profile"])

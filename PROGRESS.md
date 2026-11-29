@@ -17,4 +17,4 @@ Bu kısa kayıt yalnız geliştirmeye devam ederken okunur. Tam geçmiş, kaynak
 
 ## V2.1 performans dalı
 
-Temel 957b27b. Doğal Full HD teslim kapısı, ayrı Three.js klipleri, Chromium oturumu, fizik ve sahne cache’i ile 33 kayıtlık varlık indeksi eklendi. [Ölçüm yöntemi ve sonuçlar](docs/performance-v2-1.md). Ham günlükler yalnız ilgili build veya CI artifact içindedir.
+Temel 957b27b. Doğal Full HD teslim kapısı, ayrı Three.js klipleri, Chromium oturumu, fizik ve sahne cache’i ile 34 kayıtlık varlık indeksi eklendi. [Ölçüm yöntemi ve sonuçlar](docs/performance-v2-1.md). Ham günlükler yalnız ilgili build veya CI artifact içindedir.

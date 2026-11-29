@@ -168,7 +168,7 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
            (render or stills or s["props"].get("template") in physics) for s in scenes):
         from .studio import prepare
         with stage(bdir,"scene-preparation"):
-            prepare(timeline, cur, preview=bool(stills))
+            prepare(timeline, cur, preview=bool(stills) and not render)
 
     # 3) Müzik
     log("3/8 Müzik (prosedürel, özgün)")

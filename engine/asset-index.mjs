@@ -9,11 +9,11 @@ const parsed=ts.parseJsonConfigFileContent(cfg.config,ts.sys,engine);
 const program=ts.createProgram(parsed.fileNames,parsed.options),checker=program.getTypeChecker();
 const registry=program.getSourceFile(path.join(engine,'src/three/registry.tsx'));
 const groups={
-  'insan':['character'], 'mekanik':['dropBench','elevator','rotor-section'],
+  'insan':['character','anatomy'], 'mekanik':['dropBench','elevator','rotor-section'],
   'araç':['car','fighterJet'], 'gezegen':['planet'], 'yapı':['city','room','tower','factory-bay'],
   'kesit':['earthCut','underground-section'], 'efekt':['dust','lightCone','glow','moneySwirl','sky','water-baffle','fracture','fire-plume'],
 };
-const uses={character:'Yüz ifadesi ve hareketli insan',fighterJet:'Jet uçağı dış görünümü',elevator:'Kabin, halat ve karşı ağırlık',earthCut:'Dünya katmanları ve tünel',planet:'Satürn halkaları ve gezegenler','tape-measure':'Şerit metre kancası, iç ve dış ölçüm','fire-plume':'Alev ve duman hacmi','water-baffle':'Su ve engel etkileşimi'};
+const uses={anatomy:'İnsan anatomisi, gövde ve iskelet',character:'Yüz ifadesi ve hareketli insan',fighterJet:'Jet uçağı dış görünümü',elevator:'Kabin, halat ve karşı ağırlık',earthCut:'Dünya katmanları ve tünel',planet:'Satürn halkaları ve gezegenler','tape-measure':'Şerit metre kancası, iç ve dış ölçüm','fire-plume':'Alev ve duman hacmi','water-baffle':'Su ve engel etkileşimi'};
 const rows=[];
 function add(name,file,parameters){
   const category=Object.keys(groups).find(k=>groups[k].includes(name))??'nesne';

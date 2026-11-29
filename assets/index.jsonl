@@ -1,3 +1,4 @@
+{"name":"anatomy","category":"insan","purpose":"İnsan anatomisi, gövde ve iskelet","parameters":{"load?":"K | undefined","wave?":"K | undefined","bones?":"K | undefined","shell?":"K | undefined","neck?":"K | undefined","limbs?":"K | undefined"},"path":"engine/src/three/aero/Anatomy.tsx"}
 {"name":"banknote","category":"nesne","purpose":"banknote sahne bileşeni","parameters":{"tint?":"string | undefined"},"path":"engine/src/three/objects/props.tsx"}
 {"name":"car","category":"araç","purpose":"car sahne bileşeni","parameters":{"color?":"string | undefined","lights?":"number | NumKey[] | undefined","wheelSpin?":"number | undefined"},"path":"engine/src/three/objects/props.tsx"}
 {"name":"cash","category":"nesne","purpose":"cash sahne bileşeni","parameters":{"count?":"number | undefined","seed?":"number | undefined"},"path":"engine/src/three/objects/props.tsx"}

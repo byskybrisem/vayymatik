@@ -42,8 +42,12 @@ def main(argv: list[str] | None = None) -> int:
             from .qa import run_qa
             from .deliver import deliver
 
-            deliver(a.topic)
-            ok = run_qa(a.topic)
+            from .paths import build_dir
+            from .studio.performance import stage
+            with stage(build_dir(a.topic), "metadata-thumbnail-delivery"):
+                deliver(a.topic)
+            with stage(build_dir(a.topic), "content-audio-qa"):
+                ok = run_qa(a.topic)
             return 0 if ok else 2
         return 0
     if a.command == "qa":
