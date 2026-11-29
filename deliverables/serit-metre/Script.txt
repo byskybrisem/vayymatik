@@ -1,0 +1,38 @@
+Şerit metrenin ucundaki metal parça neden oynuyor?
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 41.7 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.20 – 00:04.38]  Şerit metrenin ucundaki metal parçanın neden oynadığını hiç merak ettin mi?
+      sahne: makro — Şerit metrenin metal ucuna aşırı yakın makro; uç ileri geri oynuyor.
+[00:04.98 – 00:07.74]  İlk bakışta gevşemiş veya bozulmuş gibi görünüyor.
+      sahne: teknik — Metal uç, perçinler ve uzun delikler ayrıştırılmış teknik görünüm.
+[00:08.24 – 00:10.64]  Ama mühendisler onu özellikle böyle tasarladı.
+      sahne: teknik — Metal uç, perçinler ve uzun delikler ayrıştırılmış teknik görünüm.
+[00:11.54 – 00:15.31]  Bir tahtanın dış uzunluğunu ölçerken metal uç dışarı doğru kayar.
+      sahne: dis — Tahtanın dıştan ölçümü; metal uç ağır çekimde dışarı kayar.
+[00:15.91 – 00:18.27]  Böylece ölçüm, metalin iç yüzeyinden başlar.
+      sahne: dis — Tahtanın dıştan ölçümü; metal uç ağır çekimde dışarı kayar.
+[00:19.77 – 00:23.98]  Bir duvara dayayarak ölçüm yaptığındaysa metal uç içeri doğru kayar.
+      sahne: duvar — Duvara dayalı ölçüm; metal uç içeri kayar, sıfır noktası telafi edilir.
+[00:24.58 – 00:28.31]  Bu hareket mesafesi, metal parçanın kendi kalınlığını telafi eder.
+      sahne: duvar — Duvara dayalı ölçüm; metal uç içeri kayar, sıfır noktası telafi edilir.
+[00:29.71 – 00:32.91]  Eğer parça sabit olsaydı, iki ölçümden biri hatalı çıkardı.
+      sahne: fark — Sabit uç ile hareketli uç karşılaştırması; hata kalınlığa eşit.
+[00:33.81 – 00:39.78]  Yani doğru ölçüm yapabilmen için tasarlanan şey, aslında sana bozukmuş gibi görünen o küçük metal parça.
+      sahne: fark — Sabit uç ile hareketli uç karşılaştırması; hata kalınlığa eşit.
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:04.87  makro           [cinematic]  geçiş: cut  Şerit metrenin metal ucuna aşırı yakın makro; uç ileri geri oynuyor.
+00:04.87 – 00:11.53  teknik          [cinematic]  geçiş: cut  Metal uç, perçinler ve uzun delikler ayrıştırılmış teknik görünüm.
+00:11.23 – 00:19.77  dis             [cinematic]  geçiş: blur  Tahtanın dıştan ölçümü; metal uç ağır çekimde dışarı kayar.
+00:19.47 – 00:29.40  duvar           [cinematic]  geçiş: whip  Duvara dayalı ölçüm; metal uç içeri kayar, sıfır noktası telafi edilir.
+00:29.10 – 00:35.50  fark            [cinematic]  geçiş: zoom  Sabit uç ile hareketli uç karşılaştırması; hata kalınlığa eşit.
+00:35.20 – 00:41.70  dongu           [cinematic]  geçiş: blur  Mekanizma yeniden birleşir; kamera açılıştaki makro çekime döner.
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 96 BPM · Re minör
+Miks: {"integrated_lufs": -14.02, "true_peak_dbtp": -1.41, "voice_lufs": -16.0, "music_under_voice_db": 9.6}

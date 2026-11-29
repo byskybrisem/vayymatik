@@ -1,0 +1,1994 @@
+{
+  "schema": 1,
+  "topic": "serit-metre",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "makro",
+      "from_frame": 0,
+      "until_frame": 146,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "İlk karede merak uyandır",
+        "camera": "Yavaş yaklaşma, odak kaydırma",
+        "qa": [
+          "Metal uç ve boşluk ilk karede görünür"
+        ]
+      },
+      "props": {
+        "template": "tape-measure",
+        "shot": 1,
+        "seed": 7,
+        "samples": 6,
+        "renderScale": 1,
+        "step": 1,
+        "bakedEvents": [
+          {
+            "frame": 3,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 8,
+            "type": "metal_click"
+          },
+          {
+            "frame": 19,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 24,
+            "type": "metal_click"
+          },
+          {
+            "frame": 34,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 39,
+            "type": "metal_click"
+          },
+          {
+            "frame": 46,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 52,
+            "type": "metal_click"
+          },
+          {
+            "frame": 69,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 92,
+            "type": "metal_click"
+          },
+          {
+            "frame": 108,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 130,
+            "type": "metal_click"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/50145bd5207985dec416b4a072ac81ae686ab30acab216c6d34ba203c2d8919a.mp4",
+        "beats": [
+          3,
+          8,
+          19,
+          24,
+          34,
+          39,
+          46,
+          52,
+          69,
+          92,
+          108,
+          130
+        ]
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.2,
+          "end": 4.3775,
+          "text": "Şerit metrenin ucundaki metal parçanın neden oynadığını hiç merak ettin mi?",
+          "tts": "Şerit metrenin ucundaki metal parçanın neden oynadığını hiç merak ettin mi?",
+          "words": [
+            {
+              "text": "Şerit",
+              "start": 0.2,
+              "end": 0.52
+            },
+            {
+              "text": "metrenin",
+              "start": 0.52,
+              "end": 0.971
+            },
+            {
+              "text": "ucundaki",
+              "start": 0.971,
+              "end": 1.553
+            },
+            {
+              "text": "metal",
+              "start": 1.553,
+              "end": 1.874
+            },
+            {
+              "text": "parçanın",
+              "start": 1.874,
+              "end": 2.325
+            },
+            {
+              "text": "neden",
+              "start": 2.325,
+              "end": 2.645
+            },
+            {
+              "text": "oynadığını",
+              "start": 2.645,
+              "end": 3.358
+            },
+            {
+              "text": "hiç",
+              "start": 3.358,
+              "end": 3.547
+            },
+            {
+              "text": "merak",
+              "start": 3.547,
+              "end": 3.868
+            },
+            {
+              "text": "ettin",
+              "start": 3.868,
+              "end": 4.188
+            },
+            {
+              "text": "mi?",
+              "start": 4.188,
+              "end": 4.378
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 4,
+          "to": 27,
+          "words": [
+            {
+              "text": "Şerit",
+              "from": 6,
+              "to": 16,
+              "style": "plain"
+            },
+            {
+              "text": "metrenin",
+              "from": 16,
+              "to": 29,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 27,
+          "to": 54,
+          "words": [
+            {
+              "text": "ucundaki",
+              "from": 29,
+              "to": 47,
+              "style": "plain"
+            },
+            {
+              "text": "metal",
+              "from": 47,
+              "to": 56,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 54,
+          "to": 77,
+          "words": [
+            {
+              "text": "parçanın",
+              "from": 56,
+              "to": 70,
+              "style": "plain"
+            },
+            {
+              "text": "neden",
+              "from": 70,
+              "to": 79,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 77,
+          "to": 104,
+          "words": [
+            {
+              "text": "oynadığını",
+              "from": 79,
+              "to": 101,
+              "style": "plain"
+            },
+            {
+              "text": "hiç",
+              "from": 101,
+              "to": 106,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 104,
+          "to": 142,
+          "words": [
+            {
+              "text": "merak",
+              "from": 106,
+              "to": 116,
+              "style": "plain"
+            },
+            {
+              "text": "ettin",
+              "from": 116,
+              "to": 126,
+              "style": "plain"
+            },
+            {
+              "text": "mi?",
+              "from": 126,
+              "to": 131,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "metal_slide",
+          "t": 0.1
+        },
+        {
+          "type": "metal_click",
+          "t": 0.267
+        },
+        {
+          "type": "metal_slide",
+          "t": 0.633
+        },
+        {
+          "type": "metal_click",
+          "t": 0.8
+        },
+        {
+          "type": "metal_slide",
+          "t": 1.133
+        },
+        {
+          "type": "metal_click",
+          "t": 1.3
+        },
+        {
+          "type": "metal_slide",
+          "t": 1.533
+        },
+        {
+          "type": "metal_click",
+          "t": 1.733
+        },
+        {
+          "type": "metal_slide",
+          "t": 2.3
+        },
+        {
+          "type": "metal_click",
+          "t": 3.067
+        },
+        {
+          "type": "metal_slide",
+          "t": 3.6
+        },
+        {
+          "type": "metal_click",
+          "t": 4.333
+        }
+      ]
+    },
+    {
+      "id": "teknik",
+      "from_frame": 146,
+      "until_frame": 346,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Metal uç, perçinler ve uzun delikler ayrıştırılmış teknik görünüm."
+      },
+      "props": {
+        "template": "tape-measure",
+        "shot": 2,
+        "seed": 7,
+        "samples": 4,
+        "renderScale": 1,
+        "step": 2,
+        "labels": [
+          {
+            "text": "Metal uç",
+            "from": 39,
+            "to": 81,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "cyan"
+          },
+          {
+            "text": "Uzun delik",
+            "from": 87,
+            "to": 129,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "amber"
+          },
+          {
+            "text": "Perçin",
+            "from": 132,
+            "to": 162,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "cyan"
+          }
+        ],
+        "bakedEvents": [
+          {
+            "frame": 7,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 142,
+            "type": "metal_click"
+          },
+          {
+            "frame": 140,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 164,
+            "type": "metal_click"
+          },
+          {
+            "frame": 176,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 194,
+            "type": "metal_click"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/692e693f9be7185017b6e1e65018e4bd44af82bb128598358806c8f06693e742.mp4",
+        "beats": [
+          7,
+          142,
+          140,
+          164,
+          176,
+          194
+        ]
+      },
+      "narration": [
+        {
+          "id": "bozuk",
+          "start": 4.9775,
+          "end": 7.7440999999999995,
+          "text": "İlk bakışta gevşemiş veya bozulmuş gibi görünüyor.",
+          "tts": "İlk bakışta gevşemiş veya bozulmuş gibi görünüyor.",
+          "words": [
+            {
+              "text": "İlk",
+              "start": 4.978,
+              "end": 5.167
+            },
+            {
+              "text": "bakışta",
+              "start": 5.167,
+              "end": 5.618
+            },
+            {
+              "text": "gevşemiş",
+              "start": 5.618,
+              "end": 6.07
+            },
+            {
+              "text": "veya",
+              "start": 6.07,
+              "end": 6.39
+            },
+            {
+              "text": "bozulmuş",
+              "start": 6.39,
+              "end": 6.842
+            },
+            {
+              "text": "gibi",
+              "start": 6.842,
+              "end": 7.162
+            },
+            {
+              "text": "görünüyor.",
+              "start": 7.162,
+              "end": 7.744
+            }
+          ]
+        },
+        {
+          "id": "tasarim",
+          "start": 8.2441,
+          "end": 10.6359,
+          "text": "Ama mühendisler onu özellikle böyle tasarladı.",
+          "tts": "Ama mühendisler onu özellikle böyle tasarladı.",
+          "words": [
+            {
+              "text": "Ama",
+              "start": 8.244,
+              "end": 8.527
+            },
+            {
+              "text": "mühendisler",
+              "start": 8.527,
+              "end": 9.041
+            },
+            {
+              "text": "onu",
+              "start": 9.041,
+              "end": 9.324
+            },
+            {
+              "text": "özellikle",
+              "start": 9.324,
+              "end": 9.839
+            },
+            {
+              "text": "böyle",
+              "start": 9.839,
+              "end": 10.122
+            },
+            {
+              "text": "tasarladı.",
+              "start": 10.122,
+              "end": 10.636
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 147,
+          "to": 166,
+          "words": [
+            {
+              "text": "İlk",
+              "from": 149,
+              "to": 155,
+              "style": "plain"
+            },
+            {
+              "text": "bakışta",
+              "from": 155,
+              "to": 169,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 166,
+          "to": 189,
+          "words": [
+            {
+              "text": "gevşemiş",
+              "from": 169,
+              "to": 182,
+              "style": "plain"
+            },
+            {
+              "text": "veya",
+              "from": 182,
+              "to": 192,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 189,
+          "to": 212,
+          "words": [
+            {
+              "text": "bozulmuş",
+              "from": 192,
+              "to": 205,
+              "style": "plain"
+            },
+            {
+              "text": "gibi",
+              "from": 205,
+              "to": 215,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 212,
+          "to": 243,
+          "words": [
+            {
+              "text": "görünüyor.",
+              "from": 215,
+              "to": 232,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 245,
+          "to": 269,
+          "words": [
+            {
+              "text": "Ama",
+              "from": 247,
+              "to": 256,
+              "style": "plain"
+            },
+            {
+              "text": "mühendisler",
+              "from": 256,
+              "to": 271,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 269,
+          "to": 293,
+          "words": [
+            {
+              "text": "onu",
+              "from": 271,
+              "to": 280,
+              "style": "plain"
+            },
+            {
+              "text": "özellikle",
+              "from": 280,
+              "to": 295,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 293,
+          "to": 330,
+          "words": [
+            {
+              "text": "böyle",
+              "from": 295,
+              "to": 304,
+              "style": "plain"
+            },
+            {
+              "text": "tasarladı.",
+              "from": 304,
+              "to": 319,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 344,
+          "to": 370,
+          "words": [
+            {
+              "text": "Bir",
+              "from": 346,
+              "to": 352,
+              "style": "plain"
+            },
+            {
+              "text": "tahtanın",
+              "from": 352,
+              "to": 366,
+              "style": "plain"
+            },
+            {
+              "text": "dış",
+              "from": 366,
+              "to": 372,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "metal_slide",
+          "t": 5.1
+        },
+        {
+          "type": "metal_click",
+          "t": 9.6
+        },
+        {
+          "type": "metal_slide",
+          "t": 9.533
+        },
+        {
+          "type": "metal_click",
+          "t": 10.333
+        },
+        {
+          "type": "metal_slide",
+          "t": 10.733
+        },
+        {
+          "type": "metal_click",
+          "t": 11.333
+        }
+      ]
+    },
+    {
+      "id": "dis",
+      "from_frame": 337,
+      "until_frame": 593,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Tahtanın dıştan ölçümü; metal uç ağır çekimde dışarı kayar."
+      },
+      "props": {
+        "template": "tape-measure",
+        "shot": 3,
+        "seed": 7,
+        "samples": 4,
+        "renderScale": 1,
+        "step": 2,
+        "labels": [
+          {
+            "text": "Dış ölçü",
+            "from": 6,
+            "to": 60,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "cyan"
+          },
+          {
+            "text": "Uç dışarı kayar: 1,6 mm",
+            "from": 72,
+            "to": 186,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "amber"
+          }
+        ],
+        "bakedEvents": [
+          {
+            "frame": 35,
+            "type": "metal_click"
+          },
+          {
+            "frame": 64,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 198,
+            "type": "metal_click"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/53f672665dc43acf917fd47058904dff0f17e5ee4151152b35540e590f2e27e9.mp4",
+        "beats": [
+          35,
+          64,
+          198
+        ]
+      },
+      "narration": [
+        {
+          "id": "dis",
+          "start": 11.5359,
+          "end": 15.3066,
+          "text": "Bir tahtanın dış uzunluğunu ölçerken metal uç dışarı doğru kayar.",
+          "tts": "Bir tahtanın dış uzunluğunu ölçerken metal uç dışarı doğru kayar.",
+          "words": [
+            {
+              "text": "Bir",
+              "start": 11.536,
+              "end": 11.735
+            },
+            {
+              "text": "tahtanın",
+              "start": 11.735,
+              "end": 12.208
+            },
+            {
+              "text": "dış",
+              "start": 12.208,
+              "end": 12.407
+            },
+            {
+              "text": "uzunluğunu",
+              "start": 12.407,
+              "end": 13.154
+            },
+            {
+              "text": "ölçerken",
+              "start": 13.154,
+              "end": 13.627
+            },
+            {
+              "text": "metal",
+              "start": 13.627,
+              "end": 13.963
+            },
+            {
+              "text": "uç",
+              "start": 13.963,
+              "end": 14.162
+            },
+            {
+              "text": "dışarı",
+              "start": 14.162,
+              "end": 14.635
+            },
+            {
+              "text": "doğru",
+              "start": 14.635,
+              "end": 14.971
+            },
+            {
+              "text": "kayar.",
+              "start": 14.971,
+              "end": 15.307
+            }
+          ]
+        },
+        {
+          "id": "ic",
+          "start": 15.9066,
+          "end": 18.2731,
+          "text": "Böylece ölçüm, metalin iç yüzeyinden başlar.",
+          "tts": "Böylece ölçüm, metalin iç yüzeyinden başlar.",
+          "words": [
+            {
+              "text": "Böylece",
+              "start": 15.907,
+              "end": 16.344
+            },
+            {
+              "text": "ölçüm,",
+              "start": 16.344,
+              "end": 16.655
+            },
+            {
+              "text": "metalin",
+              "start": 16.775,
+              "end": 17.213
+            },
+            {
+              "text": "iç",
+              "start": 17.213,
+              "end": 17.397
+            },
+            {
+              "text": "yüzeyinden",
+              "start": 17.397,
+              "end": 17.962
+            },
+            {
+              "text": "başlar.",
+              "start": 17.962,
+              "end": 18.273
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 344,
+          "to": 370,
+          "words": [
+            {
+              "text": "Bir",
+              "from": 346,
+              "to": 352,
+              "style": "plain"
+            },
+            {
+              "text": "tahtanın",
+              "from": 352,
+              "to": 366,
+              "style": "plain"
+            },
+            {
+              "text": "dış",
+              "from": 366,
+              "to": 372,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 370,
+          "to": 392,
+          "words": [
+            {
+              "text": "uzunluğunu",
+              "from": 372,
+              "to": 395,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 392,
+          "to": 422,
+          "words": [
+            {
+              "text": "ölçerken",
+              "from": 395,
+              "to": 409,
+              "style": "plain"
+            },
+            {
+              "text": "metal",
+              "from": 409,
+              "to": 419,
+              "style": "plain"
+            },
+            {
+              "text": "uç",
+              "from": 419,
+              "to": 425,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 422,
+          "to": 447,
+          "words": [
+            {
+              "text": "dışarı",
+              "from": 425,
+              "to": 439,
+              "style": "plain"
+            },
+            {
+              "text": "doğru",
+              "from": 439,
+              "to": 449,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 447,
+          "to": 470,
+          "words": [
+            {
+              "text": "kayar.",
+              "from": 449,
+              "to": 459,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 475,
+          "to": 501,
+          "words": [
+            {
+              "text": "Böylece",
+              "from": 477,
+              "to": 490,
+              "style": "plain"
+            },
+            {
+              "text": "ölçüm,",
+              "from": 490,
+              "to": 500,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 501,
+          "to": 520,
+          "words": [
+            {
+              "text": "metalin",
+              "from": 503,
+              "to": 516,
+              "style": "plain"
+            },
+            {
+              "text": "iç",
+              "from": 516,
+              "to": 522,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 520,
+          "to": 559,
+          "words": [
+            {
+              "text": "yüzeyinden",
+              "from": 522,
+              "to": 539,
+              "style": "plain"
+            },
+            {
+              "text": "başlar.",
+              "from": 539,
+              "to": 548,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 591,
+          "to": 612,
+          "words": [
+            {
+              "text": "Bir",
+              "from": 593,
+              "to": 599,
+              "style": "plain"
+            },
+            {
+              "text": "duvara",
+              "from": 599,
+              "to": 614,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "metal_click",
+          "t": 11.333
+        },
+        {
+          "type": "metal_click",
+          "t": 12.4
+        },
+        {
+          "type": "metal_slide",
+          "t": 13.367
+        },
+        {
+          "type": "metal_click",
+          "t": 17.833
+        }
+      ]
+    },
+    {
+      "id": "duvar",
+      "from_frame": 584,
+      "until_frame": 882,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Duvara dayalı ölçüm; metal uç içeri kayar, sıfır noktası telafi edilir."
+      },
+      "props": {
+        "template": "tape-measure",
+        "shot": 4,
+        "seed": 7,
+        "samples": 4,
+        "renderScale": 1,
+        "step": 2,
+        "labels": [
+          {
+            "text": "İç ölçü",
+            "from": 6,
+            "to": 66,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "cyan"
+          },
+          {
+            "text": "Uç içeri kayar: 1,6 mm",
+            "from": 90,
+            "to": 222,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "amber"
+          }
+        ],
+        "bakedEvents": [
+          {
+            "frame": 79,
+            "type": "metal_click"
+          },
+          {
+            "frame": 103,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 242,
+            "type": "metal_click"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/94838378d81e5610a8b9aab7d794f346184b763a6ddec7a9af5edfd9b28dd69f.mp4",
+        "beats": [
+          79,
+          103,
+          242
+        ]
+      },
+      "narration": [
+        {
+          "id": "duvar",
+          "start": 19.7731,
+          "end": 23.979,
+          "text": "Bir duvara dayayarak ölçüm yaptığındaysa metal uç içeri doğru kayar.",
+          "tts": "Bir duvara dayayarak ölçüm yaptığındaysa metal uç içeri doğru kayar.",
+          "words": [
+            {
+              "text": "Bir",
+              "start": 19.773,
+              "end": 19.98
+            },
+            {
+              "text": "duvara",
+              "start": 19.98,
+              "end": 20.472
+            },
+            {
+              "text": "dayayarak",
+              "start": 20.472,
+              "end": 21.106
+            },
+            {
+              "text": "ölçüm",
+              "start": 21.106,
+              "end": 21.456
+            },
+            {
+              "text": "yaptığındaysa",
+              "start": 21.456,
+              "end": 22.232
+            },
+            {
+              "text": "metal",
+              "start": 22.232,
+              "end": 22.582
+            },
+            {
+              "text": "uç",
+              "start": 22.582,
+              "end": 22.788
+            },
+            {
+              "text": "içeri",
+              "start": 22.788,
+              "end": 23.28
+            },
+            {
+              "text": "doğru",
+              "start": 23.28,
+              "end": 23.63
+            },
+            {
+              "text": "kayar.",
+              "start": 23.63,
+              "end": 23.979
+            }
+          ]
+        },
+        {
+          "id": "kalinlik",
+          "start": 24.579,
+          "end": 28.305300000000003,
+          "text": "Bu hareket mesafesi, metal parçanın kendi kalınlığını telafi eder.",
+          "tts": "Bu hareket mesafesi, metal parçanın kendi kalınlığını telafi eder.",
+          "words": [
+            {
+              "text": "Bu",
+              "start": 24.579,
+              "end": 24.759
+            },
+            {
+              "text": "hareket",
+              "start": 24.759,
+              "end": 25.187
+            },
+            {
+              "text": "mesafesi,",
+              "start": 25.187,
+              "end": 25.74
+            },
+            {
+              "text": "metal",
+              "start": 25.86,
+              "end": 26.164
+            },
+            {
+              "text": "parçanın",
+              "start": 26.164,
+              "end": 26.592
+            },
+            {
+              "text": "kendi",
+              "start": 26.592,
+              "end": 26.896
+            },
+            {
+              "text": "kalınlığını",
+              "start": 26.896,
+              "end": 27.573
+            },
+            {
+              "text": "telafi",
+              "start": 27.573,
+              "end": 28.001
+            },
+            {
+              "text": "eder.",
+              "start": 28.001,
+              "end": 28.305
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 591,
+          "to": 612,
+          "words": [
+            {
+              "text": "Bir",
+              "from": 593,
+              "to": 599,
+              "style": "plain"
+            },
+            {
+              "text": "duvara",
+              "from": 599,
+              "to": 614,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 612,
+          "to": 641,
+          "words": [
+            {
+              "text": "dayayarak",
+              "from": 614,
+              "to": 633,
+              "style": "plain"
+            },
+            {
+              "text": "ölçüm",
+              "from": 633,
+              "to": 644,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 641,
+          "to": 665,
+          "words": [
+            {
+              "text": "yaptığındaysa",
+              "from": 644,
+              "to": 667,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 665,
+          "to": 696,
+          "words": [
+            {
+              "text": "metal",
+              "from": 667,
+              "to": 677,
+              "style": "plain"
+            },
+            {
+              "text": "uç",
+              "from": 677,
+              "to": 684,
+              "style": "plain"
+            },
+            {
+              "text": "içeri",
+              "from": 684,
+              "to": 698,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 696,
+          "to": 730,
+          "words": [
+            {
+              "text": "doğru",
+              "from": 698,
+              "to": 709,
+              "style": "plain"
+            },
+            {
+              "text": "kayar.",
+              "from": 709,
+              "to": 719,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 735,
+          "to": 753,
+          "words": [
+            {
+              "text": "Bu",
+              "from": 737,
+              "to": 743,
+              "style": "plain"
+            },
+            {
+              "text": "hareket",
+              "from": 743,
+              "to": 756,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 753,
+          "to": 773,
+          "words": [
+            {
+              "text": "mesafesi,",
+              "from": 756,
+              "to": 772,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 773,
+          "to": 795,
+          "words": [
+            {
+              "text": "metal",
+              "from": 776,
+              "to": 785,
+              "style": "plain"
+            },
+            {
+              "text": "parçanın",
+              "from": 785,
+              "to": 798,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 795,
+          "to": 825,
+          "words": [
+            {
+              "text": "kendi",
+              "from": 798,
+              "to": 807,
+              "style": "plain"
+            },
+            {
+              "text": "kalınlığını",
+              "from": 807,
+              "to": 827,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 825,
+          "to": 860,
+          "words": [
+            {
+              "text": "telafi",
+              "from": 827,
+              "to": 840,
+              "style": "plain"
+            },
+            {
+              "text": "eder.",
+              "from": 840,
+              "to": 849,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "metal_click",
+          "t": 22.1
+        },
+        {
+          "type": "metal_slide",
+          "t": 22.9
+        },
+        {
+          "type": "metal_click",
+          "t": 27.533
+        }
+      ]
+    },
+    {
+      "id": "fark",
+      "from_frame": 873,
+      "until_frame": 1065,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Sabit uç ile hareketli uç karşılaştırması; hata kalınlığa eşit."
+      },
+      "props": {
+        "template": "tape-measure",
+        "shot": 5,
+        "seed": 7,
+        "samples": 4,
+        "renderScale": 1,
+        "step": 2,
+        "labels": [
+          {
+            "text": "Hareketli uç",
+            "from": 12,
+            "to": 60,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "green"
+          },
+          {
+            "text": "Sabit uç: 1,6 mm hata",
+            "from": 135,
+            "to": 180,
+            "x": 0.5,
+            "y": 0.19,
+            "tone": "red"
+          }
+        ],
+        "bakedEvents": [
+          {
+            "frame": 39,
+            "type": "metal_click"
+          },
+          {
+            "frame": 132,
+            "type": "metal_click"
+          },
+          {
+            "frame": 171,
+            "type": "metal_click"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/bfd0b4244409f94c7221f89418e27477e0d7e95985e89f755be3485515f1abcd.mp4",
+        "beats": [
+          39,
+          132,
+          171
+        ]
+      },
+      "narration": [
+        {
+          "id": "sabit",
+          "start": 29.7053,
+          "end": 32.9092,
+          "text": "Eğer parça sabit olsaydı, iki ölçümden biri hatalı çıkardı.",
+          "tts": "Eğer parça sabit olsaydı, iki ölçümden biri hatalı çıkardı.",
+          "words": [
+            {
+              "text": "Eğer",
+              "start": 29.705,
+              "end": 29.995
+            },
+            {
+              "text": "parça",
+              "start": 29.995,
+              "end": 30.285
+            },
+            {
+              "text": "sabit",
+              "start": 30.285,
+              "end": 30.575
+            },
+            {
+              "text": "olsaydı,",
+              "start": 30.575,
+              "end": 30.984
+            },
+            {
+              "text": "iki",
+              "start": 31.104,
+              "end": 31.394
+            },
+            {
+              "text": "ölçümden",
+              "start": 31.394,
+              "end": 31.802
+            },
+            {
+              "text": "biri",
+              "start": 31.802,
+              "end": 32.092
+            },
+            {
+              "text": "hatalı",
+              "start": 32.092,
+              "end": 32.501
+            },
+            {
+              "text": "çıkardı.",
+              "start": 32.501,
+              "end": 32.909
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "start": 33.8092,
+          "end": 39.7766,
+          "text": "Yani doğru ölçüm yapabilmen için tasarlanan şey, aslında sana bozukmuş gibi görünen o küçük metal parça.",
+          "tts": "Yani doğru ölçüm yapabilmen için tasarlanan şey, aslında sana bozukmuş gibi görünen o küçük metal parça.",
+          "words": [
+            {
+              "text": "Yani",
+              "start": 33.809,
+              "end": 34.133
+            },
+            {
+              "text": "doğru",
+              "start": 34.133,
+              "end": 34.457
+            },
+            {
+              "text": "ölçüm",
+              "start": 34.457,
+              "end": 34.782
+            },
+            {
+              "text": "yapabilmen",
+              "start": 34.782,
+              "end": 35.37
+            },
+            {
+              "text": "için",
+              "start": 35.37,
+              "end": 35.694
+            },
+            {
+              "text": "tasarlanan",
+              "start": 35.694,
+              "end": 36.283
+            },
+            {
+              "text": "şey,",
+              "start": 36.283,
+              "end": 36.475
+            },
+            {
+              "text": "aslında",
+              "start": 36.595,
+              "end": 37.051
+            },
+            {
+              "text": "sana",
+              "start": 37.051,
+              "end": 37.376
+            },
+            {
+              "text": "bozukmuş",
+              "start": 37.376,
+              "end": 37.832
+            },
+            {
+              "text": "gibi",
+              "start": 37.832,
+              "end": 38.156
+            },
+            {
+              "text": "görünen",
+              "start": 38.156,
+              "end": 38.612
+            },
+            {
+              "text": "o",
+              "start": 38.612,
+              "end": 38.804
+            },
+            {
+              "text": "küçük",
+              "start": 38.804,
+              "end": 39.128
+            },
+            {
+              "text": "metal",
+              "start": 39.128,
+              "end": 39.452
+            },
+            {
+              "text": "parça.",
+              "start": 39.452,
+              "end": 39.777
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 889,
+          "to": 915,
+          "words": [
+            {
+              "text": "Eğer",
+              "from": 891,
+              "to": 900,
+              "style": "plain"
+            },
+            {
+              "text": "parça",
+              "from": 900,
+              "to": 909,
+              "style": "plain"
+            },
+            {
+              "text": "sabit",
+              "from": 909,
+              "to": 917,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 915,
+          "to": 931,
+          "words": [
+            {
+              "text": "olsaydı,",
+              "from": 917,
+              "to": 930,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 931,
+          "to": 960,
+          "words": [
+            {
+              "text": "iki",
+              "from": 933,
+              "to": 942,
+              "style": "plain"
+            },
+            {
+              "text": "ölçümden",
+              "from": 942,
+              "to": 954,
+              "style": "plain"
+            },
+            {
+              "text": "biri",
+              "from": 954,
+              "to": 963,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 960,
+          "to": 998,
+          "words": [
+            {
+              "text": "hatalı",
+              "from": 963,
+              "to": 975,
+              "style": "plain"
+            },
+            {
+              "text": "çıkardı.",
+              "from": 975,
+              "to": 987,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1012,
+          "to": 1041,
+          "words": [
+            {
+              "text": "Yani",
+              "from": 1014,
+              "to": 1024,
+              "style": "plain"
+            },
+            {
+              "text": "doğru",
+              "from": 1024,
+              "to": 1034,
+              "style": "plain"
+            },
+            {
+              "text": "ölçüm",
+              "from": 1034,
+              "to": 1043,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1041,
+          "to": 1068,
+          "words": [
+            {
+              "text": "yapabilmen",
+              "from": 1043,
+              "to": 1061,
+              "style": "plain"
+            },
+            {
+              "text": "için",
+              "from": 1061,
+              "to": 1071,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "metal_click",
+          "t": 30.4
+        },
+        {
+          "type": "metal_click",
+          "t": 33.5
+        },
+        {
+          "type": "metal_click",
+          "t": 34.8
+        }
+      ]
+    },
+    {
+      "id": "dongu",
+      "from_frame": 1056,
+      "until_frame": 1251,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Döngü",
+        "camera": "Başlangıç makro kadrajına dönüş",
+        "qa": [
+          "Son kare ilk kareyle eşleşir"
+        ]
+      },
+      "props": {
+        "template": "tape-measure",
+        "shot": 6,
+        "seed": 7,
+        "samples": 6,
+        "renderScale": 1,
+        "step": 2,
+        "labels": [
+          {
+            "text": "Bunu daha önce biliyor muydun?",
+            "from": 108,
+            "to": 192,
+            "x": 0.5,
+            "y": 0.17,
+            "tone": "white",
+            "size": 34
+          }
+        ],
+        "bakedEvents": [
+          {
+            "frame": 76,
+            "type": "metal_click"
+          },
+          {
+            "frame": 84,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 105,
+            "type": "metal_click"
+          },
+          {
+            "frame": 119,
+            "type": "metal_slide"
+          },
+          {
+            "frame": 143,
+            "type": "metal_click"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/b5050637913142317e042695d4747d07c8041021824191d5b25c8dc27710e6df.mp4",
+        "beats": [
+          76,
+          84,
+          105,
+          119,
+          143
+        ]
+      },
+      "narration": [
+        {
+          "id": "final",
+          "start": 33.8092,
+          "end": 39.7766,
+          "text": "Yani doğru ölçüm yapabilmen için tasarlanan şey, aslında sana bozukmuş gibi görünen o küçük metal parça.",
+          "tts": "Yani doğru ölçüm yapabilmen için tasarlanan şey, aslında sana bozukmuş gibi görünen o küçük metal parça.",
+          "words": [
+            {
+              "text": "Yani",
+              "start": 33.809,
+              "end": 34.133
+            },
+            {
+              "text": "doğru",
+              "start": 34.133,
+              "end": 34.457
+            },
+            {
+              "text": "ölçüm",
+              "start": 34.457,
+              "end": 34.782
+            },
+            {
+              "text": "yapabilmen",
+              "start": 34.782,
+              "end": 35.37
+            },
+            {
+              "text": "için",
+              "start": 35.37,
+              "end": 35.694
+            },
+            {
+              "text": "tasarlanan",
+              "start": 35.694,
+              "end": 36.283
+            },
+            {
+              "text": "şey,",
+              "start": 36.283,
+              "end": 36.475
+            },
+            {
+              "text": "aslında",
+              "start": 36.595,
+              "end": 37.051
+            },
+            {
+              "text": "sana",
+              "start": 37.051,
+              "end": 37.376
+            },
+            {
+              "text": "bozukmuş",
+              "start": 37.376,
+              "end": 37.832
+            },
+            {
+              "text": "gibi",
+              "start": 37.832,
+              "end": 38.156
+            },
+            {
+              "text": "görünen",
+              "start": 38.156,
+              "end": 38.612
+            },
+            {
+              "text": "o",
+              "start": 38.612,
+              "end": 38.804
+            },
+            {
+              "text": "küçük",
+              "start": 38.804,
+              "end": 39.128
+            },
+            {
+              "text": "metal",
+              "start": 39.128,
+              "end": 39.452
+            },
+            {
+              "text": "parça.",
+              "start": 39.452,
+              "end": 39.777
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1041,
+          "to": 1068,
+          "words": [
+            {
+              "text": "yapabilmen",
+              "from": 1043,
+              "to": 1061,
+              "style": "plain"
+            },
+            {
+              "text": "için",
+              "from": 1061,
+              "to": 1071,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1068,
+          "to": 1095,
+          "words": [
+            {
+              "text": "tasarlanan",
+              "from": 1071,
+              "to": 1088,
+              "style": "plain"
+            },
+            {
+              "text": "şey,",
+              "from": 1088,
+              "to": 1094,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1095,
+          "to": 1119,
+          "words": [
+            {
+              "text": "aslında",
+              "from": 1098,
+              "to": 1112,
+              "style": "plain"
+            },
+            {
+              "text": "sana",
+              "from": 1112,
+              "to": 1121,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1119,
+          "to": 1142,
+          "words": [
+            {
+              "text": "bozukmuş",
+              "from": 1121,
+              "to": 1135,
+              "style": "plain"
+            },
+            {
+              "text": "gibi",
+              "from": 1135,
+              "to": 1145,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1142,
+          "to": 1171,
+          "words": [
+            {
+              "text": "görünen",
+              "from": 1145,
+              "to": 1158,
+              "style": "plain"
+            },
+            {
+              "text": "o",
+              "from": 1158,
+              "to": 1164,
+              "style": "plain"
+            },
+            {
+              "text": "küçük",
+              "from": 1164,
+              "to": 1174,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1171,
+          "to": 1204,
+          "words": [
+            {
+              "text": "metal",
+              "from": 1174,
+              "to": 1184,
+              "style": "plain"
+            },
+            {
+              "text": "parça.",
+              "from": 1184,
+              "to": 1193,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "metal_click",
+          "t": 37.733
+        },
+        {
+          "type": "metal_slide",
+          "t": 38.0
+        },
+        {
+          "type": "metal_click",
+          "t": 38.7
+        },
+        {
+          "type": "metal_slide",
+          "t": 39.167
+        },
+        {
+          "type": "metal_click",
+          "t": 39.967
+        }
+      ]
+    }
+  ]
+}

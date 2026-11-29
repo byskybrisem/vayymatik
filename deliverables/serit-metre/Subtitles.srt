@@ -1,0 +1,49 @@
+1
+00:00:00,200 --> 00:00:04,678
+Şerit metrenin ucundaki metal parçanın
+neden oynadığını hiç merak ettin mi?
+
+2
+00:00:04,978 --> 00:00:08,044
+İlk bakışta gevşemiş veya
+bozulmuş gibi görünüyor.
+
+3
+00:00:08,244 --> 00:00:10,936
+Ama mühendisler onu
+özellikle böyle tasarladı.
+
+4
+00:00:11,536 --> 00:00:15,607
+Bir tahtanın dış uzunluğunu ölçerken
+metal uç dışarı doğru kayar.
+
+5
+00:00:15,907 --> 00:00:18,573
+Böylece ölçüm, metalin
+iç yüzeyinden başlar.
+
+6
+00:00:19,773 --> 00:00:24,279
+Bir duvara dayayarak ölçüm yaptığındaysa
+metal uç içeri doğru kayar.
+
+7
+00:00:24,579 --> 00:00:28,605
+Bu hareket mesafesi, metal parçanın
+kendi kalınlığını telafi eder.
+
+8
+00:00:29,705 --> 00:00:33,209
+Eğer parça sabit olsaydı, iki
+ölçümden biri hatalı çıkardı.
+
+9
+00:00:33,809 --> 00:00:36,575
+Yani doğru ölçüm yapabilmen
+için tasarlanan şey,
+
+10
+00:00:36,595 --> 00:00:40,077
+aslında sana bozukmuş gibi
+görünen o küçük metal parça.
