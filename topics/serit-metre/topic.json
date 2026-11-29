@@ -6,7 +6,8 @@
   "provider": "external",
   "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
   "lead_in": 0.2,
-  "tail": 1.9
+  "tail": 1.9,
+  "align": "asr"
  },
  "watermark": {
   "show": false
@@ -166,6 +167,10 @@
       "y": 0.19,
       "tone": "amber"
      }
+    ],
+    "beats": [
+     4.05,
+     6.8
     ]
    }
   },
@@ -205,6 +210,9 @@
       "y": 0.19,
       "tone": "amber"
      }
+    ],
+    "beats": [
+     5.07
     ]
    }
   },
@@ -299,10 +307,21 @@
    "end": 41.5
   }
  },
- "sfx": [],
+ "sfx": [
+  {
+   "type": "metal_click",
+   "at": 30.4,
+   "gain": 6,
+   "seed": 81
+  }
+ ],
  "checkpoints": true,
  "qa": {
-  "require_asr": true
+  "require_asr": true,
+  "duration_range": [
+   40,
+   45
+  ]
  },
  "metadata": {
   "title": "Şerit metrenin ucundaki metal parça neden oynuyor?",

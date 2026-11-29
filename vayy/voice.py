@@ -81,6 +81,42 @@ def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dic
     return audio, words
 
 
+def _asr_align(path: Path, parsed: ParsedLine, words: list[dict]) -> list[dict]:
+    """Optional (voice.align = "asr"): replace the syllable-weighted word times with Whisper word times.
+    First word start and last word end stay on the energy-based speech span, so line and scene timing never move."""
+    import hashlib, json, re
+    from .paths import CACHE
+    from .textnorm import tr_lower
+
+    key = hashlib.sha1(path.read_bytes()).hexdigest()[:16]
+    cache = CACHE / "voices" / f"asr-{path.stem}-{key}.json"
+    if cache.exists():
+        asr = json.loads(cache.read_text(encoding="utf-8"))
+    else:
+        import subprocess, tempfile
+        from .qa import asr_words
+        with tempfile.TemporaryDirectory() as td:
+            wav = Path(td) / "x.wav"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "48000", str(wav)], check=True)
+            asr = asr_words(wav, "medium")
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(asr, ensure_ascii=False), encoding="utf-8")
+    if len(asr) != len(words) or len(words) < 2:
+        return words
+    a0, a1 = asr[0]["start"], asr[-1]["end"]
+    t0, t1 = words[0]["start"], words[-1]["end"]
+    if a1 - a0 < .2 or t1 - t0 < .2:
+        return words
+    k = (t1 - t0) / (a1 - a0)
+    out = [{"text": w["text"], "start": round(t0 + (a["start"] - a0) * k, 4), "end": round(t0 + (a["end"] - a0) * k, 4)}
+           for w, a in zip(words, asr)]
+    for prev, nxt in zip(out, out[1:]):      # keep words ordered and non-overlapping
+        nxt["start"] = max(nxt["start"], prev["start"] + .02)
+        prev["end"] = min(max(prev["end"], prev["start"] + .02), nxt["start"] + .0)
+    out[-1]["end"] = max(out[-1]["end"], out[-1]["start"] + .02)
+    return out
+
+
 def synth_lines(topic: dict, cache_dir: Path, log=print) -> list[LineAudio]:
     v = topic["voice"]
     if v.get("provider") == "external":
@@ -90,6 +126,8 @@ def synth_lines(topic: dict, cache_dir: Path, log=print) -> list[LineAudio]:
             parsed = parse_line(line["text"])
             src = TOPICS / topic["id"] / "voice" / f"{line['id']}.mp3"
             audio, words = _external_line(src, parsed)
+            if v.get("align") == "asr":
+                words = _asr_align(src, parsed, words)
             out.append(LineAudio(id=line["id"], parsed=parsed, audio=audio, words=words, pause_after=line.get("pause_after", v.get("gap", 0.25))))
         log(f"  [ses] harici ses ({v.get('name', 'external')}): {len(out)} satır")
         return out
