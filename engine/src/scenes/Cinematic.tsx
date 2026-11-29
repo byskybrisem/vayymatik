@@ -3,9 +3,9 @@ import {interpolate, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion
 import {FONTS} from '../lib/theme';
 import {trUpper} from '../lib/tr';
 
-type Label = {text: string; from: number; to: number; x: number; y: number; tone?: 'cyan' | 'amber' | 'red' | 'green'};
+type Label = {text: string; from: number; to: number; x: number; y: number; tone?: 'cyan' | 'amber' | 'red' | 'green' | 'white'; size?: number};
 
-const TONES: Record<string, string> = {cyan: '#5fe3ff', amber: '#ffb347', red: '#ff5a4d', green: '#5dff9a'};
+const TONES: Record<string, string> = {cyan: '#5fe3ff', amber: '#ffb347', red: '#ff5a4d', green: '#5dff9a', white: '#e8eef5'};
 
 // Blender klibi + isteğe bağlı kısa teknik etiketler (x,y ekran oranı 0-1; from/to sahne karesi).
 export const Cinematic: React.FC<{src: string; labels?: Label[]}> = ({src, labels}) => {
@@ -32,7 +32,7 @@ export const Cinematic: React.FC<{src: string; labels?: Label[]}> = ({src, label
 							gap: 10,
 							fontFamily: FONTS.ui,
 							fontWeight: 700,
-							fontSize: 30,
+							fontSize: l.size ?? 40,
 							letterSpacing: 2.5,
 							color: '#fff',
 							background: 'rgba(4,10,18,0.62)',

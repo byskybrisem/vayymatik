@@ -78,7 +78,7 @@
     "template": "tape-measure",
     "shot": 1,
     "seed": 7,
-    "samples": 4,
+    "samples": 6,
     "renderScale": 1,
     "step": 1
    }
@@ -101,14 +101,14 @@
     "seed": 7,
     "samples": 4,
     "renderScale": 1,
-    "step": 1,
+    "step": 2,
     "labels": [
      {
       "text": "Metal uç",
       "from": 1.3,
       "to": 2.7,
       "x": 0.5,
-      "y": 0.3,
+      "y": 0.19,
       "tone": "cyan"
      },
      {
@@ -116,7 +116,7 @@
       "from": 2.9,
       "to": 4.3,
       "x": 0.5,
-      "y": 0.3,
+      "y": 0.19,
       "tone": "amber"
      },
      {
@@ -124,7 +124,7 @@
       "from": 4.4,
       "to": 5.4,
       "x": 0.5,
-      "y": 0.3,
+      "y": 0.19,
       "tone": "cyan"
      }
     ]
@@ -155,7 +155,7 @@
       "from": 0.2,
       "to": 2.0,
       "x": 0.5,
-      "y": 0.2,
+      "y": 0.19,
       "tone": "cyan"
      },
      {
@@ -163,7 +163,7 @@
       "from": 2.4,
       "to": 6.2,
       "x": 0.5,
-      "y": 0.2,
+      "y": 0.19,
       "tone": "amber"
      }
     ]
@@ -194,7 +194,7 @@
       "from": 0.2,
       "to": 2.2,
       "x": 0.5,
-      "y": 0.2,
+      "y": 0.19,
       "tone": "cyan"
      },
      {
@@ -202,7 +202,7 @@
       "from": 3.0,
       "to": 7.4,
       "x": 0.5,
-      "y": 0.2,
+      "y": 0.19,
       "tone": "amber"
      }
     ]
@@ -233,7 +233,7 @@
       "from": 0.4,
       "to": 2.0,
       "x": 0.5,
-      "y": 0.2,
+      "y": 0.19,
       "tone": "green"
      },
      {
@@ -241,7 +241,7 @@
       "from": 4.5,
       "to": 6.0,
       "x": 0.5,
-      "y": 0.2,
+      "y": 0.19,
       "tone": "red"
      }
     ]
@@ -267,17 +267,21 @@
     "template": "tape-measure",
     "shot": 6,
     "seed": 7,
-    "samples": 4,
+    "samples": 6,
     "renderScale": 1,
-    "step": 1
+    "step": 2,
+    "labels": [
+     {
+      "text": "Bunu daha önce biliyor muydun?",
+      "from": "@final.word:küçük",
+      "to": "@end-0.1",
+      "x": 0.5,
+      "y": 0.17,
+      "tone": "white",
+      "size": 34
+     }
+    ]
    }
-  }
- ],
- "disclaimers": [
-  {
-   "text": "Bunu daha önce biliyor muydun?",
-   "start": "@final.word:küçük",
-   "end": "@end-0.1"
   }
  ],
  "music": {

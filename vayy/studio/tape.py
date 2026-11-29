@@ -213,12 +213,13 @@ def wood(name="Birch plywood"):
     tree, bsdf = _nodes(mat)
     coord = tree.nodes.new("ShaderNodeTexCoord")
     mapping = tree.nodes.new("ShaderNodeMapping")
-    mapping.inputs["Scale"].default_value = (.35, 3.0, 1.2)
+    mapping.inputs["Scale"].default_value = (.12, 1.6, .6)
     wave = tree.nodes.new("ShaderNodeTexWave")
     wave.wave_type, wave.bands_direction = "BANDS", "Y"
-    wave.inputs["Scale"].default_value = 1.8
-    wave.inputs["Distortion"].default_value = 3.4
-    wave.inputs["Detail"].default_value = 4
+    wave.inputs["Scale"].default_value = 2.2
+    wave.inputs["Distortion"].default_value = 9
+    wave.inputs["Detail"].default_value = 6
+    wave.inputs["Detail Scale"].default_value = 1.6
     ramp = tree.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].color = (.24, .12, .045, 1)
     ramp.color_ramp.elements[1].color = (.5, .31, .15, 1)
@@ -453,6 +454,7 @@ class Cam:
         self.obj = scene.camera = bpy.context.object
         cam = self.obj.data
         cam.sensor_fit, cam.sensor_width = "HORIZONTAL", 36
+        cam.shift_y = -.30   # subject sits above the caption band
         cam.clip_start, cam.clip_end = .05, 400
         cam.dof.use_dof = True
         self.scene, self.fps = scene, fps
