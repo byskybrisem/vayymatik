@@ -283,11 +283,16 @@
  "music": {
   "style": "story",
   "seed": 7,
+  "bpm": 96,
   "sections": {
-   "dark": 0,
-   "build": 5,
-   "peak": 30,
-   "end": 38
+   "hook": 0,
+   "origin": 5,
+   "rise": 12,
+   "drive": 20,
+   "break": 29,
+   "climax": 34,
+   "resolve": 38.5,
+   "end": 41.5
   }
  },
  "sfx": [],
