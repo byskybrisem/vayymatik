@@ -313,6 +313,54 @@
    "at": 30.4,
    "gain": 6,
    "seed": 81
+  },
+  {
+   "type": "metal_click",
+   "at": 0.2667,
+   "gain": -6,
+   "seed": 50
+  },
+  {
+   "type": "metal_slide",
+   "at": 1.5333,
+   "gain": -6,
+   "seed": 88
+  },
+  {
+   "type": "metal_slide",
+   "at": 5.1,
+   "gain": -6,
+   "seed": 49
+  },
+  {
+   "type": "metal_click",
+   "at": 10.3333,
+   "gain": -6,
+   "seed": 206
+  },
+  {
+   "type": "metal_click",
+   "at": 12.4,
+   "gain": -6,
+   "seed": 77
+  },
+  {
+   "type": "metal_slide",
+   "at": 13.3667,
+   "gain": -6,
+   "seed": 106
+  },
+  {
+   "type": "metal_click",
+   "at": 17.8333,
+   "gain": -6,
+   "seed": 240
+  },
+  {
+   "type": "metal_slide",
+   "at": 22.9,
+   "gain": -6,
+   "seed": 145
   }
  ],
  "checkpoints": true,

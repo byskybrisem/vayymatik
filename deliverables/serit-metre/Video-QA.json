@@ -1,15 +1,12 @@
 {
   "video": "VAYYMATIK_Serit_Metre_Shorts.mp4",
-  "generated_at": "2026-11-29T16:15:16Z",
+  "generated_at": "2026-11-29T16:35:12Z",
   "overall_pass": false,
   "summary": {
     "total": 24,
-    "passed": 20,
+    "passed": 23,
     "critical_failed": [
-      "Süre 45–55 sn",
-      "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
-      "Temas karesi ile teslim AAC içindeki Foley (≤1 kare)",
-      "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)"
+      "Temas karesi ile teslim AAC içindeki Foley (≤1 kare)"
     ]
   },
   "specs": {
@@ -17,8 +14,8 @@
     "width": 1080,
     "height": 1920,
     "fps": 30.0,
-    "video_bitrate_kbps": 9617,
-    "size_mb": 51.9
+    "video_bitrate_kbps": 9694,
+    "size_mb": 52.31
   },
   "checks": [
     {
@@ -31,8 +28,8 @@
       }
     },
     {
-      "check": "Süre 45–55 sn",
-      "pass": false,
+      "check": "Süre 40–45 sn",
+      "pass": true,
       "critical": true,
       "detail": {
         "seconds": 41.7
@@ -111,7 +108,7 @@
       "pass": true,
       "critical": true,
       "detail": {
-        "mean_frame_diff": 10.06,
+        "mean_frame_diff": 10.05,
         "min_1s_window": 1.09,
         "windows_below_0.6": 0,
         "windows": 41
@@ -119,11 +116,11 @@
     },
     {
       "check": "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
-      "pass": false,
+      "pass": true,
       "critical": true,
       "detail": {
-        "max_gap_s": 4.63,
-        "events": 49
+        "max_gap_s": 3.1,
+        "events": 52
       }
     },
     {
@@ -170,199 +167,199 @@
           "type": "metal_slide",
           "visual_frame": 3,
           "offset_ms": 0.0,
-          "correlation": 1.0
+          "correlation": 0.999
         },
         {
           "type": "metal_click",
           "visual_frame": 8,
-          "offset_ms": 0.0,
-          "correlation": 0.441
+          "offset_ms": null,
+          "correlation": 0.211
         },
         {
           "type": "metal_slide",
           "visual_frame": 19,
           "offset_ms": 0.0,
-          "correlation": 0.99
+          "correlation": 0.93
         },
         {
           "type": "metal_click",
           "visual_frame": 24,
           "offset_ms": 0.0,
-          "correlation": 0.957
+          "correlation": 0.756
         },
         {
           "type": "metal_slide",
           "visual_frame": 34,
           "offset_ms": 0.0,
-          "correlation": 0.999
+          "correlation": 0.991
         },
         {
           "type": "metal_click",
           "visual_frame": 39,
           "offset_ms": 0.0,
-          "correlation": 0.886
+          "correlation": 0.586
         },
         {
           "type": "metal_slide",
           "visual_frame": 46,
-          "offset_ms": 0.0,
-          "correlation": 0.596
+          "offset_ms": null,
+          "correlation": 0.306
         },
         {
           "type": "metal_click",
           "visual_frame": 52,
           "offset_ms": 0.0,
-          "correlation": 0.989
+          "correlation": 0.937
         },
         {
           "type": "metal_slide",
           "visual_frame": 69,
           "offset_ms": 0.0,
-          "correlation": 0.947
+          "correlation": 0.745
         },
         {
           "type": "metal_click",
           "visual_frame": 92,
           "offset_ms": 0.0,
-          "correlation": 0.904
+          "correlation": 0.6
         },
         {
           "type": "metal_slide",
           "visual_frame": 108,
           "offset_ms": 0.0,
-          "correlation": 0.974
+          "correlation": 0.837
         },
         {
           "type": "metal_click",
           "visual_frame": 130,
           "offset_ms": 0.0,
-          "correlation": 0.977
+          "correlation": 0.869
         },
         {
           "type": "metal_slide",
           "visual_frame": 153,
           "offset_ms": 0.0,
-          "correlation": 0.785
+          "correlation": 0.403
         },
         {
           "type": "metal_click",
           "visual_frame": 288,
           "offset_ms": 0.0,
-          "correlation": 0.96
+          "correlation": 0.952
         },
         {
           "type": "metal_slide",
           "visual_frame": 286,
           "offset_ms": 0.0,
-          "correlation": 0.904
+          "correlation": 0.619
         },
         {
           "type": "metal_click",
           "visual_frame": 310,
-          "offset_ms": 0.0,
-          "correlation": 0.716
+          "offset_ms": 38.65,
+          "correlation": 0.391
         },
         {
           "type": "metal_slide",
           "visual_frame": 322,
           "offset_ms": 0.0,
-          "correlation": 0.999
+          "correlation": 0.991
         },
         {
           "type": "metal_click",
           "visual_frame": 340,
           "offset_ms": 0.0,
-          "correlation": 0.993
+          "correlation": 0.997
         },
         {
           "type": "metal_click",
           "visual_frame": 372,
-          "offset_ms": 0.0,
-          "correlation": 0.555
+          "offset_ms": null,
+          "correlation": 0.267
         },
         {
           "type": "metal_slide",
           "visual_frame": 401,
-          "offset_ms": 0.0,
-          "correlation": 0.412
+          "offset_ms": -46.06,
+          "correlation": 0.342
         },
         {
           "type": "metal_click",
           "visual_frame": 535,
-          "offset_ms": 0.0,
-          "correlation": 0.612
+          "offset_ms": null,
+          "correlation": 0.304
         },
         {
           "type": "metal_click",
           "visual_frame": 663,
           "offset_ms": 0.0,
-          "correlation": 0.998
+          "correlation": 0.983
         },
         {
           "type": "metal_slide",
           "visual_frame": 687,
-          "offset_ms": 0.0,
-          "correlation": 0.404
+          "offset_ms": null,
+          "correlation": 0.269
         },
         {
           "type": "metal_click",
           "visual_frame": 826,
           "offset_ms": 0.0,
-          "correlation": 0.998
+          "correlation": 0.994
         },
         {
           "type": "metal_click",
           "visual_frame": 912,
-          "offset_ms": 48.33,
-          "correlation": 0.579
+          "offset_ms": 0.0,
+          "correlation": 0.796
         },
         {
           "type": "metal_click",
           "visual_frame": 1005,
           "offset_ms": 0.0,
-          "correlation": 1.0
+          "correlation": 0.997
         },
         {
           "type": "metal_click",
           "visual_frame": 1044,
           "offset_ms": 0.0,
-          "correlation": 0.975
+          "correlation": 0.843
         },
         {
           "type": "metal_click",
           "visual_frame": 1132,
           "offset_ms": 0.0,
-          "correlation": 0.995
+          "correlation": 0.993
         },
         {
           "type": "metal_slide",
           "visual_frame": 1140,
           "offset_ms": 0.0,
-          "correlation": 0.914
+          "correlation": 0.668
         },
         {
           "type": "metal_click",
           "visual_frame": 1161,
           "offset_ms": 0.0,
-          "correlation": 0.988
+          "correlation": 0.92
         },
         {
           "type": "metal_slide",
           "visual_frame": 1175,
           "offset_ms": 0.0,
-          "correlation": 0.916
+          "correlation": 0.599
         },
         {
           "type": "metal_click",
           "visual_frame": 1199,
           "offset_ms": 0.0,
-          "correlation": 0.999
+          "correlation": 0.994
         }
       ]
     },
     {
       "check": "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)",
-      "pass": false,
+      "pass": true,
       "critical": true,
       "detail": {
         "script_tokens": 84,
@@ -371,9 +368,9 @@
         "match_ratio": 1.0,
         "wer": 0.0,
         "sync_pairs": 84,
-        "offset_median_ms": 57.0,
-        "offset_abs_median_ms": 80.5,
-        "offset_abs_p90_ms": 204.9
+        "offset_median_ms": -32.5,
+        "offset_abs_median_ms": 43.0,
+        "offset_abs_p90_ms": 147.9
       }
     },
     {
@@ -485,5 +482,5 @@
     38.23,
     40.54
   ],
-  "qa_seconds": 800.1
+  "qa_seconds": 752.7
 }
