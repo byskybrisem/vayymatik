@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 from ..paths import CACHE
+from .performance import accelerator, renderer, slots, stage
 
 SCRIPT = Path(__file__).with_name("blender_scene.py")
 CATALOG = SCRIPT.with_name("assets.json")
@@ -41,6 +42,7 @@ def render(props, width, height, fps, frames):
     version = subprocess.check_output([blender, "-v"], text=True).splitlines()[0]
     job = dict(size=[width, height], fps=fps, frames=frames,
                samples=int(props.get("samples", 16)), seed=int(props.get("seed", 7)))
+    job.update(renderer(template, props, accelerator(blender), props.get("profile", "PRODUCTION")))
     if min(width, height, frames, fps, job["samples"]) < 1 or width % 2 or height % 2:
         raise ValueError("Boyutlar pozitif ve çift, örnek ve kare sayıları pozitif olmalı")
     profile = props.get("cameraProfile", "original")
@@ -71,7 +73,8 @@ def render(props, width, height, fps, frames):
         root = Path(tmp)
         job["prefix"] = str(root / "frame")
         with (root / "render.log").open("w+") as log:
-            proc = subprocess.run([blender, "-b", "--factory-startup", "--python-exit-code", "1",
+            with stage(cache, "blender", frames=frames, key=key, engine=job["engine"]):
+                proc = subprocess.run([blender, "-t", str(slots()), "-b", "--factory-startup", "--python-exit-code", "1",
                                    "--python", str(SCRIPT), "--", json.dumps(job)],
                                   stdout=log, stderr=subprocess.STDOUT)
             if proc.returncode:
@@ -89,13 +92,15 @@ def render(props, width, height, fps, frames):
     return clip
 
 
-def prepare(timeline, current):
+def prepare(timeline, current, preview=False):
     for scene in timeline["scenes"]:
         if scene["type"] == "cinematic":
             props = scene["props"]
             scale = props.get("renderScale", 1)
             if not isinstance(scale, (int, float)) or isinstance(scale, bool) or not 0.25 <= scale <= 1:
                 raise ValueError("Blender renderScale, 0.25–1 arasında olmalı")
+            if not preview:
+                scale = 1
             width = 2 * round(timeline["width"] * scale / 2)
             height = 2 * round(timeline["height"] * scale / 2)
             clip = render(props, width, height, timeline["fps"], scene["dur"])

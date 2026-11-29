@@ -96,14 +96,21 @@ def _inject_talk(obj, lines_by_id: dict, scene_start: float):
 def build(topic_id: str, render: bool = True, stills: list[int] | None = None, concurrency: int = 4, crf: int | None = None) -> dict:
     t_start = time.time()
     topic, brand = load_topic(topic_id)
+    from .studio.performance import slots, stage
+    concurrency = slots(concurrency)
     fps = brand["render"]["fps"]
     W, H = brand["render"]["width"], brand["render"]["height"]
     bdir = build_dir(topic_id)
     ddir = deliver_dir(topic_id)
 
+    if fps != 30 or (W,H) != ((1920,1080) if topic_id.endswith("@wide") else (1080,1920)):
+        raise ValueError("Üretim yalnızca Full HD / 30 FPS destekler")
     # 1) Seslendirme
-    log("1/8 Seslendirme (Piper, fonem süreli)")
-    lines = synth_lines(topic, bdir / "voice", log=log)
+    log("1/8 Seslendirme")
+    if topic_id.removesuffix("@wide") not in {"atolye","rotor-benchmark","redbull","zirve"} and (topic["voice"].get("provider")!="external" or "Dzgub2SzfGvifooR4JMV" not in topic["voice"].get("name","")):
+        raise ValueError("Furkan ElevenLabs ses kaydı gerekli")
+    with stage(bdir,"voice"):
+        lines = synth_lines(topic, bdir / "voice", log=log)
     speech_end = layout(lines, topic["voice"].get("lead_in", 0.25))
     total = round(speech_end + topic["voice"].get("tail", 0.8), 3)
     if topic.get("duration"):  # sabit süreli videolar (ör. 8 sn demo / reklam)
@@ -147,6 +154,10 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
         "foreignWords": topic.get("foreign_words", []),
     }
 
+    if render:
+        for scene in scenes:
+            if scene["type"]=="world3d":
+                scene["props"].setdefault("stage",{})["scale"]=1
     ensure_public()
     cur = ENGINE_PUBLIC / "current"
     if cur.exists():
@@ -156,7 +167,8 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     if any(s["type"] == "cinematic" and
            (render or stills or s["props"].get("template") in physics) for s in scenes):
         from .studio import prepare
-        prepare(timeline, cur)
+        with stage(bdir,"scene-preparation"):
+            prepare(timeline, cur, preview=not render)
 
     # 3) Müzik
     log("3/8 Müzik (prosedürel, özgün)")
@@ -231,11 +243,19 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     log("7/8 Render (Remotion + WebGL)")
     raw = bdir / "video_noaudio.mp4"
     cmd = ["node", "render.mjs", "--out", str(raw), "--concurrency", str(concurrency), "--crf", str(crf or brand["render"]["crf"]), "--preset", brand["render"].get("preset", "slow"), "--log", str(bdir / "render_log.json")]
-    if topic.get("checkpoints"):
-        from .studio.checkpoint import render_chunks
-        render_chunks(cmd, timeline, bdir / "checkpoints", raw)
-    else:
-        subprocess.run(cmd, cwd=ENGINE, check=True)
+    from .studio.session import Session
+    with Session(bdir) as session:
+        picture = copy.deepcopy(timeline)
+        session.plates(picture, cur, concurrency)
+        (cur / "timeline.json").write_text(json.dumps(picture,ensure_ascii=False))
+        with stage(bdir,"remotion-composite",frames=timeline["durationInFrames"]):
+            if topic.get("checkpoints", True):
+                from .studio.checkpoint import render_chunks
+                render_chunks(cmd, picture, bdir / "checkpoints", raw, runner=session.run)
+            else:
+                session.run(cmd)
+    # QA and thumbnail tools use the authored timeline.
+    (cur / "timeline.json").write_text(json.dumps(timeline,ensure_ascii=False))
 
     # 8) Mux
     out["video"] = str(mux(topic_id))
@@ -250,10 +270,20 @@ def mux(topic_id: str) -> Path:
     raw = bdir / "video_noaudio.mp4"
     log("8/8 Mux (AAC 320k, faststart)")
     final = ddir / f"{topic['output_name']}.mp4"
-    subprocess.run([
+    from tempfile import TemporaryDirectory
+    from .studio.delivery import validate
+    from .studio.performance import stage
+    with TemporaryDirectory(dir=ddir) as tmp:
+        candidate=Path(tmp)/"candidate.mp4"
+        with stage(bdir,"ffmpeg-mux"):
+            subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-i", str(raw), "-i", str(bdir / "mix.wav"),
         "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
         "-shortest", "-movflags", "+faststart", "-metadata", "title=" + topic["metadata"]["title"],
-        "-metadata", "artist=VAYYMATİK", str(final),
-    ], check=True)
+        "-metadata", "artist=VAYYMATİK", str(candidate),
+            ], check=True)
+        with stage(bdir,"delivery-qa"):
+            validate(candidate, topic_id.endswith("@wide"),round(json.loads((bdir/"build_meta.json").read_text())["total"]*30))
+        with stage(bdir,"delivery"):
+            candidate.replace(final)
     return final

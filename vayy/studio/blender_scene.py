@@ -14,7 +14,18 @@ job = json.loads(sys.argv[sys.argv.index("--") + 1])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
-scene.cycles.device = "CPU"
+scene.render.use_persistent_data = True
+device = job.get("device", "CPU")
+if job.get("engine") == "EEVEE":
+    scene.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4, 2, 0) else "BLENDER_EEVEE"
+elif device != "CPU":
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    prefs.compute_device_type = device
+    prefs.refresh_devices()
+    for d in prefs.devices:
+        d.use = d.type == device
+    scene.cycles.device = "GPU"
+scene.cycles.use_adaptive_sampling = True
 scene.cycles.samples = job["samples"]
 scene.cycles.seed = job["seed"]
 scene.cycles.use_denoising = False
@@ -30,6 +41,15 @@ slate = alloy("Graphite", (.025, .044, .058), .35, .38)
 
 
 events = []
+if job["template"] == "tape-measure":
+    from tape_shots import build as build_tape
+    events = build_tape(scene, job)
+    Path(job["prefix"]).with_suffix(".json").write_text(json.dumps(events))
+    scene.frame_set(1)
+    scene.render.filepath = job["prefix"]
+    scene.render.image_settings.file_format = "PNG"
+    bpy.ops.render.render(animation=True)
+    sys.exit(0)
 if job["template"] == "underground-section":
     from underground import build
     build()

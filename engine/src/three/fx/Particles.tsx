@@ -1,5 +1,5 @@
 // Parçacık sistemleri (instanced, deterministik): toz zerreleri, yükselen banknot girdabı, altın tozu.
-import React, {useMemo} from 'react';
+import React, {useEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp01} from '../../lib/anim';
@@ -19,9 +19,15 @@ export const Dust: React.FC<{count?: number; size?: V3; color?: string; opacity?
 		p.frustumCulled = false;
 		return p;
 	}, [count, color, scale]);
+	useEffect(() => () => {pts.geometry.dispose(); pts.material.dispose();}, [pts]);
 	(pts.material as THREE.PointsMaterial).opacity = o;
 	const arr = (pts.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
-	const r = rng(seed);
+	const seeds = useMemo(() => {
+		const r = rng(seed);
+		return Array.from({length: count * 5}, () => r());
+	}, [seed, count]);
+	let cursor = 0;
+	const r = () => seeds[cursor++];
 	const t = frame / fps;
 	for (let i = 0; i < count; i++) {
 		const bx = (r() - 0.5) * size[0];
@@ -51,7 +57,8 @@ export const MoneySwirl: React.FC<{count?: number; from?: number; dur?: number; 
 		return mesh;
 	}, [count]);
 	const r = rng(seed);
-	const d = new THREE.Object3D();
+	const d = useMemo(() => new THREE.Object3D(), []);
+	useEffect(() => () => {im.dispose(); im.geometry.dispose(); im.material.dispose();}, [im]);
 	for (let i = 0; i < count; i++) {
 		const delay = r() * 0.45;
 		const a0 = r() * Math.PI * 2;

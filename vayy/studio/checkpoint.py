@@ -14,6 +14,8 @@ def fingerprint(command):
     for folder in ("src", "public"):
         for path in sorted((ENGINE / folder).rglob("*")):
             if path.is_file():
+                if path == ENGINE/"public/current/mix.wav":
+                    continue  # renderMedia is always muted
                 digest.update(str(path.relative_to(ENGINE)).encode())
                 with path.open("rb") as stream:
                     digest.update(hashlib.file_digest(stream, "sha256").digest())
@@ -22,7 +24,7 @@ def fingerprint(command):
     return digest.hexdigest()
 
 
-def render_chunks(command, timeline, directory, output, chunk_size=120):
+def render_chunks(command, timeline, directory, output, chunk_size=120, runner=None):
     folder = directory / fingerprint(command)
     folder.mkdir(parents=True, exist_ok=True)
     chunks = []
@@ -43,7 +45,11 @@ def render_chunks(command, timeline, directory, output, chunk_size=120):
                 part = work / clip.name
                 cmd = command.copy()
                 cmd[cmd.index("--out") + 1] = str(part)
-                subprocess.run(cmd + ["--frames", f"{first}-{first+count-1}"], cwd=ENGINE, check=True)
+                cmd += ["--frames", f"{first}-{first+count-1}"]
+                if runner:
+                    runner(cmd)
+                else:
+                    subprocess.run(cmd, cwd=ENGINE, check=True)
                 check_clip(part, spec)
                 part.replace(clip)
             chunks.append(clip)

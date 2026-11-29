@@ -208,10 +208,12 @@ def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
     add("Video codec H.264 yuv420p", v["codec_name"] == "h264" and v.get("pix_fmt") == "yuv420p", {"codec": v["codec_name"], "pix_fmt": v.get("pix_fmt"), "profile": v.get("profile")})
     add("Ses akışı AAC 48 kHz stereo", bool(a) and a["codec_name"] == "aac" and a["sample_rate"] == "48000" and a["channels"] == 2,
         {"codec": a and a["codec_name"], "sample_rate": a and a["sample_rate"], "channels": a and a["channels"]})
-    add("faststart (moov başta)", _run(["ffprobe", "-v", "trace", "-i", str(video)]).stderr.find("type:'moov'") < _run(["ffprobe", "-v", "trace", "-i", str(video)]).stderr.find("type:'mdat'"), {}, crit=False)
-
-    r = _run(["ffmpeg", "-v", "error", "-i", str(video), "-f", "null", "-"])
-    add("Baştan sona tam çözme (oynatılabilirlik)", r.returncode == 0 and not r.stderr.strip(), {"errors": r.stderr.strip()[:300]})
+    from .studio.delivery import validate
+    try:
+        validate(video, topic_id.endswith("@wide"), expected_frames)
+        add("Full HD, CFR paket zamanları, faststart ve tam decode", True, {})
+    except (ValueError, subprocess.CalledProcessError) as error:
+        add("Final teslim sözleşmesi", False, {"error": str(error)})
 
     blacks = _blackdetect(video)
     add("Siyah kare yok", len(blacks) == 0, {"black_segments": blacks})

@@ -118,7 +118,7 @@ jobs:
           key: shots-v1-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Teslim dosyalarını yükle
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.TOPIC }}-shorts
