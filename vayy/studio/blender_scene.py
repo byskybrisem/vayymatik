@@ -30,6 +30,19 @@ slate = alloy("Graphite", (.025, .044, .058), .35, .38)
 
 
 events = []
+if job["template"] == "tape-measure":
+    from tape_shots import build as build_tape
+    events = build_tape(scene, job)
+    Path(job["prefix"]).with_suffix(".json").write_text(json.dumps(events))
+    scene.frame_set(1)
+    scene.frame_step = job.get("step", 1)
+    scene.render.use_persistent_data = True
+    scene.render.filepath = job["prefix"]
+    scene.render.image_settings.file_format = "PNG"
+    if job.get("only") is not None:
+        scene.frame_start = scene.frame_end = job["only"]
+    bpy.ops.render.render(animation=True)
+    sys.exit(0)
 if job["template"] == "underground-section":
     from underground import build
     build()

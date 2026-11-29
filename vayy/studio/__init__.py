@@ -30,6 +30,25 @@ def check_clip(path, job):
                     "-f", "null", "-"], check=True)
 
 
+def fill_frames(root, frames, step):
+    """Slow-motion shots are rendered every `step`-th frame; in-betweens are the mean of the neighbours."""
+    import numpy as np
+    from PIL import Image
+
+    def load(n):
+        return np.asarray(Image.open(root / f"frame{n:04d}.png").convert("RGB"), dtype=np.float32)
+    for n in range(1, frames + 1):
+        target = root / f"frame{n:04d}.png"
+        if target.exists():
+            continue
+        before = n - (n - 1) % step
+        after = before + step
+        a = load(before)
+        b = load(after) if after <= frames and (root / f"frame{after:04d}.png").exists() else a
+        w = ((n - before) / step)
+        Image.fromarray(np.clip(a * (1 - w) + b * w + .5, 0, 255).astype(np.uint8)).save(target)
+
+
 def render(props, width, height, fps, frames):
     catalog = asset_catalog()
     template = props.get("template")
@@ -48,6 +67,11 @@ def render(props, width, height, fps, frames):
         raise ValueError(f"Bilinmeyen kamera profili: {profile}")
     job["cameraProfile"] = profile
     job["template"] = template
+    if template == "tape-measure":
+        step = props.get("step", 1)
+        if step not in (1, 2):
+            raise ValueError("step: 1 veya 2 olmalı")
+        job["step"] = step
     for name, limits in catalog[template]["parameters"].items():
         value = props.get(name, limits["default"])
         if type(value) is not int or not limits["min"] <= value <= limits["max"]:
@@ -79,6 +103,8 @@ def render(props, width, height, fps, frames):
                 log.seek(0)
                 from collections import deque
                 raise RuntimeError("".join(deque(log, maxlen=14)))
+        if job.get("step", 1) > 1:
+            fill_frames(root, frames, job["step"])
         out = root / "clip.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-framerate", str(fps), "-start_number", "1",
                         "-i", str(root / "frame%04d.png"), "-c:v", "libx264", "-crf", "17",

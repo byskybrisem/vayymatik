@@ -33,6 +33,7 @@ def load_topic(topic_id: str) -> tuple[dict, dict]:
         brand["render"].update(width=1920, height=1080)
         brand["safe"].update(top=90, bottom=88, left=110, right=110)
         brand["captions"].update(centerY=870, maxWidth=1440, fontSize=60)
+    brand["watermark"].update(topic.get("watermark", {}))
     v = dict(brand["voice"])
     v.update(topic.get("voice", {}))
     topic["voice"] = v

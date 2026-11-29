@@ -232,7 +232,27 @@ def ignition(seed=42):
     return dsp.stereo(.35 * flame * dsp.expdec(n, .10))
 
 
+def metal_click(seed=61):
+    """Stamped steel hook hitting the end of its slot: bright transient + short ring."""
+    n = n_of(.16)
+    snap = dsp.bp(dsp.noise(n, seed), 1400, 7200) * dsp.expdec(n, .0045)
+    ring = (dsp.sine(2380, n) * .5 + dsp.sine(3910, n) * .32 + dsp.sine(5620, n) * .14) * dsp.expdec(n, .032)
+    body = dsp.sine(610, n) * dsp.expdec(n, .012)
+    return dsp.stereo(.55 * snap + .22 * ring + .2 * body)
+
+
+def metal_slide(seed=62):
+    """Hook scraping along the rivets: abrupt onset, gritty friction, quick fade."""
+    n = n_of(.24)
+    grit = dsp.bp(dsp.noise(n, seed), 1600, 6800)
+    chatter = .55 + .45 * np.abs(np.sin(2 * np.pi * 73 * np.arange(n) / SR + seed))
+    env = np.minimum(1., np.arange(n) / (.004 * SR)) * dsp.expdec(n, .09)
+    tick0 = dsp.bp(dsp.noise(n, seed + 1), 1800, 6000) * dsp.expdec(n, .004)
+    return dsp.stereo(.2 * grit * chatter * env + .35 * tick0)
+
+
 SFX = {
+    "metal_click": metal_click, "metal_slide": metal_slide,
     "tile_impact": tile_impact, "water_baffle": water_baffle, "ignition": ignition,
     "footstep": footstep,
     "ball_contact": ball_contact,
