@@ -22,3 +22,9 @@ kullanıma **uygun değil**), espeak-ng (GPL yazılım, çıktı serbest; roboti
 Three.js (MIT), @react-three/fiber (MIT), @remotion/three (Remotion lisansı: bireyler/≤3 kişilik şirketler ücretsiz).
 
 Atölye karakter hareketleri, top ve tezgâh, kırılma/su/yanma örnekleri, tünel, fabrika, ses efektleri ve kamera hareketleri depo koduyla prosedürel üretilir. Referans videolardan görsel veya ses alınmaz.
+
+## Satürn Shorts (topics/saturn) — yeni 3D bileşenleri
+`engine/src/three/space` (gezegen, halka, okyanus, kesit, yörünge, yıldız alanı): Satürn/Ay/bulut/halka dokuları ve yıldızlar koddan, tohumlu gürültüyle üretilir; dış görsel/model yoktur (lisans sorunu yok).
+Dünya yüzeyi: yukarıdaki NASA Blue Marble dokusu (kamu malı, `shared/earth_bmng_5400.jpg`) yeniden kullanıldı; yeni dosya eklenmedi.
+Bilimsel değerler (kamu verisi): NASA NSSDC Saturn/Moon Fact Sheet — Satürn kütlesi 568,3×10²⁴ kg, ekvator yarıçapı 60.268 km; Ay kütlesi 0,07346×10²⁴ kg, yarıçap 1.737,4 km, ortalama yörünge uzaklığı 384.400 km. Halka sınırları (C iç ≈74.658 km, A dış ≈136.775 km) kamu NASA/Cassini verisidir.
+Seslendirme: ElevenLabs "Furkan - Bilingual Turkish Narrator" (voice ID Dzgub2SzfGvifooR4JMV), ayarlanabilir 1,05× tempo; orijinal MP3'ler `topics/saturn/voice/_orig` altında.

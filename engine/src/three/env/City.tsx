@@ -28,6 +28,10 @@ export type CitySpec = {
 	glow?: number | NumKey[];
 	/** merkez boş alan yarıçapı (hücre) */
 	clear?: number;
+	/** zemin/yol rengi ve hafif yayılan sokak ışığı (isteğe bağlı; varsayılan görünüm değişmez) */
+	groundColor?: string;
+	roadColor?: string;
+	roadGlow?: number;
 };
 
 type B = {x: number; z: number; w: number; d: number; h: number; v: number};
@@ -78,7 +82,7 @@ const buildingGeo = (b: B) => {
 	return g;
 };
 
-export const City: React.FC<CitySpec> = ({seed = 7, radius = 9, cell = 26, baseY = 0, tower = true, towerSize = 15, maxHeight = 130, cap = 1e9, lit = 0.38, traffic = 160, glow = 1, clear = 0.8}) => {
+export const City: React.FC<CitySpec> = ({seed = 7, radius = 9, cell = 26, baseY = 0, tower = true, towerSize = 15, maxHeight = 130, cap = 1e9, lit = 0.38, traffic = 160, glow = 1, clear = 0.8, groundColor = '#0c1019', roadColor = '#151a24', roadGlow = 0}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const y = num(frame, baseY, 0);
@@ -150,8 +154,8 @@ export const City: React.FC<CitySpec> = ({seed = 7, radius = 9, cell = 26, baseY
 	const blinkOn = Math.floor(frame / (fps * 0.75)) % 2 === 0;
 	(beaconMesh.material as THREE.MeshBasicMaterial).color.set(blinkOn ? '#ff2020' : '#3a0606');
 
-	const groundM = mat({color: '#0c1019', rough: 0.95});
-	const roadM = mat({color: '#151a24', rough: 0.6, metal: 0.2});
+	const groundM = mat({color: groundColor, rough: 0.95});
+	const roadM = mat({color: roadColor, rough: 0.5, metal: 0.25, ...(roadGlow > 0 ? {emissive: '#ffb066', emissiveIntensity: roadGlow} : {})});
 	const towerH = Math.max(0.01, -y);
 	return (
 		<group>

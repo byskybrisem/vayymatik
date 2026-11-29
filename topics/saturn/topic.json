@@ -1,0 +1,2039 @@
+{
+ "id": "saturn",
+ "output_name": "VAYYMATIK_Saturn_Shorts",
+ "language": "tr",
+ "voice": {
+  "provider": "external",
+  "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+  "lead_in": 0.1,
+  "tail": 0.267
+ },
+ "disclaimers": [
+  {
+   "text": "Varsayımsal senaryo",
+   "start": "@start",
+   "end": "@gelgit.start-0.1"
+  },
+  {
+   "text": "Kuvvet oranı · dalga değil",
+   "start": "@gelgit.start",
+   "end": "@kati.start-0.1"
+  },
+  {
+   "text": "Temsili kesit · ölçek dışı",
+   "start": "@kati.start",
+   "end": "@uydu.start-0.1"
+  },
+  {
+   "text": "Varsayımsal senaryo",
+   "start": "@uydu.start",
+   "end": "@end"
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Bir gece gökyüzüne baktığında {Ay’ın yerinde Satürn’ü} görseydin {ne olurdu}?",
+   "pause_after": 0.1
+  },
+  {
+   "id": "gokyuzu",
+   "text": "{Halkalarıyla} birlikte gökyüzünün {devasa} bir bölümünü kaplardı.",
+   "pause_after": 0.1
+  },
+  {
+   "id": "tehlike",
+   "text": "Ama bu muhteşem manzaranın ardında büyük bir {tehlike} olurdu.",
+   "pause_after": 0.1
+  },
+  {
+   "id": "agir",
+   "text": "Çünkü Satürn, Dünya’dan yaklaşık {g:95 kat} daha ağır.",
+   "pause_after": 0.1
+  },
+  {
+   "id": "gelgit",
+   "text": "Ay ile aynı uzaklıkta bulunduğunda {gelgit etkisi} yaklaşık {g:7 bin 700 kat} güçlenirdi.",
+   "pause_after": 0.1
+  },
+  {
+   "id": "okyanus",
+   "text": "{Okyanuslar} şiddetli hareketlere, {kıyılar} büyük su baskınlarına maruz kalabilirdi.",
+   "pause_after": 0.1
+  },
+  {
+   "id": "kati",
+   "text": "Dünya’nın {katı yüzeyi} bile bu kuvvetlerden etkilenirdi.",
+   "pause_after": 0.1
+  },
+  {
+   "id": "uydu",
+   "text": "Üstelik artık {Satürn Dünya’nın değil}, Dünya Satürn’ün çevresinde hareket eden bir {uydu} gibi davranırdı.",
+   "pause_after": 0.1
+  },
+  {
+   "id": "final",
+   "text": "Bu yüzden gökyüzünde görmek isteyeceğin {son manzaralardan biri} şu olurdu…"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "sehir",
+   "type": "world3d",
+   "start": "@start",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "Gece şehri, sokak seviyesinden yükselen kamera; devasa Satürn ve halkaları (merkezler arası 384.400 km varsayımı)",
+   "props": {
+    "stage": {
+     "bg": "#02040d",
+     "exposure": 1.1,
+     "shadows": false
+    },
+    "fog": {
+     "color": "#0a1020",
+     "near": 120,
+     "far": 900
+    },
+    "camera": {
+     "ease": "linear",
+     "shake": 0.006,
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        1.8,
+        45
+       ],
+       "target": [
+        0,
+        95,
+        -300
+       ],
+       "fov": 56
+      },
+      {
+       "t": 3.0,
+       "pos": [
+        0,
+        6,
+        32
+       ],
+       "target": [
+        0,
+        150,
+        -500
+       ],
+       "fov": 55
+      },
+      {
+       "t": 6.0,
+       "pos": [
+        0,
+        14,
+        20
+       ],
+       "target": [
+        0,
+        200,
+        -600
+       ],
+       "fov": 52
+      },
+      {
+       "t": 9.0,
+       "pos": [
+        0,
+        24,
+        8
+       ],
+       "target": [
+        0,
+        232,
+        -610
+       ],
+       "fov": 50
+      }
+     ]
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#3a4a78",
+      "intensity": 0.6
+     },
+     {
+      "type": "hemi",
+      "color": "#7a86c0",
+      "ground": "#10131c",
+      "intensity": 0.55
+     },
+     {
+      "type": "dir",
+      "color": "#ffe0b0",
+      "pos": [
+       -60,
+       120,
+       200
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 1.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "sky",
+      "top": "#02040d",
+      "horizon": "#1b2447",
+      "horizonFar": "#0b1126",
+      "bottom": "#05070d",
+      "sun": "#000000",
+      "sunDir": [
+       0,
+       -1,
+       0
+      ],
+      "sunSize": 1,
+      "stars": 0
+     },
+     {
+      "kind": "stars",
+      "density": 1.0
+     },
+     {
+      "kind": "city",
+      "seed": 11,
+      "radius": 7,
+      "cell": 24,
+      "maxHeight": 80,
+      "lit": 0.4,
+      "traffic": 140,
+      "clear": 2.4,
+      "tower": false,
+      "baseY": 0,
+      "groundColor": "#111726",
+      "roadColor": "#1b2236",
+      "roadGlow": 0.0
+     },
+     {
+      "kind": "planet",
+      "body": "saturn",
+      "pos": [
+       0,
+       230,
+       -600
+      ],
+      "radius": 97,
+      "tilt": [
+       0.85,
+       0.22
+      ],
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "spin": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 9.0,
+        "v": 0.14
+       }
+      ],
+      "atmo": 0.5
+     }
+    ],
+    "grade": {
+     "saturate": 1.12,
+     "contrast": 1.08,
+     "leak": "rgba(255,190,110,0.35)",
+     "leakOpacity": 0.22
+    }
+   }
+  },
+  {
+   "id": "uzay",
+   "type": "world3d",
+   "start": "@tehlike.start-0.1",
+   "transition": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "note": "Dünya, Ay ve Satürn: gerçek oranlı büyüklük; Satürn Ay'ın yerine geçer",
+   "props": {
+    "stage": {
+     "bg": "#000206",
+     "exposure": 1.15,
+     "shadows": false
+    },
+    "camera": {
+     "ease": "inOut",
+     "shake": 0.006,
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        -40,
+        5,
+        4
+       ],
+       "target": [
+        384.4,
+        0,
+        0
+       ],
+       "fov": 34
+      },
+      {
+       "t": 1.3,
+       "pos": [
+        -44,
+        5.4,
+        4.5
+       ],
+       "target": [
+        384.4,
+        0,
+        0
+       ],
+       "fov": 15
+      },
+      {
+       "t": 1.6,
+       "pos": [
+        -45,
+        5.5,
+        4.6
+       ],
+       "target": [
+        384.4,
+        0,
+        0
+       ],
+       "fov": 16
+      },
+      {
+       "t": 2.2,
+       "pos": [
+        -70,
+        12,
+        6
+       ],
+       "target": [
+        384.4,
+        0,
+        0
+       ],
+       "fov": 38
+      },
+      {
+       "t": 4.3,
+       "pos": [
+        -120,
+        20,
+        10
+       ],
+       "target": [
+        384.4,
+        6,
+        0
+       ],
+       "fov": 40
+      }
+     ]
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#1c2540",
+      "intensity": 0.5
+     },
+     {
+      "type": "hemi",
+      "color": "#9db4ff",
+      "ground": "#14121c",
+      "intensity": 0.35
+     },
+     {
+      "type": "dir",
+      "color": "#fff1d6",
+      "pos": [
+       -60,
+       40,
+       90
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 3.0
+     }
+    ],
+    "objects": [
+     {
+      "kind": "stars",
+      "density": 1.0
+     },
+     {
+      "kind": "planet",
+      "body": "earth",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "radius": 6.371,
+      "tilt": [
+       0,
+       0.41
+      ],
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "spinRate": 0.12
+     },
+     {
+      "kind": "planet",
+      "body": "moon",
+      "pos": [
+       384.4,
+       0,
+       0
+      ],
+      "radius": 1.737,
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "show": {
+       "from": 0,
+       "dur": 0.01,
+       "in": "none",
+       "to": 1.5,
+       "out": 0.12,
+       "outFx": "none"
+      }
+     },
+     {
+      "kind": "planet",
+      "body": "saturn",
+      "pos": [
+       384.4,
+       0,
+       0
+      ],
+      "radius": 60.268,
+      "tilt": [
+       0.42,
+       0.28
+      ],
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "atmo": 0.5,
+      "show": {
+       "from": 1.5,
+       "dur": 0.6,
+       "in": "grow"
+      }
+     }
+    ],
+    "titles": [
+     {
+      "text": "AY",
+      "kicker": "384.400 km",
+      "from": 0.25,
+      "dur": 1.2,
+      "kind": "rise",
+      "y": 540,
+      "size": 120,
+      "color": "white"
+     },
+     {
+      "text": "SATÜRN",
+      "kicker": "aynı mesafe",
+      "from": 2.2,
+      "dur": 2.0,
+      "kind": "slam",
+      "y": 540,
+      "size": 130,
+      "color": "gold"
+     }
+    ],
+    "grade": {
+     "saturate": 1.1,
+     "contrast": 1.08,
+     "flash": [
+      {
+       "t": 1.38,
+       "v": 0
+      },
+      {
+       "t": 1.5,
+       "v": 0.55,
+       "e": "out"
+      },
+      {
+       "t": 2.0,
+       "v": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kutle",
+   "type": "world3d",
+   "start": "@agir.start-0.1",
+   "transition": {
+    "type": "flash",
+    "dur": 0.25
+   },
+   "note": "Satürn'ün kütlesi ≈ 95 Dünya kütlesi: 95 Dünya kümelenir (kütle karşılaştırması, hacim değil)",
+   "props": {
+    "stage": {
+     "bg": "#000206",
+     "exposure": 1.1,
+     "shadows": false
+    },
+    "camera": {
+     "ease": "inOut",
+     "shake": 0.006,
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        2,
+        62
+       ],
+       "target": [
+        0,
+        0,
+        0
+       ],
+       "fov": 32
+      },
+      {
+       "t": 1.6,
+       "pos": [
+        18,
+        6,
+        28
+       ],
+       "target": [
+        0,
+        0,
+        0
+       ],
+       "fov": 32
+      },
+      {
+       "t": 3.2,
+       "pos": [
+        14,
+        8,
+        17
+       ],
+       "target": [
+        0,
+        0,
+        0
+       ],
+       "fov": 34
+      },
+      {
+       "t": 4.2,
+       "pos": [
+        -10,
+        7,
+        15
+       ],
+       "target": [
+        0,
+        0,
+        0
+       ],
+       "fov": 34
+      }
+     ]
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#1c2540",
+      "intensity": 0.5
+     },
+     {
+      "type": "hemi",
+      "color": "#9db4ff",
+      "ground": "#14121c",
+      "intensity": 0.35
+     },
+     {
+      "type": "dir",
+      "color": "#fff1d6",
+      "pos": [
+       -60,
+       40,
+       90
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 3.0
+     }
+    ],
+    "objects": [
+     {
+      "kind": "stars",
+      "density": 1.0
+     },
+     {
+      "kind": "massCluster",
+      "count": 95,
+      "radius": 1,
+      "from": 0.1,
+      "dur": 2.8
+     }
+    ],
+    "titles": [
+     {
+      "text": "",
+      "kicker": "KÜTLE",
+      "count": {
+       "v0": 1,
+       "v1": 95,
+       "prefix": "×",
+       "suffix": " DÜNYA",
+       "dur": 2.6
+      },
+      "from": 0.2,
+      "dur": 3.9,
+      "kind": "count",
+      "y": 520,
+      "size": 138,
+      "color": "gold",
+      "sub": "kütle karşılaştırması · hacim değil"
+     }
+    ],
+    "grade": {
+     "saturate": 1.1,
+     "contrast": 1.08
+    }
+   }
+  },
+  {
+   "id": "gelgit",
+   "type": "world3d",
+   "start": "@gelgit.start-0.1",
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3
+   },
+   "note": "Satürn'ün gelgit kuvveti: Dünya okyanus kabarması + gelgit kuvveti okları (ölçek dışı, temsili)",
+   "props": {
+    "stage": {
+     "bg": "#000206",
+     "exposure": 1.15,
+     "shadows": false
+    },
+    "camera": {
+     "ease": "inOut",
+     "shake": 0.006,
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        -120,
+        15,
+        18
+       ],
+       "target": [
+        384.4,
+        0,
+        0
+       ],
+       "fov": 40
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        -70,
+        12,
+        22
+       ],
+       "target": [
+        250,
+        2,
+        0
+       ],
+       "fov": 38
+      },
+      {
+       "t": 4.0,
+       "pos": [
+        -30,
+        7,
+        24
+       ],
+       "target": [
+        10,
+        0,
+        0
+       ],
+       "fov": 40
+      },
+      {
+       "t": 6.1,
+       "pos": [
+        -18,
+        8,
+        18
+       ],
+       "target": [
+        2,
+        0,
+        0
+       ],
+       "fov": 42
+      }
+     ]
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#1c2540",
+      "intensity": 0.5
+     },
+     {
+      "type": "hemi",
+      "color": "#9db4ff",
+      "ground": "#14121c",
+      "intensity": 0.35
+     },
+     {
+      "type": "dir",
+      "color": "#fff1d6",
+      "pos": [
+       -60,
+       40,
+       90
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 3.0
+     }
+    ],
+    "objects": [
+     {
+      "kind": "stars",
+      "density": 1.0
+     },
+     {
+      "kind": "planet",
+      "body": "saturn",
+      "pos": [
+       384.4,
+       0,
+       0
+      ],
+      "radius": 60.268,
+      "tilt": [
+       0.42,
+       0.28
+      ],
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "atmo": 0.5
+     },
+     {
+      "kind": "planet",
+      "body": "earth",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "radius": 6.371,
+      "tilt": [
+       0,
+       0.41
+      ],
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "spinRate": 0.25,
+      "tide": {
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "amp": [
+        {
+         "t": 0,
+         "v": 0.0
+        },
+        {
+         "t": 1.4,
+         "v": 0.03
+        },
+        {
+         "t": 4.4,
+         "v": 0.24,
+         "e": "inOut"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "tideArrows",
+      "radius": 6.371,
+      "dir": [
+       1,
+       0,
+       0
+      ],
+      "growth": [
+       {
+        "t": 0.6,
+        "v": 0.0
+       },
+       {
+        "t": 1.6,
+        "v": 0.18
+       },
+       {
+        "t": 4.4,
+        "v": 1.0,
+        "e": "inOut"
+       }
+      ],
+      "shell": 1.3,
+      "len": 0.5
+     }
+    ],
+    "titles": [
+     {
+      "text": "",
+      "kicker": "BAŞLANGIÇ GELGİT KUVVETİ",
+      "count": {
+       "v0": 1,
+       "v1": 7700,
+       "suffix": " KAT",
+       "dur": 1.5
+      },
+      "from": "@gelgit.word:yaklaşık",
+      "dur": 2.9,
+      "kind": "count",
+      "y": 520,
+      "size": 150,
+      "color": "gold",
+      "sub": "kuvvet oranı · dalga yüksekliği değil"
+     }
+    ],
+    "grade": {
+     "saturate": 1.1,
+     "contrast": 1.08
+    }
+   }
+  },
+  {
+   "id": "kiyi",
+   "type": "world3d",
+   "start": "@okyanus.start-0.1",
+   "transition": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "note": "Kıyı şehrinde temsili su baskını: yükselen deniz, ilerleyen su cephesi (belirli yükseklik/süre iddiası yok)",
+   "props": {
+    "stage": {
+     "bg": "#04060d",
+     "exposure": 1.05,
+     "shadows": false
+    },
+    "fog": {
+     "color": "#0a1226",
+     "near": 200,
+     "far": 1500
+    },
+    "camera": {
+     "ease": "inOut",
+     "shake": 0.05,
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        -60,
+        6,
+        640
+       ],
+       "target": [
+        0,
+        25,
+        150
+       ],
+       "fov": 46
+      },
+      {
+       "t": 1.6,
+       "pos": [
+        -20,
+        5,
+        470
+       ],
+       "target": [
+        0,
+        30,
+        100
+       ],
+       "fov": 44
+      },
+      {
+       "t": 3.0,
+       "pos": [
+        40,
+        16,
+        330
+       ],
+       "target": [
+        -10,
+        20,
+        60
+       ],
+       "fov": 52
+      },
+      {
+       "t": 4.2,
+       "pos": [
+        30,
+        22,
+        230
+       ],
+       "target": [
+        0,
+        12,
+        -20
+       ],
+       "fov": 56
+      },
+      {
+       "t": 5.4,
+       "pos": [
+        10,
+        60,
+        200
+       ],
+       "target": [
+        0,
+        10,
+        -60
+       ],
+       "fov": 60
+      }
+     ]
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#3a4a78",
+      "intensity": 0.6
+     },
+     {
+      "type": "hemi",
+      "color": "#7a86c0",
+      "ground": "#10131c",
+      "intensity": 0.55
+     },
+     {
+      "type": "dir",
+      "color": "#ffe0b0",
+      "pos": [
+       -60,
+       120,
+       200
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 1.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "sky",
+      "top": "#02040d",
+      "horizon": "#1b2447",
+      "horizonFar": "#0b1126",
+      "bottom": "#05070d",
+      "sun": "#000000",
+      "sunDir": [
+       0,
+       -1,
+       0
+      ],
+      "sunSize": 1,
+      "stars": 0
+     },
+     {
+      "kind": "stars",
+      "density": 1.0
+     },
+     {
+      "kind": "city",
+      "seed": 7,
+      "radius": 7,
+      "cell": 24,
+      "maxHeight": 80,
+      "lit": 0.4,
+      "traffic": 140,
+      "clear": 2.4,
+      "tower": false,
+      "baseY": 0,
+      "groundColor": "#111726",
+      "roadColor": "#1b2236",
+      "roadGlow": 0.0
+     },
+     {
+      "kind": "planet",
+      "body": "saturn",
+      "pos": [
+       0,
+       230,
+       -560
+      ],
+      "radius": 88,
+      "tilt": [
+       0.85,
+       0.22
+      ],
+      "sun": [
+       -0.3,
+       0.35,
+       0.9
+      ],
+      "atmo": 0.5
+     },
+     {
+      "kind": "ocean",
+      "quay": 249,
+      "half": 249,
+      "sunDir": [
+       0,
+       0.19,
+       -1
+      ],
+      "level": [
+       {
+        "t": 0,
+        "v": -2.5
+       },
+       {
+        "t": 1.5,
+        "v": -1.6
+       },
+       {
+        "t": 3.0,
+        "v": -0.4
+       },
+       {
+        "t": 5.4,
+        "v": 0.4
+       }
+      ],
+      "amp": [
+       {
+        "t": 0,
+        "v": 0.5
+       },
+       {
+        "t": 2.0,
+        "v": 1.1
+       },
+       {
+        "t": 5.4,
+        "v": 1.6
+       }
+      ],
+      "surge": [
+       {
+        "t": 0,
+        "v": 0.3
+       },
+       {
+        "t": 1.4,
+        "v": 1.5
+       },
+       {
+        "t": 3.0,
+        "v": 2.4
+       },
+       {
+        "t": 5.4,
+        "v": 2.9
+       }
+      ],
+      "front": [
+       {
+        "t": 0,
+        "v": 330
+       },
+       {
+        "t": 1.2,
+        "v": 300
+       },
+       {
+        "t": 2.2,
+        "v": 215
+       },
+       {
+        "t": 3.4,
+        "v": 120
+       },
+       {
+        "t": 5.4,
+        "v": 10
+       }
+      ]
+     }
+    ],
+    "grade": {
+     "saturate": 1.1,
+     "contrast": 1.1,
+     "leak": "rgba(120,160,255,0.3)",
+     "leakOpacity": 0.2
+    }
+   }
+  },
+  {
+   "id": "kesit",
+   "type": "world3d",
+   "start": "@kati.start-0.1",
+   "transition": {
+    "type": "blur",
+    "dur": 0.3
+   },
+   "note": "Dünya'nın katı yüzeyi: temsili kesit; Satürn yönünde ölçek dışı uzayan katı gelgit",
+   "props": {
+    "stage": {
+     "bg": "#000206",
+     "exposure": 1.15,
+     "shadows": false
+    },
+    "camera": {
+     "ease": "inOut",
+     "shake": 0.006,
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        -10,
+        7,
+        28
+       ],
+       "target": [
+        2,
+        0,
+        0
+       ],
+       "fov": 36
+      },
+      {
+       "t": 1.7,
+       "pos": [
+        4,
+        11,
+        27
+       ],
+       "target": [
+        3,
+        0,
+        0
+       ],
+       "fov": 36
+      },
+      {
+       "t": 3.45,
+       "pos": [
+        15,
+        4,
+        21
+       ],
+       "target": [
+        4,
+        0,
+        0
+       ],
+       "fov": 38
+      }
+     ]
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#1c2540",
+      "intensity": 0.5
+     },
+     {
+      "type": "hemi",
+      "color": "#9db4ff",
+      "ground": "#14121c",
+      "intensity": 0.35
+     },
+     {
+      "type": "dir",
+      "color": "#fff1d6",
+      "pos": [
+       -60,
+       40,
+       90
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 3.0
+     }
+    ],
+    "objects": [
+     {
+      "kind": "stars",
+      "density": 1.0
+     },
+     {
+      "kind": "planet",
+      "body": "saturn",
+      "pos": [
+       241.2,
+       8,
+       -10
+      ],
+      "radius": 37.84,
+      "tilt": [
+       0.42,
+       0.28
+      ],
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "atmo": 0.5
+     },
+     {
+      "kind": "earthSection",
+      "radius": 4.0,
+      "spin0": 1.5708,
+      "spinRate": 0.28,
+      "deform": [
+       {
+        "t": 0,
+        "v": 0.0
+       },
+       {
+        "t": 1.0,
+        "v": 0.03
+       },
+       {
+        "t": 3.2,
+        "v": 0.2,
+        "e": "inOut"
+       }
+      ]
+     },
+     {
+      "kind": "tideArrows",
+      "radius": 4.0,
+      "dir": [
+       1,
+       0,
+       0
+      ],
+      "growth": [
+       {
+        "t": 0.2,
+        "v": 0.0
+       },
+       {
+        "t": 1.2,
+        "v": 0.2
+       },
+       {
+        "t": 3.2,
+        "v": 0.9,
+        "e": "inOut"
+       }
+      ],
+      "shell": 1.45,
+      "len": 0.34,
+      "count": 44
+     }
+    ],
+    "grade": {
+     "saturate": 1.1,
+     "contrast": 1.08
+    }
+   }
+  },
+  {
+   "id": "yorunge",
+   "type": "world3d",
+   "start": "@uydu.start-0.1",
+   "transition": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "note": "Dünya ve Satürn ortak kütle merkezi çevresinde: barycenter Satürn'ün içinde (~4.000 km merkezden)",
+   "props": {
+    "stage": {
+     "bg": "#000206",
+     "exposure": 1.2,
+     "shadows": false
+    },
+    "camera": {
+     "ease": "linear",
+     "shake": 0.01,
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        700,
+        80
+       ],
+       "target": [
+        0,
+        0,
+        0
+       ],
+       "fov": 60,
+       "roll": 1.5708
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        20,
+        560,
+        120
+       ],
+       "target": [
+        0,
+        0,
+        0
+       ],
+       "fov": 56,
+       "roll": 1.2
+      },
+      {
+       "t": 3.3,
+       "pos": [
+        110,
+        70,
+        150
+       ],
+       "target": [
+        0,
+        0,
+        0
+       ],
+       "fov": 42,
+       "roll": 0.1
+      },
+      {
+       "t": 4.5,
+       "pos": [
+        161.82163598591058,
+        12,
+        404.2141654009374
+       ],
+       "target": [
+        141.38034301158126,
+        0,
+        353.1538722022333
+       ],
+       "fov": 42,
+       "roll": 0.0
+      },
+      {
+       "t": 6.85,
+       "pos": [
+        -55.725655252946034,
+        6,
+        406.60159854401644
+       ],
+       "target": [
+        -51.652167214902875,
+        0,
+        376.8794402239361
+       ],
+       "fov": 38,
+       "roll": 0.0
+      }
+     ]
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#1c2540",
+      "intensity": 0.5
+     },
+     {
+      "type": "hemi",
+      "color": "#9db4ff",
+      "ground": "#14121c",
+      "intensity": 0.35
+     },
+     {
+      "type": "dir",
+      "color": "#fff1d6",
+      "pos": [
+       -60,
+       40,
+       90
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 3.0
+     }
+    ],
+    "objects": [
+     {
+      "kind": "stars",
+      "density": 1.0
+     },
+     {
+      "kind": "baryOrbit",
+      "th0": 0.2,
+      "omega": 0.22,
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "trail": 1.5,
+      "path": [
+       {
+        "t": 0,
+        "v": 0.0
+       },
+       {
+        "t": 0.8,
+        "v": 1.0
+       }
+      ],
+      "marker": [
+       {
+        "t": 0,
+        "v": 0.0
+       },
+       {
+        "t": 1.2,
+        "v": 1.0
+       }
+      ]
+     }
+    ],
+    "titles": [
+     {
+      "text": "ORTAK KÜTLE MERKEZİ",
+      "kicker": "Satürn'ün içinde",
+      "from": 2.9,
+      "dur": 1.6,
+      "kind": "rise",
+      "y": 540,
+      "size": 84,
+      "color": "white"
+     }
+    ],
+    "grade": {
+     "saturate": 1.1,
+     "contrast": 1.08
+    }
+   }
+  },
+  {
+   "id": "doner",
+   "type": "world3d",
+   "start": "@final.start-0.1",
+   "transition": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "note": "Kamera açılıştaki şehir manzarasına döner; son kare = ilk kare (loop)",
+   "props": {
+    "stage": {
+     "bg": "#02040d",
+     "exposure": 1.1,
+     "shadows": false
+    },
+    "fog": {
+     "color": "#0a1020",
+     "near": 120,
+     "far": 900
+    },
+    "camera": {
+     "ease": "cine",
+     "shake": 0.0,
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        -20,
+        110,
+        90
+       ],
+       "target": [
+        10,
+        160,
+        -500
+       ],
+       "fov": 46
+      },
+      {
+       "t": 2.2,
+       "pos": [
+        -6,
+        55,
+        60
+       ],
+       "target": [
+        5,
+        190,
+        -560
+       ],
+       "fov": 50
+      },
+      {
+       "t": 4.6,
+       "pos": [
+        0,
+        1.8,
+        45
+       ],
+       "target": [
+        0,
+        95,
+        -300
+       ],
+       "fov": 56
+      }
+     ]
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#3a4a78",
+      "intensity": 0.6
+     },
+     {
+      "type": "hemi",
+      "color": "#7a86c0",
+      "ground": "#10131c",
+      "intensity": 0.55
+     },
+     {
+      "type": "dir",
+      "color": "#ffe0b0",
+      "pos": [
+       -60,
+       120,
+       200
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 1.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "sky",
+      "top": "#02040d",
+      "horizon": "#1b2447",
+      "horizonFar": "#0b1126",
+      "bottom": "#05070d",
+      "sun": "#000000",
+      "sunDir": [
+       0,
+       -1,
+       0
+      ],
+      "sunSize": 1,
+      "stars": 0
+     },
+     {
+      "kind": "stars",
+      "density": 1.0
+     },
+     {
+      "kind": "city",
+      "seed": 11,
+      "radius": 7,
+      "cell": 24,
+      "maxHeight": 80,
+      "lit": 0.4,
+      "traffic": 140,
+      "clear": 2.4,
+      "tower": false,
+      "baseY": 0,
+      "groundColor": "#111726",
+      "roadColor": "#1b2236",
+      "roadGlow": 0.0
+     },
+     {
+      "kind": "planet",
+      "body": "saturn",
+      "pos": [
+       0,
+       230,
+       -600
+      ],
+      "radius": 97,
+      "tilt": [
+       0.85,
+       0.22
+      ],
+      "sun": [
+       -0.55,
+       0.4,
+       0.75
+      ],
+      "spin": [
+       {
+        "t": 0,
+        "v": 0.22
+       },
+       {
+        "t": 4.6,
+        "v": 0
+       }
+      ],
+      "atmo": 0.5
+     }
+    ],
+    "titles": [
+     {
+      "text": "Ay’ın yerinde hangi gezegen olsun?",
+      "from": 1.6,
+      "dur": 2.8,
+      "kind": "rise",
+      "y": 520,
+      "size": 88,
+      "color": "white",
+      "font": "sans",
+      "upper": false,
+      "maxWidth": 780,
+      "plate": true
+     }
+    ],
+    "grade": {
+     "saturate": 1.12,
+     "contrast": 1.08,
+     "leak": "rgba(255,190,110,0.35)",
+     "leakOpacity": 0.22
+    }
+   }
+  }
+ ],
+ "music": {
+  "style": "story",
+  "bpm": 90,
+  "seed": 31,
+  "sections": {
+   "hook": "@start",
+   "origin": "@tehlike.start-0.1",
+   "rise": "@agir.start-0.1",
+   "drive": "@gelgit.start-0.1",
+   "break": "@kati.start-0.1",
+   "climax": "@uydu.start-0.1",
+   "resolve": "@final.start-0.1",
+   "end": "@end"
+  },
+  "hits": [
+   {
+    "at": "@start+0.05",
+    "kind": "impact"
+   },
+   {
+    "at": "@gokyuzu.word:devasa",
+    "kind": "boom"
+   },
+   {
+    "at": "@tehlike.word:tehlike",
+    "kind": "braam"
+   },
+   {
+    "at": "@gelgit.word:güçlenirdi",
+    "kind": "boom"
+   },
+   {
+    "at": "@uydu.word:uydu",
+    "kind": "impact"
+   }
+  ],
+  "risers": [
+   {
+    "to": "@tehlike.start",
+    "dur": 1.0
+   },
+   {
+    "to": "@gelgit.word:güçlenirdi",
+    "dur": 1.6
+   },
+   {
+    "to": "@final.start",
+    "dur": 1.2
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "type": "wind",
+   "at": 0.0,
+   "dur": 8.6,
+   "curve": [
+    [
+     0,
+     0.22
+    ],
+    [
+     4,
+     0.3
+    ],
+    [
+     8.6,
+     0.38
+    ]
+   ],
+   "gain": -17
+  },
+  {
+   "type": "whoosh",
+   "at": 0.05,
+   "dur": 1.1,
+   "gain": -9
+  },
+  {
+   "type": "heartbeat",
+   "at": 3.2,
+   "gain": -12
+  },
+  {
+   "type": "impact",
+   "at": "@gokyuzu.word:devasa",
+   "size": 1.1,
+   "gain": -8
+  },
+  {
+   "type": "whoosh",
+   "at": "@tehlike.start-0.35",
+   "dur": 0.5,
+   "gain": -6
+  },
+  {
+   "type": "riser",
+   "at": "@tehlike.start-0.1",
+   "dur": 1.3,
+   "gain": -10
+  },
+  {
+   "type": "impact",
+   "at": "@tehlike.start+1.5",
+   "size": 1.3,
+   "gain": -4
+  },
+  {
+   "type": "whoosh",
+   "at": "@agir.start-0.3",
+   "dur": 0.5,
+   "gain": -8
+  },
+  {
+   "type": "ticks",
+   "at": "@agir.start+0.2",
+   "dur": 2.4,
+   "gain": -12
+  },
+  {
+   "type": "impact",
+   "at": "@agir.word:kat",
+   "size": 0.9,
+   "gain": -6
+  },
+  {
+   "type": "riser",
+   "at": "@gelgit.start+1.6",
+   "dur": 1.6,
+   "gain": -9
+  },
+  {
+   "type": "ticks",
+   "at": "@gelgit.word:yaklaşık",
+   "dur": 2.2,
+   "gain": -13
+  },
+  {
+   "type": "impact",
+   "at": "@gelgit.word:güçlenirdi",
+   "size": 1.4,
+   "gain": -3
+  },
+  {
+   "type": "whoosh",
+   "at": "@okyanus.start-0.3",
+   "dur": 0.5,
+   "gain": -8
+  },
+  {
+   "type": "wind",
+   "at": "@okyanus.start-0.1",
+   "dur": 5.6,
+   "curve": [
+    [
+     0,
+     0.4
+    ],
+    [
+     2.5,
+     0.8
+    ],
+    [
+     5.6,
+     0.95
+    ]
+   ],
+   "gain": -9
+  },
+  {
+   "type": "water_baffle",
+   "at": "@okyanus.start+0.9",
+   "gain": -8
+  },
+  {
+   "type": "water_baffle",
+   "at": "@okyanus.start+1.5",
+   "gain": -7
+  },
+  {
+   "type": "water_baffle",
+   "at": "@okyanus.start+2.2",
+   "gain": -6
+  },
+  {
+   "type": "impact",
+   "at": "@okyanus.start+2.3",
+   "size": 1.0,
+   "gain": -8
+  },
+  {
+   "type": "water_baffle",
+   "at": "@okyanus.start+3.0",
+   "gain": -6
+  },
+  {
+   "type": "water_baffle",
+   "at": "@okyanus.start+3.9",
+   "gain": -6
+  },
+  {
+   "type": "water_baffle",
+   "at": "@okyanus.start+4.7",
+   "gain": -7
+  },
+  {
+   "type": "whoosh",
+   "at": "@kati.start-0.35",
+   "dur": 0.5,
+   "gain": -8
+  },
+  {
+   "type": "heartbeat",
+   "at": "@kati.start+0.2",
+   "gain": -6
+  },
+  {
+   "type": "heartbeat",
+   "at": "@kati.start+1.1",
+   "gain": -6
+  },
+  {
+   "type": "impact",
+   "at": "@kati.word:katı",
+   "size": 1.2,
+   "gain": -5
+  },
+  {
+   "type": "whoosh",
+   "at": "@uydu.start-0.3",
+   "dur": 0.7,
+   "gain": -8
+  },
+  {
+   "type": "pop",
+   "at": "@uydu.start+3.0",
+   "gain": -8
+  },
+  {
+   "type": "whoosh",
+   "at": "@uydu.start+3.6",
+   "dur": 0.8,
+   "gain": -9
+  },
+  {
+   "type": "riser",
+   "at": "@final.start-1.0",
+   "dur": 1.0,
+   "gain": -10
+  },
+  {
+   "type": "whoosh",
+   "at": "@final.start-0.3",
+   "dur": 0.5,
+   "gain": -8
+  },
+  {
+   "type": "pop",
+   "at": "@final.start+1.7",
+   "gain": -9
+  },
+  {
+   "type": "wind",
+   "at": "@final.start",
+   "dur": 4.8,
+   "curve": [
+    [
+     0,
+     0.3
+    ],
+    [
+     4.8,
+     0.2
+    ]
+   ],
+   "gain": -17
+  }
+ ],
+ "metadata": {
+  "title": "Ay’ın Yerinde Satürn Olsaydı Dünya’ya Ne Olurdu? 🪐",
+  "title_alternatives": [
+   "Gökyüzünde Ay Yerine Satürn Görseydin Ne Olurdu?",
+   "Satürn Ay’ın Yerine Gelse Okyanuslara Ne Olurdu? 🌊",
+   "Dünya’nın Yanına Satürn Gelirse? (Gelgit 7.700 Kat!)"
+  ],
+  "description": [
+   "Bir gece gökyüzüne baktın ve Ay’ın yerinde Satürn var… 🪐",
+   "",
+   "Varsayımsal bir senaryo: Satürn aniden Ay’ın yerine, Dünya’dan yaklaşık 384.400 km uzağa gelirse? Satürn Dünya’dan yaklaşık 95 kat ağır; aynı uzaklıkta başlangıçtaki gelgit kuvveti oranı Ay’a göre yaklaşık 7.700 kat olurdu.",
+   "",
+   "ℹ️ 7.700 değeri gelgit kuvveti oranıdır, dalga yüksekliği değildir. Su baskını ve kesit görselleri temsilidir; Dünya’nın anında parçalanacağı veya kararlı bir yörüngeye oturacağı iddia edilmiyor.",
+   "",
+   "Kaynaklar: NASA NSSDC Saturn Fact Sheet, NASA NSSDC Moon Fact Sheet, NOAA Ocean Service — Tides and Water Levels.",
+   "",
+   "👇 Sence Ay’ın yerinde hangi gezegen olsun?"
+  ],
+  "hashtags": [
+   "#Satürn",
+   "#Uzay",
+   "#Bilim",
+   "#NeOlurdu",
+   "#Gezegenler",
+   "#Shorts"
+  ],
+  "tiktok": {
+   "description": "Ay’ın yerinde Satürn olsaydı Dünya’ya ne olurdu? 🪐🌊 Gelgit kuvveti ~7.700 kat (dalga yüksekliği değil!). Varsayımsal senaryo. Sence Ay’ın yerinde hangi gezegen olsun?",
+   "hashtags": [
+    "#satürn",
+    "#uzay",
+    "#bilim",
+    "#neolurdu",
+    "#gezegenler",
+    "#fyp",
+    "#keşfet"
+   ]
+  },
+  "thumbnail": {
+   "scene": "sehir",
+   "frame": 150,
+   "kicker": "VAYYMATİK",
+   "lines": [
+    {
+     "text": "Ay’ın yerinde"
+    },
+    {
+     "text": "Satürn",
+     "color": "gold"
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "claim": "Satürn'ün kütlesi ≈ 568,3×10²⁴ kg (Dünya'nın ≈ 95 katı); ekvator yarıçapı 60.268 km",
+   "title": "NASA NSSDC — Saturn Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "accessed": "2026-11-29"
+  },
+  {
+   "claim": "Ay'ın kütlesi ≈ 0,07346×10²⁴ kg; ortalama yörünge uzaklığı 384.400 km (kütle oranı ≈ 7.700)",
+   "title": "NASA NSSDC — Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "accessed": "2026-11-29"
+  },
+  {
+   "claim": "Gelgitler, bir gök cisminin kütle çekim kuvvetinin Dünya üzerinde yarattığı fark (gelgit kuvveti) nedeniyle oluşur; kuvvet kütleyle doğru, uzaklığın küpüyle ters orantılıdır",
+   "title": "NOAA Ocean Service — What causes tides?",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "assets_credits": [
+  "3D sahneler, Satürn/Ay/halka dokuları, okyanus, kesit ve yörünge: VAYYMATİK motorunda koddan üretilmiş özgün içerik (Three.js, MIT).",
+  "Dünya yüzey dokusu: NASA Earth Observatory Blue Marble Next Generation (kamu malı; NASA onayı ima edilmez).",
+  "Seslendirme: ElevenLabs · Furkan - Bilingual Turkish Narrator (voice ID Dzgub2SzfGvifooR4JMV); ses hızı %5 hızlandırılmıştır.",
+  "Müzik ve ses efektleri: VAYYMATİK üretim hattında prosedürel olarak sentezlenmiş özgün içerik.",
+  "Yazı tipleri: Anton, Montserrat (SIL Open Font License)."
+ ],
+ "qa": {
+  "duration_range": [
+   40,
+   45
+  ]
+ },
+ "checkpoints": true
+}

@@ -24,6 +24,10 @@ Rastgelelik yalnızca `core/math.ts → rng(seed)`. Dokular koddan (`core/textur
 | `env/Sky.tsx` | Gradyan gökyüzü shader'ı (güneş, yıldız, opaklık) |
 | `fx/Particles.tsx` | `dust` (nokta bulutu), `moneySwirl` (banknot girdabı), `lightCone` (sahte hacimsel ışık) |
 | `charts/GrowthChart3D.tsx` | Yükselen çubuklar + trend oku |
+| `space/Planet.tsx` | Dünya (NASA dokusu)/Ay/Satürn: terminatör, halka gölgesi, atmosfer, okyanus gelgit kabarması (`planet`) |
+| `space/Scenery.tsx` | `stars`, `tideArrows` (gelgit kuvveti alanı), `massCluster` (95 Dünya), `baryOrbit` (ortak kütle merkezi) |
+| `space/Ocean.tsx` | `ocean`: kıyı şehri su baskını (dalgalar, su cephesi, köpük; temsili) |
+| `space/EarthSection.tsx` | `earthSection`: Dünya iç yapı kesiti + ölçek dışı katı gelgit uzaması |
 | `registry.tsx` | `kind` → bileşen eşlemesi |
 | `World3DScene.tsx` | Sahne: stage, fog, camera, lights, objects (iç içe `group`), titles, grade |
 
