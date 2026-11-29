@@ -1,13 +1,11 @@
 {
   "video": "VAYYMATIK_Serit_Metre_Shorts.mp4",
-  "generated_at": "2026-11-29T16:35:12Z",
-  "overall_pass": false,
+  "generated_at": "2026-11-29T16:55:49Z",
+  "overall_pass": true,
   "summary": {
     "total": 24,
-    "passed": 23,
-    "critical_failed": [
-      "Temas karesi ile teslim AAC içindeki Foley (≤1 kare)"
-    ]
+    "passed": 24,
+    "critical_failed": []
   },
   "specs": {
     "duration_s": 41.7,
@@ -160,200 +158,200 @@
     },
     {
       "check": "Temas karesi ile teslim AAC içindeki Foley (≤1 kare)",
-      "pass": false,
+      "pass": true,
       "critical": true,
       "detail": [
         {
           "type": "metal_slide",
           "visual_frame": 3,
           "offset_ms": 0.0,
-          "correlation": 0.999
+          "correlation": 0.998
         },
         {
           "type": "metal_click",
           "visual_frame": 8,
-          "offset_ms": null,
-          "correlation": 0.211
+          "offset_ms": 0.04,
+          "correlation": 0.442
         },
         {
           "type": "metal_slide",
           "visual_frame": 19,
           "offset_ms": 0.0,
-          "correlation": 0.93
+          "correlation": 0.887
         },
         {
           "type": "metal_click",
           "visual_frame": 24,
           "offset_ms": 0.0,
-          "correlation": 0.756
+          "correlation": 0.645
         },
         {
           "type": "metal_slide",
           "visual_frame": 34,
           "offset_ms": 0.0,
-          "correlation": 0.991
+          "correlation": 0.985
         },
         {
           "type": "metal_click",
           "visual_frame": 39,
           "offset_ms": 0.0,
-          "correlation": 0.586
+          "correlation": 0.484
         },
         {
           "type": "metal_slide",
           "visual_frame": 46,
-          "offset_ms": null,
-          "correlation": 0.306
+          "offset_ms": -0.04,
+          "correlation": 0.604
         },
         {
           "type": "metal_click",
           "visual_frame": 52,
           "offset_ms": 0.0,
-          "correlation": 0.937
+          "correlation": 0.881
         },
         {
           "type": "metal_slide",
           "visual_frame": 69,
           "offset_ms": 0.0,
-          "correlation": 0.745
+          "correlation": 0.652
         },
         {
           "type": "metal_click",
           "visual_frame": 92,
           "offset_ms": 0.0,
-          "correlation": 0.6
+          "correlation": 0.492
         },
         {
           "type": "metal_slide",
           "visual_frame": 108,
           "offset_ms": 0.0,
-          "correlation": 0.837
+          "correlation": 0.745
         },
         {
           "type": "metal_click",
           "visual_frame": 130,
           "offset_ms": 0.0,
-          "correlation": 0.869
+          "correlation": 0.801
         },
         {
           "type": "metal_slide",
           "visual_frame": 153,
           "offset_ms": 0.0,
-          "correlation": 0.403
+          "correlation": 0.823
         },
         {
           "type": "metal_click",
           "visual_frame": 288,
           "offset_ms": 0.0,
-          "correlation": 0.952
+          "correlation": 0.943
         },
         {
           "type": "metal_slide",
           "visual_frame": 286,
           "offset_ms": 0.0,
-          "correlation": 0.619
+          "correlation": 0.518
         },
         {
           "type": "metal_click",
           "visual_frame": 310,
-          "offset_ms": 38.65,
-          "correlation": 0.391
+          "offset_ms": -0.04,
+          "correlation": 0.73
         },
         {
           "type": "metal_slide",
           "visual_frame": 322,
           "offset_ms": 0.0,
-          "correlation": 0.991
+          "correlation": 0.984
         },
         {
           "type": "metal_click",
           "visual_frame": 340,
           "offset_ms": 0.0,
-          "correlation": 0.997
+          "correlation": 0.995
         },
         {
           "type": "metal_click",
           "visual_frame": 372,
-          "offset_ms": null,
-          "correlation": 0.267
+          "offset_ms": 0.0,
+          "correlation": 0.586
         },
         {
           "type": "metal_slide",
           "visual_frame": 401,
-          "offset_ms": -46.06,
-          "correlation": 0.342
+          "offset_ms": 0.02,
+          "correlation": 0.426
         },
         {
           "type": "metal_click",
           "visual_frame": 535,
-          "offset_ms": null,
-          "correlation": 0.304
+          "offset_ms": -0.04,
+          "correlation": 0.626
         },
         {
           "type": "metal_click",
           "visual_frame": 663,
           "offset_ms": 0.0,
-          "correlation": 0.983
+          "correlation": 0.972
         },
         {
           "type": "metal_slide",
           "visual_frame": 687,
-          "offset_ms": null,
-          "correlation": 0.269
+          "offset_ms": 0.0,
+          "correlation": 0.451
         },
         {
           "type": "metal_click",
           "visual_frame": 826,
           "offset_ms": 0.0,
-          "correlation": 0.994
+          "correlation": 0.991
         },
         {
           "type": "metal_click",
           "visual_frame": 912,
           "offset_ms": 0.0,
-          "correlation": 0.796
+          "correlation": 0.79
         },
         {
           "type": "metal_click",
           "visual_frame": 1005,
           "offset_ms": 0.0,
-          "correlation": 0.997
+          "correlation": 0.995
         },
         {
           "type": "metal_click",
           "visual_frame": 1044,
           "offset_ms": 0.0,
-          "correlation": 0.843
+          "correlation": 0.764
         },
         {
           "type": "metal_click",
           "visual_frame": 1132,
           "offset_ms": 0.0,
-          "correlation": 0.993
+          "correlation": 0.989
         },
         {
           "type": "metal_slide",
           "visual_frame": 1140,
           "offset_ms": 0.0,
-          "correlation": 0.668
+          "correlation": 0.569
         },
         {
           "type": "metal_click",
           "visual_frame": 1161,
           "offset_ms": 0.0,
-          "correlation": 0.92
+          "correlation": 0.874
         },
         {
           "type": "metal_slide",
           "visual_frame": 1175,
           "offset_ms": 0.0,
-          "correlation": 0.599
+          "correlation": 0.471
         },
         {
           "type": "metal_click",
           "visual_frame": 1199,
           "offset_ms": 0.0,
-          "correlation": 0.994
+          "correlation": 0.989
         }
       ]
     },
@@ -482,5 +480,5 @@
     38.23,
     40.54
   ],
-  "qa_seconds": 752.7
+  "qa_seconds": 741.6
 }

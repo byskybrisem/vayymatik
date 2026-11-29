@@ -308,6 +308,14 @@
         {
           "type": "metal_click",
           "t": 4.333
+        },
+        {
+          "type": "metal_click",
+          "t": 0.267
+        },
+        {
+          "type": "metal_slide",
+          "t": 1.533
         }
       ]
     },
@@ -647,6 +655,14 @@
         {
           "type": "metal_click",
           "t": 11.333
+        },
+        {
+          "type": "metal_slide",
+          "t": 5.1
+        },
+        {
+          "type": "metal_click",
+          "t": 10.333
         }
       ]
     },
@@ -978,6 +994,18 @@
         {
           "type": "metal_click",
           "t": 11.333
+        },
+        {
+          "type": "metal_click",
+          "t": 12.4
+        },
+        {
+          "type": "metal_slide",
+          "t": 13.367
+        },
+        {
+          "type": "metal_click",
+          "t": 17.833
         },
         {
           "type": "metal_click",
@@ -1355,6 +1383,10 @@
         {
           "type": "metal_click",
           "t": 27.533
+        },
+        {
+          "type": "metal_slide",
+          "t": 22.9
         }
       ]
     },
