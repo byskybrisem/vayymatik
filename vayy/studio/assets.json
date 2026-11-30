@@ -48,7 +48,8 @@
       "experiment.py",
       "mechanical.py",
       "blender_scene.py",
-      "cinematography.py"
+      "cinematography.py",
+      "bake_cache.py"
     ]
   },
   "water-baffle": {
@@ -89,6 +90,33 @@
       "mechanical.py",
       "blender_scene.py",
       "cinematography.py"
+    ]
+  },
+  "tape-measure": {
+    "version": 1,
+    "units": "centimetres",
+    "blade_width": 2.5,
+    "hook_thickness": 0.16,
+    "hook_travel": 0.16,
+    "materials": [
+      "Zinc steel",
+      "Yellow blade coating",
+      "Black ink",
+      "Birch plywood",
+      "Plaster"
+    ],
+    "parameters": {
+      "shot": {
+        "default": 1,
+        "min": 1,
+        "max": 6
+      }
+    },
+    "dependencies": [
+      "tape.py",
+      "tape_shots.py",
+      "mechanical.py",
+      "blender_scene.py"
     ]
   }
 }

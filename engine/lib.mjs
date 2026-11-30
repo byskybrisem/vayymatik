@@ -31,12 +31,12 @@ export const parseArgs = (argv) => {
 	return a;
 };
 
-export const prepare = async ({gl = 'swangle', id = 'Short', inputProps = {}} = {}) => {
+export const prepare = async ({gl = 'swangle', id = 'Short', inputProps = {}, existingUrl, puppeteerInstance} = {}) => {
 	const t0 = Date.now();
-	const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), publicDir: path.join(ROOT, 'public')});
+	const serveUrl = existingUrl ?? await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), publicDir: path.join(ROOT, 'public'), symlinkPublicDir: true});
 	const browserExecutable = findBrowser();
 	const chromiumOptions = {gl, enableMultiProcessOnLinux: true};
-	const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable, chromiumOptions, logLevel: 'error'});
+	const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable, chromiumOptions, puppeteerInstance, logLevel: 'error'});
 	console.log(`[engine] bundle+compose ${((Date.now() - t0) / 1000).toFixed(1)} sn · ${composition.durationInFrames} kare @${composition.fps}fps · tarayıcı: ${browserExecutable ?? 'remotion'}`);
 	return {serveUrl, browserExecutable, chromiumOptions, composition};
 };

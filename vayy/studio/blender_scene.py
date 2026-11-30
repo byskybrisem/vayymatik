@@ -2,6 +2,7 @@
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import bpy
@@ -14,7 +15,18 @@ job = json.loads(sys.argv[sys.argv.index("--") + 1])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
-scene.cycles.device = "CPU"
+scene.render.use_persistent_data = True
+device = job.get("device", "CPU")
+if job.get("engine") == "EEVEE":
+    scene.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4, 2, 0) else "BLENDER_EEVEE"
+elif device != "CPU":
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    prefs.compute_device_type = device
+    prefs.refresh_devices()
+    for d in prefs.devices:
+        d.use = d.type == device
+    scene.cycles.device = "GPU"
+scene.cycles.use_adaptive_sampling = True
 scene.cycles.samples = job["samples"]
 scene.cycles.seed = job["seed"]
 scene.cycles.use_denoising = False
@@ -29,7 +41,18 @@ steel = alloy("Machined steel", (.33, .41, .48), .91, .23)
 slate = alloy("Graphite", (.025, .044, .058), .35, .38)
 
 
+started=time.monotonic()
 events = []
+physics_seconds=0.0
+if job["template"] == "tape-measure":
+    from tape_shots import build as build_tape
+    events = build_tape(scene, job)
+    Path(job["prefix"]).with_suffix(".json").write_text(json.dumps(events))
+    scene.frame_set(1)
+    scene.render.filepath = job["prefix"]
+    scene.render.image_settings.file_format = "PNG"
+    bpy.ops.render.render(animation=True)
+    sys.exit(0)
 if job["template"] == "underground-section":
     from underground import build
     build()
@@ -42,10 +65,14 @@ elif job["template"] == "fracture":
     shader = glass.node_tree.nodes.get("Principled BSDF")
     shader.inputs["IOR"].default_value = 1.52
     shader.inputs["Transmission Weight"].default_value = .77
-    events = fracture(scene, glass)
+    tick=time.monotonic()
+    events = fracture(scene, glass, job.get("physicsCache"))
+    physics_seconds=time.monotonic()-tick
 elif job["template"] in ("water-baffle", "fire-plume"):
     from experiment import fluid
+    tick=time.monotonic()
     events = fluid(scene, job, job["template"] == "water-baffle", alloy("Water", (.03,.30,.51),.08,.16))
+    physics_seconds=time.monotonic()-tick
 else:
     ring("Sectioned housing", 1.36, 1.18, .87, .12, slate, arc=math.pi*1.23)
     ring("Lower bearing", 1.22, .31, .13, .06, steel)
@@ -89,4 +116,8 @@ else:
     place(scene, cam, job)
 scene.render.filepath = job["prefix"]
 scene.render.image_settings.file_format = "PNG"
+tick=time.monotonic()
 bpy.ops.render.render(animation=True)
+Path(job["prefix"]).with_suffix(".timing").write_text(json.dumps(dict(
+    modeling_seconds=tick-started-physics_seconds, physics_seconds=physics_seconds,
+    render_seconds=time.monotonic()-tick)))
