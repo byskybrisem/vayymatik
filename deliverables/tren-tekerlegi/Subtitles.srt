@@ -1,0 +1,40 @@
+1
+00:00:00,120 --> 00:00:04,594
+Arabalar lastik tekerlek kullanırken
+trenler neden çelik tekerlek kullanıyor?
+
+2
+00:00:04,614 --> 00:00:09,335
+Çünkü kauçuk tekerlekler yük altında şekil
+değiştirir ve bu sırada enerjinin bir
+
+3
+00:00:09,335 --> 00:00:10,375
+kısmı kaybolur.
+
+4
+00:00:10,395 --> 00:00:14,300
+Çelik tekerlekler, çelik raylar üzerinde
+çok daha düşük yuvarlanma direnci
+
+5
+00:00:14,300 --> 00:00:15,082
+oluşturur.
+
+6
+00:00:15,102 --> 00:00:18,252
+Böylece yüzlerce tonluk yük,
+daha az enerjiyle taşınabilir.
+
+7
+00:00:18,272 --> 00:00:22,654
+Üstelik tekerleklerin özel profili trenin
+ray üzerinde yönlendirilmesine yardımcı
+
+8
+00:00:22,654 --> 00:00:23,199
+olur.
+
+9
+00:00:23,219 --> 00:00:24,647
+İşte tam da bu yüzden…

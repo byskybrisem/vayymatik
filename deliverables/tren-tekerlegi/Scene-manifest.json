@@ -1,0 +1,2599 @@
+{
+  "schema": 1,
+  "topic": "tren-tekerlegi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "makro",
+      "from_frame": 0,
+      "until_frame": 144,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#0b1020",
+          "exposure": 1.1,
+          "shadows": true,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#141a2a",
+          "near": 14,
+          "far": 70
+        },
+        "grade": {
+          "saturate": 1.08,
+          "contrast": 1.1,
+          "leak": "rgba(255,150,70,.4)",
+          "leakOpacity": 0.25
+        },
+        "camera": {
+          "ease": "linear",
+          "shake": 0.004,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                2.5,
+                0.42,
+                2.35
+              ],
+              "target": [
+                0.74,
+                0.34,
+                0.0
+              ],
+              "fov": 38
+            },
+            {
+              "t": 72,
+              "pos": [
+                2.0,
+                0.28,
+                1.45
+              ],
+              "target": [
+                0.74,
+                0.3,
+                -0.05
+              ],
+              "fov": 34
+            },
+            {
+              "t": 150,
+              "pos": [
+                1.7,
+                0.62,
+                2.1
+              ],
+              "target": [
+                0.74,
+                0.42,
+                0.0
+              ],
+              "fov": 38
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "hemi",
+            "color": "#cfe0ff",
+            "ground": "#2a2622",
+            "intensity": 0.45
+          },
+          {
+            "type": "dir",
+            "color": "#ffe9cf",
+            "pos": [
+              4,
+              5,
+              5
+            ],
+            "target": [
+              0.7,
+              0.3,
+              0
+            ],
+            "intensity": 2.6,
+            "castShadow": true
+          },
+          {
+            "type": "dir",
+            "color": "#6fb4ff",
+            "pos": [
+              -4,
+              3,
+              -5
+            ],
+            "target": [
+              0.7,
+              0.3,
+              0
+            ],
+            "intensity": 1.6
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#0b1630",
+            "horizon": "#e8935a",
+            "bottom": "#16141c",
+            "sun": "#ffd9a0",
+            "sunDir": [
+              0.5,
+              0.12,
+              -1
+            ],
+            "sunSize": 1.2,
+            "stars": 0.0
+          },
+          {
+            "kind": "railEnv",
+            "intensity": 0.7
+          },
+          {
+            "kind": "railTrack",
+            "speed": 3.5,
+            "length": 40
+          },
+          {
+            "kind": "steelWheel",
+            "speed": 3.5,
+            "contact": true
+          }
+        ],
+        "titles": [
+          {
+            "text": "Trenler neden\nçelik tekerlek?",
+            "kind": "slam",
+            "from": 9,
+            "dur": 69,
+            "y": 420,
+            "size": 96,
+            "color": "white"
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.12,
+          "end": 4.3635,
+          "text": "Arabalar lastik tekerlek kullanırken trenler neden çelik tekerlek kullanıyor?",
+          "tts": "Arabalar lastik tekerlek kullanırken trenler neden çelik tekerlek kullanıyor?",
+          "words": [
+            {
+              "text": "Arabalar",
+              "start": 0.12,
+              "end": 0.748
+            },
+            {
+              "text": "lastik",
+              "start": 0.748,
+              "end": 1.094
+            },
+            {
+              "text": "tekerlek",
+              "start": 1.094,
+              "end": 1.582
+            },
+            {
+              "text": "kullanırken",
+              "start": 1.582,
+              "end": 2.21
+            },
+            {
+              "text": "trenler",
+              "start": 2.21,
+              "end": 2.556
+            },
+            {
+              "text": "neden",
+              "start": 2.556,
+              "end": 2.902
+            },
+            {
+              "text": "çelik",
+              "start": 2.902,
+              "end": 3.248
+            },
+            {
+              "text": "tekerlek",
+              "start": 3.248,
+              "end": 3.735
+            },
+            {
+              "text": "kullanıyor?",
+              "start": 3.735,
+              "end": 4.364
+            }
+          ]
+        },
+        {
+          "id": "kaucuk",
+          "start": 4.6135,
+          "end": 10.145199999999999,
+          "text": "Çünkü kauçuk tekerlekler yük altında şekil değiştirir ve bu sırada enerjinin bir kısmı kaybolur.",
+          "tts": "Çünkü kauçuk tekerlekler yük altında şekil değiştirir ve bu sırada enerjinin bir kısmı kaybolur.",
+          "words": [
+            {
+              "text": "Çünkü",
+              "start": 4.614,
+              "end": 4.95
+            },
+            {
+              "text": "kauçuk",
+              "start": 4.95,
+              "end": 5.423
+            },
+            {
+              "text": "tekerlekler",
+              "start": 5.423,
+              "end": 6.034
+            },
+            {
+              "text": "yük",
+              "start": 6.034,
+              "end": 6.233
+            },
+            {
+              "text": "altında",
+              "start": 6.233,
+              "end": 6.707
+            },
+            {
+              "text": "şekil",
+              "start": 6.707,
+              "end": 7.043
+            },
+            {
+              "text": "değiştirir",
+              "start": 7.043,
+              "end": 7.654
+            },
+            {
+              "text": "ve",
+              "start": 7.654,
+              "end": 7.853
+            },
+            {
+              "text": "bu",
+              "start": 7.853,
+              "end": 8.052
+            },
+            {
+              "text": "sırada",
+              "start": 8.052,
+              "end": 8.526
+            },
+            {
+              "text": "enerjinin",
+              "start": 8.526,
+              "end": 9.136
+            },
+            {
+              "text": "bir",
+              "start": 9.136,
+              "end": 9.335
+            },
+            {
+              "text": "kısmı",
+              "start": 9.335,
+              "end": 9.672
+            },
+            {
+              "text": "kaybolur.",
+              "start": 9.672,
+              "end": 10.145
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 30,
+          "words": [
+            {
+              "text": "Arabalar",
+              "from": 4,
+              "to": 22,
+              "style": "plain"
+            },
+            {
+              "text": "lastik",
+              "from": 22,
+              "to": 33,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 30,
+          "to": 45,
+          "words": [
+            {
+              "text": "tekerlek",
+              "from": 33,
+              "to": 47,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 45,
+          "to": 64,
+          "words": [
+            {
+              "text": "kullanırken",
+              "from": 47,
+              "to": 66,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 64,
+          "to": 85,
+          "words": [
+            {
+              "text": "trenler",
+              "from": 66,
+              "to": 77,
+              "style": "plain"
+            },
+            {
+              "text": "neden",
+              "from": 77,
+              "to": 87,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 85,
+          "to": 110,
+          "words": [
+            {
+              "text": "çelik",
+              "from": 87,
+              "to": 97,
+              "style": "accent"
+            },
+            {
+              "text": "tekerlek",
+              "from": 97,
+              "to": 112,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 110,
+          "to": 136,
+          "words": [
+            {
+              "text": "kullanıyor?",
+              "from": 112,
+              "to": 131,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 136,
+          "to": 160,
+          "words": [
+            {
+              "text": "Çünkü",
+              "from": 138,
+              "to": 148,
+              "style": "plain"
+            },
+            {
+              "text": "kauçuk",
+              "from": 148,
+              "to": 163,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "impact",
+          "t": 0.0
+        },
+        {
+          "type": "rail_roll",
+          "t": 0.0
+        },
+        {
+          "type": "rail_clack",
+          "t": 0.4
+        },
+        {
+          "type": "rail_clack",
+          "t": 1.226
+        },
+        {
+          "type": "rail_clack",
+          "t": 2.052
+        },
+        {
+          "type": "rail_clack",
+          "t": 2.877
+        },
+        {
+          "type": "rail_clack",
+          "t": 3.703
+        },
+        {
+          "type": "rail_clack",
+          "t": 4.529
+        },
+        {
+          "type": "whoosh",
+          "t": 4.264
+        }
+      ]
+    },
+    {
+      "id": "kaucuk",
+      "from_frame": 135,
+      "until_frame": 318,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#0b1020",
+          "exposure": 1.1,
+          "shadows": true,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#141a2a",
+          "near": 14,
+          "far": 70
+        },
+        "grade": {
+          "saturate": 1.08,
+          "contrast": 1.1,
+          "leak": "rgba(255,110,40,.5)",
+          "leakOpacity": [
+            {
+              "t": 0,
+              "v": 0.1
+            },
+            {
+              "t": 120,
+              "v": 0.45
+            }
+          ]
+        },
+        "camera": {
+          "ease": "linear",
+          "shake": 0.004,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                3.5,
+                0.8,
+                1.9
+              ],
+              "target": [
+                0,
+                0.4,
+                0.05
+              ],
+              "fov": 38
+            },
+            {
+              "t": 96,
+              "pos": [
+                3.1,
+                0.62,
+                1.35
+              ],
+              "target": [
+                0,
+                0.3,
+                0.0
+              ],
+              "fov": 36
+            },
+            {
+              "t": 180,
+              "pos": [
+                2.7,
+                0.42,
+                0.85
+              ],
+              "target": [
+                0,
+                0.18,
+                0.0
+              ],
+              "fov": 34
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "hemi",
+            "color": "#cfe0ff",
+            "ground": "#2a2622",
+            "intensity": 0.45
+          },
+          {
+            "type": "dir",
+            "color": "#ffe9cf",
+            "pos": [
+              5,
+              4,
+              4
+            ],
+            "target": [
+              0,
+              0.3,
+              0
+            ],
+            "intensity": 2.4,
+            "castShadow": true
+          },
+          {
+            "type": "dir",
+            "color": "#ff9a5c",
+            "pos": [
+              -4,
+              3,
+              -5
+            ],
+            "target": [
+              0,
+              0.3,
+              0
+            ],
+            "intensity": 1.6
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#0b1630",
+            "horizon": "#e8935a",
+            "bottom": "#16141c",
+            "sun": "#ffd9a0",
+            "sunDir": [
+              0.5,
+              0.12,
+              -1
+            ],
+            "sunSize": 1.2,
+            "stars": 0.0
+          },
+          {
+            "kind": "railEnv",
+            "intensity": 0.6
+          },
+          {
+            "kind": "railTrack",
+            "speed": 4,
+            "length": 40,
+            "rails": false,
+            "ground": "asphalt",
+            "pos": [
+              0,
+              0.178,
+              0
+            ]
+          },
+          {
+            "kind": "rubberTire",
+            "speed": 4,
+            "load": [
+              {
+                "t": 0,
+                "v": 0.0
+              },
+              {
+                "t": 15,
+                "v": 0.0
+              },
+              {
+                "t": 57,
+                "v": 1.0,
+                "e": "inOut"
+              }
+            ],
+            "heat": [
+              {
+                "t": 0,
+                "v": 0.0
+              },
+              {
+                "t": 45,
+                "v": 0.05
+              },
+              {
+                "t": 150,
+                "v": 1.0
+              }
+            ]
+          }
+        ],
+        "titles": [
+          {
+            "text": "Kauçuk ezilir",
+            "kind": "slam",
+            "from": 15,
+            "dur": 66,
+            "y": 420,
+            "size": 84,
+            "color": "gold"
+          },
+          {
+            "text": "Enerji ısıya gider",
+            "kind": "rise",
+            "from": 90,
+            "dur": 84,
+            "y": 420,
+            "size": 76,
+            "color": "white"
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "kaucuk",
+          "start": 4.6135,
+          "end": 10.145199999999999,
+          "text": "Çünkü kauçuk tekerlekler yük altında şekil değiştirir ve bu sırada enerjinin bir kısmı kaybolur.",
+          "tts": "Çünkü kauçuk tekerlekler yük altında şekil değiştirir ve bu sırada enerjinin bir kısmı kaybolur.",
+          "words": [
+            {
+              "text": "Çünkü",
+              "start": 4.614,
+              "end": 4.95
+            },
+            {
+              "text": "kauçuk",
+              "start": 4.95,
+              "end": 5.423
+            },
+            {
+              "text": "tekerlekler",
+              "start": 5.423,
+              "end": 6.034
+            },
+            {
+              "text": "yük",
+              "start": 6.034,
+              "end": 6.233
+            },
+            {
+              "text": "altında",
+              "start": 6.233,
+              "end": 6.707
+            },
+            {
+              "text": "şekil",
+              "start": 6.707,
+              "end": 7.043
+            },
+            {
+              "text": "değiştirir",
+              "start": 7.043,
+              "end": 7.654
+            },
+            {
+              "text": "ve",
+              "start": 7.654,
+              "end": 7.853
+            },
+            {
+              "text": "bu",
+              "start": 7.853,
+              "end": 8.052
+            },
+            {
+              "text": "sırada",
+              "start": 8.052,
+              "end": 8.526
+            },
+            {
+              "text": "enerjinin",
+              "start": 8.526,
+              "end": 9.136
+            },
+            {
+              "text": "bir",
+              "start": 9.136,
+              "end": 9.335
+            },
+            {
+              "text": "kısmı",
+              "start": 9.335,
+              "end": 9.672
+            },
+            {
+              "text": "kaybolur.",
+              "start": 9.672,
+              "end": 10.145
+            }
+          ]
+        },
+        {
+          "id": "celik",
+          "start": 10.395199999999999,
+          "end": 14.8523,
+          "text": "Çelik tekerlekler, çelik raylar üzerinde çok daha düşük yuvarlanma direnci oluşturur.",
+          "tts": "Çelik tekerlekler, çelik raylar üzerinde çok daha düşük yuvarlanma direnci oluşturur.",
+          "words": [
+            {
+              "text": "Çelik",
+              "start": 10.395,
+              "end": 10.699
+            },
+            {
+              "text": "tekerlekler,",
+              "start": 10.699,
+              "end": 11.252
+            },
+            {
+              "text": "çelik",
+              "start": 11.372,
+              "end": 11.676
+            },
+            {
+              "text": "raylar",
+              "start": 11.676,
+              "end": 11.98
+            },
+            {
+              "text": "üzerinde",
+              "start": 11.98,
+              "end": 12.532
+            },
+            {
+              "text": "çok",
+              "start": 12.532,
+              "end": 12.712
+            },
+            {
+              "text": "daha",
+              "start": 12.712,
+              "end": 13.016
+            },
+            {
+              "text": "düşük",
+              "start": 13.016,
+              "end": 13.32
+            },
+            {
+              "text": "yuvarlanma",
+              "start": 13.32,
+              "end": 13.872
+            },
+            {
+              "text": "direnci",
+              "start": 13.872,
+              "end": 14.3
+            },
+            {
+              "text": "oluşturur.",
+              "start": 14.3,
+              "end": 14.852
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 110,
+          "to": 136,
+          "words": [
+            {
+              "text": "kullanıyor?",
+              "from": 112,
+              "to": 131,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 136,
+          "to": 160,
+          "words": [
+            {
+              "text": "Çünkü",
+              "from": 138,
+              "to": 148,
+              "style": "plain"
+            },
+            {
+              "text": "kauçuk",
+              "from": 148,
+              "to": 163,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 160,
+          "to": 185,
+          "words": [
+            {
+              "text": "tekerlekler",
+              "from": 163,
+              "to": 181,
+              "style": "plain"
+            },
+            {
+              "text": "yük",
+              "from": 181,
+              "to": 187,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 185,
+          "to": 227,
+          "words": [
+            {
+              "text": "altında",
+              "from": 187,
+              "to": 201,
+              "style": "plain"
+            },
+            {
+              "text": "şekil",
+              "from": 201,
+              "to": 211,
+              "style": "accent"
+            },
+            {
+              "text": "değiştirir",
+              "from": 211,
+              "to": 230,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 227,
+          "to": 253,
+          "words": [
+            {
+              "text": "ve",
+              "from": 230,
+              "to": 236,
+              "style": "plain"
+            },
+            {
+              "text": "bu",
+              "from": 236,
+              "to": 242,
+              "style": "plain"
+            },
+            {
+              "text": "sırada",
+              "from": 242,
+              "to": 256,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 253,
+          "to": 288,
+          "words": [
+            {
+              "text": "enerjinin",
+              "from": 256,
+              "to": 274,
+              "style": "accent"
+            },
+            {
+              "text": "bir",
+              "from": 274,
+              "to": 280,
+              "style": "accent"
+            },
+            {
+              "text": "kısmı",
+              "from": 280,
+              "to": 290,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 288,
+          "to": 309,
+          "words": [
+            {
+              "text": "kaybolur.",
+              "from": 290,
+              "to": 304,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 309,
+          "to": 339,
+          "words": [
+            {
+              "text": "Çelik",
+              "from": 312,
+              "to": 321,
+              "style": "accent"
+            },
+            {
+              "text": "tekerlekler,",
+              "from": 321,
+              "to": 338,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "rail_clack",
+          "t": 4.529
+        },
+        {
+          "type": "rubber_squash",
+          "t": 5.264
+        },
+        {
+          "type": "heartbeat",
+          "t": 6.914
+        },
+        {
+          "type": "riser",
+          "t": 8.514
+        },
+        {
+          "type": "whoosh",
+          "t": 10.045
+        },
+        {
+          "type": "rail_roll",
+          "t": 10.295
+        },
+        {
+          "type": "rail_clack",
+          "t": 10.495
+        }
+      ]
+    },
+    {
+      "id": "temas",
+      "from_frame": 309,
+      "until_frame": 459,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#0b1020",
+          "exposure": 1.1,
+          "shadows": true,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#141a2a",
+          "near": 14,
+          "far": 70
+        },
+        "grade": {
+          "saturate": 1.08,
+          "contrast": 1.1,
+          "leak": "rgba(255,150,70,.4)",
+          "leakOpacity": 0.25
+        },
+        "camera": {
+          "ease": "linear",
+          "shake": 0.004,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                1.45,
+                0.09,
+                2.7
+              ],
+              "target": [
+                0.72,
+                0.04,
+                1.2
+              ],
+              "fov": 26
+            },
+            {
+              "t": 57,
+              "pos": [
+                3.8,
+                0.55,
+                2.4
+              ],
+              "target": [
+                0.72,
+                0.28,
+                1.2
+              ],
+              "fov": 38
+            },
+            {
+              "t": 81,
+              "pos": [
+                6.4,
+                0.7,
+                -0.5999999999999999
+              ],
+              "target": [
+                2.65,
+                0.3,
+                -1.4
+              ],
+              "fov": 34,
+              "e": "inOut"
+            },
+            {
+              "t": 150,
+              "pos": [
+                5.6,
+                0.55,
+                -1.0999999999999999
+              ],
+              "target": [
+                2.65,
+                0.25,
+                -1.4
+              ],
+              "fov": 32
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "hemi",
+            "color": "#cfe0ff",
+            "ground": "#2a2622",
+            "intensity": 0.45
+          },
+          {
+            "type": "dir",
+            "color": "#ffe9cf",
+            "pos": [
+              4,
+              5,
+              5
+            ],
+            "target": [
+              1.5,
+              0.3,
+              0
+            ],
+            "intensity": 2.6,
+            "castShadow": true
+          },
+          {
+            "type": "dir",
+            "color": "#6fb4ff",
+            "pos": [
+              -4,
+              3,
+              -5
+            ],
+            "target": [
+              1.5,
+              0.3,
+              0
+            ],
+            "intensity": 1.6
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#0b1630",
+            "horizon": "#e8935a",
+            "bottom": "#16141c",
+            "sun": "#ffd9a0",
+            "sunDir": [
+              0.5,
+              0.12,
+              -1
+            ],
+            "sunSize": 1.2,
+            "stars": 0.0
+          },
+          {
+            "kind": "railEnv",
+            "intensity": 0.7
+          },
+          {
+            "kind": "railTrack",
+            "speed": 4,
+            "length": 40
+          },
+          {
+            "kind": "group",
+            "pos": [
+              0,
+              0,
+              1.2
+            ],
+            "children": [
+              {
+                "kind": "steelWheel",
+                "speed": 4,
+                "contact": true,
+                "contactSize": 1
+              }
+            ]
+          },
+          {
+            "kind": "railTrack",
+            "speed": 4,
+            "length": 40,
+            "rails": false,
+            "ground": "asphalt",
+            "width": 2.8,
+            "center": 2.65,
+            "pos": [
+              0,
+              0.178,
+              0
+            ]
+          },
+          {
+            "kind": "group",
+            "pos": [
+              2.65,
+              0,
+              -1.4
+            ],
+            "children": [
+              {
+                "kind": "rubberTire",
+                "speed": 4,
+                "load": 1,
+                "heat": 0.7
+              }
+            ]
+          }
+        ],
+        "titles": [
+          {
+            "text": "Çelik + çelik",
+            "sub": "çok küçük temas",
+            "kind": "rise",
+            "from": 9,
+            "dur": 66,
+            "y": 420,
+            "size": 80,
+            "color": "white",
+            "subColor": "#7fe3ff"
+          },
+          {
+            "text": "Kauçuk",
+            "sub": "geniş temas, daha çok kayıp",
+            "kind": "rise",
+            "from": 99,
+            "dur": 48,
+            "y": 420,
+            "size": 80,
+            "color": "gold",
+            "subColor": "#ff9a3a"
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "celik",
+          "start": 10.395199999999999,
+          "end": 14.8523,
+          "text": "Çelik tekerlekler, çelik raylar üzerinde çok daha düşük yuvarlanma direnci oluşturur.",
+          "tts": "Çelik tekerlekler, çelik raylar üzerinde çok daha düşük yuvarlanma direnci oluşturur.",
+          "words": [
+            {
+              "text": "Çelik",
+              "start": 10.395,
+              "end": 10.699
+            },
+            {
+              "text": "tekerlekler,",
+              "start": 10.699,
+              "end": 11.252
+            },
+            {
+              "text": "çelik",
+              "start": 11.372,
+              "end": 11.676
+            },
+            {
+              "text": "raylar",
+              "start": 11.676,
+              "end": 11.98
+            },
+            {
+              "text": "üzerinde",
+              "start": 11.98,
+              "end": 12.532
+            },
+            {
+              "text": "çok",
+              "start": 12.532,
+              "end": 12.712
+            },
+            {
+              "text": "daha",
+              "start": 12.712,
+              "end": 13.016
+            },
+            {
+              "text": "düşük",
+              "start": 13.016,
+              "end": 13.32
+            },
+            {
+              "text": "yuvarlanma",
+              "start": 13.32,
+              "end": 13.872
+            },
+            {
+              "text": "direnci",
+              "start": 13.872,
+              "end": 14.3
+            },
+            {
+              "text": "oluşturur.",
+              "start": 14.3,
+              "end": 14.852
+            }
+          ]
+        },
+        {
+          "id": "yuk",
+          "start": 15.1023,
+          "end": 18.022100000000002,
+          "text": "Böylece yüzlerce tonluk yük, daha az enerjiyle taşınabilir.",
+          "tts": "Böylece yüzlerce tonluk yük, daha az enerjiyle taşınabilir.",
+          "words": [
+            {
+              "text": "Böylece",
+              "start": 15.102,
+              "end": 15.495
+            },
+            {
+              "text": "yüzlerce",
+              "start": 15.495,
+              "end": 15.888
+            },
+            {
+              "text": "tonluk",
+              "start": 15.888,
+              "end": 16.166
+            },
+            {
+              "text": "yük,",
+              "start": 16.166,
+              "end": 16.332
+            },
+            {
+              "text": "daha",
+              "start": 16.452,
+              "end": 16.73
+            },
+            {
+              "text": "az",
+              "start": 16.73,
+              "end": 16.895
+            },
+            {
+              "text": "enerjiyle",
+              "start": 16.895,
+              "end": 17.402
+            },
+            {
+              "text": "taşınabilir.",
+              "start": 17.402,
+              "end": 18.022
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 309,
+          "to": 339,
+          "words": [
+            {
+              "text": "Çelik",
+              "from": 312,
+              "to": 321,
+              "style": "accent"
+            },
+            {
+              "text": "tekerlekler,",
+              "from": 321,
+              "to": 338,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 339,
+          "to": 357,
+          "words": [
+            {
+              "text": "çelik",
+              "from": 341,
+              "to": 350,
+              "style": "plain"
+            },
+            {
+              "text": "raylar",
+              "from": 350,
+              "to": 359,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 357,
+          "to": 388,
+          "words": [
+            {
+              "text": "üzerinde",
+              "from": 359,
+              "to": 376,
+              "style": "plain"
+            },
+            {
+              "text": "çok",
+              "from": 376,
+              "to": 381,
+              "style": "plain"
+            },
+            {
+              "text": "daha",
+              "from": 381,
+              "to": 390,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 388,
+          "to": 427,
+          "words": [
+            {
+              "text": "düşük",
+              "from": 390,
+              "to": 400,
+              "style": "accent"
+            },
+            {
+              "text": "yuvarlanma",
+              "from": 400,
+              "to": 416,
+              "style": "accent"
+            },
+            {
+              "text": "direnci",
+              "from": 416,
+              "to": 429,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 427,
+          "to": 451,
+          "words": [
+            {
+              "text": "oluşturur.",
+              "from": 429,
+              "to": 446,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 451,
+          "to": 483,
+          "words": [
+            {
+              "text": "Böylece",
+              "from": 453,
+              "to": 465,
+              "style": "plain"
+            },
+            {
+              "text": "yüzlerce",
+              "from": 465,
+              "to": 477,
+              "style": "accent"
+            },
+            {
+              "text": "tonluk",
+              "from": 477,
+              "to": 485,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "rail_clack",
+          "t": 10.495
+        },
+        {
+          "type": "rail_clack",
+          "t": 11.218
+        },
+        {
+          "type": "rail_clack",
+          "t": 11.94
+        },
+        {
+          "type": "rail_clack",
+          "t": 12.663
+        },
+        {
+          "type": "whoosh",
+          "t": 12.795
+        },
+        {
+          "type": "rubber_squash",
+          "t": 13.395
+        },
+        {
+          "type": "whoosh",
+          "t": 14.752
+        },
+        {
+          "type": "rail_roll",
+          "t": 15.002
+        },
+        {
+          "type": "rail_clack",
+          "t": 15.202
+        }
+      ]
+    },
+    {
+      "id": "yuk",
+      "from_frame": 450,
+      "until_frame": 554,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#0b1020",
+          "exposure": 1.1,
+          "shadows": true,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#1a2133",
+          "near": 18,
+          "far": 80
+        },
+        "grade": {
+          "saturate": 1.08,
+          "contrast": 1.1,
+          "leak": "rgba(255,150,70,.4)",
+          "leakOpacity": 0.25
+        },
+        "camera": {
+          "ease": "linear",
+          "shake": 0.006,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                3.0,
+                0.55,
+                -3.0
+              ],
+              "target": [
+                0,
+                0.9,
+                4
+              ],
+              "fov": 40
+            },
+            {
+              "t": 54,
+              "pos": [
+                4.8,
+                0.8,
+                0.5
+              ],
+              "target": [
+                0,
+                0.8,
+                2.5
+              ],
+              "fov": 42
+            },
+            {
+              "t": 105,
+              "pos": [
+                7.5,
+                2.4,
+                5.0
+              ],
+              "target": [
+                0,
+                1.0,
+                3.0
+              ],
+              "fov": 42
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "hemi",
+            "color": "#cfe0ff",
+            "ground": "#2a2622",
+            "intensity": 0.45
+          },
+          {
+            "type": "dir",
+            "color": "#ffe9cf",
+            "pos": [
+              6,
+              7,
+              6
+            ],
+            "target": [
+              0,
+              1,
+              3
+            ],
+            "intensity": 2.8,
+            "castShadow": true
+          },
+          {
+            "type": "dir",
+            "color": "#6fb4ff",
+            "pos": [
+              -4,
+              3,
+              -5
+            ],
+            "target": [
+              0,
+              1,
+              3
+            ],
+            "intensity": 1.6
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#0b1630",
+            "horizon": "#e8935a",
+            "bottom": "#16141c",
+            "sun": "#ffd9a0",
+            "sunDir": [
+              0.5,
+              0.12,
+              -1
+            ],
+            "sunSize": 1.2,
+            "stars": 0.0
+          },
+          {
+            "kind": "railEnv",
+            "intensity": 0.7
+          },
+          {
+            "kind": "railTrack",
+            "speed": 5,
+            "length": 60
+          },
+          {
+            "kind": "freightTrain",
+            "n": 5,
+            "speed": 5,
+            "z0": -1.5
+          },
+          {
+            "kind": "energyFlow",
+            "speed": 5,
+            "smooth": true,
+            "count": 46,
+            "span": 24,
+            "x": 0.7175,
+            "y": 0.02,
+            "opacity": [
+              {
+                "t": 15,
+                "v": 0
+              },
+              {
+                "t": 42,
+                "v": 1
+              }
+            ]
+          }
+        ],
+        "titles": [
+          {
+            "text": "Yüzlerce ton",
+            "kind": "slam",
+            "from": 9,
+            "dur": 51,
+            "y": 420,
+            "size": 88,
+            "color": "gold"
+          },
+          {
+            "text": "Daha az enerji",
+            "kind": "rise",
+            "from": 57,
+            "dur": 48,
+            "y": 420,
+            "size": 76,
+            "color": "#7fe3ff"
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "yuk",
+          "start": 15.1023,
+          "end": 18.022100000000002,
+          "text": "Böylece yüzlerce tonluk yük, daha az enerjiyle taşınabilir.",
+          "tts": "Böylece yüzlerce tonluk yük, daha az enerjiyle taşınabilir.",
+          "words": [
+            {
+              "text": "Böylece",
+              "start": 15.102,
+              "end": 15.495
+            },
+            {
+              "text": "yüzlerce",
+              "start": 15.495,
+              "end": 15.888
+            },
+            {
+              "text": "tonluk",
+              "start": 15.888,
+              "end": 16.166
+            },
+            {
+              "text": "yük,",
+              "start": 16.166,
+              "end": 16.332
+            },
+            {
+              "text": "daha",
+              "start": 16.452,
+              "end": 16.73
+            },
+            {
+              "text": "az",
+              "start": 16.73,
+              "end": 16.895
+            },
+            {
+              "text": "enerjiyle",
+              "start": 16.895,
+              "end": 17.402
+            },
+            {
+              "text": "taşınabilir.",
+              "start": 17.402,
+              "end": 18.022
+            }
+          ]
+        },
+        {
+          "id": "profil",
+          "start": 18.272100000000002,
+          "end": 22.9692,
+          "text": "Üstelik tekerleklerin özel profili trenin ray üzerinde yönlendirilmesine yardımcı olur.",
+          "tts": "Üstelik tekerleklerin özel profili trenin ray üzerinde yönlendirilmesine yardımcı olur.",
+          "words": [
+            {
+              "text": "Üstelik",
+              "start": 18.272,
+              "end": 18.716
+            },
+            {
+              "text": "tekerleklerin",
+              "start": 18.716,
+              "end": 19.417
+            },
+            {
+              "text": "özel",
+              "start": 19.417,
+              "end": 19.733
+            },
+            {
+              "text": "profili",
+              "start": 19.733,
+              "end": 20.177
+            },
+            {
+              "text": "trenin",
+              "start": 20.177,
+              "end": 20.492
+            },
+            {
+              "text": "ray",
+              "start": 20.492,
+              "end": 20.679
+            },
+            {
+              "text": "üzerinde",
+              "start": 20.679,
+              "end": 21.251
+            },
+            {
+              "text": "yönlendirilmesine",
+              "start": 21.251,
+              "end": 22.21
+            },
+            {
+              "text": "yardımcı",
+              "start": 22.21,
+              "end": 22.654
+            },
+            {
+              "text": "olur.",
+              "start": 22.654,
+              "end": 22.969
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 427,
+          "to": 451,
+          "words": [
+            {
+              "text": "oluşturur.",
+              "from": 429,
+              "to": 446,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 451,
+          "to": 483,
+          "words": [
+            {
+              "text": "Böylece",
+              "from": 453,
+              "to": 465,
+              "style": "plain"
+            },
+            {
+              "text": "yüzlerce",
+              "from": 465,
+              "to": 477,
+              "style": "accent"
+            },
+            {
+              "text": "tonluk",
+              "from": 477,
+              "to": 485,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 483,
+          "to": 491,
+          "words": [
+            {
+              "text": "yük,",
+              "from": 485,
+              "to": 490,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 491,
+          "to": 520,
+          "words": [
+            {
+              "text": "daha",
+              "from": 494,
+              "to": 502,
+              "style": "plain"
+            },
+            {
+              "text": "az",
+              "from": 502,
+              "to": 507,
+              "style": "plain"
+            },
+            {
+              "text": "enerjiyle",
+              "from": 507,
+              "to": 522,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 520,
+          "to": 546,
+          "words": [
+            {
+              "text": "taşınabilir.",
+              "from": 522,
+              "to": 541,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 546,
+          "to": 559,
+          "words": [
+            {
+              "text": "Üstelik",
+              "from": 548,
+              "to": 561,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "rail_roll",
+          "t": 15.002
+        },
+        {
+          "type": "rail_clack",
+          "t": 15.202
+        },
+        {
+          "type": "rail_clack",
+          "t": 15.78
+        },
+        {
+          "type": "rail_clack",
+          "t": 16.358
+        },
+        {
+          "type": "rail_clack",
+          "t": 16.936
+        },
+        {
+          "type": "rail_clack",
+          "t": 17.514
+        },
+        {
+          "type": "rail_clack",
+          "t": 18.092
+        },
+        {
+          "type": "whoosh",
+          "t": 17.922
+        },
+        {
+          "type": "rail_roll",
+          "t": 18.172
+        },
+        {
+          "type": "rail_clack",
+          "t": 18.372
+        }
+      ]
+    },
+    {
+      "id": "konik",
+      "from_frame": 545,
+      "until_frame": 703,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#0b1020",
+          "exposure": 1.1,
+          "shadows": true,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#141a2a",
+          "near": 14,
+          "far": 70
+        },
+        "grade": {
+          "saturate": 1.08,
+          "contrast": 1.1,
+          "leak": "rgba(255,150,70,.4)",
+          "leakOpacity": 0.25
+        },
+        "camera": {
+          "ease": "linear",
+          "shake": 0.003,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.0,
+                0.95,
+                4.6
+              ],
+              "target": [
+                0,
+                0.25,
+                -1.0
+              ],
+              "fov": 54
+            },
+            {
+              "t": 66,
+              "pos": [
+                0.3,
+                1.4,
+                4.0
+              ],
+              "target": [
+                0,
+                0.25,
+                -0.6
+              ],
+              "fov": 54
+            },
+            {
+              "t": 156,
+              "pos": [
+                0.0,
+                3.3,
+                2.2
+              ],
+              "target": [
+                0,
+                0.2,
+                -0.3
+              ],
+              "fov": 50
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "hemi",
+            "color": "#cfe0ff",
+            "ground": "#2a2622",
+            "intensity": 0.45
+          },
+          {
+            "type": "dir",
+            "color": "#ffe9cf",
+            "pos": [
+              3,
+              5,
+              5
+            ],
+            "target": [
+              0,
+              0.3,
+              0
+            ],
+            "intensity": 2.6,
+            "castShadow": true
+          },
+          {
+            "type": "dir",
+            "color": "#6fb4ff",
+            "pos": [
+              -4,
+              3,
+              -5
+            ],
+            "target": [
+              0,
+              0.3,
+              0
+            ],
+            "intensity": 1.6
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#0b1630",
+            "horizon": "#e8935a",
+            "bottom": "#16141c",
+            "sun": "#ffd9a0",
+            "sunDir": [
+              0.5,
+              0.12,
+              -1
+            ],
+            "sunSize": 1.2,
+            "stars": 0.0
+          },
+          {
+            "kind": "railEnv",
+            "intensity": 0.7
+          },
+          {
+            "kind": "railTrack",
+            "speed": 4,
+            "length": 40
+          },
+          {
+            "kind": "wheelSet",
+            "v": 4,
+            "start": 15,
+            "A": 0.045,
+            "tau": 1.9,
+            "omega": 3.3,
+            "taper": 0.5,
+            "W": 0.2,
+            "a0": 0.11
+          }
+        ],
+        "titles": [
+          {
+            "text": "Konik profil",
+            "kind": "slam",
+            "from": 9,
+            "dur": 66,
+            "y": 420,
+            "size": 88,
+            "color": "white"
+          },
+          {
+            "text": "Ray kendini ortalar",
+            "sub": "büyük çaplı taraf öne geçer",
+            "kind": "rise",
+            "from": 84,
+            "dur": 66,
+            "y": 420,
+            "size": 70,
+            "color": "gold",
+            "subColor": "#ffb23a"
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "profil",
+          "start": 18.272100000000002,
+          "end": 22.9692,
+          "text": "Üstelik tekerleklerin özel profili trenin ray üzerinde yönlendirilmesine yardımcı olur.",
+          "tts": "Üstelik tekerleklerin özel profili trenin ray üzerinde yönlendirilmesine yardımcı olur.",
+          "words": [
+            {
+              "text": "Üstelik",
+              "start": 18.272,
+              "end": 18.716
+            },
+            {
+              "text": "tekerleklerin",
+              "start": 18.716,
+              "end": 19.417
+            },
+            {
+              "text": "özel",
+              "start": 19.417,
+              "end": 19.733
+            },
+            {
+              "text": "profili",
+              "start": 19.733,
+              "end": 20.177
+            },
+            {
+              "text": "trenin",
+              "start": 20.177,
+              "end": 20.492
+            },
+            {
+              "text": "ray",
+              "start": 20.492,
+              "end": 20.679
+            },
+            {
+              "text": "üzerinde",
+              "start": 20.679,
+              "end": 21.251
+            },
+            {
+              "text": "yönlendirilmesine",
+              "start": 21.251,
+              "end": 22.21
+            },
+            {
+              "text": "yardımcı",
+              "start": 22.21,
+              "end": 22.654
+            },
+            {
+              "text": "olur.",
+              "start": 22.654,
+              "end": 22.969
+            }
+          ]
+        },
+        {
+          "id": "loop",
+          "start": 23.2192,
+          "end": 24.3468,
+          "text": "İşte tam da bu yüzden…",
+          "tts": "İşte tam da bu yüzden…",
+          "words": [
+            {
+              "text": "İşte",
+              "start": 23.219,
+              "end": 23.518
+            },
+            {
+              "text": "tam",
+              "start": 23.518,
+              "end": 23.695
+            },
+            {
+              "text": "da",
+              "start": 23.695,
+              "end": 23.871
+            },
+            {
+              "text": "bu",
+              "start": 23.871,
+              "end": 24.048
+            },
+            {
+              "text": "yüzden…",
+              "start": 24.048,
+              "end": 24.347
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 520,
+          "to": 546,
+          "words": [
+            {
+              "text": "taşınabilir.",
+              "from": 522,
+              "to": 541,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 546,
+          "to": 559,
+          "words": [
+            {
+              "text": "Üstelik",
+              "from": 548,
+              "to": 561,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 559,
+          "to": 603,
+          "words": [
+            {
+              "text": "tekerleklerin",
+              "from": 561,
+              "to": 583,
+              "style": "plain"
+            },
+            {
+              "text": "özel",
+              "from": 583,
+              "to": 592,
+              "style": "accent"
+            },
+            {
+              "text": "profili",
+              "from": 592,
+              "to": 605,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 603,
+          "to": 618,
+          "words": [
+            {
+              "text": "trenin",
+              "from": 605,
+              "to": 615,
+              "style": "plain"
+            },
+            {
+              "text": "ray",
+              "from": 615,
+              "to": 620,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 618,
+          "to": 635,
+          "words": [
+            {
+              "text": "üzerinde",
+              "from": 620,
+              "to": 638,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 635,
+          "to": 664,
+          "words": [
+            {
+              "text": "yönlendirilmesine",
+              "from": 638,
+              "to": 666,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 664,
+          "to": 694,
+          "words": [
+            {
+              "text": "yardımcı",
+              "from": 666,
+              "to": 680,
+              "style": "plain"
+            },
+            {
+              "text": "olur.",
+              "from": 680,
+              "to": 689,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 694,
+          "to": 714,
+          "words": [
+            {
+              "text": "İşte",
+              "from": 697,
+              "to": 706,
+              "style": "plain"
+            },
+            {
+              "text": "tam",
+              "from": 706,
+              "to": 711,
+              "style": "plain"
+            },
+            {
+              "text": "da",
+              "from": 711,
+              "to": 716,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "rail_roll",
+          "t": 18.172
+        },
+        {
+          "type": "rail_clack",
+          "t": 18.372
+        },
+        {
+          "type": "rail_clack",
+          "t": 19.817
+        },
+        {
+          "type": "rail_clack",
+          "t": 21.262
+        },
+        {
+          "type": "rail_clack",
+          "t": 22.707
+        },
+        {
+          "type": "whoosh",
+          "t": 22.869
+        },
+        {
+          "type": "rail_roll",
+          "t": 23.119
+        },
+        {
+          "type": "rail_clack",
+          "t": 23.319
+        }
+      ]
+    },
+    {
+      "id": "dongu",
+      "from_frame": 694,
+      "until_frame": 770,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#0b1020",
+          "exposure": 1.1,
+          "shadows": true,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#141a2a",
+          "near": 14,
+          "far": 70
+        },
+        "grade": {
+          "saturate": 1.08,
+          "contrast": 1.1,
+          "leak": "rgba(255,150,70,.4)",
+          "leakOpacity": 0.25
+        },
+        "camera": {
+          "ease": "linear",
+          "shake": 0.004,
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                1.7,
+                0.62,
+                2.1
+              ],
+              "target": [
+                0.74,
+                0.42,
+                0.0
+              ],
+              "fov": 38
+            },
+            {
+              "t": 39,
+              "pos": [
+                2.2,
+                0.5,
+                2.2
+              ],
+              "target": [
+                0.74,
+                0.38,
+                0.0
+              ],
+              "fov": 38
+            },
+            {
+              "t": 81,
+              "pos": [
+                2.5,
+                0.42,
+                2.35
+              ],
+              "target": [
+                0.74,
+                0.34,
+                0.0
+              ],
+              "fov": 38
+            }
+          ]
+        },
+        "lights": [
+          {
+            "type": "hemi",
+            "color": "#cfe0ff",
+            "ground": "#2a2622",
+            "intensity": 0.45
+          },
+          {
+            "type": "dir",
+            "color": "#ffe9cf",
+            "pos": [
+              4,
+              5,
+              5
+            ],
+            "target": [
+              0.7,
+              0.3,
+              0
+            ],
+            "intensity": 2.6,
+            "castShadow": true
+          },
+          {
+            "type": "dir",
+            "color": "#6fb4ff",
+            "pos": [
+              -4,
+              3,
+              -5
+            ],
+            "target": [
+              0.7,
+              0.3,
+              0
+            ],
+            "intensity": 1.6
+          }
+        ],
+        "objects": [
+          {
+            "kind": "sky",
+            "top": "#0b1630",
+            "horizon": "#e8935a",
+            "bottom": "#16141c",
+            "sun": "#ffd9a0",
+            "sunDir": [
+              0.5,
+              0.12,
+              -1
+            ],
+            "sunSize": 1.2,
+            "stars": 0.0
+          },
+          {
+            "kind": "railEnv",
+            "intensity": 0.7
+          },
+          {
+            "kind": "railTrack",
+            "speed": 3.5,
+            "length": 40
+          },
+          {
+            "kind": "steelWheel",
+            "speed": 3.5,
+            "contact": true
+          }
+        ],
+        "titles": [
+          {
+            "text": "Bunu biliyor muydun?",
+            "kind": "rise",
+            "from": 6,
+            "dur": 61,
+            "y": 420,
+            "size": 70,
+            "color": "gold"
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "loop",
+          "start": 23.2192,
+          "end": 24.3468,
+          "text": "İşte tam da bu yüzden…",
+          "tts": "İşte tam da bu yüzden…",
+          "words": [
+            {
+              "text": "İşte",
+              "start": 23.219,
+              "end": 23.518
+            },
+            {
+              "text": "tam",
+              "start": 23.518,
+              "end": 23.695
+            },
+            {
+              "text": "da",
+              "start": 23.695,
+              "end": 23.871
+            },
+            {
+              "text": "bu",
+              "start": 23.871,
+              "end": 24.048
+            },
+            {
+              "text": "yüzden…",
+              "start": 24.048,
+              "end": 24.347
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 694,
+          "to": 714,
+          "words": [
+            {
+              "text": "İşte",
+              "from": 697,
+              "to": 706,
+              "style": "plain"
+            },
+            {
+              "text": "tam",
+              "from": 706,
+              "to": 711,
+              "style": "plain"
+            },
+            {
+              "text": "da",
+              "from": 711,
+              "to": 716,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 714,
+          "to": 741,
+          "words": [
+            {
+              "text": "bu",
+              "from": 716,
+              "to": 721,
+              "style": "plain"
+            },
+            {
+              "text": "yüzden…",
+              "from": 721,
+              "to": 730,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "rail_clack",
+          "t": 23.319
+        },
+        {
+          "type": "rail_clack",
+          "t": 24.145
+        },
+        {
+          "type": "rail_clack",
+          "t": 24.971
+        },
+        {
+          "type": "pop",
+          "t": 23.569
+        }
+      ]
+    }
+  ]
+}

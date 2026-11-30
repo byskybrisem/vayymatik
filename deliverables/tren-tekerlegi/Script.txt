@@ -1,0 +1,32 @@
+Trenlerin Tekerlekleri Neden Lastik Değil? 🚆
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 25.7 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.12 – 00:04.36]  Arabalar lastik tekerlek kullanırken trenler neden çelik tekerlek kullanıyor?
+      sahne: makro — Çelik tekerleğe sinematik makro
+[00:04.61 – 00:10.15]  Çünkü kauçuk tekerlekler yük altında şekil değiştirir ve bu sırada enerjinin bir kısmı kaybolur.
+      sahne: kaucuk — Kauçuk lastik teknik kesit: ezilme ve ısı
+[00:10.40 – 00:14.85]  Çelik tekerlekler, çelik raylar üzerinde çok daha düşük yuvarlanma direnci oluşturur.
+      sahne: temas — Çelik-ray teması ve kauçuk karşılaştırması
+[00:15.10 – 00:18.02]  Böylece yüzlerce tonluk yük, daha az enerjiyle taşınabilir.
+      sahne: yuk — Ağır yük treni, enerji akışı
+[00:18.27 – 00:22.97]  Üstelik tekerleklerin özel profili trenin ray üzerinde yönlendirilmesine yardımcı olur.
+      sahne: konik — Konik profille ortalanma
+[00:23.22 – 00:24.35]  İşte tam da bu yüzden…
+      sahne: dongu — Açılış tekerleğine dönüş (loop) + CTA
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:04.80  makro           [world3d]  geçiş: cut  Çelik tekerleğe sinematik makro
+00:04.50 – 00:10.60  kaucuk          [world3d]  geçiş: whip  Kauçuk lastik teknik kesit: ezilme ve ısı
+00:10.30 – 00:15.30  temas           [world3d]  geçiş: whip  Çelik-ray teması ve kauçuk karşılaştırması
+00:15.00 – 00:18.47  yuk             [world3d]  geçiş: whip  Ağır yük treni, enerji akışı
+00:18.17 – 00:23.43  konik           [world3d]  geçiş: whip  Konik profille ortalanma
+00:23.13 – 00:25.67  dongu           [world3d]  geçiş: whip  Açılış tekerleğine dönüş (loop) + CTA
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 96 BPM · Re minör
+Miks: {"integrated_lufs": -14.01, "true_peak_dbtp": -1.74, "voice_lufs": -16.0, "music_under_voice_db": 9.6}
