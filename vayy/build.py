@@ -21,6 +21,9 @@ from .paths import BRAND, ENGINE, ENGINE_PUBLIC, TOPICS, build_dir, deliver_dir
 from .timeline import Resolver, build_scenes, visual_events, _convert
 from .voice import SR_OUT, layout, render_voice_track, synth_lines
 
+# Sahne içi görsel olay adlarından SFX sözlüğündeki efektlere eşleme.
+BAKED_SFX_ALIAS = {"lightning_strike": "impact", "plasma_flash": "impact", "shock_ring": "impact"}
+
 
 def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
@@ -175,7 +178,9 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
         for beat in scene["props"].get("bakedEvents", []):
             frame = beat["frame"]
             scene["props"].setdefault("beats", []).append(frame)
-            events.append({"type": beat["type"], "t": (scene["from"] + frame) / fps,
+            # Görsel olay adları (ör. yıldırım deşarjı) SFX sözlüğündeki bir efekte eşlenir.
+            kind = BAKED_SFX_ALIAS.get(beat["type"], beat["type"])
+            events.append({"type": kind, "t": (scene["from"] + frame) / fps,
                            "seed": frame + 42, "gain": -16})
     baked_events = list(events)
     for e in topic.get("sfx", []):
