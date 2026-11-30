@@ -1,0 +1,33 @@
+Yıldırım Güneş'in Yüzeyinden 5 Kat Daha Sıcak mı? ⚡
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 31.3 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.12 – 00:05.11]  Gökyüzünde gördüğün bir yıldırım, Güneş'in yüzeyinden beş kat daha sıcak olabilir!
+      sahne: strike
+      okunuş (TTS): Gökyüzünde gördüğün bir yıldırım, Güneşin yüzeyinden beş kat daha sıcak olabilir!
+[00:05.41 – 00:09.30]  Yıldırımın ısıttığı hava, tahminen yirmi sekiz bin derece.
+      sahne: sicaklik_kpi
+[00:09.60 – 00:13.51]  Güneş'in görünen yüzeyi ise yaklaşık beş bin beş yüz derece.
+      sahne: sicaklik_kpi
+      okunuş (TTS): Güneşin görünen yüzeyi ise yaklaşık beş bin beş yüz derece.
+[00:13.81 – 00:19.75]  Elektrik boşalması havayı saniyenin çok kısa bir anında iyonlaştırır ve plazma oluşturur.
+      sahne: plasma
+[00:20.05 – 00:25.23]  Hava bu hızla genleşince bir şok dalgası oluşur. İşte gök gürültüsü budur.
+      sahne: shock_title
+[00:25.53 – 00:29.98]  Doğanın bu kadar çarpıcı başka olaylarını da merak ediyor musun? Takipte kal.
+      sahne: cta_title
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:05.57  strike          [cinematic]  geçiş: cut  
+00:05.30 – 00:13.70  sicaklik_kpi    [kpi]  geçiş: flash  
+00:13.70 – 00:20.20  plasma          [cinematic]  geçiş: cut  
+00:19.93 – 00:25.43  shock_title     [title]  geçiş: flash  
+00:25.43 – 00:31.30  cta_title       [title]  geçiş: cut  
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 90 BPM · Re minör
+Miks: {"integrated_lufs": -14.0, "true_peak_dbtp": -1.63, "voice_lufs": -16.0, "music_under_voice_db": 9.9}

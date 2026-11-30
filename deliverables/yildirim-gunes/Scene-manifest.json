@@ -1,0 +1,1425 @@
+{
+  "schema": 1,
+  "topic": "yildirim-gunes",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "strike",
+      "from_frame": 0,
+      "until_frame": 167,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "İlk saniyede yıldırım çakması; ark ve plazma çekirdeği",
+        "camera": "Yavaş ilerleme, alçak açı"
+      },
+      "props": {
+        "template": "lightning-strike",
+        "bolts": 2,
+        "strikeFrame": 12,
+        "seed": 7,
+        "samples": 12,
+        "renderScale": 1.0,
+        "bakedEvents": [
+          {
+            "frame": 11,
+            "type": "lightning_strike"
+          },
+          {
+            "frame": 13,
+            "type": "plasma_flash"
+          },
+          {
+            "frame": 14,
+            "type": "shock_ring"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/fe752af69f921dd274834c08db529886405cce2baeb4aa6944dd8b0a54319f57.mp4",
+        "beats": [
+          11,
+          13,
+          14
+        ]
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.12,
+          "end": 5.1083,
+          "text": "Gökyüzünde gördüğün bir yıldırım, Güneş'in yüzeyinden beş kat daha sıcak olabilir!",
+          "tts": "Gökyüzünde gördüğün bir yıldırım, Güneşin yüzeyinden beş kat daha sıcak olabilir!",
+          "words": [
+            {
+              "text": "Gökyüzünde",
+              "start": 0.12,
+              "end": 0.778
+            },
+            {
+              "text": "gördüğün",
+              "start": 0.778,
+              "end": 1.287
+            },
+            {
+              "text": "bir",
+              "start": 1.287,
+              "end": 1.502
+            },
+            {
+              "text": "yıldırım,",
+              "start": 1.502,
+              "end": 2.011
+            },
+            {
+              "text": "Güneşin",
+              "start": 2.131,
+              "end": 2.641
+            },
+            {
+              "text": "yüzeyinden",
+              "start": 2.641,
+              "end": 3.298
+            },
+            {
+              "text": "beş",
+              "start": 3.298,
+              "end": 3.513
+            },
+            {
+              "text": "kat",
+              "start": 3.513,
+              "end": 3.727
+            },
+            {
+              "text": "daha",
+              "start": 3.727,
+              "end": 4.089
+            },
+            {
+              "text": "sıcak",
+              "start": 4.089,
+              "end": 4.451
+            },
+            {
+              "text": "olabilir!",
+              "start": 4.451,
+              "end": 5.108
+            }
+          ]
+        },
+        {
+          "id": "sicaklik",
+          "start": 5.4083,
+          "end": 9.3005,
+          "text": "Yıldırımın ısıttığı hava, tahminen yirmi sekiz bin derece.",
+          "tts": "Yıldırımın ısıttığı hava, tahminen yirmi sekiz bin derece.",
+          "words": [
+            {
+              "text": "Yıldırımın",
+              "start": 5.408,
+              "end": 6.091
+            },
+            {
+              "text": "ısıttığı",
+              "start": 6.091,
+              "end": 6.773
+            },
+            {
+              "text": "hava,",
+              "start": 6.773,
+              "end": 7.149
+            },
+            {
+              "text": "tahminen",
+              "start": 7.269,
+              "end": 7.798
+            },
+            {
+              "text": "yirmi",
+              "start": 7.798,
+              "end": 8.174
+            },
+            {
+              "text": "sekiz",
+              "start": 8.174,
+              "end": 8.549
+            },
+            {
+              "text": "bin",
+              "start": 8.549,
+              "end": 8.772
+            },
+            {
+              "text": "derece.",
+              "start": 8.772,
+              "end": 9.3
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 21,
+          "words": [
+            {
+              "text": "Gökyüzünde",
+              "from": 4,
+              "to": 23,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 21,
+          "to": 43,
+          "words": [
+            {
+              "text": "gördüğün",
+              "from": 23,
+              "to": 39,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 39,
+              "to": 45,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 43,
+          "to": 62,
+          "words": [
+            {
+              "text": "yıldırım,",
+              "from": 45,
+              "to": 60,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 62,
+          "to": 77,
+          "words": [
+            {
+              "text": "Güneş'in",
+              "from": 64,
+              "to": 79,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 77,
+          "to": 109,
+          "words": [
+            {
+              "text": "yüzeyinden",
+              "from": 79,
+              "to": 99,
+              "style": "plain"
+            },
+            {
+              "text": "beş",
+              "from": 99,
+              "to": 105,
+              "style": "gold"
+            },
+            {
+              "text": "kat",
+              "from": 105,
+              "to": 112,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 109,
+          "to": 131,
+          "words": [
+            {
+              "text": "daha",
+              "from": 112,
+              "to": 123,
+              "style": "plain"
+            },
+            {
+              "text": "sıcak",
+              "from": 123,
+              "to": 134,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 131,
+          "to": 160,
+          "words": [
+            {
+              "text": "olabilir!",
+              "from": 134,
+              "to": 153,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 160,
+          "to": 180,
+          "words": [
+            {
+              "text": "Yıldırımın",
+              "from": 162,
+              "to": 183,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "impact",
+          "t": 0.367
+        },
+        {
+          "type": "impact",
+          "t": 0.433
+        },
+        {
+          "type": "impact",
+          "t": 0.467
+        },
+        {
+          "type": "crackle",
+          "t": 0.05
+        },
+        {
+          "type": "thunder",
+          "t": 0.4
+        },
+        {
+          "type": "wind",
+          "t": 0.0
+        },
+        {
+          "type": "wind",
+          "t": 5.308
+        }
+      ]
+    },
+    {
+      "id": "sicaklik_kpi",
+      "from_frame": 159,
+      "until_frame": 411,
+      "backend": "remotion",
+      "direction": {},
+      "props": {
+        "header": "Sıcaklık karşılaştırması",
+        "kpis": [
+          {
+            "label": "Yıldırımın havası (tahmini)",
+            "value": 28000,
+            "decimals": 0,
+            "unit": "°C",
+            "at": 75,
+            "dur": 30,
+            "note": "Yıldırım kanalındaki hava"
+          },
+          {
+            "label": "Güneş'in görünen yüzeyi",
+            "value": 5500,
+            "decimals": 0,
+            "unit": "°C",
+            "at": 188,
+            "dur": 30,
+            "note": "Fotosfer"
+          }
+        ],
+        "footer": {
+          "text": "Yıldırım, Güneş yüzeyinden yaklaşık 5 kat sıcak",
+          "at": 129
+        }
+      },
+      "narration": [
+        {
+          "id": "sicaklik",
+          "start": 5.4083,
+          "end": 9.3005,
+          "text": "Yıldırımın ısıttığı hava, tahminen yirmi sekiz bin derece.",
+          "tts": "Yıldırımın ısıttığı hava, tahminen yirmi sekiz bin derece.",
+          "words": [
+            {
+              "text": "Yıldırımın",
+              "start": 5.408,
+              "end": 6.091
+            },
+            {
+              "text": "ısıttığı",
+              "start": 6.091,
+              "end": 6.773
+            },
+            {
+              "text": "hava,",
+              "start": 6.773,
+              "end": 7.149
+            },
+            {
+              "text": "tahminen",
+              "start": 7.269,
+              "end": 7.798
+            },
+            {
+              "text": "yirmi",
+              "start": 7.798,
+              "end": 8.174
+            },
+            {
+              "text": "sekiz",
+              "start": 8.174,
+              "end": 8.549
+            },
+            {
+              "text": "bin",
+              "start": 8.549,
+              "end": 8.772
+            },
+            {
+              "text": "derece.",
+              "start": 8.772,
+              "end": 9.3
+            }
+          ]
+        },
+        {
+          "id": "gunes",
+          "start": 9.6005,
+          "end": 13.512799999999999,
+          "text": "Güneş'in görünen yüzeyi ise yaklaşık beş bin beş yüz derece.",
+          "tts": "Güneşin görünen yüzeyi ise yaklaşık beş bin beş yüz derece.",
+          "words": [
+            {
+              "text": "Güneşin",
+              "start": 9.6,
+              "end": 10.13
+            },
+            {
+              "text": "görünen",
+              "start": 10.13,
+              "end": 10.659
+            },
+            {
+              "text": "yüzeyi",
+              "start": 10.659,
+              "end": 11.188
+            },
+            {
+              "text": "ise",
+              "start": 11.188,
+              "end": 11.564
+            },
+            {
+              "text": "yaklaşık",
+              "start": 11.564,
+              "end": 12.094
+            },
+            {
+              "text": "beş",
+              "start": 12.094,
+              "end": 12.316
+            },
+            {
+              "text": "bin",
+              "start": 12.316,
+              "end": 12.539
+            },
+            {
+              "text": "beş",
+              "start": 12.539,
+              "end": 12.761
+            },
+            {
+              "text": "yüz",
+              "start": 12.761,
+              "end": 12.984
+            },
+            {
+              "text": "derece.",
+              "start": 12.984,
+              "end": 13.513
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 131,
+          "to": 160,
+          "words": [
+            {
+              "text": "olabilir!",
+              "from": 134,
+              "to": 153,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 160,
+          "to": 180,
+          "words": [
+            {
+              "text": "Yıldırımın",
+              "from": 162,
+              "to": 183,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 180,
+          "to": 216,
+          "words": [
+            {
+              "text": "ısıttığı",
+              "from": 183,
+              "to": 203,
+              "style": "plain"
+            },
+            {
+              "text": "hava,",
+              "from": 203,
+              "to": 214,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 216,
+          "to": 261,
+          "words": [
+            {
+              "text": "tahminen",
+              "from": 218,
+              "to": 234,
+              "style": "plain"
+            },
+            {
+              "text": "yirmi",
+              "from": 234,
+              "to": 245,
+              "style": "gold"
+            },
+            {
+              "text": "sekiz",
+              "from": 245,
+              "to": 256,
+              "style": "gold"
+            },
+            {
+              "text": "bin",
+              "from": 256,
+              "to": 263,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 261,
+          "to": 286,
+          "words": [
+            {
+              "text": "derece.",
+              "from": 263,
+              "to": 279,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 286,
+          "to": 317,
+          "words": [
+            {
+              "text": "Güneş'in",
+              "from": 288,
+              "to": 304,
+              "style": "plain"
+            },
+            {
+              "text": "görünen",
+              "from": 304,
+              "to": 320,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 317,
+          "to": 345,
+          "words": [
+            {
+              "text": "yüzeyi",
+              "from": 320,
+              "to": 336,
+              "style": "plain"
+            },
+            {
+              "text": "ise",
+              "from": 336,
+              "to": 347,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 345,
+          "to": 380,
+          "words": [
+            {
+              "text": "yaklaşık",
+              "from": 347,
+              "to": 363,
+              "style": "plain"
+            },
+            {
+              "text": "beş",
+              "from": 363,
+              "to": 369,
+              "style": "gold"
+            },
+            {
+              "text": "bin",
+              "from": 369,
+              "to": 376,
+              "style": "gold"
+            },
+            {
+              "text": "beş",
+              "from": 376,
+              "to": 383,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 380,
+          "to": 412,
+          "words": [
+            {
+              "text": "yüz",
+              "from": 383,
+              "to": 390,
+              "style": "gold"
+            },
+            {
+              "text": "derece.",
+              "from": 390,
+              "to": 405,
+              "style": "gold"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "wind",
+          "t": 5.308
+        }
+      ]
+    },
+    {
+      "id": "plasma",
+      "from_frame": 411,
+      "until_frame": 606,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Elektrik boşalması, plazma oluşumu ve ağır çekim şok dalgası",
+        "camera": "Yavaş ilerleme"
+      },
+      "props": {
+        "template": "lightning-strike",
+        "bolts": 3,
+        "strikeFrame": 30,
+        "seed": 11,
+        "samples": 12,
+        "renderScale": 1.0,
+        "bakedEvents": [
+          {
+            "frame": 29,
+            "type": "lightning_strike"
+          },
+          {
+            "frame": 31,
+            "type": "plasma_flash"
+          },
+          {
+            "frame": 32,
+            "type": "shock_ring"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/b4a583e90577d6e85c1352aad9ede441f752632f3248b98da8e7a251c09d46ab.mp4",
+        "beats": [
+          29,
+          31,
+          32
+        ]
+      },
+      "narration": [
+        {
+          "id": "plazma",
+          "start": 13.8128,
+          "end": 19.7489,
+          "text": "Elektrik boşalması havayı saniyenin çok kısa bir anında iyonlaştırır ve plazma oluşturur.",
+          "tts": "Elektrik boşalması havayı saniyenin çok kısa bir anında iyonlaştırır ve plazma oluşturur.",
+          "words": [
+            {
+              "text": "Elektrik",
+              "start": 13.813,
+              "end": 14.346
+            },
+            {
+              "text": "boşalması",
+              "start": 14.346,
+              "end": 15.034
+            },
+            {
+              "text": "havayı",
+              "start": 15.034,
+              "end": 15.567
+            },
+            {
+              "text": "saniyenin",
+              "start": 15.567,
+              "end": 16.255
+            },
+            {
+              "text": "çok",
+              "start": 16.255,
+              "end": 16.479
+            },
+            {
+              "text": "kısa",
+              "start": 16.479,
+              "end": 16.858
+            },
+            {
+              "text": "bir",
+              "start": 16.858,
+              "end": 17.082
+            },
+            {
+              "text": "anında",
+              "start": 17.082,
+              "end": 17.616
+            },
+            {
+              "text": "iyonlaştırır",
+              "start": 17.616,
+              "end": 18.458
+            },
+            {
+              "text": "ve",
+              "start": 18.458,
+              "end": 18.682
+            },
+            {
+              "text": "plazma",
+              "start": 18.682,
+              "end": 19.061
+            },
+            {
+              "text": "oluşturur.",
+              "start": 19.061,
+              "end": 19.749
+            }
+          ]
+        },
+        {
+          "id": "soku",
+          "start": 20.0489,
+          "end": 25.225699999999996,
+          "text": "Hava bu hızla genleşince bir şok dalgası oluşur. İşte gök gürültüsü budur.",
+          "tts": "Hava bu hızla genleşince bir şok dalgası oluşur. İşte gök gürültüsü budur.",
+          "words": [
+            {
+              "text": "Hava",
+              "start": 20.049,
+              "end": 20.453
+            },
+            {
+              "text": "bu",
+              "start": 20.453,
+              "end": 20.692
+            },
+            {
+              "text": "hızla",
+              "start": 20.692,
+              "end": 21.096
+            },
+            {
+              "text": "genleşince",
+              "start": 21.096,
+              "end": 21.829
+            },
+            {
+              "text": "bir",
+              "start": 21.829,
+              "end": 22.068
+            },
+            {
+              "text": "şok",
+              "start": 22.068,
+              "end": 22.308
+            },
+            {
+              "text": "dalgası",
+              "start": 22.308,
+              "end": 22.876
+            },
+            {
+              "text": "oluşur.",
+              "start": 22.876,
+              "end": 23.445
+            },
+            {
+              "text": "İşte",
+              "start": 23.445,
+              "end": 23.849
+            },
+            {
+              "text": "gök",
+              "start": 23.849,
+              "end": 24.088
+            },
+            {
+              "text": "gürültüsü",
+              "start": 24.088,
+              "end": 24.822
+            },
+            {
+              "text": "budur.",
+              "start": 24.822,
+              "end": 25.226
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 380,
+          "to": 412,
+          "words": [
+            {
+              "text": "yüz",
+              "from": 383,
+              "to": 390,
+              "style": "gold"
+            },
+            {
+              "text": "derece.",
+              "from": 390,
+              "to": 405,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 412,
+          "to": 449,
+          "words": [
+            {
+              "text": "Elektrik",
+              "from": 414,
+              "to": 430,
+              "style": "plain"
+            },
+            {
+              "text": "boşalması",
+              "from": 430,
+              "to": 451,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 449,
+          "to": 485,
+          "words": [
+            {
+              "text": "havayı",
+              "from": 451,
+              "to": 467,
+              "style": "plain"
+            },
+            {
+              "text": "saniyenin",
+              "from": 467,
+              "to": 488,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 485,
+          "to": 510,
+          "words": [
+            {
+              "text": "çok",
+              "from": 488,
+              "to": 494,
+              "style": "plain"
+            },
+            {
+              "text": "kısa",
+              "from": 494,
+              "to": 506,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 506,
+              "to": 512,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 510,
+          "to": 526,
+          "words": [
+            {
+              "text": "anında",
+              "from": 512,
+              "to": 528,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 526,
+          "to": 558,
+          "words": [
+            {
+              "text": "iyonlaştırır",
+              "from": 528,
+              "to": 554,
+              "style": "plain"
+            },
+            {
+              "text": "ve",
+              "from": 554,
+              "to": 560,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 558,
+          "to": 599,
+          "words": [
+            {
+              "text": "plazma",
+              "from": 560,
+              "to": 572,
+              "style": "plain"
+            },
+            {
+              "text": "oluşturur.",
+              "from": 572,
+              "to": 592,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 599,
+          "to": 630,
+          "words": [
+            {
+              "text": "Hava",
+              "from": 601,
+              "to": 614,
+              "style": "plain"
+            },
+            {
+              "text": "bu",
+              "from": 614,
+              "to": 621,
+              "style": "plain"
+            },
+            {
+              "text": "hızla",
+              "from": 621,
+              "to": 633,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "impact",
+          "t": 14.667
+        },
+        {
+          "type": "impact",
+          "t": 14.733
+        },
+        {
+          "type": "impact",
+          "t": 14.767
+        },
+        {
+          "type": "crackle",
+          "t": 13.713
+        },
+        {
+          "type": "thunder",
+          "t": 19.949
+        }
+      ]
+    },
+    {
+      "id": "shock_title",
+      "from_frame": 598,
+      "until_frame": 763,
+      "backend": "remotion",
+      "direction": {},
+      "props": {
+        "bg": "navy",
+        "titles": [
+          {
+            "text": "ŞOK DALGASI",
+            "kicker": "Hava bir anda genleşir",
+            "from": 3,
+            "dur": 135,
+            "kind": "slam",
+            "y": 860,
+            "size": 150,
+            "color": "gold"
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "soku",
+          "start": 20.0489,
+          "end": 25.225699999999996,
+          "text": "Hava bu hızla genleşince bir şok dalgası oluşur. İşte gök gürültüsü budur.",
+          "tts": "Hava bu hızla genleşince bir şok dalgası oluşur. İşte gök gürültüsü budur.",
+          "words": [
+            {
+              "text": "Hava",
+              "start": 20.049,
+              "end": 20.453
+            },
+            {
+              "text": "bu",
+              "start": 20.453,
+              "end": 20.692
+            },
+            {
+              "text": "hızla",
+              "start": 20.692,
+              "end": 21.096
+            },
+            {
+              "text": "genleşince",
+              "start": 21.096,
+              "end": 21.829
+            },
+            {
+              "text": "bir",
+              "start": 21.829,
+              "end": 22.068
+            },
+            {
+              "text": "şok",
+              "start": 22.068,
+              "end": 22.308
+            },
+            {
+              "text": "dalgası",
+              "start": 22.308,
+              "end": 22.876
+            },
+            {
+              "text": "oluşur.",
+              "start": 22.876,
+              "end": 23.445
+            },
+            {
+              "text": "İşte",
+              "start": 23.445,
+              "end": 23.849
+            },
+            {
+              "text": "gök",
+              "start": 23.849,
+              "end": 24.088
+            },
+            {
+              "text": "gürültüsü",
+              "start": 24.088,
+              "end": 24.822
+            },
+            {
+              "text": "budur.",
+              "start": 24.822,
+              "end": 25.226
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 558,
+          "to": 599,
+          "words": [
+            {
+              "text": "plazma",
+              "from": 560,
+              "to": 572,
+              "style": "plain"
+            },
+            {
+              "text": "oluşturur.",
+              "from": 572,
+              "to": 592,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 599,
+          "to": 630,
+          "words": [
+            {
+              "text": "Hava",
+              "from": 601,
+              "to": 614,
+              "style": "plain"
+            },
+            {
+              "text": "bu",
+              "from": 614,
+              "to": 621,
+              "style": "plain"
+            },
+            {
+              "text": "hızla",
+              "from": 621,
+              "to": 633,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 630,
+          "to": 667,
+          "words": [
+            {
+              "text": "genleşince",
+              "from": 633,
+              "to": 655,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 655,
+              "to": 662,
+              "style": "plain"
+            },
+            {
+              "text": "şok",
+              "from": 662,
+              "to": 669,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 667,
+          "to": 701,
+          "words": [
+            {
+              "text": "dalgası",
+              "from": 669,
+              "to": 686,
+              "style": "plain"
+            },
+            {
+              "text": "oluşur.",
+              "from": 686,
+              "to": 703,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 701,
+          "to": 742,
+          "words": [
+            {
+              "text": "İşte",
+              "from": 703,
+              "to": 715,
+              "style": "plain"
+            },
+            {
+              "text": "gök",
+              "from": 715,
+              "to": 723,
+              "style": "plain"
+            },
+            {
+              "text": "gürültüsü",
+              "from": 723,
+              "to": 745,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 742,
+          "to": 763,
+          "words": [
+            {
+              "text": "budur.",
+              "from": 745,
+              "to": 757,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "thunder",
+          "t": 19.949
+        },
+        {
+          "type": "crackle",
+          "t": 25.426
+        }
+      ]
+    },
+    {
+      "id": "cta_title",
+      "from_frame": 763,
+      "until_frame": 939,
+      "backend": "remotion",
+      "direction": {},
+      "props": {
+        "bg": "navy",
+        "titles": [
+          {
+            "text": "Takipte kal",
+            "kicker": "Doğa bilimi Shorts",
+            "from": 3,
+            "dur": 126,
+            "kind": "slam",
+            "y": 860,
+            "size": 130,
+            "color": "gold"
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "cta",
+          "start": 25.525699999999997,
+          "end": 29.982899999999997,
+          "text": "Doğanın bu kadar çarpıcı başka olaylarını da merak ediyor musun? Takipte kal.",
+          "tts": "Doğanın bu kadar çarpıcı başka olaylarını da merak ediyor musun? Takipte kal.",
+          "words": [
+            {
+              "text": "Doğanın",
+              "start": 25.526,
+              "end": 25.986
+            },
+            {
+              "text": "bu",
+              "start": 25.986,
+              "end": 26.18
+            },
+            {
+              "text": "kadar",
+              "start": 26.18,
+              "end": 26.506
+            },
+            {
+              "text": "çarpıcı",
+              "start": 26.506,
+              "end": 26.967
+            },
+            {
+              "text": "başka",
+              "start": 26.967,
+              "end": 27.294
+            },
+            {
+              "text": "olaylarını",
+              "start": 27.294,
+              "end": 28.021
+            },
+            {
+              "text": "da",
+              "start": 28.021,
+              "end": 28.215
+            },
+            {
+              "text": "merak",
+              "start": 28.215,
+              "end": 28.542
+            },
+            {
+              "text": "ediyor",
+              "start": 28.542,
+              "end": 29.002
+            },
+            {
+              "text": "musun?",
+              "start": 29.002,
+              "end": 29.329
+            },
+            {
+              "text": "Takipte",
+              "start": 29.329,
+              "end": 29.789
+            },
+            {
+              "text": "kal.",
+              "start": 29.789,
+              "end": 29.983
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 763,
+          "to": 793,
+          "words": [
+            {
+              "text": "Doğanın",
+              "from": 766,
+              "to": 780,
+              "style": "plain"
+            },
+            {
+              "text": "bu",
+              "from": 780,
+              "to": 785,
+              "style": "plain"
+            },
+            {
+              "text": "kadar",
+              "from": 785,
+              "to": 795,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 793,
+          "to": 816,
+          "words": [
+            {
+              "text": "çarpıcı",
+              "from": 795,
+              "to": 809,
+              "style": "plain"
+            },
+            {
+              "text": "başka",
+              "from": 809,
+              "to": 819,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 816,
+          "to": 844,
+          "words": [
+            {
+              "text": "olaylarını",
+              "from": 819,
+              "to": 841,
+              "style": "plain"
+            },
+            {
+              "text": "da",
+              "from": 841,
+              "to": 846,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 844,
+          "to": 868,
+          "words": [
+            {
+              "text": "merak",
+              "from": 846,
+              "to": 856,
+              "style": "plain"
+            },
+            {
+              "text": "ediyor",
+              "from": 856,
+              "to": 870,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 868,
+          "to": 877,
+          "words": [
+            {
+              "text": "musun?",
+              "from": 870,
+              "to": 880,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 877,
+          "to": 910,
+          "words": [
+            {
+              "text": "Takipte",
+              "from": 880,
+              "to": 894,
+              "style": "plain"
+            },
+            {
+              "text": "kal.",
+              "from": 894,
+              "to": 899,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": []
+    }
+  ]
+}
