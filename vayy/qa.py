@@ -24,7 +24,13 @@ def ffprobe(path: Path) -> dict:
     return json.loads(r.stdout)
 
 
+LANG = {"v": "tr"}  # ASR/normalizasyon dili (topic["language"])
+
+
 def _norm_words(text: str) -> list[str]:
+    if LANG["v"] != "tr":
+        t = text.replace("’", "'").lower().replace("'", "")
+        return re.findall(r"[a-z0-9]+", t)
     t = tr_lower(expand_numbers(text.replace("’", "'")))
     t = t.replace("'", "")
     return [w for w in re.findall(r"[a-zçğıöşüâîû]+", t)]
@@ -42,7 +48,7 @@ def asr_words(wav: Path, model_size: str = "small") -> list[dict]:
     g = gcd(16000, sr)
     x = resample_poly(x, 16000 // g, sr // g).astype(np.float32)  # PyAV'a bağımlı olmadan 16 kHz mono
     model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=4)
-    segs, _ = model.transcribe(x, language="tr", word_timestamps=True, beam_size=5, vad_filter=False,
+    segs, _ = model.transcribe(x, language=LANG["v"], word_timestamps=True, beam_size=5, vad_filter=False,
                                condition_on_previous_text=False)
     out = []
     for s in segs:
@@ -253,6 +259,7 @@ def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
             measured)
 
     # ASR senkronu
+    LANG["v"] = topic.get("language", "tr")
     script_words = [w for l in meta["lines"] for w in l["words"]]
     try:
         asr_dry = asr_words(bdir / "voice_dry.wav", asr_model)

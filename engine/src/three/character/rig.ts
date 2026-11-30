@@ -35,6 +35,18 @@ export const POSES: Record<string, Pose> = {
 	// kollar açık: zirvede sakin güç
 	open: {...STAND, shLX: -0.25, shLZ: 0.75, shRX: -0.25, shRZ: -0.75, elLX: -0.25, elRX: -0.25, fingerL: 0.15, fingerR: 0.15, chestX: -0.06, headX: -0.08},
 	triumph: {...STAND, shLZ: 2.55, shRZ: -2.55, shLX: -0.2, shRX: -0.2, elLX: -0.35, elRX: -0.35, fingerL: 1.0, fingerR: 1.0, headX: -0.18, chestX: -0.1},
+	// yatakta sırtüstü
+	lie: {...STAND, shLZ: 0.18, shRZ: -0.18, elLX: -0.5, elRX: -0.5, headX: 0.0},
+	// yatakta doğrulmuş (gövde bükülür)
+	bedUp: {...STAND, spineX: 1.05, chestX: 0.4, headX: -0.35, shLX: -0.4, shRX: -0.4, elLX: -0.6, elRX: -0.6, shLZ: 0.25, shRZ: -0.25},
+	// korkuyla geri çekilme: eller göğüs önünde, gövde geride
+	cower: {...STAND, spineX: -0.15, chestX: -0.12, headX: -0.12, shLX: -0.9, shRX: -0.9, shLZ: 0.35, shRZ: -0.35, elLX: -1.5, elRX: -1.5, fingerL: 0.9, fingerR: 0.9},
+	// sağ kol ileri, işaret parmağı: cama yazma
+	writeGlass: {...STAND, shRX: -1.7, shRZ: -0.1, elRX: -0.25, fingerR: 1.0, pointR: 1, chestY: 0.1, headX: 0.05},
+	// iki avuç cama dayalı
+	palmGlass: {...STAND, shLX: -1.55, shRX: -1.55, shLZ: 0.2, shRZ: -0.2, elLX: -0.15, elRX: -0.15, fingerL: 0.1, fingerR: 0.1, spineX: 0.08, headX: 0.1},
+	// kollar önde, yardım isteyen
+	plead: {...STAND, shLX: -1.1, shRX: -1.1, shLZ: 0.15, shRZ: -0.15, elLX: -0.8, elRX: -0.8, fingerL: 0.2, fingerR: 0.2, headX: 0.12},
 	handsHips: {...STAND, shLZ: 0.55, shRZ: -0.55, shLY: 0.5, shRY: -0.5, elLX: -1.6, elRX: -1.6, elLY: 0.5, elRY: -0.5, fingerL: 0.6, fingerR: 0.6, chestX: -0.04},
 };
 
@@ -47,6 +59,9 @@ export const EXPRESSIONS: Record<string, Expr> = {
 	determined: {browY: -0.01, browTilt: -0.38, eyeOpen: 0.92, smile: 0.3, mouthW: 1.05, jaw: 0},
 	smile: {browY: 0.006, browTilt: 0.12, eyeOpen: 0.82, smile: 1, mouthW: 1.15, jaw: 0.05},
 	confident: {browY: 0.0, browTilt: -0.12, eyeOpen: 0.9, smile: 0.6, mouthW: 1.08, jaw: 0},
+	scared: {browY: 0.02, browTilt: 0.38, eyeOpen: 1.3, smile: -0.55, mouthW: 0.8, jaw: 0.28},
+	creepySmile: {browY: 0.0, browTilt: -0.3, eyeOpen: 1.05, smile: 1.5, mouthW: 1.35, jaw: 0.06},
+	sleep: {browY: 0, browTilt: 0, eyeOpen: 0.05, smile: 0, mouthW: 0.95, jaw: 0.02},
 	surprised: {browY: 0.022, browTilt: 0.2, eyeOpen: 1.25, smile: 0, mouthW: 0.85, jaw: 0.45},
 };
 

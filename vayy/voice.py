@@ -46,7 +46,7 @@ def _resample(x: np.ndarray, sr: int) -> np.ndarray:
     return resample_poly(x, SR_OUT // g, sr // g).astype(np.float32)
 
 
-def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dict]]:
+def _external_line(path: Path, parsed: ParsedLine, onset_db: float | None = None) -> tuple[np.ndarray, list[dict]]:
     """Harici (ör. ElevenLabs) ses dosyası: 48 kHz'e çevir, baş/son sessizliği bul, kelime
     zamanlarını heceye (ünlü sayısı) + virgül duraklarına göre konuşma aralığına dağıt."""
     import subprocess, tempfile
@@ -58,7 +58,8 @@ def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dic
     env = np.abs(audio)
     win = SR_OUT // 100
     e = np.convolve(env, np.ones(win) / win, mode="same")
-    on = np.where(e > max(0.02 * e.max(), 1e-4))[0]
+    thr = max(0.02 * e.max(), 1e-4) if onset_db is None else 10 ** (onset_db / 20)  # onset_db: QA ile aynı mutlak eşik (ör. -30 dBFS)
+    on = np.where(e > thr)[0]
     t0, t1 = (on[0] / SR_OUT, on[-1] / SR_OUT) if len(on) else (0.0, len(audio) / SR_OUT)
     weights = []
     for w in parsed.spoken:
@@ -78,6 +79,14 @@ def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dic
         d = wt * scale
         words.append({"text": w, "start": round(t, 4), "end": round(t + d, 4)})
         t += d + pz
+    wj = path.with_suffix(".words.json")  # gerçek kelime başlangıçları (ör. ElevenLabs Scribe), satır dosyasına göre sn
+    if wj.exists():
+        starts = json.loads(wj.read_text())
+        if len(starts) == len(parsed.spoken):
+            starts[0] = t0  # ilk kelime: ölçülen ses enerjisi başlangıcı
+            starts = [max(st, starts[0]) for st in starts]
+            words = [{"text": w, "start": round(st, 4), "end": round((starts[i + 1] - 0.02) if i + 1 < len(starts) else t1, 4)}
+                     for i, (w, st) in enumerate(zip(parsed.spoken, starts))]
     return audio, words
 
 
@@ -89,7 +98,7 @@ def synth_lines(topic: dict, cache_dir: Path, log=print) -> list[LineAudio]:
         for line in topic["lines"]:
             parsed = parse_line(line["text"])
             src = TOPICS / topic["id"] / "voice" / f"{line['id']}.mp3"
-            audio, words = _external_line(src, parsed)
+            audio, words = _external_line(src, parsed, v.get("onset_db"))
             out.append(LineAudio(id=line["id"], parsed=parsed, audio=audio, words=words, pause_after=line.get("pause_after", v.get("gap", 0.25))))
         log(f"  [ses] harici ses ({v.get('name', 'external')}): {len(out)} satır")
         return out

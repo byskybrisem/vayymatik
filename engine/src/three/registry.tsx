@@ -12,6 +12,7 @@ import {Room} from './env/Room';
 import {City, Tower} from './env/City';
 import {Sky} from './env/Sky';
 import {Dust, LightCone, MoneySwirl} from './fx/Particles';
+import {Bathroom, Bedroom, DigitalClock, Door, GlowEyes, Hallway, MirrorText, TownNight} from './env/Horror';
 import {GrowthChart3D} from './charts/GrowthChart3D';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -43,4 +44,12 @@ export const OBJECTS: Record<string, React.FC<any>> = {
 	moneySwirl: MoneySwirl,
 	lightCone: LightCone,
 	chart: GrowthChart3D,
+	townNight: TownNight,
+	bedroom: Bedroom,
+	hallway: Hallway,
+	bathroom: Bathroom,
+	door: Door,
+	mirrorText: MirrorText,
+	digitalClock: DigitalClock,
+	glowEyes: GlowEyes,
 };

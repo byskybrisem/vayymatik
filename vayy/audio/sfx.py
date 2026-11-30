@@ -232,7 +232,59 @@ def ignition(seed=42):
     return dsp.stereo(.35 * flame * dsp.expdec(n, .10))
 
 
+def creak(dur=1.4, seed=61):
+    """Kapı gıcırtısı: yükselip alçalan gerilmiş testere + sürtünme gürültüsü."""
+    n = n_of(dur)
+    p = np.linspace(0, 1, n)
+    f = 180 + 260 * np.sin(np.pi * p) ** 1.5 + 40 * np.sin(2 * np.pi * 7 * p)
+    saw = dsp.saw(f, n)
+    x = dsp.sweep_bp(saw + 0.4 * dsp.noise(n, seed), f * 3.0, q=3.0)
+    env = np.sin(np.pi * p) ** 0.8
+    return dsp.reverb(dsp.pan(x * env * 0.55, np.linspace(-0.3, 0.3, n)), wet=0.25, decay=1.6, seed=seed)
+
+
+def knock(seed=62, size=1.0):
+    """Kısa tok vuruş (tıklama / camdan vuruş)."""
+    n = n_of(0.32 * size)
+    body = dsp.sine(210 * size ** -0.3, n) * dsp.expdec(n, 0.04)
+    tick_ = dsp.bp(dsp.noise(n, seed), 800, 4200) * dsp.expdec(n, 0.012)
+    return dsp.reverb(dsp.stereo(0.55 * body + 0.5 * tick_), wet=0.18, decay=0.9, seed=seed)
+
+
+def thump_glass(seed=63):
+    """Cama yumruk: tok gövde + titreşen cam çınlaması."""
+    n = n_of(1.1)
+    body = dsp.sine(95, n) * dsp.expdec(n, 0.06)
+    ring = (dsp.sine(1450, n) + 0.6 * dsp.sine(2210, n)) * dsp.expdec(n, 0.22) * 0.12
+    crack = dsp.bp(dsp.noise(n, seed), 500, 5000) * dsp.expdec(n, 0.02) * 0.6
+    return dsp.reverb(dsp.stereo(0.7 * body + ring + crack), wet=0.3, decay=1.5, seed=seed)
+
+
+def whisper(dur=2.0, seed=64):
+    """Fısıltı: hecelere bölünmüş yüksek frekanslı nefesli gürültü, hafif stereo salınım."""
+    n = n_of(dur)
+    r = np.random.default_rng(seed)
+    t = np.linspace(0, dur, n)
+    env = np.zeros(n)
+    pos = 0.0
+    while pos < dur:
+        d = r.uniform(0.09, 0.2)
+        env += np.exp(-((t - pos - d / 2) / (d / 2.2)) ** 2) * r.uniform(0.4, 1.0)
+        pos += d + r.uniform(0.02, 0.1)
+    x = dsp.bp(dsp.noise(n, seed), 1800, 7800) * env * np.sin(np.pi * np.linspace(0, 1, n)) ** 0.6
+    return dsp.reverb(dsp.pan(x * 0.55, 0.5 * np.sin(2 * np.pi * 0.7 * t)), wet=0.45, decay=2.4, seed=seed)
+
+
+def drone_low(dur=3.0, seed=65):
+    """Alçak gerilim dronu (kıpırdayan iki sinüs)."""
+    n = n_of(dur)
+    p = np.linspace(0, 1, n)
+    x = dsp.sine(46, n) + 0.7 * dsp.sine(46.9, n) + 0.25 * dsp.sine(92.5, n)
+    return dsp.stereo(x * np.sin(np.pi * p) ** 1.2 * 0.5)
+
+
 SFX = {
+    "creak": creak, "knock": knock, "thump": thump_glass, "whisper": whisper, "drone": drone_low,
     "tile_impact": tile_impact, "water_baffle": water_baffle, "ignition": ignition,
     "footstep": footstep,
     "ball_contact": ball_contact,

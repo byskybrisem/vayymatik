@@ -146,7 +146,7 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
         "width": W,
         "height": H,
         "durationInFrames": int(round(total * fps)),
-        "brand": {k: brand[k] for k in ("name", "colors", "safe", "captions", "watermark")},
+        "brand": {k: (({**brand[k], "show": False}) if k == "watermark" and topic.get("watermark") is False else brand[k]) for k in ("name", "colors", "safe", "captions", "watermark")},
         "audioSrc": "current/mix.wav",
         "scenes": scenes,
         "captions": cap_json,
@@ -296,7 +296,7 @@ def mux(topic_id: str) -> Path:
             subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-i", str(raw), "-i", str(bdir / "mix.wav"),
         "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
-        "-shortest", "-movflags", "+faststart", "-metadata", "title=" + topic["metadata"]["title"],
+        "-af", "apad", "-t", f"{round(json.loads((bdir / 'build_meta.json').read_text())['total'] * 30) / 30:.6f}", "-movflags", "+faststart", "-metadata", "title=" + topic["metadata"]["title"],
         "-metadata", "artist=VAYYMATİK", str(candidate),
             ], check=True)
         with stage(bdir,"delivery-qa"):

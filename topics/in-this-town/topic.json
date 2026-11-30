@@ -1,0 +1,3837 @@
+{
+ "id": "in-this-town",
+ "output_name": "In_This_Town_Episode_01",
+ "language": "en",
+ "watermark": false,
+ "qa": {
+  "duration_range": [
+   35,
+   45
+  ],
+  "require_asr": true
+ },
+ "voice": {
+  "provider": "external",
+  "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+  "lead_in": 0.12,
+  "tail": 0.55,
+  "onset_db": -30
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In this town, looking in the {mirror} after {midnight} is {forbidden}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "why",
+   "text": "Nobody ever told me {why}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "tap",
+   "text": "One night, I woke up to a strange {tapping} sound coming from the bathroom.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "clock",
+   "text": "It was {12:01 AM}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "smile",
+   "text": "When I looked in the mirror, my {reflection} {smiled}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "notsmile",
+   "text": "But I wasn't {smiling}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "back1",
+   "text": "I stepped {back}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "back2",
+   "text": "My reflection didn't {move}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "wrote",
+   "text": "Then it wrote three words on the {mirror}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "dont",
+   "text": "{DON'T LOOK BEHIND.}",
+   "pause_after": 0.72
+  },
+  {
+   "id": "sudden",
+   "text": "Suddenly, I heard my own {voice} behind me.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "morning",
+   "text": "The next morning, my mother couldn't {see} or {hear} me.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "realize",
+   "text": "That's when I {realized}...",
+   "pause_after": 0.72
+  },
+  {
+   "id": "reflection",
+   "text": "I was the {reflection}.",
+   "pause_after": 0.72
+  },
+  {
+   "id": "thatswhy",
+   "text": "And that's {why}...",
+   "pause_after": 0.0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "town",
+   "type": "world3d",
+   "start": "@start",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Sisli kasaba, hareketli açılış",
+   "props": {
+    "stage": {
+     "bg": "#05070d",
+     "exposure": 1.5,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#1e2f4d",
+     "near": 12,
+     "far": 70
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.4,
+        1.7,
+        6.5
+       ],
+       "target": [
+        1.4,
+        2.2,
+        -14
+       ],
+       "fov": 54
+      },
+      {
+       "t": 1.0,
+       "pos": [
+        0.2,
+        1.65,
+        2.5
+       ],
+       "target": [
+        1.8,
+        2.3,
+        -14
+       ],
+       "fov": 52
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        0.1,
+        1.6,
+        -1.8
+       ],
+       "target": [
+        2.4,
+        2.6,
+        -14
+       ],
+       "fov": 50
+      }
+     ],
+     "ease": "linear",
+     "shake": 0.012
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#3c5280",
+      "intensity": 2.4
+     },
+     {
+      "type": "dir",
+      "color": "#9fc0f0",
+      "pos": [
+       -6,
+       12,
+       2
+      ],
+      "target": [
+       0,
+       0,
+       -12
+      ],
+      "intensity": 2.6
+     },
+     {
+      "type": "point",
+      "color": "#ffb347",
+      "pos": [
+       3.0,
+       2.6,
+       -5.2
+      ],
+      "intensity": 7,
+      "distance": 8,
+      "decay": 1.8,
+      "flicker": 0.35
+     }
+    ],
+    "objects": [
+     {
+      "kind": "townNight",
+      "seed": 7,
+      "heroGlow": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.5,
+        "v": 0.2
+       },
+       {
+        "t": 0.7,
+        "v": 1
+       },
+       {
+        "t": 1.4,
+        "v": 0.4
+       },
+       {
+        "t": 1.6,
+        "v": 1
+       }
+      ]
+     },
+     {
+      "kind": "dust",
+      "count": 140,
+      "size": [
+       10,
+       5,
+       16
+      ],
+      "pos": [
+       0,
+       2.2,
+       -4
+      ],
+      "color": "#9db8e0",
+      "opacity": 0.35,
+      "scale": 0.03
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "house",
+   "type": "world3d",
+   "start": "@hook.start+1.9",
+   "transition": {
+    "type": "whip",
+    "dur": 0.2
+   },
+   "note": "Karanlık ev, tek ışıklı pencere",
+   "props": {
+    "stage": {
+     "bg": "#05070d",
+     "exposure": 1.5,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#1e2f4d",
+     "near": 10,
+     "far": 60
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        -1.4,
+        2.0,
+        2.0
+       ],
+       "target": [
+        4.2,
+        2.6,
+        -8
+       ],
+       "fov": 46
+      },
+      {
+       "t": 1.2,
+       "pos": [
+        0.2,
+        2.2,
+        0.2
+       ],
+       "target": [
+        4.0,
+        2.8,
+        -8
+       ],
+       "fov": 42
+      },
+      {
+       "t": 2.4,
+       "pos": [
+        1.4,
+        2.4,
+        -2.4
+       ],
+       "target": [
+        3.4,
+        2.9,
+        -7.6
+       ],
+       "fov": 36
+      }
+     ],
+     "ease": "linear",
+     "shake": 0.008
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#3c5280",
+      "intensity": 2.3
+     },
+     {
+      "type": "dir",
+      "color": "#9fc0f0",
+      "pos": [
+       -6,
+       12,
+       2
+      ],
+      "target": [
+       0,
+       0,
+       -12
+      ],
+      "intensity": 2.4
+     },
+     {
+      "type": "point",
+      "color": "#ffb347",
+      "pos": [
+       3.0,
+       2.6,
+       -5.4
+      ],
+      "intensity": 8,
+      "distance": 8,
+      "decay": 1.8,
+      "flicker": 0.4
+     }
+    ],
+    "objects": [
+     {
+      "kind": "townNight",
+      "seed": 7,
+      "heroGlow": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 1.0,
+        "v": 0.3
+       },
+       {
+        "t": 1.15,
+        "v": 1
+       },
+       {
+        "t": 2.0,
+        "v": 0.5
+       }
+      ]
+     },
+     {
+      "kind": "dust",
+      "count": 140,
+      "size": [
+       10,
+       5,
+       16
+      ],
+      "pos": [
+       0,
+       2.2,
+       -4
+      ],
+      "color": "#9db8e0",
+      "opacity": 0.35,
+      "scale": 0.03
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "sign",
+   "type": "world3d",
+   "start": "@why.start+0.45",
+   "transition": {
+    "type": "blur",
+    "dur": 0.2
+   },
+   "note": "Pencereye yaklaşım",
+   "props": {
+    "stage": {
+     "bg": "#04060b",
+     "exposure": 1.0,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#1e2f4d",
+     "near": 8,
+     "far": 50
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.8,
+        2.3,
+        -0.8
+       ],
+       "target": [
+        3.0,
+        2.7,
+        -5.8
+       ],
+       "fov": 42
+      },
+      {
+       "t": 1.6,
+       "pos": [
+        1.8,
+        2.5,
+        -2.6
+       ],
+       "target": [
+        3.0,
+        2.7,
+        -5.8
+       ],
+       "fov": 34
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.006
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#2e3d60",
+      "intensity": 1.2
+     },
+     {
+      "type": "point",
+      "color": "#ffb347",
+      "pos": [
+       3.2,
+       2.6,
+       -5.6
+      ],
+      "intensity": 10,
+      "distance": 7,
+      "decay": 1.6,
+      "flicker": 0.5
+     },
+     {
+      "type": "dir",
+      "color": "#9fc0f0",
+      "pos": [
+       -4,
+       8,
+       4
+      ],
+      "target": [
+       3,
+       2,
+       -6
+      ],
+      "intensity": 1.6
+     }
+    ],
+    "objects": [
+     {
+      "kind": "townNight",
+      "seed": 7,
+      "heroGlow": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.7,
+        "v": 0.2
+       },
+       {
+        "t": 0.9,
+        "v": 1
+       }
+      ]
+     },
+     {
+      "kind": "dust",
+      "count": 140,
+      "size": [
+       10,
+       5,
+       16
+      ],
+      "pos": [
+       0,
+       2.2,
+       -4
+      ],
+      "color": "#9db8e0",
+      "opacity": 0.35,
+      "scale": 0.03
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "bed",
+   "type": "world3d",
+   "start": "@tap.start-0.05",
+   "transition": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "note": "Ana karakter yatakta uyur; tıklama sesiyle uyanır",
+   "props": {
+    "stage": {
+     "bg": "#030409",
+     "exposure": 1.0,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#05060b",
+     "near": 6,
+     "far": 20
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        2.6,
+        2.0,
+        1.8
+       ],
+       "target": [
+        -0.7,
+        0.9,
+        -1.2
+       ],
+       "fov": 46
+      },
+      {
+       "t": 2.2,
+       "pos": [
+        1.9,
+        1.8,
+        1.2
+       ],
+       "target": [
+        -0.7,
+        1.0,
+        -1.2
+       ],
+       "fov": 40
+      },
+      {
+       "t": 3.0,
+       "pos": [
+        1.2,
+        1.7,
+        0.7
+       ],
+       "target": [
+        -0.7,
+        1.1,
+        -1.1
+       ],
+       "fov": 34
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.006
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#2a3858",
+      "intensity": 1.5
+     },
+     {
+      "type": "dir",
+      "color": "#9fbcff",
+      "pos": [
+       5,
+       3.4,
+       1.5
+      ],
+      "target": [
+       -0.7,
+       0.5,
+       -1.0
+      ],
+      "intensity": 2.8
+     },
+     {
+      "type": "point",
+      "color": "#ff3b22",
+      "pos": [
+       1.2,
+       1.1,
+       -1.5
+      ],
+      "intensity": 1.4,
+      "distance": 3,
+      "decay": 2,
+      "flicker": 0.15
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bedroom"
+     },
+     {
+      "kind": "character",
+      "pos": [
+       -0.7,
+       0.8,
+       -0.1
+      ],
+      "rot": [
+       -1.5708,
+       0,
+       0
+      ],
+      "pose": [
+       {
+        "t": 0,
+        "v": "lie"
+       },
+       {
+        "t": 2.0,
+        "v": "lie"
+       },
+       {
+        "t": 3.1,
+        "v": "bedUp"
+       }
+      ],
+      "expr": [
+       {
+        "t": 0,
+        "v": "sleep"
+       },
+       {
+        "t": 2.1,
+        "v": "sleep"
+       },
+       {
+        "t": 2.5,
+        "v": "surprised"
+       }
+      ],
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "group",
+      "pos": [
+       1.2,
+       0.72,
+       -1.82
+      ],
+      "children": [
+       {
+        "kind": "digitalClock",
+        "text": [
+         {
+          "t": 0,
+          "v": "12:00 AM"
+         }
+        ],
+        "size": 1.0
+       }
+      ]
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "wake",
+   "type": "world3d",
+   "start": "@tap.start+3.2",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "Uyanış, yakın plan",
+   "props": {
+    "stage": {
+     "bg": "#030409",
+     "exposure": 1.0,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#05060b",
+     "near": 6,
+     "far": 20
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        1.0,
+        1.7,
+        2.0
+       ],
+       "target": [
+        -0.7,
+        1.15,
+        -0.7
+       ],
+       "fov": 36
+      },
+      {
+       "t": 1.4,
+       "pos": [
+        0.5,
+        1.6,
+        1.4
+       ],
+       "target": [
+        -0.7,
+        1.2,
+        -0.8
+       ],
+       "fov": 32
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.005
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#2a3858",
+      "intensity": 1.5
+     },
+     {
+      "type": "dir",
+      "color": "#9fbcff",
+      "pos": [
+       5,
+       3.4,
+       1.5
+      ],
+      "target": [
+       -0.7,
+       0.5,
+       -1.0
+      ],
+      "intensity": 2.8
+     },
+     {
+      "type": "point",
+      "color": "#ff3b22",
+      "pos": [
+       1.2,
+       1.1,
+       -1.5
+      ],
+      "intensity": 1.4,
+      "distance": 3,
+      "decay": 2,
+      "flicker": 0.15
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bedroom"
+     },
+     {
+      "kind": "character",
+      "pos": [
+       -0.7,
+       0.8,
+       -0.1
+      ],
+      "rot": [
+       -1.5708,
+       0,
+       0
+      ],
+      "pose": "bedUp",
+      "expr": [
+       {
+        "t": 0,
+        "v": "scared"
+       },
+       {
+        "t": 1.0,
+        "v": "surprised"
+       }
+      ],
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "group",
+      "pos": [
+       1.2,
+       0.72,
+       -1.82
+      ],
+      "children": [
+       {
+        "kind": "digitalClock",
+        "text": [
+         {
+          "t": 0,
+          "v": "12:00 AM"
+         }
+        ],
+        "size": 1.0
+       }
+      ]
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "clock",
+   "type": "world3d",
+   "start": "@clock.start-0.05",
+   "transition": {
+    "type": "flash",
+    "dur": 0.15
+   },
+   "note": "Dijital saat 12:00 -> 12:01 AM",
+   "props": {
+    "stage": {
+     "bg": "#030409",
+     "exposure": 1.0,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#05060b",
+     "near": 4,
+     "far": 14
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        1.2,
+        1.05,
+        0.6
+       ],
+       "target": [
+        1.2,
+        0.76,
+        -1.82
+       ],
+       "fov": 30
+      },
+      {
+       "t": 1.0,
+       "pos": [
+        1.2,
+        0.92,
+        0.1
+       ],
+       "target": [
+        1.2,
+        0.76,
+        -1.82
+       ],
+       "fov": 26
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.002
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#1c2640",
+      "intensity": 0.35
+     },
+     {
+      "type": "point",
+      "color": "#ff3b22",
+      "pos": [
+       1.2,
+       0.95,
+       -1.4
+      ],
+      "intensity": 2.2,
+      "distance": 3,
+      "decay": 2,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bedroom"
+     },
+     {
+      "kind": "group",
+      "pos": [
+       1.2,
+       0.72,
+       -1.82
+      ],
+      "children": [
+       {
+        "kind": "digitalClock",
+        "text": [
+         {
+          "t": 0,
+          "v": "12:00 AM"
+         },
+         {
+          "t": 0.45,
+          "v": "12:01 AM"
+         }
+        ],
+        "size": 1.0
+       }
+      ]
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "walk",
+   "type": "world3d",
+   "start": "@clock.start+0.95",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "Banyoya yürür",
+   "props": {
+    "stage": {
+     "bg": "#030409",
+     "exposure": 1.0,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#05060b",
+     "near": 5,
+     "far": 16
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.25,
+        1.55,
+        3.6
+       ],
+       "target": [
+        0,
+        1.4,
+        -3
+       ],
+       "fov": 40
+      },
+      {
+       "t": 1.5,
+       "pos": [
+        0.2,
+        1.5,
+        1.0
+       ],
+       "target": [
+        0,
+        1.35,
+        -3.6
+       ],
+       "fov": 38
+      }
+     ],
+     "ease": "linear",
+     "shake": 0.008
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#232c46",
+      "intensity": 0.55
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.4,
+       -3.4
+      ],
+      "intensity": 5,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.5
+     },
+     {
+      "type": "point",
+      "color": "#ffcf8a",
+      "pos": [
+       0,
+       2.2,
+       2.0
+      ],
+      "intensity": 1.6,
+      "distance": 6,
+      "decay": 2,
+      "flicker": 0.2
+     }
+    ],
+    "objects": [
+     {
+      "kind": "hallway",
+      "len": 8
+     },
+     {
+      "kind": "character",
+      "pos": [
+       {
+        "t": 0,
+        "v": [
+         0,
+         0,
+         1.4
+        ]
+       },
+       {
+        "t": 1.5,
+        "v": [
+         0,
+         0,
+         -1.2
+        ]
+       }
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": "stand",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1,
+      "walk": {
+       "from": 0,
+       "to": 60,
+       "speed": 1.6,
+       "stride": 1.0
+      }
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "mirror",
+   "type": "world3d",
+   "start": "@smile.start+0.2",
+   "transition": {
+    "type": "fade",
+    "dur": 0.3
+   },
+   "note": "Banyo aynası, omuz üstü",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 6,
+     "far": 18
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.9,
+        1.7,
+        1.2
+       ],
+       "target": [
+        0,
+        1.65,
+        -2.2
+       ],
+       "fov": 40
+      },
+      {
+       "t": 1.6,
+       "pos": [
+        0.45,
+        1.7,
+        0.55
+       ],
+       "target": [
+        0,
+        1.65,
+        -2.2
+       ],
+       "fov": 36
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.006
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.35
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.16,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -0.45
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": "stand",
+      "expr": [
+       {
+        "t": 0,
+        "v": "neutral"
+       },
+       {
+        "t": 1.4,
+        "v": "focused"
+       }
+      ],
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -2.55
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "stand",
+      "expr": [
+       {
+        "t": 0,
+        "v": "neutral"
+       },
+       {
+        "t": 1.5,
+        "v": "creepySmile"
+       }
+      ],
+      "outfit": {
+       "skin": "#cfdde6",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "smileclose",
+   "type": "world3d",
+   "start": "@smile.word:reflection",
+   "transition": {
+    "type": "zoom",
+    "dur": 0.2
+   },
+   "note": "Yansıma gülümser",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 6,
+     "far": 18
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.35,
+        1.62,
+        -0.7
+       ],
+       "target": [
+        0,
+        1.58,
+        -2.55
+       ],
+       "fov": 34
+      },
+      {
+       "t": 1.2,
+       "pos": [
+        0.15,
+        1.6,
+        -1.05
+       ],
+       "target": [
+        0,
+        1.58,
+        -2.55
+       ],
+       "fov": 22
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.004
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.35
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.18,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.45,
+       0,
+       -0.45
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": "stand",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -2.55
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "stand",
+      "expr": [
+       {
+        "t": 0,
+        "v": "neutral"
+       },
+       {
+        "t": 0.35,
+        "v": "creepySmile"
+       }
+      ],
+      "outfit": {
+       "skin": "#cfdde6",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "notsmile",
+   "type": "world3d",
+   "start": "@notsmile.start",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "Gerçek karakter gülümsemiyor",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 6,
+     "far": 18
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.0,
+        1.55,
+        1.9
+       ],
+       "target": [
+        0,
+        1.5,
+        -0.45
+       ],
+       "fov": 26
+      },
+      {
+       "t": 1.3,
+       "pos": [
+        0.0,
+        1.55,
+        1.5
+       ],
+       "target": [
+        0,
+        1.5,
+        -0.45
+       ],
+       "fov": 22
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.006
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.4
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.16,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0,
+       0,
+       -0.45
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "stand",
+      "expr": [
+       {
+        "t": 0,
+        "v": "surprised"
+       },
+       {
+        "t": 0.8,
+        "v": "scared"
+       }
+      ],
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "back",
+   "type": "world3d",
+   "start": "@back1.start",
+   "transition": {
+    "type": "flash",
+    "dur": 0.12
+   },
+   "note": "Geri çekilir",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 6,
+     "far": 18
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        1.5,
+        1.7,
+        1.9
+       ],
+       "target": [
+        0,
+        1.45,
+        -1.6
+       ],
+       "fov": 44
+      },
+      {
+       "t": 1.4,
+       "pos": [
+        1.4,
+        1.65,
+        2.3
+       ],
+       "target": [
+        0,
+        1.45,
+        -1.6
+       ],
+       "fov": 46
+      }
+     ],
+     "ease": "linear",
+     "shake": 0.006
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.4
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.16,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       {
+        "t": 0,
+        "v": [
+         0,
+         0,
+         -0.45
+        ]
+       },
+       {
+        "t": 0.5,
+        "v": [
+         0,
+         0,
+         -0.45
+        ]
+       },
+       {
+        "t": 1.1,
+        "v": [
+         0,
+         0,
+         0.55
+        ]
+       }
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": [
+       {
+        "t": 0,
+        "v": "stand"
+       },
+       {
+        "t": 0.3,
+        "v": "cower"
+       }
+      ],
+      "expr": "scared",
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -2.55
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "stand",
+      "expr": "creepySmile",
+      "outfit": {
+       "skin": "#cfdde6",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "frozen",
+   "type": "world3d",
+   "start": "@back2.start",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "Yansıma kıpırdamaz",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 5,
+     "far": 18
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.35,
+        1.65,
+        0.8
+       ],
+       "target": [
+        0,
+        1.62,
+        -2.55
+       ],
+       "fov": 30
+      },
+      {
+       "t": 1.8,
+       "pos": [
+        0.1,
+        1.62,
+        -0.2
+       ],
+       "target": [
+        0,
+        1.6,
+        -2.55
+       ],
+       "fov": 22
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.003
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.3
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.16,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.55,
+       0,
+       0.4
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": "cower",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -2.55
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "stand",
+      "expr": "creepySmile",
+      "outfit": {
+       "skin": "#cfdde6",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "write",
+   "type": "world3d",
+   "start": "@wrote.start",
+   "transition": {
+    "type": "blur",
+    "dur": 0.25
+   },
+   "note": "Yansıma aynaya yazar",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 5,
+     "far": 18
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.5,
+        1.72,
+        2.4
+       ],
+       "target": [
+        0,
+        1.25,
+        -1.6
+       ],
+       "fov": 40
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        0.0,
+        1.72,
+        1.8
+       ],
+       "target": [
+        0,
+        1.25,
+        -1.5
+       ],
+       "fov": 36
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.004
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.4
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.2,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.7,
+       0,
+       0.1
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": "cower",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -1.62
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": [
+       {
+        "t": 0,
+        "v": "stand"
+       },
+       {
+        "t": 0.5,
+        "v": "writeGlass"
+       }
+      ],
+      "expr": "creepySmile",
+      "outfit": {
+       "skin": "#cfdde6",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "group",
+      "pos": [
+       0,
+       1.72,
+       -1.47
+      ],
+      "children": [
+       {
+        "kind": "mirrorText",
+        "w": 1.15,
+        "h": 0.98,
+        "progress": [
+         {
+          "t": 0.4,
+          "v": 0
+         },
+         {
+          "t": 2.4,
+          "v": 0.55
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "dont",
+   "type": "world3d",
+   "start": "@dont.start-0.05",
+   "transition": {
+    "type": "zoom",
+    "dur": 0.2
+   },
+   "note": "DON'T LOOK BEHIND",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 5,
+     "far": 18
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.0,
+        1.72,
+        2.2
+       ],
+       "target": [
+        0,
+        1.25,
+        -1.5
+       ],
+       "fov": 38
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        0.0,
+        1.72,
+        1.6
+       ],
+       "target": [
+        0,
+        1.25,
+        -1.5
+       ],
+       "fov": 34
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.004
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.45
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.24,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -1.62
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "writeGlass",
+      "expr": "creepySmile",
+      "outfit": {
+       "skin": "#cfdde6",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "group",
+      "pos": [
+       0,
+       1.72,
+       -1.47
+      ],
+      "children": [
+       {
+        "kind": "mirrorText",
+        "w": 1.15,
+        "h": 0.98,
+        "progress": [
+         {
+          "t": 0,
+          "v": 0.55
+         },
+         {
+          "t": 0.9,
+          "v": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "sil1",
+   "type": "world3d",
+   "start": "@sudden.start-0.05",
+   "transition": {
+    "type": "flash",
+    "dur": 0.15
+   },
+   "note": "Aynada arkada silüet",
+   "props": {
+    "stage": {
+     "bg": "#030508",
+     "exposure": 1.0,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#05080c",
+     "near": 4,
+     "far": 14
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.9,
+        1.65,
+        1.0
+       ],
+       "target": [
+        0,
+        1.55,
+        -2.6
+       ],
+       "fov": 44
+      },
+      {
+       "t": 1.5,
+       "pos": [
+        0.6,
+        1.62,
+        0.7
+       ],
+       "target": [
+        0,
+        1.55,
+        -2.8
+       ],
+       "fov": 40
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.006
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.7
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.2,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -0.45
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": "stand",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -2.55
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "stand",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#cfdde6",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.35,
+       0,
+       -3.5
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "stand",
+      "expr": "neutral",
+      "outfit": {
+       "skin": "#030305",
+       "hair": "#030305",
+       "suit": "#030305",
+       "shirt": "#030305",
+       "tie": "#030305",
+       "pants": "#030305",
+       "shoes": "#030305",
+       "beard": false
+      },
+      "idle": 1,
+      "show": {
+       "from": 0.5,
+       "dur": 4,
+       "in": "rise",
+       "dist": 0.0
+      },
+      "scale": [
+       1.1,
+       1.1,
+       1.1
+      ],
+      "children": [
+       {
+        "kind": "glowEyes",
+        "y": 1.56
+       }
+      ]
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "sil2",
+   "type": "world3d",
+   "start": "@sudden.start+1.4",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "Gerçek karakterin arkasında siluet",
+   "props": {
+    "stage": {
+     "bg": "#030508",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#04060a",
+     "near": 3,
+     "far": 14
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.0,
+        1.55,
+        -3.3
+       ],
+       "target": [
+        0,
+        1.5,
+        0.5
+       ],
+       "fov": 32
+      },
+      {
+       "t": 1.6,
+       "pos": [
+        0.0,
+        1.55,
+        -2.7
+       ],
+       "target": [
+        0,
+        1.5,
+        0.6
+       ],
+       "fov": 26
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.008
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#2a3850",
+      "intensity": 1.0
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.3,
+       0.2
+      ],
+      "intensity": [
+       {
+        "t": 0,
+        "v": 7
+       },
+       {
+        "t": 0.3,
+        "v": 0.6
+       },
+       {
+        "t": 0.5,
+        "v": 7
+       },
+       {
+        "t": 0.9,
+        "v": 0.5
+       },
+       {
+        "t": 1.2,
+        "v": 6
+       },
+       {
+        "t": 1.5,
+        "v": 0.2
+       }
+      ],
+      "distance": 7,
+      "decay": 1.4,
+      "flicker": 0.6
+     },
+     {
+      "type": "point",
+      "color": "#9fc0d8",
+      "pos": [
+       0,
+       1.8,
+       -2.4
+      ],
+      "intensity": 1.2,
+      "distance": 5,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.1,
+      "door": 0,
+      "front": true
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0,
+       0,
+       -0.45
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": "stand",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#e8c4a0",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       {
+        "t": 0,
+        "v": [
+         0.0,
+         0,
+         1.45
+        ]
+       },
+       {
+        "t": 1.5,
+        "v": [
+         0.0,
+         0,
+         1.0
+        ]
+       }
+      ],
+      "rot": [
+       0,
+       3.14159,
+       0
+      ],
+      "pose": "stand",
+      "expr": "neutral",
+      "outfit": {
+       "skin": "#030305",
+       "hair": "#030305",
+       "suit": "#030305",
+       "shirt": "#030305",
+       "tie": "#030305",
+       "pants": "#030305",
+       "shoes": "#030305",
+       "beard": false
+      },
+      "idle": 1,
+      "scale": [
+       1.15,
+       1.15,
+       1.15
+      ],
+      "children": [
+       {
+        "kind": "glowEyes",
+        "y": 1.56
+       }
+      ]
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "morning",
+   "type": "world3d",
+   "start": "@morning.start-0.05",
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "note": "Sabah: annesi yanından geçer",
+   "props": {
+    "stage": {
+     "bg": "#202830",
+     "exposure": 1.1,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#8d9aa8",
+     "near": 8,
+     "far": 30
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.0,
+        1.6,
+        3.2
+       ],
+       "target": [
+        0.0,
+        1.2,
+        -1.0
+       ],
+       "fov": 44
+      },
+      {
+       "t": 1.8,
+       "pos": [
+        0.4,
+        1.5,
+        2.6
+       ],
+       "target": [
+        0.0,
+        1.2,
+        -1.0
+       ],
+       "fov": 40
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.006
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#9aa8b8",
+      "intensity": 1.4
+     },
+     {
+      "type": "dir",
+      "color": "#e8f0ff",
+      "pos": [
+       4,
+       6,
+       4
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 2.0
+     },
+     {
+      "type": "point",
+      "color": "#fff3dd",
+      "pos": [
+       0,
+       2.6,
+       1
+      ],
+      "intensity": 2.5,
+      "distance": 10,
+      "decay": 1.6,
+      "flicker": 0
+     }
+    ],
+    "objects": [
+     {
+      "kind": "room",
+      "w": 6,
+      "d": 6,
+      "h": 3,
+      "wall": "#8a8f98",
+      "floor": "#6a5a4a"
+     },
+     {
+      "kind": "desk",
+      "pos": [
+       -1.9,
+       0,
+       -1.8
+      ]
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0,
+       0,
+       -0.6
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "plead",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#c8d8e4",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       {
+        "t": 0,
+        "v": [
+         2.4,
+         0,
+         -0.4
+        ]
+       },
+       {
+        "t": 1.8,
+        "v": [
+         -0.6,
+         0,
+         -0.4
+        ]
+       }
+      ],
+      "rot": [
+       0,
+       -1.5708,
+       0
+      ],
+      "pose": "stand",
+      "expr": "neutral",
+      "outfit": {
+       "skin": "#e0b894",
+       "hair": "#6b3b2a",
+       "suit": "#b05a70",
+       "shirt": "#b05a70",
+       "tie": "#b05a70",
+       "pants": "#5a4a6a",
+       "shoes": "#222222",
+       "beard": false
+      },
+      "idle": 1,
+      "walk": {
+       "from": 0,
+       "to": 60,
+       "speed": 1.7,
+       "stride": 1.0
+      }
+     }
+    ],
+    "grade": {
+     "saturate": 0.7,
+     "contrast": 1.05
+    }
+   }
+  },
+  {
+   "id": "pass",
+   "type": "world3d",
+   "start": "@morning.start+1.75",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "Anne bakmadan geçer",
+   "props": {
+    "stage": {
+     "bg": "#202830",
+     "exposure": 1.1,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#8d9aa8",
+     "near": 6,
+     "far": 24
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.7,
+        1.55,
+        2.4
+       ],
+       "target": [
+        0.0,
+        1.45,
+        -0.4
+       ],
+       "fov": 36
+      },
+      {
+       "t": 1.6,
+       "pos": [
+        0.35,
+        1.55,
+        1.9
+       ],
+       "target": [
+        0.0,
+        1.5,
+        -0.4
+       ],
+       "fov": 32
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.004
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#9aa8b8",
+      "intensity": 1.4
+     },
+     {
+      "type": "dir",
+      "color": "#e8f0ff",
+      "pos": [
+       4,
+       6,
+       4
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 2.0
+     },
+     {
+      "type": "point",
+      "color": "#fff3dd",
+      "pos": [
+       0,
+       2.6,
+       1
+      ],
+      "intensity": 2.5,
+      "distance": 10,
+      "decay": 1.6,
+      "flicker": 0
+     }
+    ],
+    "objects": [
+     {
+      "kind": "room",
+      "w": 6,
+      "d": 6,
+      "h": 3,
+      "wall": "#8a8f98",
+      "floor": "#6a5a4a"
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0,
+       0,
+       -0.4
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "plead",
+      "expr": [
+       {
+        "t": 0,
+        "v": "scared"
+       },
+       {
+        "t": 1.0,
+        "v": "surprised"
+       }
+      ],
+      "outfit": {
+       "skin": "#c8d8e4",
+       "hair": "#2a1a12",
+       "suit": "#6a7fa0",
+       "shirt": "#6a7fa0",
+       "tie": "#6a7fa0",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     },
+     {
+      "kind": "character",
+      "pos": [
+       {
+        "t": 0,
+        "v": [
+         -1.2,
+         0,
+         0.55
+        ]
+       },
+       {
+        "t": 1.6,
+        "v": [
+         1.6,
+         0,
+         0.55
+        ]
+       }
+      ],
+      "rot": [
+       0,
+       1.5708,
+       0
+      ],
+      "pose": "stand",
+      "expr": "neutral",
+      "outfit": {
+       "skin": "#e0b894",
+       "hair": "#6b3b2a",
+       "suit": "#b05a70",
+       "shirt": "#b05a70",
+       "tie": "#b05a70",
+       "pants": "#5a4a6a",
+       "shoes": "#222222",
+       "beard": false
+      },
+      "idle": 1,
+      "walk": {
+       "from": 0,
+       "to": 60,
+       "speed": 1.7,
+       "stride": 1.0
+      }
+     }
+    ],
+    "grade": {
+     "saturate": 0.7,
+     "contrast": 1.05
+    }
+   }
+  },
+  {
+   "id": "realize",
+   "type": "world3d",
+   "start": "@realize.start-0.05",
+   "transition": {
+    "type": "blur",
+    "dur": 0.3
+   },
+   "note": "Yakın plan -> geri çekilme",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 6,
+     "far": 20
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.0,
+        1.6,
+        0.1
+       ],
+       "target": [
+        0,
+        1.58,
+        -1.7
+       ],
+       "fov": 26
+      },
+      {
+       "t": 0.9,
+       "pos": [
+        0.0,
+        1.6,
+        0.2
+       ],
+       "target": [
+        0,
+        1.58,
+        -1.7
+       ],
+       "fov": 24
+      },
+      {
+       "t": 1.8,
+       "pos": [
+        0.0,
+        1.65,
+        1.8
+       ],
+       "target": [
+        0,
+        1.6,
+        -1.7
+       ],
+       "fov": 38
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.004
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.3
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.3,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -1.7
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": [
+       {
+        "t": 0,
+        "v": "stand"
+       },
+       {
+        "t": 0.8,
+        "v": "palmGlass"
+       }
+      ],
+      "expr": [
+       {
+        "t": 0,
+        "v": "scared"
+       },
+       {
+        "t": 0.8,
+        "v": "surprised"
+       }
+      ],
+      "outfit": {
+       "skin": "#c8d8e4",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "pullback",
+   "type": "world3d",
+   "start": "@reflection.start-0.05",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "Kamera geri çekilir: ayna içinde hapsolmuş",
+   "props": {
+    "stage": {
+     "bg": "#04070b",
+     "exposure": 1.25,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#06090e",
+     "near": 6,
+     "far": 22
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.0,
+        1.65,
+        1.8
+       ],
+       "target": [
+        0,
+        1.6,
+        -1.7
+       ],
+       "fov": 38
+      },
+      {
+       "t": 1.8,
+       "pos": [
+        0.0,
+        1.8,
+        3.8
+       ],
+       "target": [
+        0,
+        1.4,
+        -1.7
+       ],
+       "fov": 48
+      }
+     ],
+     "ease": "inOut",
+     "shake": 0.004
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#4a6478",
+      "intensity": 1.5
+     },
+     {
+      "type": "point",
+      "color": "#cfe6ff",
+      "pos": [
+       0,
+       2.45,
+       0.2
+      ],
+      "intensity": 9,
+      "distance": 8,
+      "decay": 1.4,
+      "flicker": 0.5
+     },
+     {
+      "type": "point",
+      "color": "#6fd0d8",
+      "pos": [
+       0,
+       1.9,
+       -3.2
+      ],
+      "intensity": 5,
+      "distance": 6,
+      "decay": 1.6,
+      "flicker": 0.1
+     }
+    ],
+    "objects": [
+     {
+      "kind": "bathroom",
+      "glass": 0.3,
+      "door": 0
+     },
+     {
+      "kind": "character",
+      "pos": [
+       0.0,
+       0,
+       -1.7
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "pose": "palmGlass",
+      "expr": "scared",
+      "outfit": {
+       "skin": "#c8d8e4",
+       "hair": "#2a1a12",
+       "suit": "#5d7a99",
+       "shirt": "#5d7a99",
+       "tie": "#5d7a99",
+       "pants": "#2c3340",
+       "shoes": "#cfd3da",
+       "beard": false
+      },
+      "idle": 1
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "type": "world3d",
+   "start": "@thatswhy.start-0.05",
+   "transition": {
+    "type": "fade",
+    "dur": 0.45
+   },
+   "note": "Kasabaya geri dönüş: açılışla aynı kare",
+   "props": {
+    "stage": {
+     "bg": "#05070d",
+     "exposure": 1.5,
+     "shadows": false,
+     "scale": 1
+    },
+    "fog": {
+     "color": "#1e2f4d",
+     "near": 12,
+     "far": 70
+    },
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        0.4,
+        1.7,
+        6.5
+       ],
+       "target": [
+        1.4,
+        2.2,
+        -14
+       ],
+       "fov": 54
+      },
+      {
+       "t": 1.0,
+       "pos": [
+        0.2,
+        1.65,
+        2.5
+       ],
+       "target": [
+        1.8,
+        2.3,
+        -14
+       ],
+       "fov": 52
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        0.1,
+        1.6,
+        -1.8
+       ],
+       "target": [
+        2.4,
+        2.6,
+        -14
+       ],
+       "fov": 50
+      }
+     ],
+     "ease": "linear",
+     "shake": 0.012
+    },
+    "lights": [
+     {
+      "type": "ambient",
+      "color": "#3c5280",
+      "intensity": 2.4
+     },
+     {
+      "type": "dir",
+      "color": "#9fc0f0",
+      "pos": [
+       -6,
+       12,
+       2
+      ],
+      "target": [
+       0,
+       0,
+       -12
+      ],
+      "intensity": 2.6
+     },
+     {
+      "type": "point",
+      "color": "#ffb347",
+      "pos": [
+       3.0,
+       2.6,
+       -5.2
+      ],
+      "intensity": 7,
+      "distance": 8,
+      "decay": 1.8,
+      "flicker": 0.35
+     }
+    ],
+    "objects": [
+     {
+      "kind": "townNight",
+      "seed": 7,
+      "heroGlow": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.5,
+        "v": 0.2
+       },
+       {
+        "t": 0.7,
+        "v": 1
+       },
+       {
+        "t": 1.4,
+        "v": 0.4
+       },
+       {
+        "t": 1.6,
+        "v": 1
+       }
+      ]
+     },
+     {
+      "kind": "dust",
+      "count": 140,
+      "size": [
+       10,
+       5,
+       16
+      ],
+      "pos": [
+       0,
+       2.2,
+       -4
+      ],
+      "color": "#9db8e0",
+      "opacity": 0.35,
+      "scale": 0.03
+     }
+    ],
+    "grade": {
+     "saturate": 0.85,
+     "contrast": 1.14
+    }
+   }
+  }
+ ],
+ "disclaimers": [],
+ "music": {
+  "style": "story",
+  "bpm": 64,
+  "seed": 31,
+  "sections": {
+   "hook": "@start",
+   "origin": "@why.start",
+   "rise": "@tap.start",
+   "drive": "@smile.start",
+   "break": "@back2.start",
+   "climax": "@dont.start",
+   "resolve": "@morning.start",
+   "end": "@end"
+  },
+  "hits": [
+   {
+    "at": "@start",
+    "kind": "impact"
+   },
+   {
+    "at": "@dont.start",
+    "kind": "braam"
+   },
+   {
+    "at": "@sudden.start+2.6",
+    "kind": "boom"
+   }
+  ],
+  "risers": [
+   {
+    "to": "@dont.start",
+    "dur": 1.2
+   },
+   {
+    "to": "@thatswhy.start",
+    "dur": 1.0
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "type": "drone",
+   "at": "@start",
+   "dur": 3.0,
+   "gain": -16
+  },
+  {
+   "type": "whisper",
+   "at": "@start+0.3",
+   "dur": 2.0,
+   "gain": -24
+  },
+  {
+   "type": "light",
+   "at": "@hook.start+1.6",
+   "gain": -14
+  },
+  {
+   "type": "whisper",
+   "at": "@why.start+0.6",
+   "dur": 2.0,
+   "gain": -22
+  },
+  {
+   "type": "knock",
+   "at": "@tap.start+0.2",
+   "gain": -8
+  },
+  {
+   "type": "knock",
+   "at": "@tap.start+0.75",
+   "gain": -8
+  },
+  {
+   "type": "knock",
+   "at": "@tap.start+1.3",
+   "gain": -7
+  },
+  {
+   "type": "knock",
+   "at": "@tap.start+1.9",
+   "gain": -7
+  },
+  {
+   "type": "heartbeat",
+   "at": "@tap.start+2.6",
+   "gain": -12
+  },
+  {
+   "type": "tick",
+   "at": "@clock.start+0.0",
+   "gain": -10
+  },
+  {
+   "type": "tick",
+   "at": "@clock.start+0.45",
+   "gain": -4
+  },
+  {
+   "type": "impact",
+   "at": "@clock.start+0.45",
+   "gain": -18
+  },
+  {
+   "type": "footstep",
+   "at": "@clock.start+1.05",
+   "gain": -9
+  },
+  {
+   "type": "footstep",
+   "at": "@clock.start+1.4",
+   "gain": -9
+  },
+  {
+   "type": "footstep",
+   "at": "@clock.start+1.75",
+   "gain": -9
+  },
+  {
+   "type": "creak",
+   "at": "@clock.start+1.7",
+   "dur": 1.4,
+   "gain": -10
+  },
+  {
+   "type": "whisper",
+   "at": "@smile.start+1.0",
+   "dur": 2.0,
+   "gain": -20
+  },
+  {
+   "type": "impact",
+   "at": "@smile.word:reflection",
+   "gain": -16
+  },
+  {
+   "type": "heartbeat",
+   "at": "@notsmile.start",
+   "gain": -10
+  },
+  {
+   "type": "footstep",
+   "at": "@back1.start+0.5",
+   "gain": -8
+  },
+  {
+   "type": "footstep",
+   "at": "@back1.start+0.8",
+   "gain": -8
+  },
+  {
+   "type": "tile_impact",
+   "at": "@back1.start+1.1",
+   "gain": -6
+  },
+  {
+   "type": "drone",
+   "at": "@back2.start",
+   "dur": 3.0,
+   "gain": -16
+  },
+  {
+   "type": "knock",
+   "at": "@wrote.start+0.6",
+   "gain": -9
+  },
+  {
+   "type": "whisper",
+   "at": "@wrote.start+0.9",
+   "dur": 2.0,
+   "gain": -21
+  },
+  {
+   "type": "tick",
+   "at": "@wrote.start+1.1",
+   "gain": -12
+  },
+  {
+   "type": "tick",
+   "at": "@wrote.start+1.6",
+   "gain": -12
+  },
+  {
+   "type": "tick",
+   "at": "@wrote.start+2.1",
+   "gain": -12
+  },
+  {
+   "type": "riser",
+   "at": "@dont.start-0.9",
+   "dur": 1.0,
+   "gain": -16
+  },
+  {
+   "type": "impact",
+   "at": "@dont.start",
+   "gain": -9
+  },
+  {
+   "type": "whisper",
+   "at": "@sudden.start+0.1",
+   "dur": 2.0,
+   "gain": -17
+  },
+  {
+   "type": "static",
+   "at": "@sudden.start+0.55",
+   "dur": 0.4,
+   "gain": -22
+  },
+  {
+   "type": "light",
+   "at": "@sudden.start+1.5",
+   "gain": -9
+  },
+  {
+   "type": "static",
+   "at": "@sudden.start+1.8",
+   "dur": 0.4,
+   "gain": -20
+  },
+  {
+   "type": "impact",
+   "at": "@sudden.start+2.6",
+   "gain": -10
+  },
+  {
+   "type": "tick",
+   "at": "@morning.start+0.4",
+   "gain": -14
+  },
+  {
+   "type": "footstep",
+   "at": "@morning.start+0.6",
+   "gain": -12
+  },
+  {
+   "type": "footstep",
+   "at": "@morning.start+1.0",
+   "gain": -12
+  },
+  {
+   "type": "footstep",
+   "at": "@morning.start+1.5",
+   "gain": -12
+  },
+  {
+   "type": "footstep",
+   "at": "@morning.start+1.9",
+   "gain": -12
+  },
+  {
+   "type": "heartbeat",
+   "at": "@morning.start+2.0",
+   "gain": -10
+  },
+  {
+   "type": "drone",
+   "at": "@realize.start-0.1",
+   "dur": 3.0,
+   "gain": -15
+  },
+  {
+   "type": "thump",
+   "at": "@realize.start+0.9",
+   "gain": -8
+  },
+  {
+   "type": "thump",
+   "at": "@realize.start+1.35",
+   "gain": -6
+  },
+  {
+   "type": "thump",
+   "at": "@reflection.start+0.4",
+   "gain": -7
+  },
+  {
+   "type": "whoosh",
+   "at": "@reflection.start+0.3",
+   "gain": -14
+  },
+  {
+   "type": "whisper",
+   "at": "@thatswhy.start-0.2",
+   "dur": 2.0,
+   "gain": -18
+  },
+  {
+   "type": "riser",
+   "at": "@thatswhy.start-0.2",
+   "dur": 1.3,
+   "gain": -18
+  }
+ ],
+ "metadata": {
+  "title": "In This Town, Looking In The Mirror After Midnight Is Forbidden 🪞 (Episode 01)",
+  "title_alternatives": [
+   "Don't Look Behind You... In This Town 😨",
+   "My Reflection Smiled. I Didn't. | In This Town Ep. 1",
+   "The Mirror Rule Nobody Explains | In This Town"
+  ],
+  "description": [
+   "In this town, looking in the mirror after midnight is forbidden. Nobody ever told me why... until the night I woke up at 12:01 AM.",
+   "",
+   "Episode 01 of an original first-person psychological horror series. Stylized 3D animation, no gore.",
+   "",
+   "Watch to the very end: the last line connects back to the first. 🔁",
+   "",
+   "👇 Comment: would you have looked behind you?",
+   "",
+   "Original fiction. Narration: ElevenLabs. Animation, music and sound design: VAYYMATIK."
+  ],
+  "hashtags": [
+   "#InThisTown",
+   "#Shorts",
+   "#Horror",
+   "#ScaryStory",
+   "#MirrorHorror",
+   "#PsychologicalHorror",
+   "#Creepy",
+   "#3DAnimation",
+   "#HorrorStory",
+   "#Episode1"
+  ],
+  "tags": [
+   "in this town",
+   "scary story",
+   "mirror horror",
+   "psychological horror",
+   "horror shorts",
+   "creepy story",
+   "3d horror animation",
+   "midnight mirror",
+   "reflection horror",
+   "horror series",
+   "dont look behind"
+  ],
+  "tiktok": "In this town, looking in the mirror after midnight is forbidden… Ep. 1 🪞😨 Watch till the last word. Would you have looked behind you? #InThisTown #horrortok #scarystory #mirror #creepy #fyp #horrorstory #psychologicalhorror"
+ },
+ "sources": [],
+ "assets_credits": [
+  "Original stylized 3D scenes, procedural music and SFX (VAYYMATIK)",
+  "Narration: ElevenLabs (Furkan voice)"
+ ]
+}
