@@ -161,6 +161,26 @@ def crowd(dur=3.0, seed=14, swell=True):
     return dsp.reverb(acc * env[:, None] * 0.35, wet=0.4, decay=2.5, seed=seed)
 
 
+def thunder(dur=4.0, seed=21):
+    """Gök gürültüsü: başta kısa geniş bant çatırtı, ardından yavaş sönen düşük frekans gürlemesi."""
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    crack = dsp.bp(dsp.noise(n, seed), 180, 5000) * dsp.expdec(n, 0.07) * 0.9
+    rumble = dsp.lp(dsp.pink(n, seed + 1), 140, 2) * np.exp(-t / 1.4) * (0.75 + 0.25 * np.sin(2 * np.pi * 3.7 * t + 0.6))
+    x = dsp.saturate(crack + 2.0 * rumble, 1.4)
+    return dsp.reverb(dsp.stereo(x), wet=0.35, decay=3.0, seed=seed) * 0.8
+
+
+def electric_crackle(dur=1.2, seed=22):
+    """Elektrik boşalması çatırtısı: yüksek frekanslı kısa kıvılcım patlamaları, üstel sönüm."""
+    n = n_of(dur)
+    r = dsp.rng(seed)
+    sparks = (r.random(n) > 0.985).astype(np.float32)
+    x = dsp.hp(dsp.noise(n, seed) * sparks, 1800) * 8.0
+    x += dsp.bp(dsp.noise(n, seed + 1), 900, 7000) * dsp.expdec(n, 0.25) * 0.25
+    return dsp.stereo(dsp.saturate(x, 1.8)) * 0.5
+
+
 def static_burst(dur=0.4, seed=15):
     n = n_of(dur)
     x = dsp.bp(dsp.noise(n, seed), 800, 5000) * (0.5 + 0.5 * (dsp.rng(seed).random(n) > 0.6)) * dsp.adsr(n, 0.01, 0.05, 0.8, 0.1)
@@ -240,6 +260,7 @@ SFX = {
     "engine_idle": engine_idle, "light": light_clunk, "tick": tick, "ticks": ticks, "flaps": flap_clicks,
     "shutter": shutter, "pop": ui_pop, "heartbeat": heartbeat, "crowd": crowd, "static": static_burst,
     "glitch": glitch, "cash": cash, "tv": tv_static,
+    "thunder": thunder, "crackle": electric_crackle,
 }
 
 

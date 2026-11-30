@@ -46,6 +46,9 @@ elif job["template"] == "fracture":
 elif job["template"] in ("water-baffle", "fire-plume"):
     from experiment import fluid
     events = fluid(scene, job, job["template"] == "water-baffle", alloy("Water", (.03,.30,.51),.08,.16))
+elif job["template"] == "lightning-strike":
+    from lightning import build
+    events = build(scene, job)
 else:
     ring("Sectioned housing", 1.36, 1.18, .87, .12, slate, arc=math.pi*1.23)
     ring("Lower bearing", 1.22, .31, .13, .06, steel)
@@ -70,23 +73,24 @@ def aim(obj, point):
     obj.rotation_euler = (Vector(point)-obj.location).to_track_quat("-Z", "Y").to_euler()
 
 
-for loc, energy, color, size in [((1,-4,6),570,(1,.78,.55),4),((-4,1,3),410,(.38,.68,1),3),((2,3,4),720,(1,.94,.8),2)]:
-    bpy.ops.object.light_add(type="AREA", location=loc)
-    light = bpy.context.object
-    light.data.energy, light.data.color, light.data.size = energy, color, size
-    aim(light,(0,0,.5))
-bpy.ops.object.camera_add()
-cam = scene.camera = bpy.context.object
-cam.data.lens = 47
-if job.get("cameraProfile") == "original":
-    for frame, loc in [(1, (3,-5,3.3)), (scene.frame_end, (2,-5,3.5))]:
-        cam.location = Vector(loc) * max(1, job["size"][1]/job["size"][0])
-        aim(cam, (0,0,.73))
-        cam.keyframe_insert(data_path="location", frame=frame)
-        cam.keyframe_insert(data_path="rotation_euler", frame=frame)
-else:
-    from cinematography import place
-    place(scene, cam, job)
+if job["template"] != "lightning-strike":  # storm shot brings its own dark lighting and camera
+    for loc, energy, color, size in [((1,-4,6),570,(1,.78,.55),4),((-4,1,3),410,(.38,.68,1),3),((2,3,4),720,(1,.94,.8),2)]:
+        bpy.ops.object.light_add(type="AREA", location=loc)
+        light = bpy.context.object
+        light.data.energy, light.data.color, light.data.size = energy, color, size
+        aim(light,(0,0,.5))
+    bpy.ops.object.camera_add()
+    cam = scene.camera = bpy.context.object
+    cam.data.lens = 47
+    if job.get("cameraProfile") == "original":
+        for frame, loc in [(1, (3,-5,3.3)), (scene.frame_end, (2,-5,3.5))]:
+            cam.location = Vector(loc) * max(1, job["size"][1]/job["size"][0])
+            aim(cam, (0,0,.73))
+            cam.keyframe_insert(data_path="location", frame=frame)
+            cam.keyframe_insert(data_path="rotation_euler", frame=frame)
+    else:
+        from cinematography import place
+        place(scene, cam, job)
 scene.render.filepath = job["prefix"]
 scene.render.image_settings.file_format = "PNG"
 bpy.ops.render.render(animation=True)

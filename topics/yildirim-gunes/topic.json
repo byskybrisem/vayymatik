@@ -1,0 +1,289 @@
+{
+  "id": "yildirim-gunes",
+  "output_name": "YildirimGunes_VAYYMATIK_Shorts",
+  "language": "tr",
+  "voice": {
+    "provider": "external",
+    "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+    "lead_in": 0.12,
+    "tail": 1.3
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Gökyüzünde gördüğün bir yıldırım, Güneş'in yüzeyinden {g:beş kat} daha sıcak olabilir!",
+      "pause_after": 0.3
+    },
+    {
+      "id": "sicaklik",
+      "text": "Yıldırımın ısıttığı hava, tahminen {g:yirmi sekiz bin derece}.",
+      "pause_after": 0.3
+    },
+    {
+      "id": "gunes",
+      "text": "Güneş'in görünen yüzeyi ise yaklaşık {g:beş bin beş yüz derece}.",
+      "pause_after": 0.3
+    },
+    {
+      "id": "plazma",
+      "text": "Elektrik boşalması havayı saniyenin çok kısa bir anında iyonlaştırır ve plazma oluşturur.",
+      "pause_after": 0.3
+    },
+    {
+      "id": "soku",
+      "text": "Hava bu hızla genleşince bir şok dalgası oluşur. İşte gök gürültüsü budur.",
+      "pause_after": 0.3
+    },
+    {
+      "id": "cta",
+      "text": "Doğanın bu kadar çarpıcı başka olaylarını da merak ediyor musun? Takipte kal.",
+      "pause_after": 0.3
+    }
+  ],
+  "scenes": [
+    {
+      "id": "strike",
+      "type": "cinematic",
+      "start": "@start",
+      "end": "@sicaklik.start-0.1",
+      "direction": {
+        "purpose": "İlk saniyede yıldırım çakması; ark ve plazma çekirdeği",
+        "camera": "Yavaş ilerleme, alçak açı"
+      },
+      "props": {
+        "template": "lightning-strike",
+        "bolts": 2,
+        "strikeFrame": 12,
+        "seed": 7,
+        "samples": 12,
+        "renderScale": 1.0
+      }
+    },
+    {
+      "id": "sicaklik_kpi",
+      "type": "kpi",
+      "start": "@sicaklik.start-0.1",
+      "end": "@plazma.start-0.1",
+      "transition": {
+        "type": "flash",
+        "dur": 0.25
+      },
+      "props": {
+        "header": "Sıcaklık karşılaştırması",
+        "kpis": [
+          {
+            "label": "Yıldırımın havası (tahmini)",
+            "value": 28000,
+            "decimals": 0,
+            "unit": "°C",
+            "at": "@sicaklik.word:yirmi",
+            "dur": 1.0,
+            "note": "Yıldırım kanalındaki hava"
+          },
+          {
+            "label": "Güneş'in görünen yüzeyi",
+            "value": 5500,
+            "decimals": 0,
+            "unit": "°C",
+            "at": "@gunes.word:yaklaşık",
+            "dur": 1.0,
+            "note": "Fotosfer"
+          }
+        ],
+        "footer": {
+          "text": "Yıldırım, Güneş yüzeyinden yaklaşık 5 kat sıcak",
+          "at": "@gunes.start"
+        }
+      }
+    },
+    {
+      "id": "plasma",
+      "type": "cinematic",
+      "start": "@plazma.start-0.1",
+      "end": "@soku.start-0.1",
+      "direction": {
+        "purpose": "Elektrik boşalması, plazma oluşumu ve ağır çekim şok dalgası",
+        "camera": "Yavaş ilerleme"
+      },
+      "props": {
+        "template": "lightning-strike",
+        "bolts": 3,
+        "strikeFrame": 30,
+        "seed": 11,
+        "samples": 12,
+        "renderScale": 1.0
+      }
+    },
+    {
+      "id": "shock_title",
+      "type": "title",
+      "start": "@soku.start-0.1",
+      "end": "@cta.start-0.1",
+      "transition": {
+        "type": "flash",
+        "dur": 0.25
+      },
+      "props": {
+        "bg": "navy",
+        "titles": [
+          {
+            "text": "ŞOK DALGASI",
+            "kicker": "Hava bir anda genleşir",
+            "from": 0.1,
+            "dur": 4.5,
+            "kind": "slam",
+            "y": 860,
+            "size": 150,
+            "color": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta_title",
+      "type": "title",
+      "start": "@cta.start-0.1",
+      "end": "@end",
+      "transition": {
+        "type": "cut",
+        "dur": 0
+      },
+      "props": {
+        "bg": "navy",
+        "titles": [
+          {
+            "text": "Takipte kal",
+            "kicker": "Doğa bilimi Shorts",
+            "from": 0.1,
+            "dur": 4.2,
+            "kind": "slam",
+            "y": 860,
+            "size": 130,
+            "color": "gold"
+          }
+        ]
+      }
+    }
+  ],
+  "disclaimers": [
+    {
+      "text": "Sıcaklık değerleri tahmini ve yaklaşık değerlerdir.",
+      "start": "@sicaklik.start",
+      "end": "@gunes.end"
+    }
+  ],
+  "music": {
+    "style": "story",
+    "bpm": 90,
+    "seed": 31,
+    "sections": {
+      "hook": "@start",
+      "origin": "@sicaklik.start-0.1",
+      "rise": "@plazma.start-0.1",
+      "drive": "@plazma.start+1.0",
+      "break": "@soku.start-0.1",
+      "climax": "@soku.start+1.5",
+      "resolve": "@cta.start-0.1",
+      "end": "@end"
+    },
+    "hits": [
+      {
+        "at": "@start",
+        "kind": "impact"
+      },
+      {
+        "at": "@plazma.start-0.1",
+        "kind": "braam"
+      },
+      {
+        "at": "@soku.start-0.1",
+        "kind": "impact"
+      }
+    ],
+    "risers": [
+      {
+        "to": "@soku.start-0.1",
+        "dur": 1.0
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "type": "crackle",
+      "at": "@start+0.05",
+      "gain": -6,
+      "dur": 1.1,
+      "seed": 22
+    },
+    {
+      "type": "thunder",
+      "at": "@start+0.4",
+      "gain": -2,
+      "dur": 4.0,
+      "seed": 21
+    },
+    {
+      "type": "wind",
+      "at": "@start",
+      "gain": -14,
+      "dur": 5.2,
+      "seed": 4
+    },
+    {
+      "type": "wind",
+      "at": "@sicaklik.start-0.1",
+      "gain": -18,
+      "dur": 8.0,
+      "seed": 5
+    },
+    {
+      "type": "crackle",
+      "at": "@plazma.start-0.1",
+      "gain": -8,
+      "dur": 1.2,
+      "seed": 23
+    },
+    {
+      "type": "thunder",
+      "at": "@soku.start-0.1",
+      "gain": -4,
+      "dur": 4.0,
+      "seed": 24
+    },
+    {
+      "type": "crackle",
+      "at": "@cta.start-0.1",
+      "gain": -16,
+      "dur": 0.8,
+      "seed": 25
+    }
+  ],
+  "metadata": {
+    "title": "Yıldırım Güneş'in Yüzeyinden 5 Kat Daha Sıcak mı? ⚡",
+    "title_alternatives": [
+      "Gökyüzündeki Yıldırım Güneş'ten Daha Sıcak!",
+      "Yıldırım Neden Güneş'ten 5 Kat Sıcak?"
+    ],
+    "description": [
+      "Gökyüzünde gördüğün bir yıldırım, Güneş'in yüzeyinden beş kat daha sıcak olabilir! ⚡",
+      "",
+      "Yıldırımın ısıttığı hava tahminen 28.000 °C; Güneş'in görünen yüzeyi yaklaşık 5.500 °C. Elektrik boşalması havayı iyonlaştırıp plazma oluşturur ve havanın ani genleşmesi gök gürültüsüne neden olur.",
+      "",
+      "Kaynaklar: NWS (weather.gov) ve NASA Earth Observatory.",
+      "",
+      "Sıcaklık değerleri tahmini ve yaklaşıktır."
+    ],
+    "hashtags": [
+      "#yıldırım",
+      "#güneş",
+      "#bilim",
+      "#fizik",
+      "#doğa",
+      "#shorts",
+      "#fyp",
+      "#vayymatik"
+    ]
+  },
+  "sources": [],
+  "assets_credits": []
+}

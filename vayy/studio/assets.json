@@ -90,5 +90,26 @@
       "blender_scene.py",
       "cinematography.py"
     ]
+  },
+  "lightning-strike": {
+    "version": 1,
+    "units": "metres",
+    "parameters": {
+      "bolts": {
+        "min": 1,
+        "max": 4,
+        "default": 2
+      },
+      "strikeFrame": {
+        "min": 2,
+        "max": 600,
+        "default": 30
+      }
+    },
+    "dependencies": [
+      "lightning.py",
+      "blender_scene.py",
+      "mechanical.py"
+    ]
   }
 }
