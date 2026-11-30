@@ -13,6 +13,7 @@ import {City, Tower} from './env/City';
 import {Sky} from './env/Sky';
 import {Dust, LightCone, MoneySwirl} from './fx/Particles';
 import {GrowthChart3D} from './charts/GrowthChart3D';
+import {EnergyFlow, FreightTrain, RailEnv, RailTrack, RubberTire, SteelWheel, WheelSet} from './objects/rail';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const OBJECTS: Record<string, React.FC<any>> = {
@@ -43,4 +44,11 @@ export const OBJECTS: Record<string, React.FC<any>> = {
 	moneySwirl: MoneySwirl,
 	lightCone: LightCone,
 	chart: GrowthChart3D,
+	railEnv: RailEnv,
+	railTrack: RailTrack,
+	steelWheel: SteelWheel,
+	rubberTire: RubberTire,
+	wheelSet: WheelSet,
+	freightTrain: FreightTrain,
+	energyFlow: EnergyFlow,
 };

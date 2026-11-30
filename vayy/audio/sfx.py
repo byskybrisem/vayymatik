@@ -232,6 +232,42 @@ def ignition(seed=42):
     return dsp.stereo(.35 * flame * dsp.expdec(n, .10))
 
 
+
+def rail_clack(seed=61, size=1.0):
+    """Ray derz geçişi: iki tekerlek darbesi + çelik tınısı."""
+    n = n_of(0.9)
+    t = dsp.tvec(n)
+    thud = dsp.sine(95 + 70 * np.exp(-t / 0.03), n) * dsp.expdec(n, 0.07) * 0.9
+    ring = sum(dsp.sine(f, n) * dsp.expdec(n, d) * a for f, d, a in ((1180, 0.16, .22), (2310, .09, .14), (3470, .05, .08)))
+    tick = dsp.bp(dsp.noise(n, seed), 800, 7000) * dsp.expdec(n, 0.012) * 0.6
+    one = (thud + ring + tick).astype(np.float32)
+    two = np.zeros(n, np.float32)
+    d = n_of(0.085)
+    two[d:] = one[:-d] * 0.7
+    x = dsp.saturate((one + two) * 0.8 * size, 1.4)
+    return dsp.reverb(dsp.pan(x, 0.0), wet=0.18, decay=0.7, seed=seed)
+
+
+def rail_roll(dur=3.0, seed=62, rate=14.0, level=1.0):
+    """Çelik tekerleğin raydaki yuvarlanma uğultusu; rate = tekerlek devri (Hz), genlik devirle titreşir."""
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    body = dsp.lp(dsp.pink(n, seed), 260, 2) * 2.4
+    steel = dsp.bp(dsp.noise(n, seed + 1), 1800, 4200) * 0.16
+    mod = 0.82 + 0.18 * np.sin(2 * np.pi * rate * t)
+    env = dsp.fade(np.ones(n, np.float32), 0.25, 0.35)
+    x = (body + steel) * mod * env * level * 0.55
+    return dsp.stereo(x.astype(np.float32))
+
+
+def rubber_squash(seed=63):
+    """Kauçuk lastiğin yük altında ezilmesi: yumuşak, sönümlü gümbürtü."""
+    n = n_of(0.7)
+    t = dsp.tvec(n)
+    x = dsp.sine(70 - 28 * (1 - np.exp(-t / 0.12)), n) * dsp.expdec(n, 0.16)
+    x += dsp.lp(dsp.noise(n, seed), 520, 2) * dsp.expdec(n, 0.09) * 0.8
+    return dsp.stereo(dsp.saturate(x * 0.9, 1.3))
+
 SFX = {
     "tile_impact": tile_impact, "water_baffle": water_baffle, "ignition": ignition,
     "footstep": footstep,
@@ -240,6 +276,7 @@ SFX = {
     "engine_idle": engine_idle, "light": light_clunk, "tick": tick, "ticks": ticks, "flaps": flap_clicks,
     "shutter": shutter, "pop": ui_pop, "heartbeat": heartbeat, "crowd": crowd, "static": static_burst,
     "glitch": glitch, "cash": cash, "tv": tv_static,
+    "rail_clack": rail_clack, "rail_roll": rail_roll, "rubber_squash": rubber_squash,
 }
 
 
