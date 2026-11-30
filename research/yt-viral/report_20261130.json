@@ -1,0 +1,14 @@
+{
+ "generated": "2026-11-30T03:05:19.476351+00:00",
+ "params": {
+  "cmd": "report",
+  "days": 30,
+  "max_subs": 50000,
+  "min_views": 100000,
+  "min_ratio": 3.0
+ },
+ "candidates": 359,
+ "enriched_in_window": 0,
+ "missing_metadata": 359,
+ "hits": []
+}
