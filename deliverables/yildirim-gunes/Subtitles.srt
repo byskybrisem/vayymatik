@@ -1,0 +1,45 @@
+1
+00:00:00,120 --> 00:00:02,111
+Gökyüzünde gördüğün bir yıldırım,
+
+2
+00:00:02,131 --> 00:00:05,388
+Güneş'in yüzeyinden beş
+kat daha sıcak olabilir!
+
+3
+00:00:05,408 --> 00:00:09,580
+Yıldırımın ısıttığı hava,
+tahminen yirmi sekiz bin derece.
+
+4
+00:00:09,600 --> 00:00:13,793
+Güneş'in görünen yüzeyi ise
+yaklaşık beş bin beş yüz derece.
+
+5
+00:00:13,813 --> 00:00:19,061
+Elektrik boşalması havayı saniyenin çok
+kısa bir anında iyonlaştırır ve plazma
+
+6
+00:00:19,061 --> 00:00:20,029
+oluşturur.
+
+7
+00:00:20,049 --> 00:00:23,445
+Hava bu hızla genleşince
+bir şok dalgası oluşur.
+
+8
+00:00:23,445 --> 00:00:25,506
+İşte gök gürültüsü budur.
+
+9
+00:00:25,526 --> 00:00:29,329
+Doğanın bu kadar çarpıcı başka
+olaylarını da merak ediyor musun?
+
+10
+00:00:29,329 --> 00:00:30,283
+Takipte kal.
