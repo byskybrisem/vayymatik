@@ -9,7 +9,7 @@ Yeni videolarda güncel main tabanlı V2 hibrit motor zorunludur; V1 kullanma. M
 - Teslimde doğrudan indirilebilir MP4, mümkün değilse doğrulanmış erişilebilir CI artifact/indirme bağlantısı + YouTube başlık/açıklama/etiket, TikTok açıklama/hashtag, kapak, altyazı; erişimi ve QA sonucunu bildir. Sadece yerel dosya yolu teslim değildir.
 
 ## Kod haritası (ihtiyaç halinde)
-- 3D: engine/src/three/{objects,env,fx,charts}/, registry.tsx, character/rig.ts (POSES, EXPRESSIONS); şema engine/src/three/README.md.
+- 3D: find_asset ile kind/template ve parametreleri seç. Final doğal Full HD/30; önizleme dağıtılmaz.
 - 2D: engine/src/scenes/registry.ts; Blender/physics: vayy/studio/ ve docs/production-reference.md#blender-kesitleri.
 - Müzik/SFX: vayy/audio/{music,sfx}.py; zaman: vayy/timeline.py; QA: vayy/qa.py; marka: brand/brand.json.
 - Mimari: README.md; devam eden iş: PROGRESS.md. Ayrıntılı eski kayıt: docs/archive/PROGRESS-2026-11-28.md ve docs/archive/PROGRESS-main-2026-11-28.md (yalnız tarihsel ihtiyaç).

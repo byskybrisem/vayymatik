@@ -1,16 +1,21 @@
 // Kullanım: node render.mjs --out ../build/x/video.mp4 [--crf 16] [--concurrency 4] [--frames 0-299] [--log log.json]
-import {renderMedia} from '@remotion/renderer';
+import readline from 'node:readline';
+import {openBrowser, renderMedia} from '@remotion/renderer';
 import fs from 'node:fs';
-import {parseArgs, prepare} from './lib.mjs';
+import {parseArgs, prepare, findBrowser} from './lib.mjs';
 
-const args = parseArgs(process.argv.slice(2));
+let existingUrl;
+async function render(args, puppeteerInstance) {
 const out = args.out ?? 'out/video.mp4';
-const {serveUrl, browserExecutable, chromiumOptions, composition} = await prepare({gl: args.gl ?? 'swangle'});
+const {serveUrl, browserExecutable, chromiumOptions, composition} = await prepare({gl: args.gl ?? 'swangle', id: args.comp ?? 'Short', inputProps: args.props ? JSON.parse(fs.readFileSync(args.props)) : {}, existingUrl, puppeteerInstance});
+existingUrl = serveUrl;
 const logs = [];
 let last = 0;
 const t0 = Date.now();
 await renderMedia({
 	composition,
+	inputProps: composition.props,
+	puppeteerInstance,
 	serveUrl,
 	codec: 'h264',
 	outputLocation: out,
@@ -42,3 +47,16 @@ await renderMedia({
 });
 if (args.log) fs.writeFileSync(args.log, JSON.stringify(logs, null, 2));
 console.log(`[render] bitti: ${out} (${((Date.now() - t0) / 1000).toFixed(0)} sn)`);
+}
+
+if (process.argv.includes('--worker')) {
+  const browser = await openBrowser('chrome', {browserExecutable: findBrowser(), chromiumOptions:{gl:'swangle',enableMultiProcessOnLinux:true}});
+  try {
+    for await (const line of readline.createInterface({input:process.stdin})) {
+      await render(parseArgs(JSON.parse(line)), browser);
+      console.log('VAYY_JOB_OK');
+    }
+  } finally { await browser.close({silent:true}); }
+} else {
+  await render(parseArgs(process.argv.slice(2)));
+}

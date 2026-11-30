@@ -14,3 +14,7 @@ Bu kısa kayıt yalnız geliştirmeye devam ederken okunur. Tam geçmiş, kaynak
 ## Sınırlar / sonraki adım
 - Claude çalışma ortamında doğrudan doğrulanmadı; ihtiyaçta doctor çalıştır. CPU render uzun sürebilir; fotogerçekçilik, genel anatomik çözücü, gerçek çatlak yayılımı doğrulanmış değil; su/ateş benchmark'ları kaba çözünürlükte. Referans karşılaştırması üç videoyla sınırlı.
 - Sonraki yeni konu: mevcut motorla üret, örnek kareleri ve gerçek QA'yı kontrol et; kesintide cache/checkpoint kullan. Yeni motor özelliği yalnız gerekirse. Geçmiş işleri tekrar yürütme.
+
+## V2.1 performans dalı
+
+Temel 957b27b. Doğal Full HD teslim kapısı, ayrı Three.js klipleri, Chromium oturumu, fizik ve sahne cache’i ile 34 kayıtlık varlık indeksi eklendi. [Ölçüm yöntemi ve sonuçlar](docs/performance-v2-1.md). Ham günlükler yalnız ilgili build veya CI artifact içindedir.

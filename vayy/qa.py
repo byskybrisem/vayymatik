@@ -122,6 +122,9 @@ def _freezedetect(path: Path) -> list[dict]:
     r = _run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf", "freezedetect=n=-55dB:d=1.2", "-an", "-f", "null", "-"])
     starts = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", r.stderr)]
     durs = [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
+    if len(starts)>len(durs):
+        duration=float(ffprobe(path)["format"]["duration"])
+        durs.append(duration-starts[-1])
     return [{"start": s, "dur": d} for s, d in zip(starts, durs)]
 
 
@@ -208,14 +211,23 @@ def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
     add("Video codec H.264 yuv420p", v["codec_name"] == "h264" and v.get("pix_fmt") == "yuv420p", {"codec": v["codec_name"], "pix_fmt": v.get("pix_fmt"), "profile": v.get("profile")})
     add("Ses akışı AAC 48 kHz stereo", bool(a) and a["codec_name"] == "aac" and a["sample_rate"] == "48000" and a["channels"] == 2,
         {"codec": a and a["codec_name"], "sample_rate": a and a["sample_rate"], "channels": a and a["channels"]})
-    add("faststart (moov başta)", _run(["ffprobe", "-v", "trace", "-i", str(video)]).stderr.find("type:'moov'") < _run(["ffprobe", "-v", "trace", "-i", str(video)]).stderr.find("type:'mdat'"), {}, crit=False)
-
-    r = _run(["ffmpeg", "-v", "error", "-i", str(video), "-f", "null", "-"])
-    add("Baştan sona tam çözme (oynatılabilirlik)", r.returncode == 0 and not r.stderr.strip(), {"errors": r.stderr.strip()[:300]})
+    from .studio.delivery import validate
+    try:
+        validate(video, topic_id.endswith("@wide"), expected_frames)
+        add("Full HD, CFR paket zamanları, faststart ve tam decode", True, {})
+    except (ValueError, subprocess.CalledProcessError) as error:
+        add("Final teslim sözleşmesi", False, {"error": str(error)})
 
     blacks = _blackdetect(video)
     add("Siyah kare yok", len(blacks) == 0, {"black_segments": blacks})
     freezes = _freezedetect(video)
+    # Keep the numerical motion gate; attach author intent for diagnosis.
+    timeline=json.loads((bdir/"timeline.json").read_text())
+    intent={s["id"]:s.get("direction",{}).get("holdReason") for s in topic["scenes"]}
+    for freeze in freezes:
+        freeze["declared_hold"]=next((intent.get(s["id"]) for s in timeline["scenes"]
+            if intent.get(s["id"]) and s["from"]<=freeze["start"]*fps
+            and (freeze["start"]+freeze["dur"])*fps<=s["from"]+s["dur"]),None)
     add("Donmuş görüntü yok (>1,2 sn)", len(freezes) == 0, {"freezes": freezes})
     motion = _motion_profile(video, fps)
     add("Statik slayt değil (her 1 sn'de hareket)", motion["windows_below_0.6"] == 0, motion)

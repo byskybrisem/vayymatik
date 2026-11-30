@@ -43,7 +43,7 @@ def inventory():
     return {"memory_bytes": memory, "cycles_devices": devices, "os": platform.platform(), "python": platform.python_version(),
             "logical_cpus": os.cpu_count(), "limits": limits, "disk_free": shutil.disk_usage(ROOT).free,
             "tools": tools, "configured_browser": os.getenv("REMOTION_BROWSER"),
-            "blender_backend": "cycles-cpu", "webgl_probe_performed": False}
+            "blender_backend": "selected per scene", "webgl_probe_performed": False}
 
 
 if __name__ == "__main__":

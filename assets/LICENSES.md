@@ -22,3 +22,5 @@ kullanıma **uygun değil**), espeak-ng (GPL yazılım, çıktı serbest; roboti
 Three.js (MIT), @react-three/fiber (MIT), @remotion/three (Remotion lisansı: bireyler/≤3 kişilik şirketler ücretsiz).
 
 Atölye karakter hareketleri, top ve tezgâh, kırılma/su/yanma örnekleri, tünel, fabrika, ses efektleri ve kamera hareketleri depo koduyla prosedürel üretilir. Referans videolardan görsel veya ses alınmaz.
+
+V2.1 parametrik varlıkları aynı deponun üretim dallarından seçildi. Şerit metre (tape-measure-hook), asansör (asansor-halati), uçak dış gövdesi (jet-ejection), Dünya kesiti (earth-tunnel) ve Satürn (saturn) kaynakları prosedüreldir. Dünya yüzeyi yukarıdaki NASA Blue Marble dokusunu kullanır. Bu aktarım harici model, yeni texture veya ses içermez.

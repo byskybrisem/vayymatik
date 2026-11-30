@@ -22,7 +22,7 @@ def rigid(obj, passive=False):
     obj.rigid_body.friction = .48
 
 
-def fracture(scene, material):
+def fracture(scene, material, cache_path=None):
     """Pre-scored tile assembled from solids linked by breakable fixed joints."""
     floor = box("Impact slab", (4,3,.12), (0,0,-.06))
     from mechanical import alloy
@@ -53,16 +53,38 @@ def fracture(scene, material):
                 joint.type = "FIXED"
                 joint.object1, joint.object2 = neighbor, obj
                 joint.use_breaking, joint.breaking_threshold = True, .05
+    from bake_cache import load, save
+    cache_path = Path(cache_path) if cache_path else None
+    objects = {obj.name:obj for obj in pieces.values()}
+    recorded = load(cache_path,objects,scene.frame_end) if cache_path else None
+    if recorded:
+        # Baked transforms are the solver output at the original fixed time step.
+        scene.rigidbody_world.enabled = False
+        for name, poses in recorded["objects"].items():
+            obj = objects[name]
+            obj.rotation_mode = "QUATERNION"
+            for frame, pose in enumerate(poses,1):
+                obj.location, obj.rotation_quaternion = pose[:3], pose[3:]
+                obj.keyframe_insert(data_path="location",frame=frame)
+                obj.keyframe_insert(data_path="rotation_quaternion",frame=frame)
+        return recorded["events"]
     scene.rigidbody_world.point_cache.frame_end = scene.frame_end
     bpy.ops.ptcache.bake_all(bake=True)
     if not scene.rigidbody_world.point_cache.is_baked:
         raise RuntimeError("Rigid body bake incomplete")
+    poses = {name:[] for name in objects}
+    events = []
     for frame in range(1, scene.frame_end + 1):
         scene.frame_set(frame)
-        if any(min((obj.matrix_world @ Vector(v)).z for v in obj.bound_box) < .01
+        for name,obj in objects.items():
+            matrix = obj.matrix_world
+            poses[name].append([*matrix.to_translation(),*matrix.to_quaternion()])
+        if not events and any(min((obj.matrix_world @ Vector(v)).z for v in obj.bound_box) < .01
                for obj in pieces.values()):
-            return [{"frame": frame - 1, "type": "tile_impact"}]
-    return []
+            events.append({"frame": frame - 1, "type": "tile_impact"})
+    if cache_path:
+        save(cache_path,dict(objects=poses,events=events))
+    return events
 
 
 def fluid(scene, job, liquid, material):
