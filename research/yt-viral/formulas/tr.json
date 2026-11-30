@@ -1,0 +1,146 @@
+{
+  "version": "1.0",
+  "lang": "tr",
+  "note": "Türkçe viral başlık ve hook formülleri. Eşleştirme, başlık ve kalıplar ASCII'ye katlanmış (ş->s, ğ->g, ı->i, ç->c, ö->o, ü->u, İ->i) metinde yapılır; bu yüzden kalıplar katlanmış Türkçe yazılmıştır. Her kalıp bir sinyal, formül başlığın biçimidir.",
+  "hooks": [
+    {
+      "name": "Şok Edici Gerçek",
+      "shape": "Başlık bir gerçeği şok edici biçimde söyler: sok, inanılmaz, şaşırtıcı, gerçekten mi.",
+      "example": "Güneş'in içinde neler olduğunu bilmeden bu videoyu izleme!",
+      "match": [
+        "\\bsok (edici|eden|eder|ettiren|ici)",
+        "\\binanilmaz",
+        "\\bsasirt(ici|an|acak|mayan|maya)",
+        "\\bgercekten mi\\b"
+      ]
+    },
+    {
+      "name": "Ne Olurdu?",
+      "shape": "Varsayımsal senaryo: ne olurdu, olsaydı, olsa ne olur.",
+      "example": "Dünya bir gün dönmeyi bıraksa ne olurdu?",
+      "match": [
+        "\\bne olur(du|sa|ur)\\b",
+        "\\bolsaydi\\b",
+        "\\bolsa ne olur\\b"
+      ]
+    },
+    {
+      "name": "Nasıl Çalışır?",
+      "shape": "Mekanizma vaadi: nasıl çalışır, nasıl işler, nasıl oluşur.",
+      "example": "Uçaklar havada nasıl duruyor?",
+      "match": [
+        "\\bnasil (calisir|isler|olusur|olur|yapilir)\\b",
+        "\\bnasil ucar\\b"
+      ]
+    },
+    {
+      "name": "Yanlış Biliniyor",
+      "shape": "Yaygın inancı çürütür: yanlış biliniyor, sanıldığı gibi değil, herkes sanır.",
+      "example": "Ayın karanlık yüzü sandığın gibi değil.",
+      "match": [
+        "\\byanlis (biliniyor|bilinen|bilir|bilgi)",
+        "\\bsanildigi gibi degil",
+        "\\bherkes (sanir|biliyor|inanir|dusunur)",
+        "\\bsanirsin\\b"
+      ]
+    },
+    {
+      "name": "Kimse Anlatmaz",
+      "shape": "Gizli bilgi vaadi: kimse anlatmaz, kimsenin bilmediği, gizli.",
+      "example": "Kimsenin anlatmadığı uzay gerçeği.",
+      "match": [
+        "\\bkimse (anlatmaz|soylemez|bilmez|anlatmiyor)",
+        "\\bkimsenin bilmedigi",
+        "\\bgizli\\b"
+      ]
+    },
+    {
+      "name": "Sayı Vurgusu",
+      "shape": "Başlık somut bir rakamla kancalanır: yüzde, kat, kez, yıl, milyon, derece.",
+      "example": "Bu gezegende 1 günün 1 yıldan uzun sürmesinin nedeni.",
+      "match": [
+        "\\b\\d[\\d.,]*\\s?(%|kat|kez|km|yil|saniye|dakika|derece|milyon|milyar|bin)\\b"
+      ]
+    },
+    {
+      "name": "En Üstünlük",
+      "shape": "Üstünlük derecesi: en büyük, en hızlı, dünyanın en, evrenin en.",
+      "example": "Evrendeki en soğuk yer.",
+      "match": [
+        "\\ben (buyuk|kucuk|hizli|yavas|sicak|soguk|uzun|kisa|tehlikeli|guzel|ilginc|derin|agir|yakin|uzak)\\b",
+        "\\bdunyanin en\\b",
+        "\\bevrenin en\\b"
+      ]
+    },
+    {
+      "name": "Zaman Baskısı",
+      "shape": "Süre vaadi: X saniyede, bir dakikada, videonun sonunda.",
+      "example": "30 saniyede Ay'ın nasıl oluştuğunu öğren.",
+      "match": [
+        "\\b\\d+ saniyede\\b",
+        "\\b\\d+ dakikada\\b",
+        "\\bbir dakikada\\b",
+        "\\bbu videonun sonunda\\b"
+      ]
+    },
+    {
+      "name": "Ben Denedim",
+      "shape": "Deneyim kanıtı: denedim, test ettim, deneyince, bir hafta boyunca.",
+      "example": "Bir hafta boyunca her gün roket fırlattım.",
+      "match": [
+        "\\b(denedim|test ettim|deneyince|deneyimledim)\\b",
+        "\\bbir hafta boyunca\\b",
+        "\\bbir ay boyunca\\b"
+      ]
+    },
+    {
+      "name": "Göstereceğim",
+      "shape": "Ekranda gösterme vaadi: göstereyim, göstereceğim, izle, ekranda.",
+      "example": "Bunu ekranda birebir göstereyim.",
+      "match": [
+        "\\bgostereyim\\b",
+        "\\bgoster(ecegim|iyorum|eyim)\\b",
+        "\\bizle\\b",
+        "\\bekranda\\b"
+      ]
+    },
+    {
+      "name": "Açık Soru",
+      "shape": "Kapanmayan soru: başlık soru işaretiyle biter ya da peki ile açılır.",
+      "example": "Peki Mars'ta gerçekten yaşanabilir mi?",
+      "match": [
+        "\\?",
+        "\\bpeki\\b"
+      ]
+    },
+    {
+      "name": "Karşılaştırma",
+      "shape": "İki şeyi karşı karşıya koyar: vs, mi yoksa, karşılaştır.",
+      "example": "Kara delik mi yoksa nötron yıldızı mı daha yoğun?",
+      "match": [
+        "\\bvs\\.?\\b",
+        "\\bmi yoksa\\b",
+        "\\bkarsilastir"
+      ]
+    },
+    {
+      "name": "Hata Uyarısı",
+      "shape": "Yaygın hatayı gösterir: yapıyorsun, yanlış yapıyoruz, dur.",
+      "example": "Güneş gözlüğünü yanlış takıyorsun.",
+      "match": [
+        "\\b(hata|yanlis) (yapiyorsun|yapiyoruz|yapiyor)",
+        "\\bdurdur\\b"
+      ]
+    },
+    {
+      "name": "Bilmen Gerek",
+      "shape": "Acil bilgi vaadi: bilmen gerek, bilmeniz gereken, mutlaka bil.",
+      "example": "Uzayda neden kimse ağlayamaz, bilmen gereken bu.",
+      "match": [
+        "\\bbilmen gerek",
+        "\\bbilmeniz gereken",
+        "\\bmutlaka bil"
+      ]
+    }
+  ]
+}
