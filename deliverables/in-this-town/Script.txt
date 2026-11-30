@@ -1,0 +1,72 @@
+In This Town, Looking In The Mirror After Midnight Is Forbidden 🪞 (Episode 01)
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 36.1 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.12 – 00:03.39]  In this town, looking in the mirror after midnight is forbidden.
+      sahne: town — Sisli kasaba, hareketli açılış
+[00:04.11 – 00:05.52]  Nobody ever told me why.
+      sahne: house — Karanlık ev, tek ışıklı pencere
+[00:06.24 – 00:09.97]  One night, I woke up to a strange tapping sound coming from the bathroom.
+      sahne: bed — Ana karakter yatakta uyur; tıklama sesiyle uyanır
+[00:10.69 – 00:12.05]  It was 12:01 AM.
+      sahne: clock — Dijital saat 12:00 -> 12:01 AM
+      okunuş (TTS): It was on iki:bir AM.
+[00:12.77 – 00:15.16]  When I looked in the mirror, my reflection smiled.
+      sahne: walk — Banyoya yürür
+[00:15.88 – 00:16.45]  But I wasn't smiling.
+      sahne: notsmile — Gerçek karakter gülümsemiyor
+      okunuş (TTS): But I wasnt smiling.
+[00:17.17 – 00:17.90]  I stepped back.
+      sahne: back — Geri çekilir
+[00:18.62 – 00:19.83]  My reflection didn't move.
+      sahne: frozen — Yansıma kıpırdamaz
+      okunuş (TTS): My reflection didnt move.
+[00:20.55 – 00:22.48]  Then it wrote three words on the mirror.
+      sahne: write — Yansıma aynaya yazar
+[00:23.20 – 00:24.32]  DON'T LOOK BEHIND.
+      sahne: dont — DON'T LOOK BEHIND
+      okunuş (TTS): DONT LOOK BEHIND.
+[00:25.04 – 00:27.28]  Suddenly, I heard my own voice behind me.
+      sahne: sil1 — Aynada arkada silüet
+[00:28.00 – 00:30.66]  The next morning, my mother couldn't see or hear me.
+      sahne: morning — Sabah: annesi yanından geçer
+      okunuş (TTS): The next morning, my mother couldnt see or hear me.
+[00:31.38 – 00:32.42]  That's when I realized...
+      sahne: realize — Yakın plan -> geri çekilme
+      okunuş (TTS): Thats when I realized...
+[00:33.14 – 00:34.16]  I was the reflection.
+      sahne: pullback — Kamera geri çekilir: ayna içinde hapsolmuş
+[00:34.88 – 00:35.56]  And that's why...
+      sahne: loop — Kasabaya geri dönüş: açılışla aynı kare
+      okunuş (TTS): And thats why...
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:02.23  town            [world3d]  geçiş: cut  Sisli kasaba, hareketli açılış
+00:02.03 – 00:04.77  house           [world3d]  geçiş: whip  Karanlık ev, tek ışıklı pencere
+00:04.57 – 00:06.53  sign            [world3d]  geçiş: blur  Pencereye yaklaşım
+00:06.20 – 00:09.43  bed             [world3d]  geçiş: fade  Ana karakter yatakta uyur; tıklama sesiyle uyanır
+00:09.43 – 00:10.77  wake            [world3d]  geçiş: cut  Uyanış, yakın plan
+00:10.63 – 00:11.63  clock           [world3d]  geçiş: flash  Dijital saat 12:00 -> 12:01 AM
+00:11.63 – 00:13.27  walk            [world3d]  geçiş: cut  Banyoya yürür
+00:12.97 – 00:14.33  mirror          [world3d]  geçiş: fade  Banyo aynası, omuz üstü
+00:14.13 – 00:15.87  smileclose      [world3d]  geçiş: zoom  Yansıma gülümser
+00:15.87 – 00:17.30  notsmile        [world3d]  geçiş: cut  Gerçek karakter gülümsemiyor
+00:17.17 – 00:18.60  back            [world3d]  geçiş: flash  Geri çekilir
+00:18.60 – 00:20.80  frozen          [world3d]  geçiş: cut  Yansıma kıpırdamaz
+00:20.53 – 00:23.33  write           [world3d]  geçiş: blur  Yansıma aynaya yazar
+00:23.13 – 00:25.13  dont            [world3d]  geçiş: zoom  DON'T LOOK BEHIND
+00:25.00 – 00:26.43  sil1            [world3d]  geçiş: flash  Aynada arkada silüet
+00:26.43 – 00:28.33  sil2            [world3d]  geçiş: cut  Gerçek karakterin arkasında siluet
+00:27.93 – 00:29.73  morning         [world3d]  geçiş: fade  Sabah: annesi yanından geçer
+00:29.73 – 00:31.63  pass            [world3d]  geçiş: cut  Anne bakmadan geçer
+00:31.33 – 00:33.10  realize         [world3d]  geçiş: blur  Yakın plan -> geri çekilme
+00:33.10 – 00:35.30  pullback        [world3d]  geçiş: cut  Kamera geri çekilir: ayna içinde hapsolmuş
+00:34.83 – 00:36.13  loop            [world3d]  geçiş: fade  Kasabaya geri dönüş: açılışla aynı kare
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 64 BPM · Re minör
+Miks: {"integrated_lufs": -14.02, "true_peak_dbtp": -1.21, "voice_lufs": -16.0, "music_under_voice_db": 10.8}

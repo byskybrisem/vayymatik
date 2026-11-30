@@ -1,0 +1,6345 @@
+{
+  "schema": 1,
+  "topic": "in-this-town",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "town",
+      "from_frame": 0,
+      "until_frame": 67,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#05070d",
+          "exposure": 1.5,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#1e2f4d",
+          "near": 12,
+          "far": 70
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.4,
+                1.7,
+                6.5
+              ],
+              "target": [
+                1.4,
+                2.2,
+                -14
+              ],
+              "fov": 54
+            },
+            {
+              "t": 30,
+              "pos": [
+                0.2,
+                1.65,
+                2.5
+              ],
+              "target": [
+                1.8,
+                2.3,
+                -14
+              ],
+              "fov": 52
+            },
+            {
+              "t": 60,
+              "pos": [
+                0.1,
+                1.6,
+                -1.8
+              ],
+              "target": [
+                2.4,
+                2.6,
+                -14
+              ],
+              "fov": 50
+            }
+          ],
+          "ease": "linear",
+          "shake": 0.012
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3c5280",
+            "intensity": 2.4
+          },
+          {
+            "type": "dir",
+            "color": "#9fc0f0",
+            "pos": [
+              -6,
+              12,
+              2
+            ],
+            "target": [
+              0,
+              0,
+              -12
+            ],
+            "intensity": 2.6
+          },
+          {
+            "type": "point",
+            "color": "#ffb347",
+            "pos": [
+              3.0,
+              2.6,
+              -5.2
+            ],
+            "intensity": 7,
+            "distance": 8,
+            "decay": 1.8,
+            "flicker": 0.35
+          }
+        ],
+        "objects": [
+          {
+            "kind": "townNight",
+            "seed": 7,
+            "heroGlow": [
+              {
+                "t": 0,
+                "v": 1
+              },
+              {
+                "t": 15,
+                "v": 0.2
+              },
+              {
+                "t": 21,
+                "v": 1
+              },
+              {
+                "t": 42,
+                "v": 0.4
+              },
+              {
+                "t": 48,
+                "v": 1
+              }
+            ]
+          },
+          {
+            "kind": "dust",
+            "count": 140,
+            "size": [
+              10,
+              5,
+              16
+            ],
+            "pos": [
+              0,
+              2.2,
+              -4
+            ],
+            "color": "#9db8e0",
+            "opacity": 0.35,
+            "scale": 0.03
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.12,
+          "end": 3.3881,
+          "text": "In this town, looking in the mirror after midnight is forbidden.",
+          "tts": "In this town, looking in the mirror after midnight is forbidden.",
+          "words": [
+            {
+              "text": "In",
+              "start": 0.12,
+              "end": 0.202
+            },
+            {
+              "text": "this",
+              "start": 0.222,
+              "end": 0.362
+            },
+            {
+              "text": "town,",
+              "start": 0.382,
+              "end": 1.082
+            },
+            {
+              "text": "looking",
+              "start": 1.102,
+              "end": 1.402
+            },
+            {
+              "text": "in",
+              "start": 1.422,
+              "end": 1.481
+            },
+            {
+              "text": "the",
+              "start": 1.501,
+              "end": 1.562
+            },
+            {
+              "text": "mirror",
+              "start": 1.582,
+              "end": 1.961
+            },
+            {
+              "text": "after",
+              "start": 1.981,
+              "end": 2.362
+            },
+            {
+              "text": "midnight",
+              "start": 2.382,
+              "end": 2.842
+            },
+            {
+              "text": "is",
+              "start": 2.862,
+              "end": 3.002
+            },
+            {
+              "text": "forbidden.",
+              "start": 3.022,
+              "end": 3.388
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 31,
+          "words": [
+            {
+              "text": "In",
+              "from": 4,
+              "to": 6,
+              "style": "plain"
+            },
+            {
+              "text": "this",
+              "from": 7,
+              "to": 11,
+              "style": "plain"
+            },
+            {
+              "text": "town,",
+              "from": 11,
+              "to": 32,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 31,
+          "to": 45,
+          "words": [
+            {
+              "text": "looking",
+              "from": 33,
+              "to": 42,
+              "style": "plain"
+            },
+            {
+              "text": "in",
+              "from": 43,
+              "to": 44,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 45,
+              "to": 47,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 45,
+          "to": 69,
+          "words": [
+            {
+              "text": "mirror",
+              "from": 47,
+              "to": 59,
+              "style": "accent"
+            },
+            {
+              "text": "after",
+              "from": 59,
+              "to": 71,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "drone",
+          "t": 0.0
+        },
+        {
+          "type": "whisper",
+          "t": 0.3
+        },
+        {
+          "type": "light",
+          "t": 1.72
+        }
+      ]
+    },
+    {
+      "id": "house",
+      "from_frame": 61,
+      "until_frame": 143,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#05070d",
+          "exposure": 1.5,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#1e2f4d",
+          "near": 10,
+          "far": 60
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                -1.4,
+                2.0,
+                2.0
+              ],
+              "target": [
+                4.2,
+                2.6,
+                -8
+              ],
+              "fov": 46
+            },
+            {
+              "t": 36,
+              "pos": [
+                0.2,
+                2.2,
+                0.2
+              ],
+              "target": [
+                4.0,
+                2.8,
+                -8
+              ],
+              "fov": 42
+            },
+            {
+              "t": 72,
+              "pos": [
+                1.4,
+                2.4,
+                -2.4
+              ],
+              "target": [
+                3.4,
+                2.9,
+                -7.6
+              ],
+              "fov": 36
+            }
+          ],
+          "ease": "linear",
+          "shake": 0.008
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3c5280",
+            "intensity": 2.3
+          },
+          {
+            "type": "dir",
+            "color": "#9fc0f0",
+            "pos": [
+              -6,
+              12,
+              2
+            ],
+            "target": [
+              0,
+              0,
+              -12
+            ],
+            "intensity": 2.4
+          },
+          {
+            "type": "point",
+            "color": "#ffb347",
+            "pos": [
+              3.0,
+              2.6,
+              -5.4
+            ],
+            "intensity": 8,
+            "distance": 8,
+            "decay": 1.8,
+            "flicker": 0.4
+          }
+        ],
+        "objects": [
+          {
+            "kind": "townNight",
+            "seed": 7,
+            "heroGlow": [
+              {
+                "t": 0,
+                "v": 1
+              },
+              {
+                "t": 30,
+                "v": 0.3
+              },
+              {
+                "t": 34,
+                "v": 1
+              },
+              {
+                "t": 60,
+                "v": 0.5
+              }
+            ]
+          },
+          {
+            "kind": "dust",
+            "count": 140,
+            "size": [
+              10,
+              5,
+              16
+            ],
+            "pos": [
+              0,
+              2.2,
+              -4
+            ],
+            "color": "#9db8e0",
+            "opacity": 0.35,
+            "scale": 0.03
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.12,
+          "end": 3.3881,
+          "text": "In this town, looking in the mirror after midnight is forbidden.",
+          "tts": "In this town, looking in the mirror after midnight is forbidden.",
+          "words": [
+            {
+              "text": "In",
+              "start": 0.12,
+              "end": 0.202
+            },
+            {
+              "text": "this",
+              "start": 0.222,
+              "end": 0.362
+            },
+            {
+              "text": "town,",
+              "start": 0.382,
+              "end": 1.082
+            },
+            {
+              "text": "looking",
+              "start": 1.102,
+              "end": 1.402
+            },
+            {
+              "text": "in",
+              "start": 1.422,
+              "end": 1.481
+            },
+            {
+              "text": "the",
+              "start": 1.501,
+              "end": 1.562
+            },
+            {
+              "text": "mirror",
+              "start": 1.582,
+              "end": 1.961
+            },
+            {
+              "text": "after",
+              "start": 1.981,
+              "end": 2.362
+            },
+            {
+              "text": "midnight",
+              "start": 2.382,
+              "end": 2.842
+            },
+            {
+              "text": "is",
+              "start": 2.862,
+              "end": 3.002
+            },
+            {
+              "text": "forbidden.",
+              "start": 3.022,
+              "end": 3.388
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "start": 4.1081,
+          "end": 5.5156,
+          "text": "Nobody ever told me why.",
+          "tts": "Nobody ever told me why.",
+          "words": [
+            {
+              "text": "Nobody",
+              "start": 4.108,
+              "end": 4.582
+            },
+            {
+              "text": "ever",
+              "start": 4.602,
+              "end": 4.862
+            },
+            {
+              "text": "told",
+              "start": 4.882,
+              "end": 5.143
+            },
+            {
+              "text": "me",
+              "start": 5.163,
+              "end": 5.303
+            },
+            {
+              "text": "why.",
+              "start": 5.323,
+              "end": 5.516
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 45,
+          "to": 69,
+          "words": [
+            {
+              "text": "mirror",
+              "from": 47,
+              "to": 59,
+              "style": "accent"
+            },
+            {
+              "text": "after",
+              "from": 59,
+              "to": 71,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 69,
+          "to": 88,
+          "words": [
+            {
+              "text": "midnight",
+              "from": 71,
+              "to": 85,
+              "style": "accent"
+            },
+            {
+              "text": "is",
+              "from": 86,
+              "to": 90,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 88,
+          "to": 112,
+          "words": [
+            {
+              "text": "forbidden.",
+              "from": 91,
+              "to": 102,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 121,
+          "to": 152,
+          "words": [
+            {
+              "text": "Nobody",
+              "from": 123,
+              "to": 137,
+              "style": "plain"
+            },
+            {
+              "text": "ever",
+              "from": 138,
+              "to": 146,
+              "style": "plain"
+            },
+            {
+              "text": "told",
+              "from": 146,
+              "to": 154,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "whisper",
+          "t": 4.708
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "from_frame": 137,
+      "until_frame": 196,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04060b",
+          "exposure": 1.0,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#1e2f4d",
+          "near": 8,
+          "far": 50
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.8,
+                2.3,
+                -0.8
+              ],
+              "target": [
+                3.0,
+                2.7,
+                -5.8
+              ],
+              "fov": 42
+            },
+            {
+              "t": 48,
+              "pos": [
+                1.8,
+                2.5,
+                -2.6
+              ],
+              "target": [
+                3.0,
+                2.7,
+                -5.8
+              ],
+              "fov": 34
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.006
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#2e3d60",
+            "intensity": 1.2
+          },
+          {
+            "type": "point",
+            "color": "#ffb347",
+            "pos": [
+              3.2,
+              2.6,
+              -5.6
+            ],
+            "intensity": 10,
+            "distance": 7,
+            "decay": 1.6,
+            "flicker": 0.5
+          },
+          {
+            "type": "dir",
+            "color": "#9fc0f0",
+            "pos": [
+              -4,
+              8,
+              4
+            ],
+            "target": [
+              3,
+              2,
+              -6
+            ],
+            "intensity": 1.6
+          }
+        ],
+        "objects": [
+          {
+            "kind": "townNight",
+            "seed": 7,
+            "heroGlow": [
+              {
+                "t": 0,
+                "v": 1
+              },
+              {
+                "t": 21,
+                "v": 0.2
+              },
+              {
+                "t": 27,
+                "v": 1
+              }
+            ]
+          },
+          {
+            "kind": "dust",
+            "count": 140,
+            "size": [
+              10,
+              5,
+              16
+            ],
+            "pos": [
+              0,
+              2.2,
+              -4
+            ],
+            "color": "#9db8e0",
+            "opacity": 0.35,
+            "scale": 0.03
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "why",
+          "start": 4.1081,
+          "end": 5.5156,
+          "text": "Nobody ever told me why.",
+          "tts": "Nobody ever told me why.",
+          "words": [
+            {
+              "text": "Nobody",
+              "start": 4.108,
+              "end": 4.582
+            },
+            {
+              "text": "ever",
+              "start": 4.602,
+              "end": 4.862
+            },
+            {
+              "text": "told",
+              "start": 4.882,
+              "end": 5.143
+            },
+            {
+              "text": "me",
+              "start": 5.163,
+              "end": 5.303
+            },
+            {
+              "text": "why.",
+              "start": 5.323,
+              "end": 5.516
+            }
+          ]
+        },
+        {
+          "id": "tap",
+          "start": 6.2356,
+          "end": 9.967099999999999,
+          "text": "One night, I woke up to a strange tapping sound coming from the bathroom.",
+          "tts": "One night, I woke up to a strange tapping sound coming from the bathroom.",
+          "words": [
+            {
+              "text": "One",
+              "start": 6.236,
+              "end": 6.423
+            },
+            {
+              "text": "night,",
+              "start": 6.443,
+              "end": 7.063
+            },
+            {
+              "text": "I",
+              "start": 7.083,
+              "end": 7.223
+            },
+            {
+              "text": "woke",
+              "start": 7.243,
+              "end": 7.383
+            },
+            {
+              "text": "up",
+              "start": 7.403,
+              "end": 7.582
+            },
+            {
+              "text": "to",
+              "start": 7.602,
+              "end": 7.703
+            },
+            {
+              "text": "a",
+              "start": 7.723,
+              "end": 7.863
+            },
+            {
+              "text": "strange",
+              "start": 7.883,
+              "end": 8.423
+            },
+            {
+              "text": "tapping",
+              "start": 8.443,
+              "end": 8.903
+            },
+            {
+              "text": "sound",
+              "start": 8.923,
+              "end": 9.222
+            },
+            {
+              "text": "coming",
+              "start": 9.242,
+              "end": 9.542
+            },
+            {
+              "text": "from",
+              "start": 9.562,
+              "end": 9.663
+            },
+            {
+              "text": "the",
+              "start": 9.683,
+              "end": 9.783
+            },
+            {
+              "text": "bathroom.",
+              "start": 9.803,
+              "end": 9.967
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 121,
+          "to": 152,
+          "words": [
+            {
+              "text": "Nobody",
+              "from": 123,
+              "to": 137,
+              "style": "plain"
+            },
+            {
+              "text": "ever",
+              "from": 138,
+              "to": 146,
+              "style": "plain"
+            },
+            {
+              "text": "told",
+              "from": 146,
+              "to": 154,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 152,
+          "to": 176,
+          "words": [
+            {
+              "text": "me",
+              "from": 155,
+              "to": 159,
+              "style": "plain"
+            },
+            {
+              "text": "why.",
+              "from": 160,
+              "to": 165,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 185,
+          "to": 210,
+          "words": [
+            {
+              "text": "One",
+              "from": 187,
+              "to": 193,
+              "style": "plain"
+            },
+            {
+              "text": "night,",
+              "from": 193,
+              "to": 212,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "whisper",
+          "t": 4.708
+        },
+        {
+          "type": "knock",
+          "t": 6.436
+        }
+      ]
+    },
+    {
+      "id": "bed",
+      "from_frame": 186,
+      "until_frame": 283,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#030409",
+          "exposure": 1.0,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#05060b",
+          "near": 6,
+          "far": 20
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                2.6,
+                2.0,
+                1.8
+              ],
+              "target": [
+                -0.7,
+                0.9,
+                -1.2
+              ],
+              "fov": 46
+            },
+            {
+              "t": 66,
+              "pos": [
+                1.9,
+                1.8,
+                1.2
+              ],
+              "target": [
+                -0.7,
+                1.0,
+                -1.2
+              ],
+              "fov": 40
+            },
+            {
+              "t": 90,
+              "pos": [
+                1.2,
+                1.7,
+                0.7
+              ],
+              "target": [
+                -0.7,
+                1.1,
+                -1.1
+              ],
+              "fov": 34
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.006
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#2a3858",
+            "intensity": 1.5
+          },
+          {
+            "type": "dir",
+            "color": "#9fbcff",
+            "pos": [
+              5,
+              3.4,
+              1.5
+            ],
+            "target": [
+              -0.7,
+              0.5,
+              -1.0
+            ],
+            "intensity": 2.8
+          },
+          {
+            "type": "point",
+            "color": "#ff3b22",
+            "pos": [
+              1.2,
+              1.1,
+              -1.5
+            ],
+            "intensity": 1.4,
+            "distance": 3,
+            "decay": 2,
+            "flicker": 0.15
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bedroom"
+          },
+          {
+            "kind": "character",
+            "pos": [
+              -0.7,
+              0.8,
+              -0.1
+            ],
+            "rot": [
+              -1.5708,
+              0,
+              0
+            ],
+            "pose": [
+              {
+                "t": 0,
+                "v": "lie"
+              },
+              {
+                "t": 60,
+                "v": "lie"
+              },
+              {
+                "t": 93,
+                "v": "bedUp"
+              }
+            ],
+            "expr": [
+              {
+                "t": 0,
+                "v": "sleep"
+              },
+              {
+                "t": 63,
+                "v": "sleep"
+              },
+              {
+                "t": 75,
+                "v": "surprised"
+              }
+            ],
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "group",
+            "pos": [
+              1.2,
+              0.72,
+              -1.82
+            ],
+            "children": [
+              {
+                "kind": "digitalClock",
+                "text": [
+                  {
+                    "t": 0,
+                    "v": "12:00 AM"
+                  }
+                ],
+                "size": 1.0
+              }
+            ]
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "tap",
+          "start": 6.2356,
+          "end": 9.967099999999999,
+          "text": "One night, I woke up to a strange tapping sound coming from the bathroom.",
+          "tts": "One night, I woke up to a strange tapping sound coming from the bathroom.",
+          "words": [
+            {
+              "text": "One",
+              "start": 6.236,
+              "end": 6.423
+            },
+            {
+              "text": "night,",
+              "start": 6.443,
+              "end": 7.063
+            },
+            {
+              "text": "I",
+              "start": 7.083,
+              "end": 7.223
+            },
+            {
+              "text": "woke",
+              "start": 7.243,
+              "end": 7.383
+            },
+            {
+              "text": "up",
+              "start": 7.403,
+              "end": 7.582
+            },
+            {
+              "text": "to",
+              "start": 7.602,
+              "end": 7.703
+            },
+            {
+              "text": "a",
+              "start": 7.723,
+              "end": 7.863
+            },
+            {
+              "text": "strange",
+              "start": 7.883,
+              "end": 8.423
+            },
+            {
+              "text": "tapping",
+              "start": 8.443,
+              "end": 8.903
+            },
+            {
+              "text": "sound",
+              "start": 8.923,
+              "end": 9.222
+            },
+            {
+              "text": "coming",
+              "start": 9.242,
+              "end": 9.542
+            },
+            {
+              "text": "from",
+              "start": 9.562,
+              "end": 9.663
+            },
+            {
+              "text": "the",
+              "start": 9.683,
+              "end": 9.783
+            },
+            {
+              "text": "bathroom.",
+              "start": 9.803,
+              "end": 9.967
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 185,
+          "to": 210,
+          "words": [
+            {
+              "text": "One",
+              "from": 187,
+              "to": 193,
+              "style": "plain"
+            },
+            {
+              "text": "night,",
+              "from": 193,
+              "to": 212,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 210,
+          "to": 226,
+          "words": [
+            {
+              "text": "I",
+              "from": 212,
+              "to": 217,
+              "style": "plain"
+            },
+            {
+              "text": "woke",
+              "from": 217,
+              "to": 221,
+              "style": "plain"
+            },
+            {
+              "text": "up",
+              "from": 222,
+              "to": 227,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 226,
+          "to": 251,
+          "words": [
+            {
+              "text": "to",
+              "from": 228,
+              "to": 231,
+              "style": "plain"
+            },
+            {
+              "text": "a",
+              "from": 232,
+              "to": 236,
+              "style": "plain"
+            },
+            {
+              "text": "strange",
+              "from": 236,
+              "to": 253,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 251,
+          "to": 275,
+          "words": [
+            {
+              "text": "tapping",
+              "from": 253,
+              "to": 267,
+              "style": "accent"
+            },
+            {
+              "text": "sound",
+              "from": 268,
+              "to": 277,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 275,
+          "to": 292,
+          "words": [
+            {
+              "text": "coming",
+              "from": 277,
+              "to": 286,
+              "style": "plain"
+            },
+            {
+              "text": "from",
+              "from": 287,
+              "to": 290,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 290,
+              "to": 293,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "knock",
+          "t": 6.436
+        },
+        {
+          "type": "knock",
+          "t": 6.986
+        },
+        {
+          "type": "knock",
+          "t": 7.536
+        },
+        {
+          "type": "knock",
+          "t": 8.136
+        },
+        {
+          "type": "heartbeat",
+          "t": 8.836
+        }
+      ]
+    },
+    {
+      "id": "wake",
+      "from_frame": 283,
+      "until_frame": 323,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#030409",
+          "exposure": 1.0,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#05060b",
+          "near": 6,
+          "far": 20
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                1.0,
+                1.7,
+                2.0
+              ],
+              "target": [
+                -0.7,
+                1.15,
+                -0.7
+              ],
+              "fov": 36
+            },
+            {
+              "t": 42,
+              "pos": [
+                0.5,
+                1.6,
+                1.4
+              ],
+              "target": [
+                -0.7,
+                1.2,
+                -0.8
+              ],
+              "fov": 32
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.005
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#2a3858",
+            "intensity": 1.5
+          },
+          {
+            "type": "dir",
+            "color": "#9fbcff",
+            "pos": [
+              5,
+              3.4,
+              1.5
+            ],
+            "target": [
+              -0.7,
+              0.5,
+              -1.0
+            ],
+            "intensity": 2.8
+          },
+          {
+            "type": "point",
+            "color": "#ff3b22",
+            "pos": [
+              1.2,
+              1.1,
+              -1.5
+            ],
+            "intensity": 1.4,
+            "distance": 3,
+            "decay": 2,
+            "flicker": 0.15
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bedroom"
+          },
+          {
+            "kind": "character",
+            "pos": [
+              -0.7,
+              0.8,
+              -0.1
+            ],
+            "rot": [
+              -1.5708,
+              0,
+              0
+            ],
+            "pose": "bedUp",
+            "expr": [
+              {
+                "t": 0,
+                "v": "scared"
+              },
+              {
+                "t": 30,
+                "v": "surprised"
+              }
+            ],
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "group",
+            "pos": [
+              1.2,
+              0.72,
+              -1.82
+            ],
+            "children": [
+              {
+                "kind": "digitalClock",
+                "text": [
+                  {
+                    "t": 0,
+                    "v": "12:00 AM"
+                  }
+                ],
+                "size": 1.0
+              }
+            ]
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "tap",
+          "start": 6.2356,
+          "end": 9.967099999999999,
+          "text": "One night, I woke up to a strange tapping sound coming from the bathroom.",
+          "tts": "One night, I woke up to a strange tapping sound coming from the bathroom.",
+          "words": [
+            {
+              "text": "One",
+              "start": 6.236,
+              "end": 6.423
+            },
+            {
+              "text": "night,",
+              "start": 6.443,
+              "end": 7.063
+            },
+            {
+              "text": "I",
+              "start": 7.083,
+              "end": 7.223
+            },
+            {
+              "text": "woke",
+              "start": 7.243,
+              "end": 7.383
+            },
+            {
+              "text": "up",
+              "start": 7.403,
+              "end": 7.582
+            },
+            {
+              "text": "to",
+              "start": 7.602,
+              "end": 7.703
+            },
+            {
+              "text": "a",
+              "start": 7.723,
+              "end": 7.863
+            },
+            {
+              "text": "strange",
+              "start": 7.883,
+              "end": 8.423
+            },
+            {
+              "text": "tapping",
+              "start": 8.443,
+              "end": 8.903
+            },
+            {
+              "text": "sound",
+              "start": 8.923,
+              "end": 9.222
+            },
+            {
+              "text": "coming",
+              "start": 9.242,
+              "end": 9.542
+            },
+            {
+              "text": "from",
+              "start": 9.562,
+              "end": 9.663
+            },
+            {
+              "text": "the",
+              "start": 9.683,
+              "end": 9.783
+            },
+            {
+              "text": "bathroom.",
+              "start": 9.803,
+              "end": 9.967
+            }
+          ]
+        },
+        {
+          "id": "clock",
+          "start": 10.6871,
+          "end": 12.0513,
+          "text": "It was 12:01 AM.",
+          "tts": "It was on iki:bir AM.",
+          "words": [
+            {
+              "text": "It",
+              "start": 10.687,
+              "end": 10.822
+            },
+            {
+              "text": "was",
+              "start": 10.842,
+              "end": 10.982
+            },
+            {
+              "text": "on",
+              "start": 11.002,
+              "end": 11.102
+            },
+            {
+              "text": "iki:bir",
+              "start": 11.122,
+              "end": 11.301
+            },
+            {
+              "text": "AM.",
+              "start": 11.322,
+              "end": 12.051
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 275,
+          "to": 292,
+          "words": [
+            {
+              "text": "coming",
+              "from": 277,
+              "to": 286,
+              "style": "plain"
+            },
+            {
+              "text": "from",
+              "from": 287,
+              "to": 290,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 290,
+              "to": 293,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 292,
+          "to": 310,
+          "words": [
+            {
+              "text": "bathroom.",
+              "from": 294,
+              "to": 299,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 318,
+          "to": 372,
+          "words": [
+            {
+              "text": "It",
+              "from": 321,
+              "to": 325,
+              "style": "plain"
+            },
+            {
+              "text": "was",
+              "from": 325,
+              "to": 329,
+              "style": "plain"
+            },
+            {
+              "text": "12:01",
+              "from": 330,
+              "to": 339,
+              "style": "accent"
+            },
+            {
+              "text": "AM.",
+              "from": 340,
+              "to": 362,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "tick",
+          "t": 10.687
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "from_frame": 319,
+      "until_frame": 349,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#030409",
+          "exposure": 1.0,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#05060b",
+          "near": 4,
+          "far": 14
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                1.2,
+                1.05,
+                0.6
+              ],
+              "target": [
+                1.2,
+                0.76,
+                -1.82
+              ],
+              "fov": 30
+            },
+            {
+              "t": 30,
+              "pos": [
+                1.2,
+                0.92,
+                0.1
+              ],
+              "target": [
+                1.2,
+                0.76,
+                -1.82
+              ],
+              "fov": 26
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.002
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#1c2640",
+            "intensity": 0.35
+          },
+          {
+            "type": "point",
+            "color": "#ff3b22",
+            "pos": [
+              1.2,
+              0.95,
+              -1.4
+            ],
+            "intensity": 2.2,
+            "distance": 3,
+            "decay": 2,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bedroom"
+          },
+          {
+            "kind": "group",
+            "pos": [
+              1.2,
+              0.72,
+              -1.82
+            ],
+            "children": [
+              {
+                "kind": "digitalClock",
+                "text": [
+                  {
+                    "t": 0,
+                    "v": "12:00 AM"
+                  },
+                  {
+                    "t": 14,
+                    "v": "12:01 AM"
+                  }
+                ],
+                "size": 1.0
+              }
+            ]
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "clock",
+          "start": 10.6871,
+          "end": 12.0513,
+          "text": "It was 12:01 AM.",
+          "tts": "It was on iki:bir AM.",
+          "words": [
+            {
+              "text": "It",
+              "start": 10.687,
+              "end": 10.822
+            },
+            {
+              "text": "was",
+              "start": 10.842,
+              "end": 10.982
+            },
+            {
+              "text": "on",
+              "start": 11.002,
+              "end": 11.102
+            },
+            {
+              "text": "iki:bir",
+              "start": 11.122,
+              "end": 11.301
+            },
+            {
+              "text": "AM.",
+              "start": 11.322,
+              "end": 12.051
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 318,
+          "to": 372,
+          "words": [
+            {
+              "text": "It",
+              "from": 321,
+              "to": 325,
+              "style": "plain"
+            },
+            {
+              "text": "was",
+              "from": 325,
+              "to": 329,
+              "style": "plain"
+            },
+            {
+              "text": "12:01",
+              "from": 330,
+              "to": 339,
+              "style": "accent"
+            },
+            {
+              "text": "AM.",
+              "from": 340,
+              "to": 362,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "tick",
+          "t": 10.687
+        },
+        {
+          "type": "tick",
+          "t": 11.137
+        },
+        {
+          "type": "impact",
+          "t": 11.137
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "from_frame": 349,
+      "until_frame": 398,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#030409",
+          "exposure": 1.0,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#05060b",
+          "near": 5,
+          "far": 16
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.25,
+                1.55,
+                3.6
+              ],
+              "target": [
+                0,
+                1.4,
+                -3
+              ],
+              "fov": 40
+            },
+            {
+              "t": 45,
+              "pos": [
+                0.2,
+                1.5,
+                1.0
+              ],
+              "target": [
+                0,
+                1.35,
+                -3.6
+              ],
+              "fov": 38
+            }
+          ],
+          "ease": "linear",
+          "shake": 0.008
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#232c46",
+            "intensity": 0.55
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.4,
+              -3.4
+            ],
+            "intensity": 5,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.5
+          },
+          {
+            "type": "point",
+            "color": "#ffcf8a",
+            "pos": [
+              0,
+              2.2,
+              2.0
+            ],
+            "intensity": 1.6,
+            "distance": 6,
+            "decay": 2,
+            "flicker": 0.2
+          }
+        ],
+        "objects": [
+          {
+            "kind": "hallway",
+            "len": 8
+          },
+          {
+            "kind": "character",
+            "pos": [
+              {
+                "t": 0,
+                "v": [
+                  0,
+                  0,
+                  1.4
+                ]
+              },
+              {
+                "t": 45,
+                "v": [
+                  0,
+                  0,
+                  -1.2
+                ]
+              }
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": "stand",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1,
+            "walk": {
+              "from": 0,
+              "to": 1800,
+              "speed": 1.6,
+              "stride": 1.0
+            }
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "clock",
+          "start": 10.6871,
+          "end": 12.0513,
+          "text": "It was 12:01 AM.",
+          "tts": "It was on iki:bir AM.",
+          "words": [
+            {
+              "text": "It",
+              "start": 10.687,
+              "end": 10.822
+            },
+            {
+              "text": "was",
+              "start": 10.842,
+              "end": 10.982
+            },
+            {
+              "text": "on",
+              "start": 11.002,
+              "end": 11.102
+            },
+            {
+              "text": "iki:bir",
+              "start": 11.122,
+              "end": 11.301
+            },
+            {
+              "text": "AM.",
+              "start": 11.322,
+              "end": 12.051
+            }
+          ]
+        },
+        {
+          "id": "smile",
+          "start": 12.7713,
+          "end": 15.158,
+          "text": "When I looked in the mirror, my reflection smiled.",
+          "tts": "When I looked in the mirror, my reflection smiled.",
+          "words": [
+            {
+              "text": "When",
+              "start": 12.771,
+              "end": 12.915
+            },
+            {
+              "text": "I",
+              "start": 12.935,
+              "end": 12.995
+            },
+            {
+              "text": "looked",
+              "start": 13.015,
+              "end": 13.195
+            },
+            {
+              "text": "in",
+              "start": 13.215,
+              "end": 13.315
+            },
+            {
+              "text": "the",
+              "start": 13.335,
+              "end": 13.555
+            },
+            {
+              "text": "mirror,",
+              "start": 13.575,
+              "end": 13.995
+            },
+            {
+              "text": "my",
+              "start": 14.015,
+              "end": 14.115
+            },
+            {
+              "text": "reflection",
+              "start": 14.135,
+              "end": 14.835
+            },
+            {
+              "text": "smiled.",
+              "start": 14.855,
+              "end": 15.158
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 318,
+          "to": 372,
+          "words": [
+            {
+              "text": "It",
+              "from": 321,
+              "to": 325,
+              "style": "plain"
+            },
+            {
+              "text": "was",
+              "from": 325,
+              "to": 329,
+              "style": "plain"
+            },
+            {
+              "text": "12:01",
+              "from": 330,
+              "to": 339,
+              "style": "accent"
+            },
+            {
+              "text": "AM.",
+              "from": 340,
+              "to": 362,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 381,
+          "to": 394,
+          "words": [
+            {
+              "text": "When",
+              "from": 383,
+              "to": 387,
+              "style": "plain"
+            },
+            {
+              "text": "I",
+              "from": 388,
+              "to": 390,
+              "style": "plain"
+            },
+            {
+              "text": "looked",
+              "from": 390,
+              "to": 396,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 394,
+          "to": 418,
+          "words": [
+            {
+              "text": "in",
+              "from": 396,
+              "to": 399,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 400,
+              "to": 407,
+              "style": "plain"
+            },
+            {
+              "text": "mirror,",
+              "from": 407,
+              "to": 420,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "footstep",
+          "t": 11.737
+        },
+        {
+          "type": "footstep",
+          "t": 12.087
+        },
+        {
+          "type": "footstep",
+          "t": 12.437
+        },
+        {
+          "type": "creak",
+          "t": 12.387
+        }
+      ]
+    },
+    {
+      "id": "mirror",
+      "from_frame": 389,
+      "until_frame": 430,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 6,
+          "far": 18
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.9,
+                1.7,
+                1.2
+              ],
+              "target": [
+                0,
+                1.65,
+                -2.2
+              ],
+              "fov": 40
+            },
+            {
+              "t": 48,
+              "pos": [
+                0.45,
+                1.7,
+                0.55
+              ],
+              "target": [
+                0,
+                1.65,
+                -2.2
+              ],
+              "fov": 36
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.006
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.35
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.16,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -0.45
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": "stand",
+            "expr": [
+              {
+                "t": 0,
+                "v": "neutral"
+              },
+              {
+                "t": 42,
+                "v": "focused"
+              }
+            ],
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -2.55
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "stand",
+            "expr": [
+              {
+                "t": 0,
+                "v": "neutral"
+              },
+              {
+                "t": 45,
+                "v": "creepySmile"
+              }
+            ],
+            "outfit": {
+              "skin": "#cfdde6",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "smile",
+          "start": 12.7713,
+          "end": 15.158,
+          "text": "When I looked in the mirror, my reflection smiled.",
+          "tts": "When I looked in the mirror, my reflection smiled.",
+          "words": [
+            {
+              "text": "When",
+              "start": 12.771,
+              "end": 12.915
+            },
+            {
+              "text": "I",
+              "start": 12.935,
+              "end": 12.995
+            },
+            {
+              "text": "looked",
+              "start": 13.015,
+              "end": 13.195
+            },
+            {
+              "text": "in",
+              "start": 13.215,
+              "end": 13.315
+            },
+            {
+              "text": "the",
+              "start": 13.335,
+              "end": 13.555
+            },
+            {
+              "text": "mirror,",
+              "start": 13.575,
+              "end": 13.995
+            },
+            {
+              "text": "my",
+              "start": 14.015,
+              "end": 14.115
+            },
+            {
+              "text": "reflection",
+              "start": 14.135,
+              "end": 14.835
+            },
+            {
+              "text": "smiled.",
+              "start": 14.855,
+              "end": 15.158
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 381,
+          "to": 394,
+          "words": [
+            {
+              "text": "When",
+              "from": 383,
+              "to": 387,
+              "style": "plain"
+            },
+            {
+              "text": "I",
+              "from": 388,
+              "to": 390,
+              "style": "plain"
+            },
+            {
+              "text": "looked",
+              "from": 390,
+              "to": 396,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 394,
+          "to": 418,
+          "words": [
+            {
+              "text": "in",
+              "from": 396,
+              "to": 399,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 400,
+              "to": 407,
+              "style": "plain"
+            },
+            {
+              "text": "mirror,",
+              "from": 407,
+              "to": 420,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 418,
+          "to": 465,
+          "words": [
+            {
+              "text": "my",
+              "from": 420,
+              "to": 423,
+              "style": "plain"
+            },
+            {
+              "text": "reflection",
+              "from": 424,
+              "to": 445,
+              "style": "accent"
+            },
+            {
+              "text": "smiled.",
+              "from": 446,
+              "to": 455,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "whisper",
+          "t": 13.771
+        },
+        {
+          "type": "impact",
+          "t": 14.135
+        }
+      ]
+    },
+    {
+      "id": "smileclose",
+      "from_frame": 424,
+      "until_frame": 476,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 6,
+          "far": 18
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.35,
+                1.62,
+                -0.7
+              ],
+              "target": [
+                0,
+                1.58,
+                -2.55
+              ],
+              "fov": 34
+            },
+            {
+              "t": 36,
+              "pos": [
+                0.15,
+                1.6,
+                -1.05
+              ],
+              "target": [
+                0,
+                1.58,
+                -2.55
+              ],
+              "fov": 22
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.004
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.35
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.18,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.45,
+              0,
+              -0.45
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": "stand",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -2.55
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "stand",
+            "expr": [
+              {
+                "t": 0,
+                "v": "neutral"
+              },
+              {
+                "t": 10,
+                "v": "creepySmile"
+              }
+            ],
+            "outfit": {
+              "skin": "#cfdde6",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "smile",
+          "start": 12.7713,
+          "end": 15.158,
+          "text": "When I looked in the mirror, my reflection smiled.",
+          "tts": "When I looked in the mirror, my reflection smiled.",
+          "words": [
+            {
+              "text": "When",
+              "start": 12.771,
+              "end": 12.915
+            },
+            {
+              "text": "I",
+              "start": 12.935,
+              "end": 12.995
+            },
+            {
+              "text": "looked",
+              "start": 13.015,
+              "end": 13.195
+            },
+            {
+              "text": "in",
+              "start": 13.215,
+              "end": 13.315
+            },
+            {
+              "text": "the",
+              "start": 13.335,
+              "end": 13.555
+            },
+            {
+              "text": "mirror,",
+              "start": 13.575,
+              "end": 13.995
+            },
+            {
+              "text": "my",
+              "start": 14.015,
+              "end": 14.115
+            },
+            {
+              "text": "reflection",
+              "start": 14.135,
+              "end": 14.835
+            },
+            {
+              "text": "smiled.",
+              "start": 14.855,
+              "end": 15.158
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 418,
+          "to": 465,
+          "words": [
+            {
+              "text": "my",
+              "from": 420,
+              "to": 423,
+              "style": "plain"
+            },
+            {
+              "text": "reflection",
+              "from": 424,
+              "to": 445,
+              "style": "accent"
+            },
+            {
+              "text": "smiled.",
+              "from": 446,
+              "to": 455,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 474,
+          "to": 492,
+          "words": [
+            {
+              "text": "But",
+              "from": 476,
+              "to": 482,
+              "style": "plain"
+            },
+            {
+              "text": "I",
+              "from": 482,
+              "to": 485,
+              "style": "plain"
+            },
+            {
+              "text": "wasn't",
+              "from": 485,
+              "to": 494,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "impact",
+          "t": 14.135
+        }
+      ]
+    },
+    {
+      "id": "notsmile",
+      "from_frame": 476,
+      "until_frame": 519,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 6,
+          "far": 18
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.0,
+                1.55,
+                1.9
+              ],
+              "target": [
+                0,
+                1.5,
+                -0.45
+              ],
+              "fov": 26
+            },
+            {
+              "t": 39,
+              "pos": [
+                0.0,
+                1.55,
+                1.5
+              ],
+              "target": [
+                0,
+                1.5,
+                -0.45
+              ],
+              "fov": 22
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.006
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.4
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.16,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0,
+              0,
+              -0.45
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "stand",
+            "expr": [
+              {
+                "t": 0,
+                "v": "surprised"
+              },
+              {
+                "t": 24,
+                "v": "scared"
+              }
+            ],
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "notsmile",
+          "start": 15.878,
+          "end": 16.4468,
+          "text": "But I wasn't smiling.",
+          "tts": "But I wasnt smiling.",
+          "words": [
+            {
+              "text": "But",
+              "start": 15.878,
+              "end": 16.056
+            },
+            {
+              "text": "I",
+              "start": 16.076,
+              "end": 16.163
+            },
+            {
+              "text": "wasnt",
+              "start": 16.183,
+              "end": 16.456
+            },
+            {
+              "text": "smiling.",
+              "start": 16.476,
+              "end": 16.447
+            }
+          ]
+        },
+        {
+          "id": "back1",
+          "start": 17.1668,
+          "end": 17.8955,
+          "text": "I stepped back.",
+          "tts": "I stepped back.",
+          "words": [
+            {
+              "text": "I",
+              "start": 17.167,
+              "end": 17.296
+            },
+            {
+              "text": "stepped",
+              "start": 17.316,
+              "end": 17.616
+            },
+            {
+              "text": "back.",
+              "start": 17.636,
+              "end": 17.896
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 474,
+          "to": 492,
+          "words": [
+            {
+              "text": "But",
+              "from": 476,
+              "to": 482,
+              "style": "plain"
+            },
+            {
+              "text": "I",
+              "from": 482,
+              "to": 485,
+              "style": "plain"
+            },
+            {
+              "text": "wasn't",
+              "from": 485,
+              "to": 494,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 492,
+          "to": 504,
+          "words": [
+            {
+              "text": "smiling.",
+              "from": 494,
+              "to": 493,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 513,
+          "to": 547,
+          "words": [
+            {
+              "text": "I",
+              "from": 515,
+              "to": 519,
+              "style": "plain"
+            },
+            {
+              "text": "stepped",
+              "from": 519,
+              "to": 528,
+              "style": "plain"
+            },
+            {
+              "text": "back.",
+              "from": 529,
+              "to": 537,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "t": 15.878
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "from_frame": 515,
+      "until_frame": 558,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 6,
+          "far": 18
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                1.5,
+                1.7,
+                1.9
+              ],
+              "target": [
+                0,
+                1.45,
+                -1.6
+              ],
+              "fov": 44
+            },
+            {
+              "t": 42,
+              "pos": [
+                1.4,
+                1.65,
+                2.3
+              ],
+              "target": [
+                0,
+                1.45,
+                -1.6
+              ],
+              "fov": 46
+            }
+          ],
+          "ease": "linear",
+          "shake": 0.006
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.4
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.16,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              {
+                "t": 0,
+                "v": [
+                  0,
+                  0,
+                  -0.45
+                ]
+              },
+              {
+                "t": 15,
+                "v": [
+                  0,
+                  0,
+                  -0.45
+                ]
+              },
+              {
+                "t": 33,
+                "v": [
+                  0,
+                  0,
+                  0.55
+                ]
+              }
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": [
+              {
+                "t": 0,
+                "v": "stand"
+              },
+              {
+                "t": 9,
+                "v": "cower"
+              }
+            ],
+            "expr": "scared",
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -2.55
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "stand",
+            "expr": "creepySmile",
+            "outfit": {
+              "skin": "#cfdde6",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "back1",
+          "start": 17.1668,
+          "end": 17.8955,
+          "text": "I stepped back.",
+          "tts": "I stepped back.",
+          "words": [
+            {
+              "text": "I",
+              "start": 17.167,
+              "end": 17.296
+            },
+            {
+              "text": "stepped",
+              "start": 17.316,
+              "end": 17.616
+            },
+            {
+              "text": "back.",
+              "start": 17.636,
+              "end": 17.896
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 513,
+          "to": 547,
+          "words": [
+            {
+              "text": "I",
+              "from": 515,
+              "to": 519,
+              "style": "plain"
+            },
+            {
+              "text": "stepped",
+              "from": 519,
+              "to": 528,
+              "style": "plain"
+            },
+            {
+              "text": "back.",
+              "from": 529,
+              "to": 537,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 556,
+          "to": 581,
+          "words": [
+            {
+              "text": "My",
+              "from": 558,
+              "to": 570,
+              "style": "plain"
+            },
+            {
+              "text": "reflection",
+              "from": 571,
+              "to": 582,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "footstep",
+          "t": 17.667
+        },
+        {
+          "type": "footstep",
+          "t": 17.967
+        },
+        {
+          "type": "tile_impact",
+          "t": 18.267
+        }
+      ]
+    },
+    {
+      "id": "frozen",
+      "from_frame": 558,
+      "until_frame": 624,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 5,
+          "far": 18
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.35,
+                1.65,
+                0.8
+              ],
+              "target": [
+                0,
+                1.62,
+                -2.55
+              ],
+              "fov": 30
+            },
+            {
+              "t": 54,
+              "pos": [
+                0.1,
+                1.62,
+                -0.2
+              ],
+              "target": [
+                0,
+                1.6,
+                -2.55
+              ],
+              "fov": 22
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.003
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.3
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.16,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.55,
+              0,
+              0.4
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": "cower",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -2.55
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "stand",
+            "expr": "creepySmile",
+            "outfit": {
+              "skin": "#cfdde6",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "back2",
+          "start": 18.615499999999997,
+          "end": 19.827599999999997,
+          "text": "My reflection didn't move.",
+          "tts": "My reflection didnt move.",
+          "words": [
+            {
+              "text": "My",
+              "start": 18.615,
+              "end": 19.012
+            },
+            {
+              "text": "reflection",
+              "start": 19.032,
+              "end": 19.412
+            },
+            {
+              "text": "didnt",
+              "start": 19.432,
+              "end": 19.812
+            },
+            {
+              "text": "move.",
+              "start": 19.832,
+              "end": 19.828
+            }
+          ]
+        },
+        {
+          "id": "wrote",
+          "start": 20.547599999999996,
+          "end": 22.476499999999994,
+          "text": "Then it wrote three words on the mirror.",
+          "tts": "Then it wrote three words on the mirror.",
+          "words": [
+            {
+              "text": "Then",
+              "start": 20.548,
+              "end": 20.96
+            },
+            {
+              "text": "it",
+              "start": 20.98,
+              "end": 21.147
+            },
+            {
+              "text": "wrote",
+              "start": 21.167,
+              "end": 21.52
+            },
+            {
+              "text": "three",
+              "start": 21.54,
+              "end": 21.76
+            },
+            {
+              "text": "words",
+              "start": 21.78,
+              "end": 22.12
+            },
+            {
+              "text": "on",
+              "start": 22.14,
+              "end": 22.24
+            },
+            {
+              "text": "the",
+              "start": 22.26,
+              "end": 22.48
+            },
+            {
+              "text": "mirror.",
+              "start": 22.5,
+              "end": 22.476
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 556,
+          "to": 581,
+          "words": [
+            {
+              "text": "My",
+              "from": 558,
+              "to": 570,
+              "style": "plain"
+            },
+            {
+              "text": "reflection",
+              "from": 571,
+              "to": 582,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 581,
+          "to": 605,
+          "words": [
+            {
+              "text": "didn't",
+              "from": 583,
+              "to": 594,
+              "style": "plain"
+            },
+            {
+              "text": "move.",
+              "from": 595,
+              "to": 595,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 614,
+          "to": 644,
+          "words": [
+            {
+              "text": "Then",
+              "from": 616,
+              "to": 629,
+              "style": "plain"
+            },
+            {
+              "text": "it",
+              "from": 629,
+              "to": 634,
+              "style": "plain"
+            },
+            {
+              "text": "wrote",
+              "from": 635,
+              "to": 646,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "drone",
+          "t": 18.615
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "from_frame": 616,
+      "until_frame": 700,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 5,
+          "far": 18
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.5,
+                1.72,
+                2.4
+              ],
+              "target": [
+                0,
+                1.25,
+                -1.6
+              ],
+              "fov": 40
+            },
+            {
+              "t": 60,
+              "pos": [
+                0.0,
+                1.72,
+                1.8
+              ],
+              "target": [
+                0,
+                1.25,
+                -1.5
+              ],
+              "fov": 36
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.004
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.4
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.2,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.7,
+              0,
+              0.1
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": "cower",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -1.62
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": [
+              {
+                "t": 0,
+                "v": "stand"
+              },
+              {
+                "t": 15,
+                "v": "writeGlass"
+              }
+            ],
+            "expr": "creepySmile",
+            "outfit": {
+              "skin": "#cfdde6",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "group",
+            "pos": [
+              0,
+              1.72,
+              -1.47
+            ],
+            "children": [
+              {
+                "kind": "mirrorText",
+                "w": 1.15,
+                "h": 0.98,
+                "progress": [
+                  {
+                    "t": 12,
+                    "v": 0
+                  },
+                  {
+                    "t": 72,
+                    "v": 0.55
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "wrote",
+          "start": 20.547599999999996,
+          "end": 22.476499999999994,
+          "text": "Then it wrote three words on the mirror.",
+          "tts": "Then it wrote three words on the mirror.",
+          "words": [
+            {
+              "text": "Then",
+              "start": 20.548,
+              "end": 20.96
+            },
+            {
+              "text": "it",
+              "start": 20.98,
+              "end": 21.147
+            },
+            {
+              "text": "wrote",
+              "start": 21.167,
+              "end": 21.52
+            },
+            {
+              "text": "three",
+              "start": 21.54,
+              "end": 21.76
+            },
+            {
+              "text": "words",
+              "start": 21.78,
+              "end": 22.12
+            },
+            {
+              "text": "on",
+              "start": 22.14,
+              "end": 22.24
+            },
+            {
+              "text": "the",
+              "start": 22.26,
+              "end": 22.48
+            },
+            {
+              "text": "mirror.",
+              "start": 22.5,
+              "end": 22.476
+            }
+          ]
+        },
+        {
+          "id": "dont",
+          "start": 23.196499999999993,
+          "end": 24.32079999999999,
+          "text": "DON'T LOOK BEHIND.",
+          "tts": "DONT LOOK BEHIND.",
+          "words": [
+            {
+              "text": "DONT",
+              "start": 23.196,
+              "end": 23.679
+            },
+            {
+              "text": "LOOK",
+              "start": 23.699,
+              "end": 23.919
+            },
+            {
+              "text": "BEHIND.",
+              "start": 23.939,
+              "end": 24.321
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 614,
+          "to": 644,
+          "words": [
+            {
+              "text": "Then",
+              "from": 616,
+              "to": 629,
+              "style": "plain"
+            },
+            {
+              "text": "it",
+              "from": 629,
+              "to": 634,
+              "style": "plain"
+            },
+            {
+              "text": "wrote",
+              "from": 635,
+              "to": 646,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 644,
+          "to": 665,
+          "words": [
+            {
+              "text": "three",
+              "from": 646,
+              "to": 653,
+              "style": "plain"
+            },
+            {
+              "text": "words",
+              "from": 653,
+              "to": 664,
+              "style": "plain"
+            },
+            {
+              "text": "on",
+              "from": 664,
+              "to": 667,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 665,
+          "to": 685,
+          "words": [
+            {
+              "text": "the",
+              "from": 668,
+              "to": 674,
+              "style": "plain"
+            },
+            {
+              "text": "mirror.",
+              "from": 675,
+              "to": 674,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 693,
+          "to": 740,
+          "words": [
+            {
+              "text": "DON'T",
+              "from": 696,
+              "to": 710,
+              "style": "accent"
+            },
+            {
+              "text": "LOOK",
+              "from": 711,
+              "to": 718,
+              "style": "accent"
+            },
+            {
+              "text": "BEHIND.",
+              "from": 718,
+              "to": 730,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "knock",
+          "t": 21.148
+        },
+        {
+          "type": "whisper",
+          "t": 21.448
+        },
+        {
+          "type": "tick",
+          "t": 21.648
+        },
+        {
+          "type": "tick",
+          "t": 22.148
+        },
+        {
+          "type": "tick",
+          "t": 22.648
+        },
+        {
+          "type": "riser",
+          "t": 22.296
+        },
+        {
+          "type": "impact",
+          "t": 23.196
+        }
+      ]
+    },
+    {
+      "id": "dont",
+      "from_frame": 694,
+      "until_frame": 754,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 5,
+          "far": 18
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.0,
+                1.72,
+                2.2
+              ],
+              "target": [
+                0,
+                1.25,
+                -1.5
+              ],
+              "fov": 38
+            },
+            {
+              "t": 60,
+              "pos": [
+                0.0,
+                1.72,
+                1.6
+              ],
+              "target": [
+                0,
+                1.25,
+                -1.5
+              ],
+              "fov": 34
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.004
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.45
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.24,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -1.62
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "writeGlass",
+            "expr": "creepySmile",
+            "outfit": {
+              "skin": "#cfdde6",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "group",
+            "pos": [
+              0,
+              1.72,
+              -1.47
+            ],
+            "children": [
+              {
+                "kind": "mirrorText",
+                "w": 1.15,
+                "h": 0.98,
+                "progress": [
+                  {
+                    "t": 0,
+                    "v": 0.55
+                  },
+                  {
+                    "t": 27,
+                    "v": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "dont",
+          "start": 23.196499999999993,
+          "end": 24.32079999999999,
+          "text": "DON'T LOOK BEHIND.",
+          "tts": "DONT LOOK BEHIND.",
+          "words": [
+            {
+              "text": "DONT",
+              "start": 23.196,
+              "end": 23.679
+            },
+            {
+              "text": "LOOK",
+              "start": 23.699,
+              "end": 23.919
+            },
+            {
+              "text": "BEHIND.",
+              "start": 23.939,
+              "end": 24.321
+            }
+          ]
+        },
+        {
+          "id": "sudden",
+          "start": 25.04079999999999,
+          "end": 27.27609999999999,
+          "text": "Suddenly, I heard my own voice behind me.",
+          "tts": "Suddenly, I heard my own voice behind me.",
+          "words": [
+            {
+              "text": "Suddenly,",
+              "start": 25.041,
+              "end": 25.807
+            },
+            {
+              "text": "I",
+              "start": 25.827,
+              "end": 25.914
+            },
+            {
+              "text": "heard",
+              "start": 25.934,
+              "end": 26.047
+            },
+            {
+              "text": "my",
+              "start": 26.067,
+              "end": 26.288
+            },
+            {
+              "text": "own",
+              "start": 26.308,
+              "end": 26.527
+            },
+            {
+              "text": "voice",
+              "start": 26.547,
+              "end": 26.928
+            },
+            {
+              "text": "behind",
+              "start": 26.948,
+              "end": 27.248
+            },
+            {
+              "text": "me.",
+              "start": 27.268,
+              "end": 27.276
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 693,
+          "to": 740,
+          "words": [
+            {
+              "text": "DON'T",
+              "from": 696,
+              "to": 710,
+              "style": "accent"
+            },
+            {
+              "text": "LOOK",
+              "from": 711,
+              "to": 718,
+              "style": "accent"
+            },
+            {
+              "text": "BEHIND.",
+              "from": 718,
+              "to": 730,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 749,
+          "to": 772,
+          "words": [
+            {
+              "text": "Suddenly,",
+              "from": 751,
+              "to": 774,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "impact",
+          "t": 23.196
+        }
+      ]
+    },
+    {
+      "id": "sil1",
+      "from_frame": 750,
+      "until_frame": 793,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#030508",
+          "exposure": 1.0,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#05080c",
+          "near": 4,
+          "far": 14
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.9,
+                1.65,
+                1.0
+              ],
+              "target": [
+                0,
+                1.55,
+                -2.6
+              ],
+              "fov": 44
+            },
+            {
+              "t": 45,
+              "pos": [
+                0.6,
+                1.62,
+                0.7
+              ],
+              "target": [
+                0,
+                1.55,
+                -2.8
+              ],
+              "fov": 40
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.006
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.7
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.2,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -0.45
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": "stand",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -2.55
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "stand",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#cfdde6",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.35,
+              0,
+              -3.5
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "stand",
+            "expr": "neutral",
+            "outfit": {
+              "skin": "#030305",
+              "hair": "#030305",
+              "suit": "#030305",
+              "shirt": "#030305",
+              "tie": "#030305",
+              "pants": "#030305",
+              "shoes": "#030305",
+              "beard": false
+            },
+            "idle": 1,
+            "show": {
+              "from": 15,
+              "dur": 120,
+              "in": "rise",
+              "dist": 0.0
+            },
+            "scale": [
+              1.1,
+              1.1,
+              1.1
+            ],
+            "children": [
+              {
+                "kind": "glowEyes",
+                "y": 1.56
+              }
+            ]
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "sudden",
+          "start": 25.04079999999999,
+          "end": 27.27609999999999,
+          "text": "Suddenly, I heard my own voice behind me.",
+          "tts": "Suddenly, I heard my own voice behind me.",
+          "words": [
+            {
+              "text": "Suddenly,",
+              "start": 25.041,
+              "end": 25.807
+            },
+            {
+              "text": "I",
+              "start": 25.827,
+              "end": 25.914
+            },
+            {
+              "text": "heard",
+              "start": 25.934,
+              "end": 26.047
+            },
+            {
+              "text": "my",
+              "start": 26.067,
+              "end": 26.288
+            },
+            {
+              "text": "own",
+              "start": 26.308,
+              "end": 26.527
+            },
+            {
+              "text": "voice",
+              "start": 26.547,
+              "end": 26.928
+            },
+            {
+              "text": "behind",
+              "start": 26.948,
+              "end": 27.248
+            },
+            {
+              "text": "me.",
+              "start": 27.268,
+              "end": 27.276
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 749,
+          "to": 772,
+          "words": [
+            {
+              "text": "Suddenly,",
+              "from": 751,
+              "to": 774,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 772,
+          "to": 787,
+          "words": [
+            {
+              "text": "I",
+              "from": 775,
+              "to": 777,
+              "style": "plain"
+            },
+            {
+              "text": "heard",
+              "from": 778,
+              "to": 781,
+              "style": "plain"
+            },
+            {
+              "text": "my",
+              "from": 782,
+              "to": 789,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 787,
+          "to": 816,
+          "words": [
+            {
+              "text": "own",
+              "from": 789,
+              "to": 796,
+              "style": "plain"
+            },
+            {
+              "text": "voice",
+              "from": 796,
+              "to": 808,
+              "style": "accent"
+            },
+            {
+              "text": "behind",
+              "from": 808,
+              "to": 817,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "whisper",
+          "t": 25.141
+        },
+        {
+          "type": "static",
+          "t": 25.591
+        }
+      ]
+    },
+    {
+      "id": "sil2",
+      "from_frame": 793,
+      "until_frame": 850,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#030508",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#04060a",
+          "near": 3,
+          "far": 14
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.0,
+                1.55,
+                -3.3
+              ],
+              "target": [
+                0,
+                1.5,
+                0.5
+              ],
+              "fov": 32
+            },
+            {
+              "t": 48,
+              "pos": [
+                0.0,
+                1.55,
+                -2.7
+              ],
+              "target": [
+                0,
+                1.5,
+                0.6
+              ],
+              "fov": 26
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.008
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#2a3850",
+            "intensity": 1.0
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.3,
+              0.2
+            ],
+            "intensity": [
+              {
+                "t": 0,
+                "v": 7
+              },
+              {
+                "t": 9,
+                "v": 0.6
+              },
+              {
+                "t": 15,
+                "v": 7
+              },
+              {
+                "t": 27,
+                "v": 0.5
+              },
+              {
+                "t": 36,
+                "v": 6
+              },
+              {
+                "t": 45,
+                "v": 0.2
+              }
+            ],
+            "distance": 7,
+            "decay": 1.4,
+            "flicker": 0.6
+          },
+          {
+            "type": "point",
+            "color": "#9fc0d8",
+            "pos": [
+              0,
+              1.8,
+              -2.4
+            ],
+            "intensity": 1.2,
+            "distance": 5,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.1,
+            "door": 0,
+            "front": true
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0,
+              0,
+              -0.45
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": "stand",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#e8c4a0",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              {
+                "t": 0,
+                "v": [
+                  0.0,
+                  0,
+                  1.45
+                ]
+              },
+              {
+                "t": 45,
+                "v": [
+                  0.0,
+                  0,
+                  1.0
+                ]
+              }
+            ],
+            "rot": [
+              0,
+              3.14159,
+              0
+            ],
+            "pose": "stand",
+            "expr": "neutral",
+            "outfit": {
+              "skin": "#030305",
+              "hair": "#030305",
+              "suit": "#030305",
+              "shirt": "#030305",
+              "tie": "#030305",
+              "pants": "#030305",
+              "shoes": "#030305",
+              "beard": false
+            },
+            "idle": 1,
+            "scale": [
+              1.15,
+              1.15,
+              1.15
+            ],
+            "children": [
+              {
+                "kind": "glowEyes",
+                "y": 1.56
+              }
+            ]
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "sudden",
+          "start": 25.04079999999999,
+          "end": 27.27609999999999,
+          "text": "Suddenly, I heard my own voice behind me.",
+          "tts": "Suddenly, I heard my own voice behind me.",
+          "words": [
+            {
+              "text": "Suddenly,",
+              "start": 25.041,
+              "end": 25.807
+            },
+            {
+              "text": "I",
+              "start": 25.827,
+              "end": 25.914
+            },
+            {
+              "text": "heard",
+              "start": 25.934,
+              "end": 26.047
+            },
+            {
+              "text": "my",
+              "start": 26.067,
+              "end": 26.288
+            },
+            {
+              "text": "own",
+              "start": 26.308,
+              "end": 26.527
+            },
+            {
+              "text": "voice",
+              "start": 26.547,
+              "end": 26.928
+            },
+            {
+              "text": "behind",
+              "start": 26.948,
+              "end": 27.248
+            },
+            {
+              "text": "me.",
+              "start": 27.268,
+              "end": 27.276
+            }
+          ]
+        },
+        {
+          "id": "morning",
+          "start": 27.996099999999988,
+          "end": 30.663999999999987,
+          "text": "The next morning, my mother couldn't see or hear me.",
+          "tts": "The next morning, my mother couldnt see or hear me.",
+          "words": [
+            {
+              "text": "The",
+              "start": 27.996,
+              "end": 28.047
+            },
+            {
+              "text": "next",
+              "start": 28.067,
+              "end": 28.287
+            },
+            {
+              "text": "morning,",
+              "start": 28.307,
+              "end": 28.847
+            },
+            {
+              "text": "my",
+              "start": 28.867,
+              "end": 29.167
+            },
+            {
+              "text": "mother",
+              "start": 29.187,
+              "end": 29.407
+            },
+            {
+              "text": "couldnt",
+              "start": 29.427,
+              "end": 29.807
+            },
+            {
+              "text": "see",
+              "start": 29.827,
+              "end": 30.127
+            },
+            {
+              "text": "or",
+              "start": 30.147,
+              "end": 30.487
+            },
+            {
+              "text": "hear",
+              "start": 30.507,
+              "end": 30.687
+            },
+            {
+              "text": "me.",
+              "start": 30.707,
+              "end": 30.664
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 787,
+          "to": 816,
+          "words": [
+            {
+              "text": "own",
+              "from": 789,
+              "to": 796,
+              "style": "plain"
+            },
+            {
+              "text": "voice",
+              "from": 796,
+              "to": 808,
+              "style": "accent"
+            },
+            {
+              "text": "behind",
+              "from": 808,
+              "to": 817,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 816,
+          "to": 829,
+          "words": [
+            {
+              "text": "me.",
+              "from": 818,
+              "to": 818,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 837,
+          "to": 864,
+          "words": [
+            {
+              "text": "The",
+              "from": 840,
+              "to": 841,
+              "style": "plain"
+            },
+            {
+              "text": "next",
+              "from": 842,
+              "to": 849,
+              "style": "plain"
+            },
+            {
+              "text": "morning,",
+              "from": 849,
+              "to": 865,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "light",
+          "t": 26.541
+        },
+        {
+          "type": "static",
+          "t": 26.841
+        },
+        {
+          "type": "impact",
+          "t": 27.641
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "from_frame": 838,
+      "until_frame": 892,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#202830",
+          "exposure": 1.1,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#8d9aa8",
+          "near": 8,
+          "far": 30
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.0,
+                1.6,
+                3.2
+              ],
+              "target": [
+                0.0,
+                1.2,
+                -1.0
+              ],
+              "fov": 44
+            },
+            {
+              "t": 54,
+              "pos": [
+                0.4,
+                1.5,
+                2.6
+              ],
+              "target": [
+                0.0,
+                1.2,
+                -1.0
+              ],
+              "fov": 40
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.006
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#9aa8b8",
+            "intensity": 1.4
+          },
+          {
+            "type": "dir",
+            "color": "#e8f0ff",
+            "pos": [
+              4,
+              6,
+              4
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 2.0
+          },
+          {
+            "type": "point",
+            "color": "#fff3dd",
+            "pos": [
+              0,
+              2.6,
+              1
+            ],
+            "intensity": 2.5,
+            "distance": 10,
+            "decay": 1.6,
+            "flicker": 0
+          }
+        ],
+        "objects": [
+          {
+            "kind": "room",
+            "w": 6,
+            "d": 6,
+            "h": 3,
+            "wall": "#8a8f98",
+            "floor": "#6a5a4a"
+          },
+          {
+            "kind": "desk",
+            "pos": [
+              -1.9,
+              0,
+              -1.8
+            ]
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0,
+              0,
+              -0.6
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "plead",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#c8d8e4",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              {
+                "t": 0,
+                "v": [
+                  2.4,
+                  0,
+                  -0.4
+                ]
+              },
+              {
+                "t": 54,
+                "v": [
+                  -0.6,
+                  0,
+                  -0.4
+                ]
+              }
+            ],
+            "rot": [
+              0,
+              -1.5708,
+              0
+            ],
+            "pose": "stand",
+            "expr": "neutral",
+            "outfit": {
+              "skin": "#e0b894",
+              "hair": "#6b3b2a",
+              "suit": "#b05a70",
+              "shirt": "#b05a70",
+              "tie": "#b05a70",
+              "pants": "#5a4a6a",
+              "shoes": "#222222",
+              "beard": false
+            },
+            "idle": 1,
+            "walk": {
+              "from": 0,
+              "to": 1800,
+              "speed": 1.7,
+              "stride": 1.0
+            }
+          }
+        ],
+        "grade": {
+          "saturate": 0.7,
+          "contrast": 1.05
+        }
+      },
+      "narration": [
+        {
+          "id": "morning",
+          "start": 27.996099999999988,
+          "end": 30.663999999999987,
+          "text": "The next morning, my mother couldn't see or hear me.",
+          "tts": "The next morning, my mother couldnt see or hear me.",
+          "words": [
+            {
+              "text": "The",
+              "start": 27.996,
+              "end": 28.047
+            },
+            {
+              "text": "next",
+              "start": 28.067,
+              "end": 28.287
+            },
+            {
+              "text": "morning,",
+              "start": 28.307,
+              "end": 28.847
+            },
+            {
+              "text": "my",
+              "start": 28.867,
+              "end": 29.167
+            },
+            {
+              "text": "mother",
+              "start": 29.187,
+              "end": 29.407
+            },
+            {
+              "text": "couldnt",
+              "start": 29.427,
+              "end": 29.807
+            },
+            {
+              "text": "see",
+              "start": 29.827,
+              "end": 30.127
+            },
+            {
+              "text": "or",
+              "start": 30.147,
+              "end": 30.487
+            },
+            {
+              "text": "hear",
+              "start": 30.507,
+              "end": 30.687
+            },
+            {
+              "text": "me.",
+              "start": 30.707,
+              "end": 30.664
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 837,
+          "to": 864,
+          "words": [
+            {
+              "text": "The",
+              "from": 840,
+              "to": 841,
+              "style": "plain"
+            },
+            {
+              "text": "next",
+              "from": 842,
+              "to": 849,
+              "style": "plain"
+            },
+            {
+              "text": "morning,",
+              "from": 849,
+              "to": 865,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 864,
+          "to": 892,
+          "words": [
+            {
+              "text": "my",
+              "from": 866,
+              "to": 875,
+              "style": "plain"
+            },
+            {
+              "text": "mother",
+              "from": 876,
+              "to": 882,
+              "style": "plain"
+            },
+            {
+              "text": "couldn't",
+              "from": 883,
+              "to": 894,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "tick",
+          "t": 28.396
+        },
+        {
+          "type": "footstep",
+          "t": 28.596
+        },
+        {
+          "type": "footstep",
+          "t": 28.996
+        },
+        {
+          "type": "footstep",
+          "t": 29.496
+        }
+      ]
+    },
+    {
+      "id": "pass",
+      "from_frame": 892,
+      "until_frame": 949,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#202830",
+          "exposure": 1.1,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#8d9aa8",
+          "near": 6,
+          "far": 24
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.7,
+                1.55,
+                2.4
+              ],
+              "target": [
+                0.0,
+                1.45,
+                -0.4
+              ],
+              "fov": 36
+            },
+            {
+              "t": 48,
+              "pos": [
+                0.35,
+                1.55,
+                1.9
+              ],
+              "target": [
+                0.0,
+                1.5,
+                -0.4
+              ],
+              "fov": 32
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.004
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#9aa8b8",
+            "intensity": 1.4
+          },
+          {
+            "type": "dir",
+            "color": "#e8f0ff",
+            "pos": [
+              4,
+              6,
+              4
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "intensity": 2.0
+          },
+          {
+            "type": "point",
+            "color": "#fff3dd",
+            "pos": [
+              0,
+              2.6,
+              1
+            ],
+            "intensity": 2.5,
+            "distance": 10,
+            "decay": 1.6,
+            "flicker": 0
+          }
+        ],
+        "objects": [
+          {
+            "kind": "room",
+            "w": 6,
+            "d": 6,
+            "h": 3,
+            "wall": "#8a8f98",
+            "floor": "#6a5a4a"
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0,
+              0,
+              -0.4
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "plead",
+            "expr": [
+              {
+                "t": 0,
+                "v": "scared"
+              },
+              {
+                "t": 30,
+                "v": "surprised"
+              }
+            ],
+            "outfit": {
+              "skin": "#c8d8e4",
+              "hair": "#2a1a12",
+              "suit": "#6a7fa0",
+              "shirt": "#6a7fa0",
+              "tie": "#6a7fa0",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          },
+          {
+            "kind": "character",
+            "pos": [
+              {
+                "t": 0,
+                "v": [
+                  -1.2,
+                  0,
+                  0.55
+                ]
+              },
+              {
+                "t": 48,
+                "v": [
+                  1.6,
+                  0,
+                  0.55
+                ]
+              }
+            ],
+            "rot": [
+              0,
+              1.5708,
+              0
+            ],
+            "pose": "stand",
+            "expr": "neutral",
+            "outfit": {
+              "skin": "#e0b894",
+              "hair": "#6b3b2a",
+              "suit": "#b05a70",
+              "shirt": "#b05a70",
+              "tie": "#b05a70",
+              "pants": "#5a4a6a",
+              "shoes": "#222222",
+              "beard": false
+            },
+            "idle": 1,
+            "walk": {
+              "from": 0,
+              "to": 1800,
+              "speed": 1.7,
+              "stride": 1.0
+            }
+          }
+        ],
+        "grade": {
+          "saturate": 0.7,
+          "contrast": 1.05
+        }
+      },
+      "narration": [
+        {
+          "id": "morning",
+          "start": 27.996099999999988,
+          "end": 30.663999999999987,
+          "text": "The next morning, my mother couldn't see or hear me.",
+          "tts": "The next morning, my mother couldnt see or hear me.",
+          "words": [
+            {
+              "text": "The",
+              "start": 27.996,
+              "end": 28.047
+            },
+            {
+              "text": "next",
+              "start": 28.067,
+              "end": 28.287
+            },
+            {
+              "text": "morning,",
+              "start": 28.307,
+              "end": 28.847
+            },
+            {
+              "text": "my",
+              "start": 28.867,
+              "end": 29.167
+            },
+            {
+              "text": "mother",
+              "start": 29.187,
+              "end": 29.407
+            },
+            {
+              "text": "couldnt",
+              "start": 29.427,
+              "end": 29.807
+            },
+            {
+              "text": "see",
+              "start": 29.827,
+              "end": 30.127
+            },
+            {
+              "text": "or",
+              "start": 30.147,
+              "end": 30.487
+            },
+            {
+              "text": "hear",
+              "start": 30.507,
+              "end": 30.687
+            },
+            {
+              "text": "me.",
+              "start": 30.707,
+              "end": 30.664
+            }
+          ]
+        },
+        {
+          "id": "realize",
+          "start": 31.383999999999986,
+          "end": 32.415199999999984,
+          "text": "That's when I realized...",
+          "tts": "Thats when I realized...",
+          "words": [
+            {
+              "text": "Thats",
+              "start": 31.384,
+              "end": 31.588
+            },
+            {
+              "text": "when",
+              "start": 31.608,
+              "end": 31.828
+            },
+            {
+              "text": "I",
+              "start": 31.848,
+              "end": 32.041
+            },
+            {
+              "text": "realized...",
+              "start": 32.061,
+              "end": 32.415
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 892,
+          "to": 919,
+          "words": [
+            {
+              "text": "see",
+              "from": 895,
+              "to": 904,
+              "style": "accent"
+            },
+            {
+              "text": "or",
+              "from": 904,
+              "to": 915,
+              "style": "plain"
+            },
+            {
+              "text": "hear",
+              "from": 915,
+              "to": 921,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 919,
+          "to": 930,
+          "words": [
+            {
+              "text": "me.",
+              "from": 921,
+              "to": 920,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 939,
+          "to": 959,
+          "words": [
+            {
+              "text": "That's",
+              "from": 942,
+              "to": 948,
+              "style": "plain"
+            },
+            {
+              "text": "when",
+              "from": 948,
+              "to": 955,
+              "style": "plain"
+            },
+            {
+              "text": "I",
+              "from": 955,
+              "to": 961,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "footstep",
+          "t": 29.896
+        },
+        {
+          "type": "heartbeat",
+          "t": 29.996
+        },
+        {
+          "type": "drone",
+          "t": 31.284
+        }
+      ]
+    },
+    {
+      "id": "realize",
+      "from_frame": 940,
+      "until_frame": 993,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 6,
+          "far": 20
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.0,
+                1.6,
+                0.1
+              ],
+              "target": [
+                0,
+                1.58,
+                -1.7
+              ],
+              "fov": 26
+            },
+            {
+              "t": 27,
+              "pos": [
+                0.0,
+                1.6,
+                0.2
+              ],
+              "target": [
+                0,
+                1.58,
+                -1.7
+              ],
+              "fov": 24
+            },
+            {
+              "t": 54,
+              "pos": [
+                0.0,
+                1.65,
+                1.8
+              ],
+              "target": [
+                0,
+                1.6,
+                -1.7
+              ],
+              "fov": 38
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.004
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.3
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.3,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -1.7
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": [
+              {
+                "t": 0,
+                "v": "stand"
+              },
+              {
+                "t": 24,
+                "v": "palmGlass"
+              }
+            ],
+            "expr": [
+              {
+                "t": 0,
+                "v": "scared"
+              },
+              {
+                "t": 24,
+                "v": "surprised"
+              }
+            ],
+            "outfit": {
+              "skin": "#c8d8e4",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "realize",
+          "start": 31.383999999999986,
+          "end": 32.415199999999984,
+          "text": "That's when I realized...",
+          "tts": "Thats when I realized...",
+          "words": [
+            {
+              "text": "Thats",
+              "start": 31.384,
+              "end": 31.588
+            },
+            {
+              "text": "when",
+              "start": 31.608,
+              "end": 31.828
+            },
+            {
+              "text": "I",
+              "start": 31.848,
+              "end": 32.041
+            },
+            {
+              "text": "realized...",
+              "start": 32.061,
+              "end": 32.415
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 939,
+          "to": 959,
+          "words": [
+            {
+              "text": "That's",
+              "from": 942,
+              "to": 948,
+              "style": "plain"
+            },
+            {
+              "text": "when",
+              "from": 948,
+              "to": 955,
+              "style": "plain"
+            },
+            {
+              "text": "I",
+              "from": 955,
+              "to": 961,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 959,
+          "to": 983,
+          "words": [
+            {
+              "text": "realized...",
+              "from": 962,
+              "to": 972,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 992,
+          "to": 1017,
+          "words": [
+            {
+              "text": "I",
+              "from": 994,
+              "to": 1002,
+              "style": "plain"
+            },
+            {
+              "text": "was",
+              "from": 1003,
+              "to": 1007,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 1008,
+              "to": 1019,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "thump",
+          "t": 32.284
+        },
+        {
+          "type": "thump",
+          "t": 32.734
+        }
+      ]
+    },
+    {
+      "id": "pullback",
+      "from_frame": 993,
+      "until_frame": 1059,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#04070b",
+          "exposure": 1.25,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#06090e",
+          "near": 6,
+          "far": 22
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.0,
+                1.65,
+                1.8
+              ],
+              "target": [
+                0,
+                1.6,
+                -1.7
+              ],
+              "fov": 38
+            },
+            {
+              "t": 54,
+              "pos": [
+                0.0,
+                1.8,
+                3.8
+              ],
+              "target": [
+                0,
+                1.4,
+                -1.7
+              ],
+              "fov": 48
+            }
+          ],
+          "ease": "inOut",
+          "shake": 0.004
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#4a6478",
+            "intensity": 1.5
+          },
+          {
+            "type": "point",
+            "color": "#cfe6ff",
+            "pos": [
+              0,
+              2.45,
+              0.2
+            ],
+            "intensity": 9,
+            "distance": 8,
+            "decay": 1.4,
+            "flicker": 0.5
+          },
+          {
+            "type": "point",
+            "color": "#6fd0d8",
+            "pos": [
+              0,
+              1.9,
+              -3.2
+            ],
+            "intensity": 5,
+            "distance": 6,
+            "decay": 1.6,
+            "flicker": 0.1
+          }
+        ],
+        "objects": [
+          {
+            "kind": "bathroom",
+            "glass": 0.3,
+            "door": 0
+          },
+          {
+            "kind": "character",
+            "pos": [
+              0.0,
+              0,
+              -1.7
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "pose": "palmGlass",
+            "expr": "scared",
+            "outfit": {
+              "skin": "#c8d8e4",
+              "hair": "#2a1a12",
+              "suit": "#5d7a99",
+              "shirt": "#5d7a99",
+              "tie": "#5d7a99",
+              "pants": "#2c3340",
+              "shoes": "#cfd3da",
+              "beard": false
+            },
+            "idle": 1
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "reflection",
+          "start": 33.13519999999998,
+          "end": 34.15819999999998,
+          "text": "I was the reflection.",
+          "tts": "I was the reflection.",
+          "words": [
+            {
+              "text": "I",
+              "start": 33.135,
+              "end": 33.416
+            },
+            {
+              "text": "was",
+              "start": 33.436,
+              "end": 33.576
+            },
+            {
+              "text": "the",
+              "start": 33.596,
+              "end": 33.976
+            },
+            {
+              "text": "reflection.",
+              "start": 33.996,
+              "end": 34.158
+            }
+          ]
+        },
+        {
+          "id": "thatswhy",
+          "start": 34.87819999999998,
+          "end": 35.55749999999998,
+          "text": "And that's why...",
+          "tts": "And thats why...",
+          "words": [
+            {
+              "text": "And",
+              "start": 34.878,
+              "end": 35.014
+            },
+            {
+              "text": "thats",
+              "start": 35.034,
+              "end": 35.414
+            },
+            {
+              "text": "why...",
+              "start": 35.434,
+              "end": 35.557
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 992,
+          "to": 1017,
+          "words": [
+            {
+              "text": "I",
+              "from": 994,
+              "to": 1002,
+              "style": "plain"
+            },
+            {
+              "text": "was",
+              "from": 1003,
+              "to": 1007,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 1008,
+              "to": 1019,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1017,
+          "to": 1035,
+          "words": [
+            {
+              "text": "reflection.",
+              "from": 1020,
+              "to": 1025,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 1044,
+          "to": 1077,
+          "words": [
+            {
+              "text": "And",
+              "from": 1046,
+              "to": 1050,
+              "style": "plain"
+            },
+            {
+              "text": "that's",
+              "from": 1051,
+              "to": 1062,
+              "style": "plain"
+            },
+            {
+              "text": "why...",
+              "from": 1063,
+              "to": 1067,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "thump",
+          "t": 33.535
+        },
+        {
+          "type": "whoosh",
+          "t": 33.435
+        },
+        {
+          "type": "whisper",
+          "t": 34.678
+        },
+        {
+          "type": "riser",
+          "t": 34.678
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "from_frame": 1045,
+      "until_frame": 1084,
+      "backend": "three-r3f",
+      "direction": {},
+      "props": {
+        "stage": {
+          "bg": "#05070d",
+          "exposure": 1.5,
+          "shadows": false,
+          "scale": 1
+        },
+        "fog": {
+          "color": "#1e2f4d",
+          "near": 12,
+          "far": 70
+        },
+        "camera": {
+          "keys": [
+            {
+              "t": 0,
+              "pos": [
+                0.4,
+                1.7,
+                6.5
+              ],
+              "target": [
+                1.4,
+                2.2,
+                -14
+              ],
+              "fov": 54
+            },
+            {
+              "t": 30,
+              "pos": [
+                0.2,
+                1.65,
+                2.5
+              ],
+              "target": [
+                1.8,
+                2.3,
+                -14
+              ],
+              "fov": 52
+            },
+            {
+              "t": 60,
+              "pos": [
+                0.1,
+                1.6,
+                -1.8
+              ],
+              "target": [
+                2.4,
+                2.6,
+                -14
+              ],
+              "fov": 50
+            }
+          ],
+          "ease": "linear",
+          "shake": 0.012
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3c5280",
+            "intensity": 2.4
+          },
+          {
+            "type": "dir",
+            "color": "#9fc0f0",
+            "pos": [
+              -6,
+              12,
+              2
+            ],
+            "target": [
+              0,
+              0,
+              -12
+            ],
+            "intensity": 2.6
+          },
+          {
+            "type": "point",
+            "color": "#ffb347",
+            "pos": [
+              3.0,
+              2.6,
+              -5.2
+            ],
+            "intensity": 7,
+            "distance": 8,
+            "decay": 1.8,
+            "flicker": 0.35
+          }
+        ],
+        "objects": [
+          {
+            "kind": "townNight",
+            "seed": 7,
+            "heroGlow": [
+              {
+                "t": 0,
+                "v": 1
+              },
+              {
+                "t": 15,
+                "v": 0.2
+              },
+              {
+                "t": 21,
+                "v": 1
+              },
+              {
+                "t": 42,
+                "v": 0.4
+              },
+              {
+                "t": 48,
+                "v": 1
+              }
+            ]
+          },
+          {
+            "kind": "dust",
+            "count": 140,
+            "size": [
+              10,
+              5,
+              16
+            ],
+            "pos": [
+              0,
+              2.2,
+              -4
+            ],
+            "color": "#9db8e0",
+            "opacity": 0.35,
+            "scale": 0.03
+          }
+        ],
+        "grade": {
+          "saturate": 0.85,
+          "contrast": 1.14
+        }
+      },
+      "narration": [
+        {
+          "id": "thatswhy",
+          "start": 34.87819999999998,
+          "end": 35.55749999999998,
+          "text": "And that's why...",
+          "tts": "And thats why...",
+          "words": [
+            {
+              "text": "And",
+              "start": 34.878,
+              "end": 35.014
+            },
+            {
+              "text": "thats",
+              "start": 35.034,
+              "end": 35.414
+            },
+            {
+              "text": "why...",
+              "start": 35.434,
+              "end": 35.557
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1044,
+          "to": 1077,
+          "words": [
+            {
+              "text": "And",
+              "from": 1046,
+              "to": 1050,
+              "style": "plain"
+            },
+            {
+              "text": "that's",
+              "from": 1051,
+              "to": 1062,
+              "style": "plain"
+            },
+            {
+              "text": "why...",
+              "from": 1063,
+              "to": 1067,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": []
+    }
+  ]
+}
