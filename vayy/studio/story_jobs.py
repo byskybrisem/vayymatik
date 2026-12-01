@@ -232,8 +232,8 @@ def job_birthday(scene, job):
         R.foot_ik(s_, T, Vector((0.10 * sg, -0.34, R.ank_rest)), 0.0, 0.0)
     R.pole("pole_kneeL", 0, ash.P["kneeL"] + Vector((0.0, -0.8, 0.3)))
     R.pole("pole_kneeR", 0, ash.P["kneeR"] + Vector((0.0, -0.8, 0.3)))
-    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6.0)))
-    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6.0)))
+    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6)))
+    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6)))
     # hands rest on the table, fingers fidget
     for t in (0.0, 0.6, 1.2, 1.8, T):
         j = random.Random(int(t * 10)).uniform
@@ -303,8 +303,8 @@ def job_bedroom(scene, job):
         R.hand_ik(s_, t_sit + 0.5, Vector((0.12 * sg + 0.25, -0.88, 0.62)), (0.7, 0, 0))
     R.pole("pole_kneeL", 0, ash.P["kneeL"] + Vector((0, -0.8, 0.2)))
     R.pole("pole_kneeR", 0, ash.P["kneeR"] + Vector((0, -0.8, 0.2)))
-    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6.0)))
-    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6.0)))
+    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6)))
+    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6)))
     # --- lie back: head toward -X, face up
     t_lie0 = max(t_sit + 0.7, S.cue(job, "closed", 0.3) + 0.15)
     t_lie1 = t_lie0 + 1.0
@@ -346,8 +346,8 @@ def job_bedroom(scene, job):
         R.hand_ik(s_, tw0 + 0.75, Vector((0.12 * sg + 0.25, -0.88, 0.62)), (0.7, 0, 0))
     R.pole("pole_kneeL", tw0 + 0.7, ash.P["kneeL"] + Vector((0, -0.8, 0.2)))
     R.pole("pole_kneeR", tw0 + 0.7, ash.P["kneeR"] + Vector((0, -0.8, 0.2)))
-    R.pole("pole_elbowL", tw0 + 0.7, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6.0)))
-    R.pole("pole_elbowR", tw0 + 0.7, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6.0)))
+    R.pole("pole_elbowL", tw0 + 0.7, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6)))
+    R.pole("pole_elbowR", tw0 + 0.7, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6)))
     t_run0 = tw0 + 0.95
     R.yaw = 0.0
     tend = R.walk([(0.25, -0.75), (1.0, -1.3), (1.45, -1.9)], t_run0, speed=2.4, step=0.85, run=True, arms=False)
