@@ -22,12 +22,13 @@ def setup_render(scene, job, exposure=0.0, world=((0.02, 0.03, 0.05), 0.15), fog
     cy.use_denoising = True
     cy.denoiser = "OPENIMAGEDENOISE"
     cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-    cy.max_bounces = 5
-    cy.diffuse_bounces = 2
-    cy.glossy_bounces = 2
-    cy.transmission_bounces = 2
+    cy.denoising_prefilter = "FAST"
+    cy.max_bounces = 3
+    cy.diffuse_bounces = 1
+    cy.glossy_bounces = 1
+    cy.transmission_bounces = 1
     cy.volume_bounces = 0
-    cy.sample_clamp_indirect = clamp
+    cy.sample_clamp_indirect = 3.0
     cy.seed = job["seed"]
     cy.use_light_tree = True
     scene.render.use_persistent_data = True
@@ -322,6 +323,8 @@ def render(scene, job, events):
     events = list(events) + [{"frame": max(0, min(job["frames"] - 1, fr(t) - 1)), "type": k} for t, k in anim.FOLEY if 0 <= fr(t) - 1 < job["frames"]]
     Path(job["prefix"]).with_suffix(".json").write_text(json.dumps(events))
     scene.frame_set(1)
+    if job.get("step"):
+        scene.frame_step = int(job["step"])
     scene.render.filepath = job["prefix"]
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"

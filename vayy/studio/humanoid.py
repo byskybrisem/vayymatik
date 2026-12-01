@@ -360,7 +360,7 @@ def cloth_colors(mesh_ob, bones, cuff=(0.86, 0.95), hem=(0.90, 0.98), waist=0.94
     return attr
 
 
-def body_material(name, skin, top, pants, shoes, sss=0.1):
+def body_material(name, skin, top, pants, shoes, sss=0.0):
     """One material blending skin / jacket / trousers / shoes by the `cloth` vertex colour."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -785,7 +785,7 @@ class Character:
         self.rest = {b.name: b.matrix_local.to_3x3() for b in self.rig.data.bones}
         self.restpos = {b.name: b.head_local.copy() for b in self.rig.data.bones}
         # materials
-        skin = material(f"{name}_skin", sp["skin"], 0.48, sss=0.12, spec=0.4)
+        skin = material(f"{name}_skin", sp["skin"], 0.48, sss=0.0, spec=0.4)
         lipc = tuple(min(1, c * 0.75 + (0.12 if i == 0 else 0.02)) for i, c in enumerate(sp["skin"]))
         lipm = material(f"{name}_lip", (lipc[0] * 0.95, lipc[1] * 0.62, lipc[2] * 0.62), 0.38, sss=0.1)
         bodym = body_material(f"{name}_body", sp["skin"], sp["top"], sp["pants"], sp["shoes"])
