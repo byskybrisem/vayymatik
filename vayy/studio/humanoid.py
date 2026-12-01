@@ -335,7 +335,7 @@ def cloth_colors(mesh_ob, bones, cuff=(0.86, 0.95), hem=(0.90, 0.98), waist=0.94
         for n, wt in w.items():
             if n.startswith(("pelvis", "spine", "chest", "clav")):
                 neck = 1.0 - sst(1.46 - c.z + 0.05 * 0, -0.02, 0.0)          # above ~1.46 is neck/skin
-                collar = sst(r, neck_open * 0.75, neck_open) if c.z > 1.38 else 1.0
+                collar = sst(r, 0.060, 0.085) if c.z > 1.38 else 1.0
                 t_ = wt * (1.0 if c.z < 1.40 else collar * (1.0 if c.z < 1.47 else 0.0))
                 if c.z < waist:
                     pants += wt * sst(waist - c.z, 0.0, 0.03)

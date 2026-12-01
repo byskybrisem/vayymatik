@@ -749,14 +749,14 @@ def job_dark(scene, job):
     f.finalize(T)
     R.breathing(0.0, T, amp=1.6, period=1.9)
     R.micro("head", 0.0, T, 0.02, 0.9, 2, seed=3)
-    cam = Vector((0.12, -0.9, 1.6))
+    cam = Vector((0.12, -3.5, 1.6))
     R.look(0.0, Vector((-0.4, -0.6, 1.2)), head=0.8)
     S.lookw(R, T * 0.4, Vector((-0.4, -0.6, 1.2)), head=0.8)
     S.lookw(R, T * 0.75, cam, head=0.8)
     S.lookw(R, T, cam, head=0.8)
     D = S.Director(scene)
-    D.shot("dk", 0.0, pos=[(0.0, (0.2, -1.1, 1.62)), (T, (0.1, -0.78, 1.6))], aim=[(0.0, (0, 0, 1.58)), (T, (0, 0, 1.58))], lens=[(0.0, 80), (T, 100)], fstop=2.0,
-           focus=[(0.0, (0, 0, 1.58))], shake=0.002)
+    D.shot("dk", 0.0, pos=[(0.0, (0.2, -1.25, 1.62)), (T, (0.1, -1.0, 1.6))], aim=[(0.0, (0, 0, 1.58)), (T, (0, 0, 1.58))], lens=[(0.0, 70), (T, 85)], fstop=3.4,
+           focus=[(0.0, (0, -0.05, 1.58))], shake=0.002)
     S.render(scene, job, [])
 
 
