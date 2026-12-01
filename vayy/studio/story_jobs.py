@@ -41,8 +41,8 @@ def crowd_spec(i):
     fem = i % 3 == 1
     skins = [(0.72, 0.52, 0.42), (0.62, 0.43, 0.34), (0.78, 0.6, 0.5), (0.5, 0.34, 0.27), (0.7, 0.55, 0.46)]
     hairs = [(0.05, 0.035, 0.025), (0.2, 0.12, 0.07), (0.45, 0.4, 0.35), (0.6, 0.58, 0.55), (0.3, 0.2, 0.1)]
-    cols = [(0.12, 0.1, 0.09), (0.09, 0.1, 0.13), (0.16, 0.12, 0.09), (0.07, 0.09, 0.08), (0.2, 0.06, 0.05), (0.13, 0.13, 0.14)]
-    top = rng.choice(cols)
+    cols = [(0.12, 0.1, 0.09), (0.09, 0.1, 0.13), (0.16, 0.12, 0.09), (0.07, 0.09, 0.08), (0.13, 0.13, 0.14), (0.1, 0.07, 0.06)]
+    top = rng.choice(cols + [(0.2, 0.06, 0.05)])
     sp = dict(skin=rng.choice(skins), fem=1.0 if fem else 0.0, h=rng.uniform(0.9, 1.04) if not fem else rng.uniform(0.88, 0.97),
               hs=1.08 if fem else 1.1, w=rng.uniform(0.95, 1.05), build=rng.uniform(0.92, 1.12), haircolor=rng.choice(hairs),
               top=top, pants=rng.choice(cols), shoes=(0.04, 0.03, 0.03), subd=1, seed=20 + i, iris=(0.2 + 0.1 * rng.random(), 0.15, 0.1))
@@ -408,9 +408,26 @@ def Matrix_rot():
 
 
 
+def hand_pose(R, ch, kind, t0=0.0, T=10.0):
+    z = ch.P["hipL"].z
+    pts = {
+        "clasp": ((0.045, -0.30, z + 0.06), (-0.045, -0.30, z + 0.06)),
+        "chest": ((0.10, -0.20, z + 0.30), (-0.10, -0.22, z + 0.27)),
+        "cross": ((-0.12, -0.22, z + 0.22), (0.12, -0.22, z + 0.20)),
+        "mouth": ((0.12, -0.14, z + 0.50), (-0.28, -0.0, z - 0.0)),
+    }
+    if kind not in pts:
+        return
+    for s_, p in zip("LR", pts[kind]):
+        for t in (t0, T):
+            R.hand_ik(s_, t, Vector(p), (0.8, 0, 0))
+            R.curl(s_, t, 0.35)
+
+
 def idle_char(R, ch, T, seed, expr="worry", amp=1.0, sway=0.012, t0=0.0):
     S.rest_pose(R, t0)
     rng = random.Random(seed)
+    hand_pose(R, ch, rng.choice(["down", "clasp", "chest", "cross", "down"]), t0, T + 1.0)
     t = t0
     while t <= T + 0.5:
         R.pelvis(t, pos=Vector((rng.uniform(-sway, sway), rng.uniform(-sway, sway) * 0.5, R.pelvis_rest - 0.008)))

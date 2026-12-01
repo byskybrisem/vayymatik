@@ -85,7 +85,10 @@ class Rigger:
         self.c.key(bone, fr(t), rot=euler)
 
     def wrist_rest(self, side):
-        return self.c.P["wrist" + side].copy()
+        """Relaxed hand position: hands hang close to the thighs (not the wide A-pose of the bind skeleton)."""
+        w = self.c.P["wrist" + side]
+        sg = 1 if side == "L" else -1
+        return Vector((sg * 0.255 * (abs(w.x) / 0.445 if w.x else 1.0), -0.035, w.z + 0.055))
 
     def foot_at(self, side, t):
         tr = sorted(self.traj.get(side, []), key=lambda x: x[0])
