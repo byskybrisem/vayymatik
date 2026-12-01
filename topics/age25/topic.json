@@ -91,7 +91,7 @@
    "props": {
     "template": "story-scene",
     "story": "graveyard",
-    "samples": 14,
+    "samples": 4,
     "renderScale": 1,
     "cues": [
      {
@@ -117,7 +117,7 @@
    "props": {
     "template": "story-scene",
     "story": "birthday",
-    "samples": 14,
+    "samples": 4,
     "renderScale": 1
    }
   },
@@ -137,7 +137,7 @@
    "props": {
     "template": "story-scene",
     "story": "bedroom",
-    "samples": 14,
+    "samples": 4,
     "renderScale": 1,
     "cues": [
      {
@@ -171,7 +171,7 @@
    "props": {
     "template": "story-scene",
     "story": "crowd",
-    "samples": 14,
+    "samples": 3,
     "renderScale": 1,
     "cues": [
      {
@@ -197,7 +197,7 @@
    "props": {
     "template": "story-scene",
     "story": "porch",
-    "samples": 14,
+    "samples": 4,
     "renderScale": 1,
     "cues": [
      {
@@ -253,7 +253,7 @@
    "props": {
     "template": "story-scene",
     "story": "memory",
-    "samples": 14,
+    "samples": 4,
     "renderScale": 1,
     "cues": [
      {
@@ -283,7 +283,7 @@
    "props": {
     "template": "story-scene",
     "story": "dark",
-    "samples": 14,
+    "samples": 5,
     "renderScale": 1
    }
   },
@@ -303,7 +303,7 @@
    "props": {
     "template": "story-scene",
     "story": "graveyard_end",
-    "samples": 14,
+    "samples": 4,
     "renderScale": 1
    },
    "transition": {

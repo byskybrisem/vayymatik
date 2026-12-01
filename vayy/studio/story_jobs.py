@@ -505,7 +505,7 @@ def photo_pose(t, T0=1.6, T1=2.6, T2=3.2, T3=3.7, T4=7.4, T5=8.2):
     """(location, pitch) of the photograph; the photo is the master — hands derive from it."""
     chest = Vector((0.02, 0.22, 1.10))
     out = Vector((0.0, -0.10, 1.20))
-    held = Vector((0.0, -0.27, 1.31))
+    held = Vector((0.0, -0.31, 1.42))
     low = Vector((0.0, -0.30, 1.05))
     if t < T0:
         return chest, 0.0
@@ -514,12 +514,12 @@ def photo_pose(t, T0=1.6, T1=2.6, T2=3.2, T3=3.7, T4=7.4, T5=8.2):
     if t < T2:
         return out, 0.0
     if t < T3:
-        return out.lerp(held, smooth((t - T2) / (T3 - T2))), -0.18 * smooth((t - T2) / (T3 - T2))
+        return out.lerp(held, smooth((t - T2) / (T3 - T2))), -0.35 * smooth((t - T2) / (T3 - T2))
     if t < T4:
-        return held, -0.18
+        return held, -0.35
     if t < T5:
         u = smooth((t - T4) / (T5 - T4))
-        return held.lerp(low, u), -0.18 * (1 - u)
+        return held.lerp(low, u), -0.35 * (1 - u)
     return low, 0.0
 
 
@@ -658,10 +658,10 @@ def job_porch(scene, job):
     ah = (0.0, -0.50, 1.55)
     e1, e2, e3, e4, e5, e6 = 3.5, ta["there"] + 0.5, ta["whisper"] - 0.3, ta["curse1"] - 0.3, ta["curse2"] - 0.2, ta["curse2"] + 0.9
     D.shot("e1", 0.0, pos=[(0.0, (1.9, 0.05, 1.35)), (e1, (1.2, 0.0, 1.3))], aim=[(0.0, (0.0, 0.1, 1.2)), (e1, (0.0, -0.05, 1.2))], lens=[(0.0, 38), (e1, 48)], fstop=3.0, shake=0.004)
-    D.shot("e2", e1, pos=[(e1, (0.12, -0.80, 1.68)), (ta["year"] + 0.4, (0.04, -0.66, 1.58)), (e2, (0.0, -0.52, 1.50))],
-           aim=[(e1, (0.0, -0.27, 1.28)), (ta["year"] + 0.4, (0.0, -0.27, 1.25)), (e2, (0.0, -0.27, 1.33))],
-           lens=[(e1, 60), (ta["year"] + 0.4, 90), (e2, 125)], fstop=2.0,
-           focus=[(e1, (0.0, -0.27, 1.30)), (ta["year"] + 0.4, (0.0, -0.272, 1.22)), (ta["year"] + 1.4, (0.0, -0.272, 1.22)), (ta["there"], (0.0, -0.273, 1.33))])
+    D.shot("e2", e1, pos=[(e1, (0.02, -0.62, 1.78)), (ta["year"] + 0.4, (0.0, -0.50, 1.64)), (e2, (0.0, -0.44, 1.58))],
+           aim=[(e1, (0.0, -0.31, 1.40)), (ta["year"] + 0.4, (0.0, -0.31, 1.36)), (e2, (0.0, -0.31, 1.45))],
+           lens=[(e1, 50), (ta["year"] + 0.4, 70), (e2, 95)], fstop=6.0,
+           focus=[(e1, (0.0, -0.31, 1.40)), (ta["year"] + 0.4, (0.0, -0.312, 1.35)), (ta["year"] + 1.4, (0.0, -0.312, 1.35)), (ta["there"], (0.0, -0.313, 1.46))])
     D.shot("e3", e2, pos=[(e2, (0.36, 1.25, 1.62)), (e3, (0.30, 1.0, 1.60))], aim=[(e2, ah), (e3, ah)], lens=[(e2, 70), (e3, 85)], fstop=2.4, focus=[(e2, ah)], shake=0.003)
     D.shot("e4", e3, pos=[(e3, (-0.30, -1.15, 1.58)), (e4, (-0.20, -0.85, 1.56))], aim=[(e3, mh), (e4, mh)], lens=[(e3, 70), (e4, 95)], fstop=2.2, focus=[(e3, mh)], shake=0.003)
     D.shot("e5", e4, pos=[(e4, (0.32, 1.2, 1.62)), (e5, (0.28, 1.0, 1.6))], aim=[(e4, ah), (e5, ah)], lens=[(e4, 85), (e5, 100)], fstop=2.2, focus=[(e4, ah)])
