@@ -8,6 +8,9 @@ Yeni videolarda güncel main tabanlı V2 hibrit motor zorunludur; V1 kullanma. M
 - `python3 -m vayy stills <konu> 0,60,120` ile temsilî kareleri incele. `python3 -m vayy build <konu>` → gerçek MP4, QA ve metadata. Yatay: <konu>@wide. Aynı çalışma kopyasında sıralı build. Sadece ses değiştiyse audio/remux; ayrı QA için `python3 -m vayy qa <konu>`.
 - Teslimde doğrudan indirilebilir MP4, mümkün değilse doğrulanmış erişilebilir CI artifact/indirme bağlantısı + YouTube başlık/açıklama/etiket, TikTok açıklama/hashtag, kapak, altyazı; erişimi ve QA sonucunu bildir. Sadece yerel dosya yolu teslim değildir.
 
+## Uzun render ve token bütçesi
+- `CLAUDE.md` içindeki Uzun render kurallarını uygula: gerçek runner/timeout sınırını baştan doğrula; tek build, tek bitiş/hata olayı; periyodik monitor yenileme, AI polling ve klip başına uyanma yok. Gerekiyorsa süreç düzeyinde takip kullan. Log/exit code/checkpoint diskte; gerçek kesintide aktif iş olmadığını doğrula ve tamamlanmış klipleri koruyarak devam et. Yetersiz runner süresini açıkça bildir. Kalite, FPS, çözünürlük, paralellik, fizik, ses ve QA düşürülmez; yalnız final teslim veya müdahale gerektiren hata bildirilir.
+
 ## Kod haritası (ihtiyaç halinde)
 - 3D: find_asset ile kind/template ve parametreleri seç. Final doğal Full HD/30; önizleme dağıtılmaz.
 - 2D: engine/src/scenes/registry.ts; Blender/physics: vayy/studio/ ve docs/production-reference.md#blender-kesitleri.
