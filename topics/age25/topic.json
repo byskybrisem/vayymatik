@@ -572,5 +572,11 @@
  "assets_credits": [
   "Karakterler, ortam, ses ve müzik VAYYMATİK üretim hattında özgün üretilmiştir; anlatıcı ElevenLabs Furkan (Dzgub2SzfGvifooR4JMV)."
  ],
- "foreign_words": []
+ "foreign_words": [],
+ "qa": {
+  "duration_range": [
+   40,
+   45
+  ]
+ }
 }

@@ -1,0 +1,2436 @@
+{
+  "schema": 1,
+  "topic": "age25",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "graveyard",
+      "from_frame": 0,
+      "until_frame": 116,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Sisli kasaba, mezar taşları; yaşlı kadın kameraya bakar",
+        "camera": "sinematik",
+        "qa": [
+          "karakter hareketi",
+          "ayak sabit",
+          "göz/ağız"
+        ]
+      },
+      "props": {
+        "template": "story-scene",
+        "story": "graveyard",
+        "samples": 4,
+        "renderScale": 1,
+        "cues": {
+          "twentyfive": 84
+        },
+        "bakedEvents": [],
+        "renderBackend": "blender-cycles-cpu",
+        "renderProfile": "PRODUCTION",
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/bd3c474ede12f27b6f17dff187453f7441f4ca25bc9b2af974b561e9daa01f64.mp4"
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.6,
+          "end": 3.2269,
+          "text": "In this town, nobody lives past the age of twenty-five.",
+          "tts": "In this town, nobody lives past the age of twenty-five.",
+          "words": [
+            {
+              "text": "In",
+              "start": 0.6,
+              "end": 0.786
+            },
+            {
+              "text": "this",
+              "start": 0.786,
+              "end": 0.973
+            },
+            {
+              "text": "town,",
+              "start": 0.973,
+              "end": 1.159
+            },
+            {
+              "text": "nobody",
+              "start": 1.279,
+              "end": 1.594
+            },
+            {
+              "text": "lives",
+              "start": 1.594,
+              "end": 1.909
+            },
+            {
+              "text": "past",
+              "start": 1.909,
+              "end": 2.096
+            },
+            {
+              "text": "the",
+              "start": 2.096,
+              "end": 2.282
+            },
+            {
+              "text": "age",
+              "start": 2.282,
+              "end": 2.597
+            },
+            {
+              "text": "of",
+              "start": 2.597,
+              "end": 2.783
+            },
+            {
+              "text": "twenty-five.",
+              "start": 2.783,
+              "end": 3.227
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 16,
+          "to": 36,
+          "words": [
+            {
+              "text": "In",
+              "from": 18,
+              "to": 24,
+              "style": "plain"
+            },
+            {
+              "text": "this",
+              "from": 24,
+              "to": 29,
+              "style": "plain"
+            },
+            {
+              "text": "town,",
+              "from": 29,
+              "to": 35,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 36,
+          "to": 60,
+          "words": [
+            {
+              "text": "nobody",
+              "from": 38,
+              "to": 48,
+              "style": "plain"
+            },
+            {
+              "text": "lives",
+              "from": 48,
+              "to": 57,
+              "style": "plain"
+            },
+            {
+              "text": "past",
+              "from": 57,
+              "to": 63,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 60,
+          "to": 81,
+          "words": [
+            {
+              "text": "the",
+              "from": 63,
+              "to": 68,
+              "style": "plain"
+            },
+            {
+              "text": "age",
+              "from": 68,
+              "to": 78,
+              "style": "plain"
+            },
+            {
+              "text": "of",
+              "from": 78,
+              "to": 84,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 81,
+          "to": 107,
+          "words": [
+            {
+              "text": "twenty-five.",
+              "from": 84,
+              "to": 97,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "wind",
+          "t": 0.0
+        },
+        {
+          "type": "bell_toll",
+          "t": 0.1
+        },
+        {
+          "type": "breath",
+          "t": 2.3
+        }
+      ]
+    },
+    {
+      "id": "birthday",
+      "from_frame": 116,
+      "until_frame": 188,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Doğum günü pastası, mumlar, endişeli yüz",
+        "camera": "sinematik",
+        "qa": [
+          "karakter hareketi",
+          "ayak sabit",
+          "göz/ağız"
+        ]
+      },
+      "props": {
+        "template": "story-scene",
+        "story": "birthday",
+        "samples": 4,
+        "renderScale": 1,
+        "bakedEvents": [],
+        "renderBackend": "blender-cycles-cpu",
+        "renderProfile": "PRODUCTION",
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/1eb2c450d43c0f61d17c1b5994a4c2b374dc5bc741fb7e97ab7d5b10e612d15c.mp4"
+      },
+      "narration": [
+        {
+          "id": "bday",
+          "start": 4.2269000000000005,
+          "end": 6.0278,
+          "text": "Last night was my twenty-fifth birthday.",
+          "tts": "Last night was my twenty fifth birthday.",
+          "words": [
+            {
+              "text": "Last",
+              "start": 4.227,
+              "end": 4.461
+            },
+            {
+              "text": "night",
+              "start": 4.461,
+              "end": 4.695
+            },
+            {
+              "text": "was",
+              "start": 4.695,
+              "end": 4.93
+            },
+            {
+              "text": "my",
+              "start": 4.93,
+              "end": 5.164
+            },
+            {
+              "text": "twenty",
+              "start": 5.164,
+              "end": 5.398
+            },
+            {
+              "text": "fifth",
+              "start": 5.398,
+              "end": 5.632
+            },
+            {
+              "text": "birthday.",
+              "start": 5.632,
+              "end": 6.028
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 124,
+          "to": 145,
+          "words": [
+            {
+              "text": "Last",
+              "from": 127,
+              "to": 134,
+              "style": "plain"
+            },
+            {
+              "text": "night",
+              "from": 134,
+              "to": 141,
+              "style": "plain"
+            },
+            {
+              "text": "was",
+              "from": 141,
+              "to": 148,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 145,
+          "to": 191,
+          "words": [
+            {
+              "text": "my",
+              "from": 148,
+              "to": 155,
+              "style": "plain"
+            },
+            {
+              "text": "twenty-fifth",
+              "from": 155,
+              "to": 169,
+              "style": "accent"
+            },
+            {
+              "text": "birthday.",
+              "from": 169,
+              "to": 181,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "flame",
+          "t": 3.877
+        },
+        {
+          "type": "heartbeat",
+          "t": 4.727
+        },
+        {
+          "type": "heartbeat",
+          "t": 5.627
+        }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "from_frame": 188,
+      "until_frame": 371,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Yatağa uzanma, uyku, sabah uyanma, pencereye koşu",
+        "camera": "sinematik",
+        "qa": [
+          "karakter hareketi",
+          "ayak sabit",
+          "göz/ağız"
+        ]
+      },
+      "props": {
+        "template": "story-scene",
+        "story": "bedroom",
+        "samples": 4,
+        "renderScale": 1,
+        "cues": {
+          "closed": 9,
+          "woke": 123,
+          "dawn": 75
+        },
+        "bakedEvents": [
+          {
+            "frame": 8,
+            "type": "footstep"
+          },
+          {
+            "frame": 22,
+            "type": "footstep"
+          },
+          {
+            "frame": 42,
+            "type": "footstep"
+          },
+          {
+            "frame": 51,
+            "type": "footstep"
+          },
+          {
+            "frame": 161,
+            "type": "footstep"
+          },
+          {
+            "frame": 172,
+            "type": "footstep"
+          },
+          {
+            "frame": 182,
+            "type": "footstep"
+          }
+        ],
+        "renderBackend": "blender-cycles-cpu",
+        "renderProfile": "PRODUCTION",
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/9920f72cf533c0ef9d863e477a6789c820f594117a3d82d0d4cc172de961a61f.mp4",
+        "beats": [
+          8,
+          22,
+          42,
+          51,
+          161,
+          172,
+          182
+        ]
+      },
+      "narration": [
+        {
+          "id": "closed",
+          "start": 6.5778,
+          "end": 8.3675,
+          "text": "I closed my eyes, expecting to die.",
+          "tts": "I closed my eyes, expecting to die.",
+          "words": [
+            {
+              "text": "I",
+              "start": 6.578,
+              "end": 6.738
+            },
+            {
+              "text": "closed",
+              "start": 6.738,
+              "end": 7.008
+            },
+            {
+              "text": "my",
+              "start": 7.008,
+              "end": 7.167
+            },
+            {
+              "text": "eyes,",
+              "start": 7.167,
+              "end": 7.437
+            },
+            {
+              "text": "expecting",
+              "start": 7.557,
+              "end": 7.938
+            },
+            {
+              "text": "to",
+              "start": 7.938,
+              "end": 8.097
+            },
+            {
+              "text": "die.",
+              "start": 8.097,
+              "end": 8.368
+            }
+          ]
+        },
+        {
+          "id": "woke",
+          "start": 10.3675,
+          "end": 11.6152,
+          "text": "But I woke up the next morning.",
+          "tts": "But I woke up the next morning.",
+          "words": [
+            {
+              "text": "But",
+              "start": 10.368,
+              "end": 10.516
+            },
+            {
+              "text": "I",
+              "start": 10.516,
+              "end": 10.665
+            },
+            {
+              "text": "woke",
+              "start": 10.665,
+              "end": 10.917
+            },
+            {
+              "text": "up",
+              "start": 10.917,
+              "end": 11.066
+            },
+            {
+              "text": "the",
+              "start": 11.066,
+              "end": 11.215
+            },
+            {
+              "text": "next",
+              "start": 11.215,
+              "end": 11.364
+            },
+            {
+              "text": "morning.",
+              "start": 11.364,
+              "end": 11.615
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 145,
+          "to": 191,
+          "words": [
+            {
+              "text": "my",
+              "from": 148,
+              "to": 155,
+              "style": "plain"
+            },
+            {
+              "text": "twenty-fifth",
+              "from": 155,
+              "to": 169,
+              "style": "accent"
+            },
+            {
+              "text": "birthday.",
+              "from": 169,
+              "to": 181,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 195,
+          "to": 213,
+          "words": [
+            {
+              "text": "I",
+              "from": 197,
+              "to": 202,
+              "style": "plain"
+            },
+            {
+              "text": "closed",
+              "from": 202,
+              "to": 210,
+              "style": "plain"
+            },
+            {
+              "text": "my",
+              "from": 210,
+              "to": 215,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 213,
+          "to": 224,
+          "words": [
+            {
+              "text": "eyes,",
+              "from": 215,
+              "to": 223,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 224,
+          "to": 262,
+          "words": [
+            {
+              "text": "expecting",
+              "from": 227,
+              "to": 238,
+              "style": "accent"
+            },
+            {
+              "text": "to",
+              "from": 238,
+              "to": 243,
+              "style": "accent"
+            },
+            {
+              "text": "die.",
+              "from": 243,
+              "to": 251,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 309,
+          "to": 330,
+          "words": [
+            {
+              "text": "But",
+              "from": 311,
+              "to": 315,
+              "style": "plain"
+            },
+            {
+              "text": "I",
+              "from": 315,
+              "to": 320,
+              "style": "plain"
+            },
+            {
+              "text": "woke",
+              "from": 320,
+              "to": 328,
+              "style": "accent"
+            },
+            {
+              "text": "up",
+              "from": 328,
+              "to": 332,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 330,
+          "to": 359,
+          "words": [
+            {
+              "text": "the",
+              "from": 332,
+              "to": 336,
+              "style": "plain"
+            },
+            {
+              "text": "next",
+              "from": 336,
+              "to": 341,
+              "style": "plain"
+            },
+            {
+              "text": "morning.",
+              "from": 341,
+              "to": 348,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "footstep",
+          "t": 6.533
+        },
+        {
+          "type": "footstep",
+          "t": 7.0
+        },
+        {
+          "type": "footstep",
+          "t": 7.667
+        },
+        {
+          "type": "footstep",
+          "t": 7.967
+        },
+        {
+          "type": "footstep",
+          "t": 11.633
+        },
+        {
+          "type": "footstep",
+          "t": 12.0
+        },
+        {
+          "type": "footstep",
+          "t": 12.333
+        },
+        {
+          "type": "cloth",
+          "t": 6.478
+        },
+        {
+          "type": "cloth",
+          "t": 7.578
+        },
+        {
+          "type": "breath",
+          "t": 7.878
+        },
+        {
+          "type": "wind",
+          "t": 8.567
+        },
+        {
+          "type": "heartbeat",
+          "t": 9.868
+        },
+        {
+          "type": "gasp",
+          "t": 10.418
+        },
+        {
+          "type": "heartbeat",
+          "t": 10.768
+        },
+        {
+          "type": "cloth",
+          "t": 11.268
+        },
+        {
+          "type": "whispers",
+          "t": 12.365
+        }
+      ]
+    },
+    {
+      "id": "crowd",
+      "from_frame": 371,
+      "until_frame": 473,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Evin önünde fısıldaşan kalabalık ve ortak bakış",
+        "camera": "sinematik",
+        "qa": [
+          "karakter hareketi",
+          "ayak sabit",
+          "göz/ağız"
+        ]
+      },
+      "props": {
+        "template": "story-scene",
+        "story": "crowd",
+        "samples": 3,
+        "renderScale": 1,
+        "cues": {
+          "turn": 34
+        },
+        "bakedEvents": [],
+        "renderBackend": "blender-cycles-cpu",
+        "renderProfile": "PRODUCTION",
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/50d7710e1251da491cfabc1792a98a5593f8e63b9594c44099329070ed8753d2.mp4"
+      },
+      "narration": [
+        {
+          "id": "crowd",
+          "start": 12.565199999999999,
+          "end": 14.776399999999999,
+          "text": "Everyone in town was standing outside my house.",
+          "tts": "Everyone in town was standing outside my house.",
+          "words": [
+            {
+              "text": "Everyone",
+              "start": 12.565,
+              "end": 13.043
+            },
+            {
+              "text": "in",
+              "start": 13.043,
+              "end": 13.198
+            },
+            {
+              "text": "town",
+              "start": 13.198,
+              "end": 13.354
+            },
+            {
+              "text": "was",
+              "start": 13.354,
+              "end": 13.51
+            },
+            {
+              "text": "standing",
+              "start": 13.51,
+              "end": 13.773
+            },
+            {
+              "text": "outside",
+              "start": 13.773,
+              "end": 14.25
+            },
+            {
+              "text": "my",
+              "start": 14.25,
+              "end": 14.406
+            },
+            {
+              "text": "house.",
+              "start": 14.406,
+              "end": 14.776
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 375,
+          "to": 398,
+          "words": [
+            {
+              "text": "Everyone",
+              "from": 377,
+              "to": 391,
+              "style": "accent"
+            },
+            {
+              "text": "in",
+              "from": 391,
+              "to": 396,
+              "style": "plain"
+            },
+            {
+              "text": "town",
+              "from": 396,
+              "to": 401,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 398,
+          "to": 411,
+          "words": [
+            {
+              "text": "was",
+              "from": 401,
+              "to": 405,
+              "style": "plain"
+            },
+            {
+              "text": "standing",
+              "from": 405,
+              "to": 413,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 411,
+          "to": 454,
+          "words": [
+            {
+              "text": "outside",
+              "from": 413,
+              "to": 428,
+              "style": "plain"
+            },
+            {
+              "text": "my",
+              "from": 428,
+              "to": 432,
+              "style": "plain"
+            },
+            {
+              "text": "house.",
+              "from": 432,
+              "to": 443,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "riser",
+          "t": 12.61
+        },
+        {
+          "type": "impact",
+          "t": 13.51
+        }
+      ]
+    },
+    {
+      "id": "porch",
+      "from_frame": 473,
+      "until_frame": 1065,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Fotoğraf teslimi, makro fotoğraf, annenin itirafı",
+        "camera": "sinematik",
+        "qa": [
+          "karakter hareketi",
+          "ayak sabit",
+          "göz/ağız"
+        ]
+      },
+      "props": {
+        "template": "story-scene",
+        "story": "porch",
+        "samples": 4,
+        "renderScale": 1,
+        "cues": {
+          "year": 109,
+          "there": 214,
+          "whisper": 330,
+          "curse1": 383,
+          "curse2": 468,
+          "curse2end": 526
+        },
+        "lip": {
+          "curse1": {
+            "t0": 383,
+            "v": [
+              [
+                0.138,
+                0.138,
+                0.0
+              ],
+              [
+                0.23,
+                0.23,
+                0.0
+              ],
+              [
+                0.462,
+                0.462,
+                0.0
+              ],
+              [
+                0.53,
+                0.413,
+                0.0
+              ],
+              [
+                0.525,
+                0.142,
+                0.0
+              ],
+              [
+                0.56,
+                0.142,
+                0.0
+              ],
+              [
+                0.556,
+                0.192,
+                0.0
+              ],
+              [
+                0.611,
+                0.149,
+                0.0
+              ],
+              [
+                0.586,
+                0.085,
+                0.0
+              ],
+              [
+                0.489,
+                0.133,
+                0.0
+              ],
+              [
+                0.411,
+                0.212,
+                0.0
+              ],
+              [
+                0.353,
+                0.172,
+                0.0
+              ],
+              [
+                0.529,
+                0.227,
+                0.0
+              ],
+              [
+                0.559,
+                0.216,
+                0.0
+              ],
+              [
+                0.532,
+                0.178,
+                0.0
+              ],
+              [
+                0.503,
+                0.163,
+                0.0
+              ],
+              [
+                0.467,
+                0.118,
+                0.0
+              ],
+              [
+                0.421,
+                0.0,
+                0.0
+              ],
+              [
+                0.335,
+                0.021,
+                0.0
+              ],
+              [
+                0.266,
+                0.0,
+                0.0
+              ],
+              [
+                0.504,
+                0.309,
+                0.0
+              ],
+              [
+                0.487,
+                0.148,
+                0.0
+              ],
+              [
+                0.421,
+                0.092,
+                0.0
+              ],
+              [
+                0.363,
+                0.049,
+                0.0
+              ],
+              [
+                0.352,
+                0.008,
+                0.0
+              ],
+              [
+                0.346,
+                0.173,
+                0.0
+              ],
+              [
+                0.382,
+                0.156,
+                0.0
+              ],
+              [
+                0.42,
+                0.12,
+                0.0
+              ],
+              [
+                0.413,
+                0.142,
+                0.0
+              ],
+              [
+                0.389,
+                0.056,
+                0.0
+              ],
+              [
+                0.361,
+                0.116,
+                0.0
+              ],
+              [
+                0.345,
+                0.124,
+                0.0
+              ],
+              [
+                0.301,
+                0.094,
+                0.0
+              ],
+              [
+                0.28,
+                0.142,
+                0.0
+              ],
+              [
+                0.315,
+                0.197,
+                0.0
+              ],
+              [
+                0.609,
+                0.609,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.883,
+                0.883,
+                0.0
+              ],
+              [
+                0.699,
+                0.699,
+                0.0
+              ],
+              [
+                0.637,
+                0.25,
+                0.0
+              ],
+              [
+                0.621,
+                0.398,
+                0.0
+              ],
+              [
+                0.579,
+                0.208,
+                0.0
+              ],
+              [
+                0.542,
+                0.219,
+                0.0
+              ],
+              [
+                0.522,
+                0.161,
+                0.0
+              ],
+              [
+                0.506,
+                0.147,
+                0.0
+              ],
+              [
+                0.482,
+                0.102,
+                0.0
+              ],
+              [
+                0.454,
+                0.052,
+                0.0
+              ],
+              [
+                0.404,
+                0.058,
+                0.0
+              ],
+              [
+                0.378,
+                0.337,
+                0.0
+              ],
+              [
+                0.488,
+                0.488,
+                0.0
+              ],
+              [
+                0.774,
+                0.774,
+                0.0
+              ],
+              [
+                0.775,
+                0.775,
+                0.0
+              ],
+              [
+                0.786,
+                0.786,
+                0.0
+              ],
+              [
+                0.722,
+                0.722,
+                0.0
+              ],
+              [
+                0.57,
+                0.57,
+                0.0
+              ],
+              [
+                0.497,
+                0.322,
+                0.0
+              ],
+              [
+                0.436,
+                0.302,
+                0.0
+              ],
+              [
+                0.347,
+                0.066,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "curse2": {
+            "t0": 468,
+            "v": [
+              [
+                0.114,
+                0.054,
+                0.0
+              ],
+              [
+                0.179,
+                0.179,
+                0.0
+              ],
+              [
+                0.342,
+                0.342,
+                0.0
+              ],
+              [
+                0.559,
+                0.332,
+                0.0
+              ],
+              [
+                0.602,
+                0.128,
+                0.0
+              ],
+              [
+                0.605,
+                0.025,
+                0.0
+              ],
+              [
+                0.599,
+                0.028,
+                0.0
+              ],
+              [
+                0.62,
+                0.125,
+                0.0
+              ],
+              [
+                0.639,
+                0.189,
+                0.0
+              ],
+              [
+                0.627,
+                0.627,
+                0.0
+              ],
+              [
+                0.572,
+                0.572,
+                0.0
+              ],
+              [
+                0.524,
+                0.33,
+                0.0
+              ],
+              [
+                0.48,
+                0.117,
+                0.0
+              ],
+              [
+                0.447,
+                0.199,
+                0.0
+              ],
+              [
+                0.433,
+                0.161,
+                0.0
+              ],
+              [
+                0.421,
+                0.073,
+                0.0
+              ],
+              [
+                0.404,
+                0.171,
+                0.0
+              ],
+              [
+                0.377,
+                0.279,
+                0.0
+              ],
+              [
+                0.374,
+                0.374,
+                0.0
+              ],
+              [
+                0.845,
+                0.845,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.959,
+                0.959,
+                0.0
+              ],
+              [
+                0.78,
+                0.78,
+                0.0
+              ],
+              [
+                0.619,
+                0.619,
+                0.0
+              ],
+              [
+                0.497,
+                0.26,
+                0.0
+              ],
+              [
+                0.407,
+                0.345,
+                0.0
+              ],
+              [
+                0.323,
+                0.323,
+                0.0
+              ],
+              [
+                0.392,
+                0.354,
+                0.0
+              ],
+              [
+                0.731,
+                0.136,
+                0.0
+              ],
+              [
+                0.705,
+                0.243,
+                0.0
+              ],
+              [
+                0.608,
+                0.608,
+                0.0
+              ],
+              [
+                0.542,
+                0.542,
+                0.0
+              ],
+              [
+                0.464,
+                0.241,
+                0.0
+              ],
+              [
+                0.4,
+                0.195,
+                0.0
+              ],
+              [
+                0.357,
+                0.068,
+                0.0
+              ],
+              [
+                0.321,
+                0.155,
+                0.0
+              ],
+              [
+                0.329,
+                0.116,
+                0.0
+              ],
+              [
+                0.327,
+                0.11,
+                0.0
+              ],
+              [
+                0.299,
+                0.099,
+                0.0
+              ],
+              [
+                0.319,
+                0.297,
+                0.0
+              ],
+              [
+                0.343,
+                0.272,
+                0.0
+              ],
+              [
+                0.403,
+                0.159,
+                0.0
+              ],
+              [
+                0.379,
+                0.156,
+                0.0
+              ],
+              [
+                0.344,
+                0.112,
+                0.0
+              ],
+              [
+                0.34,
+                0.34,
+                0.0
+              ],
+              [
+                0.709,
+                0.709,
+                0.0
+              ],
+              [
+                0.883,
+                0.883,
+                0.0
+              ],
+              [
+                0.857,
+                0.857,
+                0.0
+              ],
+              [
+                0.729,
+                0.729,
+                0.0
+              ],
+              [
+                0.584,
+                0.58,
+                0.0
+              ],
+              [
+                0.478,
+                0.374,
+                0.0
+              ],
+              [
+                0.397,
+                0.252,
+                0.0
+              ],
+              [
+                0.335,
+                0.31,
+                0.0
+              ],
+              [
+                0.329,
+                0.329,
+                0.0
+              ],
+              [
+                0.519,
+                0.519,
+                0.0
+              ],
+              [
+                0.58,
+                0.58,
+                0.0
+              ],
+              [
+                0.547,
+                0.547,
+                0.0
+              ],
+              [
+                0.479,
+                0.479,
+                0.0
+              ],
+              [
+                0.395,
+                0.349,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "photoTex": "/home/user/vayymatik/.cache/story/photo-11691f768a484cfe7926.png",
+        "bakedEvents": [],
+        "renderBackend": "blender-cycles-cpu",
+        "renderProfile": "PRODUCTION",
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/1b5e7426767507f7ba4423a80d4545e5486d3374068ff8764b0df742dde5db99.mp4"
+      },
+      "narration": [
+        {
+          "id": "mother",
+          "start": 15.876399999999999,
+          "end": 18.413899999999998,
+          "text": "My mother was shaking as she handed me an old photograph.",
+          "tts": "My mother was shaking as she handed me an old photograph.",
+          "words": [
+            {
+              "text": "My",
+              "start": 15.876,
+              "end": 16.052
+            },
+            {
+              "text": "mother",
+              "start": 16.052,
+              "end": 16.349
+            },
+            {
+              "text": "was",
+              "start": 16.349,
+              "end": 16.524
+            },
+            {
+              "text": "shaking",
+              "start": 16.524,
+              "end": 16.821
+            },
+            {
+              "text": "as",
+              "start": 16.821,
+              "end": 16.997
+            },
+            {
+              "text": "she",
+              "start": 16.997,
+              "end": 17.172
+            },
+            {
+              "text": "handed",
+              "start": 17.172,
+              "end": 17.469
+            },
+            {
+              "text": "me",
+              "start": 17.469,
+              "end": 17.645
+            },
+            {
+              "text": "an",
+              "start": 17.645,
+              "end": 17.82
+            },
+            {
+              "text": "old",
+              "start": 17.82,
+              "end": 17.996
+            },
+            {
+              "text": "photograph.",
+              "start": 17.996,
+              "end": 18.414
+            }
+          ]
+        },
+        {
+          "id": "year",
+          "start": 19.413899999999998,
+          "end": 21.2214,
+          "text": "It was taken in 1896.",
+          "tts": "It was taken in eighteen ninety-six.",
+          "words": [
+            {
+              "text": "It",
+              "start": 19.414,
+              "end": 19.592
+            },
+            {
+              "text": "was",
+              "start": 19.592,
+              "end": 19.77
+            },
+            {
+              "text": "taken",
+              "start": 19.77,
+              "end": 20.072
+            },
+            {
+              "text": "in",
+              "start": 20.072,
+              "end": 20.25
+            },
+            {
+              "text": "eighteen",
+              "start": 20.25,
+              "end": 20.797
+            },
+            {
+              "text": "ninety-six.",
+              "start": 20.797,
+              "end": 21.221
+            }
+          ]
+        },
+        {
+          "id": "there",
+          "start": 22.9214,
+          "end": 24.7794,
+          "text": "And there I was, standing in the middle of it.",
+          "tts": "And there I was, standing in the middle of it.",
+          "words": [
+            {
+              "text": "And",
+              "start": 22.921,
+              "end": 23.065
+            },
+            {
+              "text": "there",
+              "start": 23.065,
+              "end": 23.309
+            },
+            {
+              "text": "I",
+              "start": 23.309,
+              "end": 23.453
+            },
+            {
+              "text": "was,",
+              "start": 23.453,
+              "end": 23.597
+            },
+            {
+              "text": "standing",
+              "start": 23.717,
+              "end": 23.96
+            },
+            {
+              "text": "in",
+              "start": 23.96,
+              "end": 24.104
+            },
+            {
+              "text": "the",
+              "start": 24.104,
+              "end": 24.248
+            },
+            {
+              "text": "middle",
+              "start": 24.248,
+              "end": 24.491
+            },
+            {
+              "text": "of",
+              "start": 24.491,
+              "end": 24.635
+            },
+            {
+              "text": "it.",
+              "start": 24.635,
+              "end": 24.779
+            }
+          ]
+        },
+        {
+          "id": "whisper",
+          "start": 26.7794,
+          "end": 27.6547,
+          "text": "Then she whispered…",
+          "tts": "Then she whispered",
+          "words": [
+            {
+              "text": "Then",
+              "start": 26.779,
+              "end": 26.979
+            },
+            {
+              "text": "she",
+              "start": 26.979,
+              "end": 27.179
+            },
+            {
+              "text": "whispered",
+              "start": 27.179,
+              "end": 27.655
+            }
+          ]
+        },
+        {
+          "id": "curse1",
+          "start": 28.554699999999997,
+          "end": 30.517999999999997,
+          "text": "You're not the one who's cursed.",
+          "tts": "Youre not the one whos cursed.",
+          "words": [
+            {
+              "text": "Youre",
+              "start": 28.555,
+              "end": 29.088
+            },
+            {
+              "text": "not",
+              "start": 29.088,
+              "end": 29.312
+            },
+            {
+              "text": "the",
+              "start": 29.312,
+              "end": 29.536
+            },
+            {
+              "text": "one",
+              "start": 29.536,
+              "end": 29.915
+            },
+            {
+              "text": "whos",
+              "start": 29.915,
+              "end": 30.139
+            },
+            {
+              "text": "cursed.",
+              "start": 30.139,
+              "end": 30.518
+            }
+          ]
+        },
+        {
+          "id": "curse2",
+          "start": 31.368,
+          "end": 33.3135,
+          "text": "You're the reason everyone else is.",
+          "tts": "Youre the reason everyone else is.",
+          "words": [
+            {
+              "text": "Youre",
+              "start": 31.368,
+              "end": 31.77
+            },
+            {
+              "text": "the",
+              "start": 31.77,
+              "end": 31.939
+            },
+            {
+              "text": "reason",
+              "start": 31.939,
+              "end": 32.341
+            },
+            {
+              "text": "everyone",
+              "start": 32.341,
+              "end": 32.859
+            },
+            {
+              "text": "else",
+              "start": 32.859,
+              "end": 33.145
+            },
+            {
+              "text": "is.",
+              "start": 33.145,
+              "end": 33.314
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 474,
+          "to": 493,
+          "words": [
+            {
+              "text": "My",
+              "from": 476,
+              "to": 482,
+              "style": "plain"
+            },
+            {
+              "text": "mother",
+              "from": 482,
+              "to": 490,
+              "style": "plain"
+            },
+            {
+              "text": "was",
+              "from": 490,
+              "to": 496,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 493,
+          "to": 513,
+          "words": [
+            {
+              "text": "shaking",
+              "from": 496,
+              "to": 505,
+              "style": "accent"
+            },
+            {
+              "text": "as",
+              "from": 505,
+              "to": 510,
+              "style": "plain"
+            },
+            {
+              "text": "she",
+              "from": 510,
+              "to": 515,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 513,
+          "to": 532,
+          "words": [
+            {
+              "text": "handed",
+              "from": 515,
+              "to": 524,
+              "style": "plain"
+            },
+            {
+              "text": "me",
+              "from": 524,
+              "to": 529,
+              "style": "plain"
+            },
+            {
+              "text": "an",
+              "from": 529,
+              "to": 535,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 532,
+          "to": 563,
+          "words": [
+            {
+              "text": "old",
+              "from": 535,
+              "to": 540,
+              "style": "plain"
+            },
+            {
+              "text": "photograph.",
+              "from": 540,
+              "to": 552,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 580,
+          "to": 600,
+          "words": [
+            {
+              "text": "It",
+              "from": 582,
+              "to": 588,
+              "style": "plain"
+            },
+            {
+              "text": "was",
+              "from": 588,
+              "to": 593,
+              "style": "plain"
+            },
+            {
+              "text": "taken",
+              "from": 593,
+              "to": 602,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 600,
+          "to": 647,
+          "words": [
+            {
+              "text": "in",
+              "from": 602,
+              "to": 607,
+              "style": "plain"
+            },
+            {
+              "text": "1896.",
+              "from": 607,
+              "to": 637,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 685,
+          "to": 701,
+          "words": [
+            {
+              "text": "And",
+              "from": 688,
+              "to": 692,
+              "style": "plain"
+            },
+            {
+              "text": "there",
+              "from": 692,
+              "to": 699,
+              "style": "plain"
+            },
+            {
+              "text": "I",
+              "from": 699,
+              "to": 704,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 701,
+          "to": 709,
+          "words": [
+            {
+              "text": "was,",
+              "from": 704,
+              "to": 708,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 709,
+          "to": 725,
+          "words": [
+            {
+              "text": "standing",
+              "from": 712,
+              "to": 719,
+              "style": "plain"
+            },
+            {
+              "text": "in",
+              "from": 719,
+              "to": 723,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 723,
+              "to": 727,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 725,
+          "to": 754,
+          "words": [
+            {
+              "text": "middle",
+              "from": 727,
+              "to": 735,
+              "style": "plain"
+            },
+            {
+              "text": "of",
+              "from": 735,
+              "to": 739,
+              "style": "plain"
+            },
+            {
+              "text": "it.",
+              "from": 739,
+              "to": 743,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 801,
+          "to": 813,
+          "words": [
+            {
+              "text": "Then",
+              "from": 803,
+              "to": 809,
+              "style": "plain"
+            },
+            {
+              "text": "she",
+              "from": 809,
+              "to": 815,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 813,
+          "to": 840,
+          "words": [
+            {
+              "text": "whispered…",
+              "from": 815,
+              "to": 830,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 854,
+          "to": 884,
+          "words": [
+            {
+              "text": "You're",
+              "from": 857,
+              "to": 873,
+              "style": "plain"
+            },
+            {
+              "text": "not",
+              "from": 873,
+              "to": 879,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 879,
+              "to": 886,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 884,
+          "to": 926,
+          "words": [
+            {
+              "text": "one",
+              "from": 886,
+              "to": 897,
+              "style": "plain"
+            },
+            {
+              "text": "who's",
+              "from": 897,
+              "to": 904,
+              "style": "plain"
+            },
+            {
+              "text": "cursed.",
+              "from": 904,
+              "to": 916,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 939,
+          "to": 968,
+          "words": [
+            {
+              "text": "You're",
+              "from": 941,
+              "to": 953,
+              "style": "plain"
+            },
+            {
+              "text": "the",
+              "from": 953,
+              "to": 958,
+              "style": "plain"
+            },
+            {
+              "text": "reason",
+              "from": 958,
+              "to": 970,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 968,
+          "to": 1010,
+          "words": [
+            {
+              "text": "everyone",
+              "from": 970,
+              "to": 986,
+              "style": "plain"
+            },
+            {
+              "text": "else",
+              "from": 986,
+              "to": 994,
+              "style": "plain"
+            },
+            {
+              "text": "is.",
+              "from": 994,
+              "to": 999,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "paper",
+          "t": 16.776
+        },
+        {
+          "type": "paper",
+          "t": 18.476
+        },
+        {
+          "type": "paper",
+          "t": 19.214
+        },
+        {
+          "type": "heartbeat",
+          "t": 19.714
+        },
+        {
+          "type": "impact",
+          "t": 23.221
+        },
+        {
+          "type": "breath",
+          "t": 26.579
+        },
+        {
+          "type": "heartbeat",
+          "t": 28.155
+        },
+        {
+          "type": "heartbeat",
+          "t": 31.168
+        },
+        {
+          "type": "whispers",
+          "t": 35.213
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "from_frame": 1059,
+      "until_frame": 1167,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Geçmişe ait kısa hareketli anılar",
+        "camera": "sinematik",
+        "qa": [
+          "karakter hareketi",
+          "ayak sabit",
+          "göz/ağız"
+        ]
+      },
+      "props": {
+        "template": "story-scene",
+        "story": "memory",
+        "samples": 4,
+        "renderScale": 1,
+        "cues": {
+          "flare": 27
+        },
+        "bakedEvents": [],
+        "renderBackend": "blender-cycles-cpu",
+        "renderProfile": "PRODUCTION",
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/153482ec5433d4f21c12c905e8f21953f34e92e614c6e0b7defb727a95a94247.mp4"
+      },
+      "narration": [
+        {
+          "id": "remember",
+          "start": 35.713499999999996,
+          "end": 37.10059999999999,
+          "text": "Suddenly, I remembered everything.",
+          "tts": "Suddenly, I remembered everything.",
+          "words": [
+            {
+              "text": "Suddenly,",
+              "start": 35.713,
+              "end": 35.977
+            },
+            {
+              "text": "I",
+              "start": 36.097,
+              "end": 36.252
+            },
+            {
+              "text": "remembered",
+              "start": 36.252,
+              "end": 36.73
+            },
+            {
+              "text": "everything.",
+              "start": 36.73,
+              "end": 37.101
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1069,
+          "to": 1080,
+          "words": [
+            {
+              "text": "Suddenly,",
+              "from": 1071,
+              "to": 1079,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1080,
+          "to": 1124,
+          "words": [
+            {
+              "text": "I",
+              "from": 1083,
+              "to": 1088,
+              "style": "plain"
+            },
+            {
+              "text": "remembered",
+              "from": 1088,
+              "to": 1102,
+              "style": "accent"
+            },
+            {
+              "text": "everything.",
+              "from": 1102,
+              "to": 1113,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "glitch",
+          "t": 36.064
+        },
+        {
+          "type": "flame",
+          "t": 35.513
+        },
+        {
+          "type": "impact",
+          "t": 36.713
+        }
+      ]
+    },
+    {
+      "id": "dark",
+      "from_frame": 1167,
+      "until_frame": 1226,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Karanlık final yüzü",
+        "camera": "sinematik",
+        "qa": [
+          "karakter hareketi",
+          "ayak sabit",
+          "göz/ağız"
+        ]
+      },
+      "props": {
+        "template": "story-scene",
+        "story": "dark",
+        "samples": 5,
+        "renderScale": 1,
+        "bakedEvents": [],
+        "renderBackend": "blender-cycles-cpu",
+        "renderProfile": "PRODUCTION",
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/cb47e2d00bc74c40cd45ed0e1940bff9af685667feef418bcf2262841743bc9b.mp4"
+      },
+      "narration": [
+        {
+          "id": "loop",
+          "start": 39.10059999999999,
+          "end": 39.96419999999999,
+          "text": "And that's why…",
+          "tts": "And thats why…",
+          "words": [
+            {
+              "text": "And",
+              "start": 39.101,
+              "end": 39.388
+            },
+            {
+              "text": "thats",
+              "start": 39.388,
+              "end": 39.676
+            },
+            {
+              "text": "why…",
+              "start": 39.676,
+              "end": 39.964
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1171,
+          "to": 1209,
+          "words": [
+            {
+              "text": "And",
+              "from": 1173,
+              "to": 1182,
+              "style": "plain"
+            },
+            {
+              "text": "that's",
+              "from": 1182,
+              "to": 1190,
+              "style": "plain"
+            },
+            {
+              "text": "why…",
+              "from": 1190,
+              "to": 1199,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "impact",
+          "t": 38.901
+        },
+        {
+          "type": "breath",
+          "t": 39.201
+        },
+        {
+          "type": "wind",
+          "t": 39.867
+        },
+        {
+          "type": "bell_toll",
+          "t": 40.317
+        }
+      ]
+    },
+    {
+      "id": "graveyard_end",
+      "from_frame": 1211,
+      "until_frame": 1244,
+      "backend": "blender-cycles-cpu",
+      "direction": {
+        "purpose": "Açılışa bağlanan sisli kasaba",
+        "camera": "sinematik",
+        "qa": [
+          "karakter hareketi",
+          "ayak sabit",
+          "göz/ağız"
+        ]
+      },
+      "props": {
+        "template": "story-scene",
+        "story": "graveyard_end",
+        "samples": 4,
+        "renderScale": 1,
+        "bakedEvents": [],
+        "renderBackend": "blender-cycles-cpu",
+        "renderProfile": "PRODUCTION",
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "src": "current/421b67d8a3e8ffb73fe5e285f5e1bd8ba53511320b3e049cce6bf5ef13ce9e37.mp4"
+      },
+      "narration": [],
+      "captions": [],
+      "sounds": []
+    }
+  ]
+}

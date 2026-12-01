@@ -1,0 +1,54 @@
+In This Town, Nobody Lives Past 25… Until I Did 😨
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 41.5 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.60 – 00:03.23]  In this town, nobody lives past the age of twenty-five.
+      sahne: graveyard
+[00:04.23 – 00:06.03]  Last night was my twenty-fifth birthday.
+      sahne: birthday
+      okunuş (TTS): Last night was my twenty fifth birthday.
+[00:06.58 – 00:08.37]  I closed my eyes, expecting to die.
+      sahne: bedroom
+[00:10.37 – 00:11.62]  But I woke up the next morning.
+      sahne: bedroom
+[00:12.57 – 00:14.78]  Everyone in town was standing outside my house.
+      sahne: crowd
+[00:15.88 – 00:18.41]  My mother was shaking as she handed me an old photograph.
+      sahne: porch
+[00:19.41 – 00:21.22]  It was taken in 1896.
+      sahne: porch
+      okunuş (TTS): It was taken in eighteen ninety-six.
+[00:22.92 – 00:24.78]  And there I was, standing in the middle of it.
+      sahne: porch
+[00:26.78 – 00:27.65]  Then she whispered…
+      sahne: porch
+      okunuş (TTS): Then she whispered
+[00:28.55 – 00:30.52]  You're not the one who's cursed.
+      sahne: porch
+      okunuş (TTS): Youre not the one whos cursed.
+[00:31.37 – 00:33.31]  You're the reason everyone else is.
+      sahne: porch
+      okunuş (TTS): Youre the reason everyone else is.
+[00:35.71 – 00:37.10]  Suddenly, I remembered everything.
+      sahne: memory
+[00:39.10 – 00:39.96]  And that's why…
+      sahne: dark
+      okunuş (TTS): And thats why…
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:03.87  graveyard       [cinematic]  geçiş: cut  
+00:03.87 – 00:06.27  birthday        [cinematic]  geçiş: cut  
+00:06.27 – 00:12.37  bedroom         [cinematic]  geçiş: cut  
+00:12.37 – 00:15.77  crowd           [cinematic]  geçiş: cut  
+00:15.77 – 00:35.50  porch           [cinematic]  geçiş: cut  
+00:35.30 – 00:38.90  memory          [cinematic]  geçiş: flash  
+00:38.90 – 00:40.87  dark            [cinematic]  geçiş: cut  
+00:40.37 – 00:41.47  graveyard_end   [cinematic]  geçiş: fade  
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 84 BPM · Re minör
+Miks: {"integrated_lufs": -14.07, "true_peak_dbtp": -1.22, "voice_lufs": -15.98, "music_under_voice_db": 9.1}

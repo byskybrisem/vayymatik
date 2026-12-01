@@ -116,6 +116,13 @@ def visual_events(scenes: list[dict], fps: int) -> list[float]:
             ev.add((s["from"] + k) / fps)
         for t in s["props"].get("titles", []):
             ev.add((s["from"] + t["from"]) / fps)
+        cues = s["props"].get("cues", [])
+        if isinstance(cues, dict):
+            cues = list(cues.values())
+        for c in cues:
+            c = c.get("t") if isinstance(c, dict) else c
+            if isinstance(c, (int, float)) and c > 0:
+                ev.add((s["from"] + c) / fps)
         keys = s["props"].get("keys", [])
         for k in keys[1:]:
             ev.add((s["from"] + k["t"]) / fps)
