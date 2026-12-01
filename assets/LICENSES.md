@@ -24,3 +24,10 @@ Three.js (MIT), @react-three/fiber (MIT), @remotion/three (Remotion lisansı: bi
 Atölye karakter hareketleri, top ve tezgâh, kırılma/su/yanma örnekleri, tünel, fabrika, ses efektleri ve kamera hareketleri depo koduyla prosedürel üretilir. Referans videolardan görsel veya ses alınmaz.
 
 V2.1 parametrik varlıkları aynı deponun üretim dallarından seçildi. Şerit metre (tape-measure-hook), asansör (asansor-halati), uçak dış gövdesi (jet-ejection), Dünya kesiti (earth-tunnel) ve Satürn (saturn) kaynakları prosedüreldir. Dünya yüzeyi yukarıdaki NASA Blue Marble dokusunu kullanır. Bu aktarım harici model, yeni texture veya ses içermez.
+
+## İnsan karakter modeli (V3 anatomi)
+| Dosya | Kaynak | Lisans | SHA-256 |
+|---|---|---|---|
+| `models/human/human_mpfb_default_rig.glb` | MPFB2 v2.0.18 (MakeHuman Community, `makehumancommunity/mpfb2`) ile üretilmiş temel insan + `default` rig + skin weights, glTF 2.0 export | Kod: GPL-3.0-or-later (üretici araç, çıktıya bulaşmaz); temel varlıklar: CC0 1.0 (`LICENSE.md` §C); üretilen çıktı: kısıtsız (`LICENSE.md` §D) | `e60b9814eb39680622e90c9a239c5e0c18d7c6c77ccc0fe268aca53fad80a244` |
+
+Üretim betiği: `scripts/anatomy/mpfb_export_base.py` (Blender 4.2.5 headless, MPFB2 extension olarak yüklü). Üçüncü taraf kıyafet/saç eklenmeden önce her biri ayrı doğrulanıp bu tabloya eklenecek.
