@@ -27,6 +27,8 @@ Yatay örnekte mevcut 10 karelik yerleşim taraması 20,76 sn, tek tarayıcı ve
 
 Mevcut teknik fizik paketi altı adet 1,2 sn klibi 384×512 doğal test çözünürlüğünde üretti. Kırılma, su ve ateş/duman fizik süreleri sırasıyla 0,13, 4,41 ve 2,03 sn. Üç Foley ölçümünde de AAC olay farkı 0 ms. Paketin bu çözünürlüğü fizik regresyonu içindir. Full HD A/B yukarıdaki ayrı deneydir.
 
+Full HD yatay örnek 30 kareden 36 kareye uzatıldı. 0–29 aralığı iki mevcut checkpoint'ten geldi ve çözülen karelerin her biri kaynakla birebir eşleşti. Yalnız 30–35 aralığı render edildi. Yeni Chromium oturumu ve birleştirme dahil süre 13,29 sn. Regresyon ayrıca eski cache'den doğrudan bölüm eklemeyi ve iki checkpoint'e yayılan geçiş etkisini doğruladı.
+
 ## Kullanım
 
 - Üretim için `python -m vayy build KONU` ve yatay `python -m vayy build KONU@wide`. Gerçek kesintiden sonra aynı komutla sürdür. `.cache/cinema`, `.cache/world3d` ve `build/<konu>/checkpoints` korunur.

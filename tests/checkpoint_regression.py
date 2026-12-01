@@ -68,3 +68,17 @@ subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=64x64:rat
     run_with(record)
     assert seen[-1]=='3-5' and len(seen)==4,seen
     print('PASS: interrupted continuation and selective invalidation')
+
+    # Append directly to an older output without first rebuilding at its original length.
+    seen.clear()
+    timeline['durationInFrames'] = 12
+    timeline['scenes'] = [{'from': 9, 'dur': 3, 'transitionIn': {'type': 'cut', 'dur': 0}}]
+    render_chunks(cmd, timeline, d/'cache', d/'result.mp4', 3, runner=record, append_safe=True)
+    assert seen == ['9-11'], seen
+
+    # A one-frame flash can affect the next chunk through the layout audit.
+    timeline['scenes'] = [{'from': 8, 'dur': 1, 'transitionIn': {'type': 'flash', 'dur': 1}}]
+    seen.clear()
+    render_chunks(cmd, timeline, d/'cache', d/'result.mp4', 3, runner=record, append_safe=True)
+    assert seen == ['6-8', '9-11'], seen
+    print('PASS: legacy adoption, chapter append and cross-chunk transition invalidation')

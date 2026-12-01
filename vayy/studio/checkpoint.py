@@ -28,7 +28,28 @@ def fingerprint(command, media):
     return digest.hexdigest()
 
 
-def render_chunks(command, timeline, directory, output, chunk_size=120, runner=None):
+def _affected_scenes(timeline, first, last):
+    for scene in timeline.get("scenes", []):
+        start = scene["from"]
+        if start >= last:
+            continue
+        end = start + scene["dur"]
+        transition = scene.get("transitionIn", {})
+        if transition.get("type", "cut") != "cut":
+            # The layout audit checks two frames beyond the transition itself.
+            end = max(end, start + transition.get("dur", 0) + 2)
+        if end > first:
+            yield scene
+
+
+def _chunk_key(view, media):
+    props = json.dumps(view, sort_keys=True)
+    relevant = {k: v for k, v in media.items() if k in props}
+    return hashlib.sha256((props + json.dumps(relevant, sort_keys=True)).encode()).hexdigest()
+
+
+def render_chunks(command, timeline, directory, output, chunk_size=120, runner=None, *, append_safe=False):
+    """Use append_safe only for a composition whose frames do not depend on its total duration."""
     media = {}
     folder = directory / fingerprint(command, media)
     folder.mkdir(parents=True, exist_ok=True)
@@ -36,6 +57,12 @@ def render_chunks(command, timeline, directory, output, chunk_size=120, runner=N
     if total < 1 or chunk_size < 1:
         raise ValueError("Kare sayısı ve checkpoint boyutu pozitif olmalı")
     spec = dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"], frames=total)
+    previous_output = read_json(output.with_suffix(".verified.json")) if append_safe else None
+    legacy_durations = [total]
+    if isinstance(previous_output, dict):
+        previous_duration = previous_output.get("frames")
+        if type(previous_duration) is int and previous_duration != total and previous_duration > 0:
+            legacy_durations.append(previous_duration)
     log_index = command.index("--log") + 1 if "--log" in command else None
     logs = []
     chunks = []
@@ -46,13 +73,30 @@ def render_chunks(command, timeline, directory, output, chunk_size=120, runner=N
             count = min(chunk_size, total - first)
             last = first + count
             view = {k: v for k, v in timeline.items() if k not in ("audioSrc", "scenes", "captions", "disclaimer")}
-            view["scenes"] = [s for s in timeline.get("scenes", []) if s["from"] < last and s["from"] + s["dur"] > first]
+            view["scenes"] = list(_affected_scenes(timeline, first, last))
             for k in ("captions", "disclaimer"):
                 view[k] = [v for v in timeline.get(k, []) if v["from"] < last and v["to"] > first]
-            props = json.dumps(view, sort_keys=True)
-            relevant = {k: v for k, v in media.items() if k in props}
-            key = hashlib.sha256((props + json.dumps(relevant, sort_keys=True)).encode()).hexdigest()
+            eligible = append_safe and all(s["from"] + s["dur"] > first for s in view["scenes"])
+            if append_safe:
+                del view["durationInFrames"]
+            key = _chunk_key(view, media)
             clip = folder / f"{first:08d}-{count}-{key}.mp4"
+            if eligible and not clip.exists():
+                for duration in legacy_durations:
+                    if last > duration:
+                        continue
+                    legacy = _chunk_key(dict(view, durationInFrames=duration), media)
+                    previous = folder / f"{first:08d}-{count}-{legacy}.mp4"
+                    if not previous.is_file():
+                        continue
+                    # Same inputs under the old key. Keep the old checkpoint and its receipt.
+                    for old in (previous.with_suffix(".log.json"), previous.with_suffix(".verified.json"), previous):
+                        if old.is_file():
+                            try:
+                                (folder / old.name.replace(legacy, key)).hardlink_to(old)
+                            except FileExistsError:
+                                pass
+                    break
             clip_spec = dict(spec, frames=count)
             log = clip.with_suffix(".log.json")
             entries = read_json(log) if log_index is not None else []

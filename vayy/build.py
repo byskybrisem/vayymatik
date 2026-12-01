@@ -270,7 +270,7 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
         with stage(bdir,"remotion-composite",frames=timeline["durationInFrames"]):
             if topic.get("checkpoints", True):
                 from .studio.checkpoint import render_chunks
-                render_chunks(cmd, picture, bdir / "checkpoints", raw, runner=session.run)
+                render_chunks(cmd, picture, bdir / "checkpoints", raw, runner=session.run, append_safe=True)
             else:
                 session.run(cmd)
     # QA and thumbnail tools use the authored timeline.
