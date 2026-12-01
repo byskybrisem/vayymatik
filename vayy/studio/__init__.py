@@ -50,6 +50,9 @@ def render(props, width, height, fps, frames, *, cpu_only=False):
         raise ValueError(f"Bilinmeyen kamera profili: {profile}")
     job["cameraProfile"] = profile
     job["template"] = template
+    for extra in ("story", "cues", "lip", "photoTex"):
+        if extra in props:
+            job[extra] = props[extra]
     for name, limits in catalog[template]["parameters"].items():
         value = props.get(name, limits["default"])
         if type(value) is not int or not limits["min"] <= value <= limits["max"]:
@@ -119,6 +122,8 @@ def prepare(timeline, current, preview=False):
                 scale = 1
             width = 2 * round(timeline["width"] * scale / 2)
             height = 2 * round(timeline["height"] * scale / 2)
+            if props.get("template") == "story-scene":
+                story_prepare(props, timeline)
             plan=dict(props, profile="PREVIEW" if preview else props.get("profile", "CINEMATIC" if props.get("photoreal") or props["template"]=="tape-measure" else "PRODUCTION"))
             clip = render(plan, width, height, timeline["fps"], scene["dur"])
             props["bakedEvents"] = json.loads(clip.with_suffix(".json").read_text())
@@ -128,3 +133,21 @@ def prepare(timeline, current, preview=False):
             props["sourceSize"] = [width, height]
             shutil.copyfile(clip, current / clip.name)
             scene["props"]["src"] = "current/" + clip.name
+
+
+def story_prepare(props, timeline):
+    """Resolve cue lists into frame dicts, audio-driven mouth curves and the 1896 photograph texture."""
+    from ..paths import TOPICS
+    if isinstance(props.get("cues"), list):
+        props["cues"] = {c["name"]: int(c["t"]) for c in props["cues"]}
+    lines = props.pop("lipLines", None)
+    if lines:
+        from .lipsync import curves
+        topic = str(timeline["topic"]).removesuffix("@wide")
+        props["lip"] = {}
+        for item in lines:
+            off, v = curves(TOPICS / topic / "voice" / f"{item['id']}.mp3", timeline["fps"])
+            props["lip"][item["id"]] = {"t0": int(item["t"]), "v": v}
+    if props.get("story") == "porch":
+        from .story_photo import photo_texture
+        props["photoTex"] = str(photo_texture(shutil.which("blender")))

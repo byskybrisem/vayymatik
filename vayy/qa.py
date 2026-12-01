@@ -30,7 +30,7 @@ def _norm_words(text: str) -> list[str]:
     return [w for w in re.findall(r"[a-zçğıöşüâîû]+", t)]
 
 
-def asr_words(wav: Path, model_size: str = "small") -> list[dict]:
+def asr_words(wav: Path, model_size: str = "small", language: str = "tr") -> list[dict]:
     from faster_whisper import WhisperModel
 
     import soundfile as sf
@@ -42,7 +42,7 @@ def asr_words(wav: Path, model_size: str = "small") -> list[dict]:
     g = gcd(16000, sr)
     x = resample_poly(x, 16000 // g, sr // g).astype(np.float32)  # PyAV'a bağımlı olmadan 16 kHz mono
     model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=4)
-    segs, _ = model.transcribe(x, language="tr", word_timestamps=True, beam_size=5, vad_filter=False,
+    segs, _ = model.transcribe(x, language=language, word_timestamps=True, beam_size=5, vad_filter=False,
                                condition_on_previous_text=False)
     out = []
     for s in segs:
@@ -255,12 +255,12 @@ def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
     # ASR senkronu
     script_words = [w for l in meta["lines"] for w in l["words"]]
     try:
-        asr_dry = asr_words(bdir / "voice_dry.wav", asr_model)
+        asr_dry = asr_words(bdir / "voice_dry.wav", asr_model, topic.get("language", "tr"))
         rep = sync_report(script_words, asr_dry)
         add("Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)", abs(rep["offset_median_ms"]) <= 80 and rep["offset_abs_median_ms"] <= 80 and rep["offset_abs_p90_ms"] <= 400, {k: rep[k] for k in rep if k != "asr_text"})
         add("Seslendirme anlaşılırlığı (ASR WER ≤ %25, kuru ses)", rep["wer"] <= 0.25, {"wer": rep["wer"], "match_ratio": rep["match_ratio"]}, crit=False)
         wav_mix = bdir / "mix.wav"
-        asr_mix = asr_words(wav_mix, asr_model)
+        asr_mix = asr_words(wav_mix, asr_model, topic.get("language", "tr"))
         rep_mix = sync_report(script_words, asr_mix)
         add("Müzik altında anlaşılırlık (ASR WER, final miks)", rep_mix["wer"] <= rep["wer"] + 0.10, {"wer_mix": rep_mix["wer"], "wer_dry": rep["wer"]}, crit=False)
         (bdir / "asr_transcript.txt").write_text(rep["asr_text"] + "\n\n[MIX]\n" + rep_mix["asr_text"], encoding="utf-8")

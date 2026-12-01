@@ -118,5 +118,18 @@
       "mechanical.py",
       "blender_scene.py"
     ]
+  },
+  "story-scene": {
+    "version": 1,
+    "units": "metres",
+    "parameters": {},
+    "dependencies": [
+      "story_jobs.py",
+      "story.py",
+      "humanoid.py",
+      "anim.py",
+      "kit.py",
+      "blender_scene.py"
+    ]
   }
 }

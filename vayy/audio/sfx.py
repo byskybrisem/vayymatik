@@ -243,6 +243,82 @@ SFX = {
 }
 
 
+def whispers(dur=3.0, seed=31, density=1.0):
+    """Crowd whispering: many quiet syllabic noise voices (original synthesis)."""
+    n = n_of(dur)
+    r = dsp.rng(seed)
+    acc = np.zeros((n, 2), np.float32)
+    for k in range(int(9 * density) + 3):
+        src = dsp.bp(dsp.noise(n, seed + k), 1800 + 600 * k % 1500, 5200, 1)
+        rate = r.uniform(3.2, 6.0)
+        env = np.clip(np.sin(2 * np.pi * rate * dsp.tvec(n) + r.uniform(0, 6)), 0, 1) ** 1.5
+        env *= np.clip(np.sin(2 * np.pi * r.uniform(0.25, 0.7) * dsp.tvec(n) + r.uniform(0, 6)), 0, 1) ** 0.6
+        acc += dsp.pan(src * env, r.uniform(-0.9, 0.9)) * 0.5
+    env = dsp.adsr(n, 0.5, 0.1, 1.0, 0.7)
+    return dsp.reverb(acc * env[:, None] * 0.55, wet=0.45, decay=2.2, seed=seed)
+
+
+def breath(dur=1.4, seed=32, shaky=False):
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    p = np.linspace(0, 1, n)
+    inhale = np.sin(np.pi * np.clip(p * 2.2, 0, 1)) ** 2 * (p < 0.45)
+    exhale = np.sin(np.pi * np.clip((p - 0.45) * 1.9, 0, 1)) ** 2 * (p >= 0.45)
+    mod = 1.0 + (0.5 * np.sin(2 * np.pi * 9 * t) if shaky else 0.0)
+    x = dsp.bp(dsp.noise(n, seed), 500, 3200, 1) * (inhale * 0.7 + exhale * 0.5) * mod
+    return dsp.reverb(dsp.stereo(x * 0.8), wet=0.25, decay=0.8, seed=seed)
+
+
+def gasp(seed=33):
+    n = n_of(0.7)
+    p = np.linspace(0, 1, n)
+    env = np.sin(np.pi * np.clip(p * 1.5, 0, 1)) ** 2 * np.exp(-p * 1.2)
+    x = dsp.sweep_bp(dsp.noise(n, seed), 900 + 1800 * p, q=1.4) * env
+    return dsp.reverb(dsp.stereo(x * 1.3), wet=0.3, decay=1.0, seed=seed)
+
+
+def paper(dur=0.7, seed=34):
+    n = n_of(dur)
+    r = dsp.rng(seed)
+    x = np.zeros(n, np.float32)
+    for _ in range(int(dur * 28)):
+        i = int(r.uniform(0, n - 400))
+        m = int(r.uniform(60, 380))
+        x[i:i + m] += dsp.bp(dsp.noise(m, int(r.integers(1, 9999))), 2500, 9000, 1) * np.hanning(m) * r.uniform(0.2, 1.0)
+    x *= dsp.adsr(n, 0.05, 0.1, 0.8, 0.3)
+    return dsp.stereo(x * 0.5)
+
+
+def cloth(dur=0.6, seed=35):
+    n = n_of(dur)
+    p = np.linspace(0, 1, n)
+    x = dsp.bp(dsp.noise(n, seed), 250, 2400, 1) * np.sin(np.pi * p) ** 1.5
+    return dsp.stereo(x * 0.5)
+
+
+def flame(dur=3.0, seed=36):
+    n = n_of(dur)
+    r = dsp.rng(seed)
+    x = dsp.lp(dsp.noise(n, seed), 900, 1) * 0.12
+    for _ in range(int(dur * 7)):
+        i = int(r.uniform(0, n - 300))
+        x[i:i + 160] += dsp.bp(dsp.noise(160, int(r.integers(1, 9999))), 1500, 7000, 1) * np.hanning(160) * r.uniform(0.2, 0.8) * 0.5
+    return dsp.stereo(x * dsp.adsr(n, 0.3, 0.1, 1.0, 0.4))
+
+
+def bell_toll(seed=37):
+    n = n_of(5.0)
+    t = dsp.tvec(n)
+    x = np.zeros(n, np.float32)
+    for k, (f, a, d) in enumerate(((196, 1.0, 2.6), (392.6, 0.6, 1.9), (588, 0.4, 1.4), (801, 0.25, 1.0), (1203, 0.15, 0.6))):
+        x += dsp.sine(f * (1 + 0.002 * k), n) * np.exp(-t / d) * a
+    x += dsp.bp(dsp.noise(n, seed), 800, 4000, 1) * np.exp(-t / 0.03) * 0.4
+    return dsp.reverb(dsp.stereo(x * 0.55), wet=0.4, decay=3.5, seed=seed)
+
+
+SFX.update({"whispers": whispers, "breath": breath, "gasp": gasp, "paper": paper, "cloth": cloth, "flame": flame, "bell_toll": bell_toll})
+
+
 def render_sfx(events: list[dict], total: float) -> np.ndarray:
     """events: [{type, t (sn), gain (dB), ...parametreler}]"""
     buf = np.zeros((n_of(total) + SR * 4, 2), np.float32)

@@ -34,6 +34,10 @@ scene.render.resolution_x, scene.render.resolution_y = job["size"]
 scene.render.resolution_percentage = 100
 scene.frame_end = job["frames"]
 scene.render.fps = job["fps"]
+if job["template"] == "story-scene":
+    import story_jobs
+    story_jobs.build(scene, job)
+    sys.exit(0)
 
 
 brass = alloy("Satin brass", (.54, .28, .065), .8, .26)

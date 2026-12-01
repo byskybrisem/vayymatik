@@ -1,0 +1,576 @@
+{
+ "id": "age25",
+ "output_name": "In_This_Town_Age_25",
+ "language": "en",
+ "voice": {
+  "provider": "external",
+  "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+  "lead_in": 0.6,
+  "tail": 1.5
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In this town, nobody lives past the age of {twenty-five}.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "bday",
+   "text": "Last night was my {twenty-fifth|twenty fifth} {birthday}.",
+   "pause_after": 0.55
+  },
+  {
+   "id": "closed",
+   "text": "I closed my eyes, {expecting to die}.",
+   "pause_after": 2.0
+  },
+  {
+   "id": "woke",
+   "text": "But I {woke up} the next morning.",
+   "pause_after": 0.95
+  },
+  {
+   "id": "crowd",
+   "text": "{Everyone} in town was standing outside my house.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "mother",
+   "text": "My mother was {shaking} as she handed me an old {photograph}.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "year",
+   "text": "It was taken in {1896|eighteen ninety-six}.",
+   "pause_after": 1.7
+  },
+  {
+   "id": "there",
+   "text": "And there I was, standing in the middle of it.",
+   "pause_after": 2.0
+  },
+  {
+   "id": "whisper",
+   "text": "Then she {whispered…|whispered}",
+   "pause_after": 0.9
+  },
+  {
+   "id": "curse1",
+   "text": "You're not the one who's {cursed}.",
+   "pause_after": 0.85
+  },
+  {
+   "id": "curse2",
+   "text": "You're the {reason} everyone else is.",
+   "pause_after": 2.4
+  },
+  {
+   "id": "remember",
+   "text": "Suddenly, I {remembered everything}.",
+   "pause_after": 2.0
+  },
+  {
+   "id": "loop",
+   "text": "And that's why…"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "graveyard",
+   "type": "cinematic",
+   "start": "@start",
+   "direction": {
+    "purpose": "Sisli kasaba, mezar taşları; yaşlı kadın kameraya bakar",
+    "camera": "sinematik",
+    "qa": [
+     "karakter hareketi",
+     "ayak sabit",
+     "göz/ağız"
+    ]
+   },
+   "props": {
+    "template": "story-scene",
+    "story": "graveyard",
+    "samples": 14,
+    "renderScale": 1,
+    "cues": [
+     {
+      "name": "twentyfive",
+      "t": "@hook.word:twenty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "birthday",
+   "type": "cinematic",
+   "start": "@bday.start-0.35",
+   "direction": {
+    "purpose": "Doğum günü pastası, mumlar, endişeli yüz",
+    "camera": "sinematik",
+    "qa": [
+     "karakter hareketi",
+     "ayak sabit",
+     "göz/ağız"
+    ]
+   },
+   "props": {
+    "template": "story-scene",
+    "story": "birthday",
+    "samples": 14,
+    "renderScale": 1
+   }
+  },
+  {
+   "id": "bedroom",
+   "type": "cinematic",
+   "start": "@closed.start-0.3",
+   "direction": {
+    "purpose": "Yatağa uzanma, uyku, sabah uyanma, pencereye koşu",
+    "camera": "sinematik",
+    "qa": [
+     "karakter hareketi",
+     "ayak sabit",
+     "göz/ağız"
+    ]
+   },
+   "props": {
+    "template": "story-scene",
+    "story": "bedroom",
+    "samples": 14,
+    "renderScale": 1,
+    "cues": [
+     {
+      "name": "closed",
+      "t": "@closed.start"
+     },
+     {
+      "name": "woke",
+      "t": "@woke.start"
+     },
+     {
+      "name": "dawn",
+      "t": "@closed.end+0.4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd",
+   "type": "cinematic",
+   "start": "@crowd.start-0.2",
+   "direction": {
+    "purpose": "Evin önünde fısıldaşan kalabalık ve ortak bakış",
+    "camera": "sinematik",
+    "qa": [
+     "karakter hareketi",
+     "ayak sabit",
+     "göz/ağız"
+    ]
+   },
+   "props": {
+    "template": "story-scene",
+    "story": "crowd",
+    "samples": 14,
+    "renderScale": 1,
+    "cues": [
+     {
+      "name": "turn",
+      "t": "@crowd.word:standing"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porch",
+   "type": "cinematic",
+   "start": "@mother.start-0.1",
+   "direction": {
+    "purpose": "Fotoğraf teslimi, makro fotoğraf, annenin itirafı",
+    "camera": "sinematik",
+    "qa": [
+     "karakter hareketi",
+     "ayak sabit",
+     "göz/ağız"
+    ]
+   },
+   "props": {
+    "template": "story-scene",
+    "story": "porch",
+    "samples": 14,
+    "renderScale": 1,
+    "cues": [
+     {
+      "name": "year",
+      "t": "@year.start"
+     },
+     {
+      "name": "there",
+      "t": "@there.start"
+     },
+     {
+      "name": "whisper",
+      "t": "@whisper.start"
+     },
+     {
+      "name": "curse1",
+      "t": "@curse1.start"
+     },
+     {
+      "name": "curse2",
+      "t": "@curse2.start"
+     },
+     {
+      "name": "curse2end",
+      "t": "@curse2.end"
+     }
+    ],
+    "lipLines": [
+     {
+      "id": "curse1",
+      "t": "@curse1.start"
+     },
+     {
+      "id": "curse2",
+      "t": "@curse2.start"
+     }
+    ]
+   }
+  },
+  {
+   "id": "memory",
+   "type": "cinematic",
+   "start": "@remember.start-0.4",
+   "direction": {
+    "purpose": "Geçmişe ait kısa hareketli anılar",
+    "camera": "sinematik",
+    "qa": [
+     "karakter hareketi",
+     "ayak sabit",
+     "göz/ağız"
+    ]
+   },
+   "props": {
+    "template": "story-scene",
+    "story": "memory",
+    "samples": 14,
+    "renderScale": 1,
+    "cues": [
+     {
+      "name": "flare",
+      "t": "@remember.start+0.5"
+     }
+    ]
+   },
+   "transition": {
+    "type": "flash",
+    "dur": 0.2
+   }
+  },
+  {
+   "id": "dark",
+   "type": "cinematic",
+   "start": "@loop.start-0.2",
+   "direction": {
+    "purpose": "Karanlık final yüzü",
+    "camera": "sinematik",
+    "qa": [
+     "karakter hareketi",
+     "ayak sabit",
+     "göz/ağız"
+    ]
+   },
+   "props": {
+    "template": "story-scene",
+    "story": "dark",
+    "samples": 14,
+    "renderScale": 1
+   }
+  },
+  {
+   "id": "graveyard_end",
+   "type": "cinematic",
+   "start": "@end-1.1",
+   "direction": {
+    "purpose": "Açılışa bağlanan sisli kasaba",
+    "camera": "sinematik",
+    "qa": [
+     "karakter hareketi",
+     "ayak sabit",
+     "göz/ağız"
+    ]
+   },
+   "props": {
+    "template": "story-scene",
+    "story": "graveyard_end",
+    "samples": 14,
+    "renderScale": 1
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   }
+  }
+ ],
+ "disclaimers": [],
+ "music": {
+  "style": "dread",
+  "bpm": 84,
+  "seed": 25,
+  "sections": {
+   "open": "@start",
+   "night": "@closed.start-0.3",
+   "dawn": "@woke.start-0.3",
+   "crowd": "@crowd.start-0.2",
+   "reveal": "@mother.start-0.1",
+   "memory": "@remember.start-0.4",
+   "end": "@end"
+  },
+  "hits": [
+   {
+    "at": "@start",
+    "kind": "impact"
+   },
+   {
+    "at": "@year.start+0.1",
+    "kind": "braam"
+   },
+   {
+    "at": "@curse2.end",
+    "kind": "boom"
+   },
+   {
+    "at": "@remember.start-0.4",
+    "kind": "braam"
+   }
+  ],
+  "risers": [
+   {
+    "to": "@there.start",
+    "dur": 1.4
+   },
+   {
+    "to": "@curse1.start",
+    "dur": 1.2
+   },
+   {
+    "to": "@remember.start",
+    "dur": 1.0
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "type": "wind",
+   "at": "@start",
+   "dur": 4.5,
+   "gain": -14
+  },
+  {
+   "type": "bell_toll",
+   "at": "@start+0.1",
+   "gain": -9
+  },
+  {
+   "type": "breath",
+   "at": "@hook.start+1.7",
+   "gain": -22
+  },
+  {
+   "type": "flame",
+   "at": "@bday.start-0.35",
+   "dur": 3.0,
+   "gain": -16
+  },
+  {
+   "type": "heartbeat",
+   "at": "@bday.start+0.5",
+   "gain": -12
+  },
+  {
+   "type": "heartbeat",
+   "at": "@bday.start+1.4",
+   "gain": -12
+  },
+  {
+   "type": "cloth",
+   "at": "@closed.start-0.1",
+   "gain": -18
+  },
+  {
+   "type": "cloth",
+   "at": "@closed.start+1.0",
+   "dur": 0.9,
+   "gain": -17
+  },
+  {
+   "type": "breath",
+   "at": "@closed.start+1.3",
+   "dur": 1.6,
+   "shaky": true,
+   "gain": -18
+  },
+  {
+   "type": "wind",
+   "at": "@closed.end+0.2",
+   "dur": 2.0,
+   "gain": -18
+  },
+  {
+   "type": "heartbeat",
+   "at": "@woke.start-0.5",
+   "gain": -12
+  },
+  {
+   "type": "gasp",
+   "at": "@woke.start+0.05",
+   "gain": -12
+  },
+  {
+   "type": "heartbeat",
+   "at": "@woke.start+0.4",
+   "gain": -10
+  },
+  {
+   "type": "cloth",
+   "at": "@woke.start+0.9",
+   "dur": 0.8,
+   "gain": -17
+  },
+  {
+   "type": "whispers",
+   "at": "@crowd.start-0.2",
+   "dur": 3.8,
+   "gain": -9
+  },
+  {
+   "type": "riser",
+   "at": "@crowd.word:standing-0.9",
+   "dur": 0.9,
+   "gain": -14
+  },
+  {
+   "type": "impact",
+   "at": "@crowd.word:standing",
+   "gain": -12
+  },
+  {
+   "type": "paper",
+   "at": "@mother.start+0.9",
+   "dur": 0.9,
+   "gain": -14
+  },
+  {
+   "type": "paper",
+   "at": "@mother.start+2.6",
+   "dur": 0.8,
+   "gain": -13
+  },
+  {
+   "type": "paper",
+   "at": "@year.start-0.2",
+   "dur": 0.6,
+   "gain": -16
+  },
+  {
+   "type": "heartbeat",
+   "at": "@year.start+0.3",
+   "gain": -12
+  },
+  {
+   "type": "impact",
+   "at": "@there.start+0.3",
+   "gain": -10
+  },
+  {
+   "type": "breath",
+   "at": "@whisper.start-0.2",
+   "dur": 1.0,
+   "gain": -17
+  },
+  {
+   "type": "heartbeat",
+   "at": "@curse1.start-0.4",
+   "gain": -11
+  },
+  {
+   "type": "heartbeat",
+   "at": "@curse2.start-0.2",
+   "gain": -10
+  },
+  {
+   "type": "whispers",
+   "at": "@remember.start-0.5",
+   "dur": 3.0,
+   "gain": -12
+  },
+  {
+   "type": "glitch",
+   "at": "@remember.start+0.35",
+   "gain": -14
+  },
+  {
+   "type": "flame",
+   "at": "@remember.start-0.2",
+   "dur": 2.0,
+   "gain": -15
+  },
+  {
+   "type": "impact",
+   "at": "@remember.start+1.0",
+   "gain": -12
+  },
+  {
+   "type": "impact",
+   "at": "@loop.start-0.2",
+   "gain": -8
+  },
+  {
+   "type": "breath",
+   "at": "@loop.start+0.1",
+   "dur": 1.0,
+   "gain": -18
+  },
+  {
+   "type": "wind",
+   "at": "@end-1.6",
+   "dur": 1.8,
+   "gain": -14
+  },
+  {
+   "type": "bell_toll",
+   "at": "@end-1.15",
+   "gain": -9
+  }
+ ],
+ "metadata": {
+  "title": "In This Town, Nobody Lives Past 25… Until I Did 😨",
+  "description": [
+   "In this town, nobody lives past the age of twenty-five. Last night was my birthday… and I woke up."
+  ],
+  "hashtags": [
+   "#shorts",
+   "#horror",
+   "#mystery"
+  ],
+  "thumbnail": {
+   "scene": "porch",
+   "frame": 150,
+   "kicker": "VAYYMATIK",
+   "lines": [
+    {
+     "text": "AGE"
+    },
+    {
+     "text": "25",
+     "color": "gold"
+    }
+   ]
+  }
+ },
+ "sources": [],
+ "assets_credits": [
+  "Karakterler, ortam, ses ve müzik VAYYMATİK üretim hattında özgün üretilmiştir; anlatıcı ElevenLabs Furkan (Dzgub2SzfGvifooR4JMV)."
+ ],
+ "foreign_words": []
+}

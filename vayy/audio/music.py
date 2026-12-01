@@ -294,6 +294,49 @@ class Music:
         # bölüm dinamiği: anlatının yükselişini izleyen kazanç eğrisi (dB)
         self.arc = [(S["hook"], -1.5), (S["origin"], -4.0), (S["rise"], -2.0), (S["drive"], 0.0), (S["break"], -3.0), (S["climax"], 1.0), (S["resolve"], -3.0), (S["end"], -3.0)]
 
+    def arrange_dread(self, sections: dict[str, float], hits, risers):
+        """Psychological-horror bed that stays under narration: drone, slow pulse, sparse cluster pads and bell.
+        sections: open, night, dawn, crowd, reveal, memory, end."""
+        S = sections
+        order = ["open", "night", "dawn", "crowd", "reveal", "memory", "end"]
+        spans = {k: (S[k], S[order[i + 1]]) for i, k in enumerate(order[:-1])}
+        tot = S["end"]
+        self.sub(S["open"], tot - S["open"], 26, -9)
+        for k, (a, e) in spans.items():
+            lvl = {"open": -10, "night": -13, "dawn": -11, "crowd": -9, "reveal": -9, "memory": -6}[k]
+            self.pad(a, e - a + 0.4, [50, 51, 57], lvl, bright=520 if k in ("night", "open") else 800, attack=0.5)
+            self.choir(a + 0.2, e - a, [74, 75, 78] if k in ("crowd", "reveal", "memory") else [74, 75], lvl - 8)
+        a, e = spans["open"]
+        for tt in np.arange(a + 0.9, e, 1.7):
+            self.bell(tt, 62, -12)
+        a, e = spans["night"]
+        for tt in np.arange(a + 0.4, e, 1.4):
+            self.kick(tt, -14)
+            self.kick(tt + 0.32, -19)
+        a, e = spans["crowd"]
+        for tt in np.arange(a, e, 0.9):
+            self.kick(tt, -12)
+        a, e = spans["reveal"]
+        for tt in np.arange(a, e, 0.75):
+            self.kick(tt, -11)
+            self.kick(tt + 0.26, -16)
+        for tt in np.arange(a, e, 3.0):
+            self.bell(tt + 0.4, 63, -13)
+        a, e = spans["memory"]
+        for i, tt in enumerate(np.arange(a, e, 0.6)):
+            self.tom(tt, -8, pitch=0.8 + 0.1 * (i % 3))
+        self.braam(a, 26, -6, dur=min(2.8, e - a))
+        for t, kind in hits:
+            if kind == "impact":
+                self.impact(t, -4)
+            elif kind == "braam":
+                self.braam(t, 26, -6)
+            elif kind == "boom":
+                self.kick(t, -3, big=True)
+        for t_end, dur in risers:
+            self.riser(t_end, dur, -9)
+        self.arc = [(S["open"], -4.0), (S["night"], -6.0), (S["dawn"], -4.0), (S["crowd"], -3.0), (S["reveal"], -3.0), (S["memory"], 0.0), (S["end"], -6.0)]
+
     def arrange_rise(self, sections: dict[str, float], hits: list[tuple[float, str]], risers: list[tuple[float, float]]):
         """Kısa sinematik yükseliş (6–15 sn reklam/demo): sections = {'dark', 'build', 'peak', 'end'}.
         dark: dron + kalp atışı + seyrek piyano · build: nabız bas, tomlar, yükselen ped · peak: braam + koro + taiko."""
@@ -375,5 +418,5 @@ class Music:
 def compose(total: float, sections: dict[str, float], hits, risers, bpm=120.0, seed=7, style: str = "story") -> np.ndarray:
     """style: 'story' (8 bölümlü anlatı, 30–60 sn) · 'rise' (kısa sinematik yükseliş: dark/build/peak/end)."""
     m = Music(total, bpm=bpm, seed=seed)
-    (m.arrange_rise if style == "rise" else m.arrange)(sections, hits, risers)
+    (m.arrange_rise if style == "rise" else m.arrange_dread if style == "dread" else m.arrange)(sections, hits, risers)
     return m.mix()
