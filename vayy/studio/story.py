@@ -289,7 +289,7 @@ def rest_pose(R, t=0.0, pelvis_pos=None, yaw=0.0):
     for s in "LR":
         R.hand_ik(s, t, R.wrist_rest(s))
         sg = 1 if s == "L" else -1
-        R.pole("pole_elbow" + s, t, c.P["elbow" + s] + Vector((0.10 * sg, 0.55, 0.0)))
+        R.pole("pole_elbow" + s, t, c.P["elbow" + s] + Vector((0.15 * sg, 0.25, -0.6)))
         R.pole("pole_knee" + s, t, c.P["knee" + s] + Vector((0.02 * sg, -0.55, 0.0)))
 
 
@@ -325,6 +325,8 @@ def render(scene, job, events):
     scene.frame_set(1)
     if job.get("step"):
         scene.frame_step = int(job["step"])
+    if job.get("range"):
+        scene.frame_start, scene.frame_end = job["range"]
     scene.render.filepath = job["prefix"]
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"

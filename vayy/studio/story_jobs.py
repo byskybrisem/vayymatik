@@ -232,8 +232,8 @@ def job_birthday(scene, job):
         R.foot_ik(s_, T, Vector((0.10 * sg, -0.34, R.ank_rest)), 0.0, 0.0)
     R.pole("pole_kneeL", 0, ash.P["kneeL"] + Vector((0.0, -0.8, 0.3)))
     R.pole("pole_kneeR", 0, ash.P["kneeR"] + Vector((0.0, -0.8, 0.3)))
-    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.4, 0.5, 0.0)))
-    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.4, 0.5, 0.0)))
+    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6.0)))
+    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6.0)))
     # hands rest on the table, fingers fidget
     for t in (0.0, 0.6, 1.2, 1.8, T):
         j = random.Random(int(t * 10)).uniform
@@ -303,8 +303,8 @@ def job_bedroom(scene, job):
         R.hand_ik(s_, t_sit + 0.5, Vector((0.12 * sg + 0.25, -0.88, 0.62)), (0.7, 0, 0))
     R.pole("pole_kneeL", 0, ash.P["kneeL"] + Vector((0, -0.8, 0.2)))
     R.pole("pole_kneeR", 0, ash.P["kneeR"] + Vector((0, -0.8, 0.2)))
-    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.4, 0.5, 0.0)))
-    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.4, 0.5, 0.0)))
+    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6.0)))
+    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6.0)))
     # --- lie back: head toward -X, face up
     t_lie0 = max(t_sit + 0.7, S.cue(job, "closed", 0.3) + 0.15)
     t_lie1 = t_lie0 + 1.0
@@ -346,8 +346,8 @@ def job_bedroom(scene, job):
         R.hand_ik(s_, tw0 + 0.75, Vector((0.12 * sg + 0.25, -0.88, 0.62)), (0.7, 0, 0))
     R.pole("pole_kneeL", tw0 + 0.7, ash.P["kneeL"] + Vector((0, -0.8, 0.2)))
     R.pole("pole_kneeR", tw0 + 0.7, ash.P["kneeR"] + Vector((0, -0.8, 0.2)))
-    R.pole("pole_elbowL", tw0 + 0.7, ash.P["elbowL"] + Vector((0.4, 0.5, 0.0)))
-    R.pole("pole_elbowR", tw0 + 0.7, ash.P["elbowR"] + Vector((-0.4, 0.5, 0.0)))
+    R.pole("pole_elbowL", tw0 + 0.7, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6.0)))
+    R.pole("pole_elbowR", tw0 + 0.7, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6.0)))
     t_run0 = tw0 + 0.95
     R.yaw = 0.0
     tend = R.walk([(0.25, -0.75), (1.0, -1.3), (1.45, -1.9)], t_run0, speed=2.4, step=0.85, run=True, arms=False)
@@ -605,10 +605,10 @@ def job_porch(scene, job):
             RA.curl(side, t, 0.5, thumb=0.8)
             t += 1 / 10
         RA.hand_ik(side, 9.0, RA.wrist_rest(side) + Vector((0, -0.05, 0.5)), (0.6, 0, 0))
-    RM.pole("pole_elbowL", 0, marta.P["elbowL"] + Vector((0.4, 0.5, 0)))
-    RM.pole("pole_elbowR", 0, marta.P["elbowR"] + Vector((-0.4, 0.5, 0)))
-    RA.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.4, 0.5, 0)))
-    RA.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.4, 0.5, 0)))
+    RM.pole("pole_elbowL", 0, marta.P["elbowL"] + Vector((0.15, 0.25, -0.6)))
+    RM.pole("pole_elbowR", 0, marta.P["elbowR"] + Vector((-0.15, 0.25, -0.6)))
+    RA.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6)))
+    RA.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6)))
     # faces and gaze
     ph_w = lambda t: photo_pose(t)[0]
     ta = {"year": S.cue(job, "year", 3.6), "there": S.cue(job, "there", 7.1), "whisper": S.cue(job, "whisper", 11.0), "curse1": S.cue(job, "curse1", 12.8),
@@ -642,12 +642,23 @@ def job_porch(scene, job):
     RM.rot("spine", ta["whisper"] - 0.4, (0.0, 0, 0))
     RM.rot("spine", ta["whisper"] + 0.5, (0.18, 0, 0))
     RM.rot("spine", T, (0.12, 0, 0))
+    e1_, e2_ = 3.5, ta["there"] + 0.5
+    for ob in ash.parts:
+        if ob is ash.body:
+            continue
+        for t_, v_ in ((e1_ - 0.05, False), (e1_, True), (e2_, True), (e2_ + 0.03, False)):
+            ob.hide_render = v_
+            ob.keyframe_insert("hide_render", frame=fr(t_))
+        for fc in ob.animation_data.action.fcurves:
+            if fc.data_path == "hide_render":
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "CONSTANT"
     D = S.Director(scene)
     mh = (0.0, 0.52, 1.5)
     ah = (0.0, -0.50, 1.55)
     e1, e2, e3, e4, e5, e6 = 3.5, ta["there"] + 0.5, ta["whisper"] - 0.3, ta["curse1"] - 0.3, ta["curse2"] - 0.2, ta["curse2"] + 0.9
     D.shot("e1", 0.0, pos=[(0.0, (1.9, 0.05, 1.35)), (e1, (1.2, 0.0, 1.3))], aim=[(0.0, (0.0, 0.1, 1.2)), (e1, (0.0, -0.05, 1.2))], lens=[(0.0, 38), (e1, 48)], fstop=3.0, shake=0.004)
-    D.shot("e2", e1, pos=[(e1, (0.30, -0.80, 1.46)), (ta["year"] + 0.4, (0.22, -0.62, 1.38)), (e2, (0.06, -0.58, 1.34))],
+    D.shot("e2", e1, pos=[(e1, (0.12, -0.80, 1.68)), (ta["year"] + 0.4, (0.04, -0.66, 1.58)), (e2, (0.0, -0.52, 1.50))],
            aim=[(e1, (0.0, -0.27, 1.28)), (ta["year"] + 0.4, (0.0, -0.27, 1.25)), (e2, (0.0, -0.27, 1.33))],
            lens=[(e1, 60), (ta["year"] + 0.4, 90), (e2, 125)], fstop=2.0,
            focus=[(e1, (0.0, -0.27, 1.30)), (ta["year"] + 0.4, (0.0, -0.272, 1.22)), (ta["year"] + 1.4, (0.0, -0.272, 1.22)), (ta["there"], (0.0, -0.273, 1.33))])
@@ -681,8 +692,8 @@ def job_memory(scene, job):
     for t, off in ((0.0, Vector((-0.10, -0.25, 0.22))), (t_raise, Vector((-0.10, -0.25, 0.22))), (t_raise + 0.5, Vector((-0.12, -0.20, 0.95)))):
         RA.hand_ik("L", t, ash.P["wristL"] + off, (0, 0, 0))
     RA.hand_ik("R", 0.0, RA.wrist_rest("R"))
-    RA.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.4, 0.5, 0)))
-    RA.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.4, 0.5, 0)))
+    RA.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6)))
+    RA.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6)))
     fa = S.Face(ash, seed=9)
     fa.expr(0.0, "resolve").expr(t_flare, "stare", lids=0.4).expr(1.9, "fear", jaw=0.2).expr(T, "shock", jaw=0.4, lids=1.0)
     fa.auto_blinks(0.3, T, 2.5)
@@ -738,8 +749,8 @@ def job_dark(scene, job):
     T = job["frames"] / FPS
     ash, R = make("Ash", "ash", loc=(0, 0, 0), rot=0.0)
     S.rest_pose(R, 0.0)
-    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.4, 0.5, 0)))
-    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.4, 0.5, 0)))
+    R.pole("pole_elbowL", 0, ash.P["elbowL"] + Vector((0.15, 0.25, -0.6)))
+    R.pole("pole_elbowR", 0, ash.P["elbowR"] + Vector((-0.15, 0.25, -0.6)))
     L = S.point((-0.30, -0.42, 1.30), 14.0, (1.0, 0.55, 0.25), 0.03)
     S.key_light(L, [(0.0, 14.0), (T * 0.7, 12.0), (T, 0.0)])
     S.area((0.5, 0.9, 2.0), (0, 0, 1.6), 25, 1.0, (0.4, 0.5, 1.0))
@@ -787,8 +798,8 @@ def job_photo(scene, job):
             ch = H.Character(nm, sp)
             R = Rigger(ch, seed=i)
         S.rest_pose(R, 0.0)
-        R.pole("pole_elbowL", 0, ch.P["elbowL"] + Vector((0.4, 0.5, 0)))
-        R.pole("pole_elbowR", 0, ch.P["elbowR"] + Vector((-0.4, 0.5, 0)))
+        R.pole("pole_elbowL", 0, ch.P["elbowL"] + Vector((0.15, 0.25, -0.6)))
+        R.pole("pole_elbowR", 0, ch.P["elbowR"] + Vector((-0.15, 0.25, -0.6)))
         f = S.Face(ch, seed=i)
         f.expr(0.0, "neutral", smile=-0.2, lids=0.2)
         f.finalize(0.1)
