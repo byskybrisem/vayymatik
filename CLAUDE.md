@@ -13,6 +13,12 @@
 - RTK 1.2.1 kontrolü oturumda bir kez; yoksa scripts/setup-rtk.sh (kurulum başarısızsa ham komut). Telemetri kapalı, global hook yok. İzinli komutlar ve ham hata kuralları: docs/production-reference.md#rtk--komut-çıktısı-sıkıştırma-proje-bazlı-hook-yok. Render/ses/QA komutlarında RTK yok.
 - Uzun render/kurulum logunu dosyada eksiksiz sakla; bağlama tekrar tekrar basma. Seyrek ilerleme ve son durum/exit code yeterli; başarısızlıkta ilgili ham hata ve çevresini oku, gerekirse tam loga dön. QA raporunu gerçek sonuçtan doğrula. Hata veya başarısız testleri gizleme.
 
+## Uzun render — düşük token, tam kalite
+- Build/render süresini ve gerçek runner/arka plan komutu zaman sınırlarını başlamadan doğrula; gerekiyorsa desteklenen uzun timeout veya kalıcı runner kullan. Monitor süresi ile render süresini karıştırma; arka plan komutunun tek başına sınırsız olduğunu varsayma.
+- Her build'i yalnız bir kez başlat; mümkünse tek tamamlanma/hata olayı kullan. Monitor'u periyodik yeniden kurma, AI ile polling yapma, klip başına ajan uyandırma/bildirim veya gereksiz log okuma yapma. Kullanıcı istemedikçe ara durum mesajı verme. Teknik olarak zorunlu takip gerekiyorsa AI yerine runner/süreç düzeyinde düşük maliyetli takip kullan.
+- Tam log, exit code ve ilerlemeyi diskte sakla. Checkpoint/cache ve doğrulanmış klipleri koru; gerçek kesintide aktif süreç olmadığını kontrol edip mevcut checkpoint üzerinden devam et. Süreç çalışıyorsa ikinci build başlatma. Desteklenen süre/runner yetersizse açıkça bildir; işi bitmiş gösterme.
+- Token tasarrufu için çözünürlük, FPS, render paralelliği, görsel kalite, fizik, efekt, ses veya QA düşürülmez; mevcut hızlı üretim ayarları korunur. Sadece başarılı final QA ve gerçek teslimde veya müdahale gerektiren hatada kullanıcıya bildirim ver.
+
 ## Üretim ve teslim
 - `python3 -m vayy stills <konu> 0,60,120` ile örnek kareleri incele; `python3 -m vayy build <konu>`; yatay V2 için `<konu>@wide`. Aynı çalışma kopyasında build'leri paralel başlatma. Kesilirse aynı komutla mevcut checkpoint/cache üzerinden sürdür; doğrulanmış çıktıları gereksiz üretme. Yalnız ses değiştiyse audio/remux; ayrı QA için `python3 -m vayy qa <konu>`.
 - Konu: topics/<konu>/topic.json. Skill: shorts-script-to-scenes (senaryo), three-scene-builder (3D), remotion-video-creation (uygulama), render-qa (kontrol/teslim). Skill aracı yoksa ilgili SKILL.md'yi oku.
