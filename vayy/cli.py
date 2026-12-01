@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
         b.build(a.topic, render=False)
         return 0
     if a.command == "remux":
-        b.build(a.topic, render=False)
+        b.build(a.topic, render=False, reuse_picture=True)
         b.mux(a.topic)
         return 0
     if a.command == "stills":

@@ -6,7 +6,8 @@ import tempfile
 from pathlib import Path
 
 from ..paths import ENGINE
-from . import check_clip
+from .clip_cache import digest_file, publish, read_json, verify, write_json
+from .performance import stage
 
 
 def fingerprint(command, media):
@@ -17,8 +18,7 @@ def fingerprint(command, media):
                 if path.parent == ENGINE/"public/current" and path.name in {"mix.wav","timeline.json"}:
                     continue  # renderMedia is always muted
                 if path.parent == ENGINE/"public/current" and path.suffix==".mp4":
-                    with path.open("rb") as stream:
-                        media["current/"+path.name]=hashlib.file_digest(stream,"sha256").hexdigest()
+                    media["current/" + path.name] = digest_file(path)
                     continue
                 digest.update(str(path.relative_to(ENGINE)).encode())
                 with path.open("rb") as stream:
@@ -29,58 +29,77 @@ def fingerprint(command, media):
 
 
 def render_chunks(command, timeline, directory, output, chunk_size=120, runner=None):
-    media={}
-    folder = directory / fingerprint(command,media)
+    media = {}
+    folder = directory / fingerprint(command, media)
     folder.mkdir(parents=True, exist_ok=True)
+    total = timeline["durationInFrames"]
+    if total < 1 or chunk_size < 1:
+        raise ValueError("Kare sayısı ve checkpoint boyutu pozitif olmalı")
+    spec = dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"], frames=total)
+    log_index = command.index("--log") + 1 if "--log" in command else None
+    logs = []
     chunks = []
+    signatures = []
     with tempfile.TemporaryDirectory(dir=folder) as temp:
         work = Path(temp)
-        for first in range(0, timeline["durationInFrames"], chunk_size):
-            count = min(chunk_size, timeline["durationInFrames"] - first)
-            last=first+count
-            view={k:v for k,v in timeline.items() if k not in ("audioSrc","scenes","captions","disclaimer")}
-            view["scenes"]=[s for s in timeline.get("scenes",[]) if s["from"]<last and s["from"]+s["dur"]>first]
-            for k in ("captions","disclaimer"):
-                view[k]=[v for v in timeline.get(k,[]) if v["from"]<last and v["to"]>first]
-            props=json.dumps(view,sort_keys=True)
-            relevant={k:v for k,v in media.items() if k in props}
-            key=hashlib.sha256((props+json.dumps(relevant,sort_keys=True)).encode()).hexdigest()
+        for first in range(0, total, chunk_size):
+            count = min(chunk_size, total - first)
+            last = first + count
+            view = {k: v for k, v in timeline.items() if k not in ("audioSrc", "scenes", "captions", "disclaimer")}
+            view["scenes"] = [s for s in timeline.get("scenes", []) if s["from"] < last and s["from"] + s["dur"] > first]
+            for k in ("captions", "disclaimer"):
+                view[k] = [v for v in timeline.get(k, []) if v["from"] < last and v["to"] > first]
+            props = json.dumps(view, sort_keys=True)
+            relevant = {k: v for k, v in media.items() if k in props}
+            key = hashlib.sha256((props + json.dumps(relevant, sort_keys=True)).encode()).hexdigest()
             clip = folder / f"{first:08d}-{count}-{key}.mp4"
-            spec = dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"], frames=count)
-            valid = False
-            if clip.exists():
-                try:
-                    check_clip(clip, spec)
-                    valid = True
-                except (subprocess.CalledProcessError, ValueError, IndexError, KeyError):
-                    pass
+            clip_spec = dict(spec, frames=count)
             log = clip.with_suffix(".log.json")
-            if "--log" in command and not log.exists():
-                valid=False
-            if not valid:
+            entries = read_json(log) if log_index is not None else []
+            try:
+                if not isinstance(entries, list):
+                    raise ValueError("Checkpoint render logu eksik veya bozuk")
+                signature = verify(clip, clip_spec)
+            except (OSError, subprocess.CalledProcessError, ValueError, IndexError, KeyError):
                 part = work / clip.name
                 cmd = command.copy()
                 cmd[cmd.index("--out") + 1] = str(part)
-                if "--log" in cmd:
-                    cmd[cmd.index("--log")+1]=str(work/"log.json")
-                cmd += ["--frames", f"{first}-{first+count-1}"]
-                if runner:
-                    runner(cmd)
-                else:
-                    subprocess.run(cmd, cwd=ENGINE, check=True)
-                check_clip(part, spec)
-                if "--log" in cmd:
-                    (work/"log.json").replace(log)
-                part.replace(clip)
+                if log_index is not None:
+                    cmd[log_index] = str(part.with_suffix(".log.json"))
+                cmd += ["--frames", f"{first}-{last - 1}"]
+                with stage(directory.parent, "remotion-chunk", first=first, frames=count):
+                    if runner:
+                        runner(cmd)
+                    else:
+                        subprocess.run(cmd, cwd=ENGINE, check=True)
+                    signature = verify(part, clip_spec)
+                    if log_index is not None:
+                        entries = read_json(Path(cmd[log_index]))
+                        if not isinstance(entries, list):
+                            raise ValueError("Render geçerli bir log üretmedi")
+                        Path(cmd[log_index]).replace(log)
+                    publish(part, clip)
+            logs.extend(entries)
             chunks.append(clip)
-        listing = work / "clips.txt"
-        listing.write_text("".join(f"file '../{p.name}'\n" for p in chunks))
-        joined = work / "joined.mp4"
-        subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","0","-i",str(listing),
-                        "-c","copy",str(joined)],check=True)
-        check_clip(joined, dict(size=[timeline["width"],timeline["height"]],fps=timeline["fps"],
-                                frames=timeline["durationInFrames"]))
-        joined.replace(output)
-        if "--log" in command:
-            logs=[entry for part in chunks for entry in json.loads(part.with_suffix(".log.json").read_text())]
-            Path(command[command.index("--log")+1]).write_text(json.dumps(logs))
+            signatures.append([clip.name, signature])
+
+        receipt_path = output.with_suffix(".chunks.json")
+        receipt = read_json(receipt_path)
+        reused = False
+        if isinstance(receipt, dict) and receipt.get("chunks") == signatures:
+            try:
+                reused = verify(output, spec) == receipt.get("sha256")
+            except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError):
+                pass
+        if not reused:
+            listing = work / "clips.txt"
+            listing.write_text("".join(f"file '../{p.name}'\n" for p in chunks))
+            joined = work / "joined.mp4"
+            with stage(directory.parent, "ffmpeg-chunk-join", frames=total):
+                subprocess.run(["ffmpeg", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
+                                "-c", "copy", str(joined)], check=True)
+                signature = verify(joined, spec)
+                publish(joined, output)
+                write_json(receipt_path, dict(chunks=signatures, sha256=signature))
+        if log_index is not None and read_json(Path(command[log_index])) != logs:
+            write_json(Path(command[log_index]), logs)

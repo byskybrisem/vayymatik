@@ -11,18 +11,35 @@ import threading
 from pathlib import Path
 
 
+@functools.lru_cache(maxsize=1)
+def cgroups():
+    root = Path("/sys/fs/cgroup")
+    try:
+        for line in Path("/proc/self/cgroup").read_text().splitlines():
+            if line.startswith("0::"):
+                current = root / line[3:].lstrip("/")
+                return [current, *(p for p in current.parents if p == root or root in p.parents)]
+    except OSError:
+        pass
+    return [root]
+
+
 def slots(requested=None):
     cpu = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
     mem = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
-    try:
-        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
-        if quota != "max":
-            cpu = min(cpu, max(1, int(quota)//int(period)))
-        remaining = int(Path("/sys/fs/cgroup/memory.max").read_text()) - int(Path("/sys/fs/cgroup/memory.current").read_text())
-        mem = min(mem, remaining)
-    except (OSError, ValueError):
-        pass
-    return max(1, min(cpu, max(1, mem//(1800*1024**2)), requested or 4))
+    for group in cgroups():
+        try:
+            quota, period = (group / "cpu.max").read_text().split()
+            if quota != "max":
+                cpu = min(cpu, max(1, int(quota) // int(period)))
+        except (OSError, ValueError):
+            pass
+        try:
+            remaining = int((group / "memory.max").read_text()) - int((group / "memory.current").read_text())
+            mem = min(mem, remaining)
+        except (OSError, ValueError):
+            pass
+    return max(1, min(cpu, max(1, mem // (1800 * 1024**2)), requested or 4))
 
 
 @functools.lru_cache(maxsize=2)
@@ -58,7 +75,7 @@ def renderer(template, props, devices, profile):
 
 def disk_io():
     try:
-        rows=Path("/sys/fs/cgroup/io.stat").read_text().splitlines()
+        rows=(cgroups()[0] / "io.stat").read_text().splitlines()
         fields=[dict(x.split("=") for x in row.split()[1:]) for row in rows]
         return {k:sum(int(d.get(k,0)) for d in fields) for k in ("rbytes","wbytes")}
     except (ValueError,OSError):
@@ -79,7 +96,7 @@ def stage(folder, name, **extra):
     def poll():
         while True:
             try:
-                samples.append(int(Path("/sys/fs/cgroup/memory.current").read_text()))
+                samples.append(int((cgroups()[0] / "memory.current").read_text()))
             except (ValueError,OSError):
                 return
             if nvidia:

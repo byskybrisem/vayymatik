@@ -1,7 +1,9 @@
 """Negative delivery fixtures must never acquire publishable status."""
 import tempfile
+from copy import deepcopy
 import subprocess
 from pathlib import Path
+from vayy.build import _picture_recipe
 from vayy.studio.delivery import validate,native_sources
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -30,3 +32,16 @@ with tempfile.TemporaryDirectory() as tmp:
     else:
         raise AssertionError('upscaled source accepted')
     print('PASS: native resolution, audio, CFR and faststart delivery gates')
+
+# Sound-only inputs are independent from caption timing and scene controls.
+timeline = dict(audioSrc="old.wav", scenes=[{"props": {}}], captions=[{"from": 3, "to": 9}])
+authored = [{"drop": {"height": 1}}]
+recipe = _picture_recipe(timeline, authored, {})
+audio_only = deepcopy(timeline)
+audio_only["audioSrc"] = "new.wav"
+assert _picture_recipe(audio_only, authored, {}) == recipe
+retimed = deepcopy(timeline)
+retimed["captions"][0]["from"] = 4
+assert _picture_recipe(retimed, authored, {}) != recipe
+assert _picture_recipe(timeline, [{"drop": {"height": 2}}], {}) != recipe
+print("PASS: audio-only remux recipe detects changes to the picture")
