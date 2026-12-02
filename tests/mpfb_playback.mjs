@@ -56,3 +56,21 @@ closeTo(bone.quaternion, start);
 closeTo(elbow.quaternion, elbowStart);
 gesturePlayer.stop();
 console.log('PASS: exported gesture binds to both MPFB arm bones and seeks back to start');
+
+const grip = gltf.animations.find(({name}) => name === 'grip_right');
+assert(grip);
+const gripPlayer = createClipPlayer(first, grip);
+const wrist = first.getObjectByName('wristR');
+assert(wrist?.isBone);
+const fingertips = [2, 3, 4, 5].map((finger) => first.getObjectByName(`finger${finger}-3R`));
+assert(fingertips.every((tip) => tip?.isBone));
+const distances = () => fingertips.map((tip) =>
+	tip.getWorldPosition(new Vector3()).distanceTo(wrist.getWorldPosition(new Vector3())));
+gripPlayer.sample(0, false);
+const open = distances();
+gripPlayer.sample(29 / 30, false);
+assert(distances().every((distance, i) => distance < open[i] * 0.85));
+gripPlayer.sample(0, false);
+assert(distances().every((distance, i) => Math.abs(distance - open[i]) < 1e-6));
+gripPlayer.stop();
+console.log('PASS: exported grip brings all four finger joints closer to the wrist and releases');
