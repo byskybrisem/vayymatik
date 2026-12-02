@@ -47,6 +47,7 @@ def _resample(x: np.ndarray, sr: int) -> np.ndarray:
 
 
 _ALIGN_MODEL = {}
+_ALIGN_NAME = "medium"  # QA (vayy.qa.run_qa) aynı modelle ölçer; kelime başlangıçları modelden modele ~100 ms kayar
 
 
 def _line_asr(path: Path, log=print) -> list[dict] | None:
@@ -54,7 +55,7 @@ def _line_asr(path: Path, log=print) -> list[dict] | None:
     from .paths import CACHE
 
     key = hashlib.sha256(path.read_bytes()).hexdigest()[:24]
-    cf = CACHE / "voice-align" / f"small-{key}.json"
+    cf = CACHE / "voice-align" / f"{_ALIGN_NAME}-{key}.json"
     if cf.exists():
         return json.loads(cf.read_text(encoding="utf-8"))
     try:
@@ -62,7 +63,7 @@ def _line_asr(path: Path, log=print) -> list[dict] | None:
         from faster_whisper import WhisperModel
 
         if "m" not in _ALIGN_MODEL:
-            _ALIGN_MODEL["m"] = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+            _ALIGN_MODEL["m"] = WhisperModel(_ALIGN_NAME, device="cpu", compute_type="int8", cpu_threads=4)
         with tempfile.TemporaryDirectory() as td:
             wav = Path(td) / "x.wav"
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000", str(wav)], check=True)
@@ -78,8 +79,9 @@ def _line_asr(path: Path, log=print) -> list[dict] | None:
     return out
 
 
-def _align_words(words: list[dict], heard: list[dict]) -> list[dict]:
-    """Tahmini kelime zamanlarını duyulan kelime başlangıçlarına oturt; eşleşmeyen kelime tahminde kalır."""
+def _align_words(words: list[dict], heard: list[dict], bounds: tuple[float, float] | None = None) -> list[dict]:
+    """Tahmini kelime zamanlarını duyulan kelime başlangıçlarına oturt; eşleşmeyen kelime tahminde kalır.
+    bounds=(lo, hi): ölçülen konuşma aralığı; hiçbir kelime sesin enerji başlangıcından önce başlayamaz."""
     import difflib
     from .qa import _norm_words
 
@@ -97,6 +99,11 @@ def _align_words(words: list[dict], heard: list[dict]) -> list[dict]:
     cur = [starts.get(i, words[i]["start"]) for i in range(len(words))]
     for i in range(1, len(cur)):
         cur[i] = max(cur[i], cur[i - 1] + 0.05)  # sıra bozulmaz
+    if bounds:
+        lo, hi = bounds
+        n = len(cur)
+        for i in range(n):
+            cur[i] = min(max(cur[i], lo + 0.05 * i), hi - 0.1 - 0.05 * (n - 1 - i))
     out = []
     for i, w in enumerate(words):
         end = cur[i + 1] if i + 1 < len(words) else max(w["end"], cur[i] + 0.1)
@@ -139,7 +146,7 @@ def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dic
         t += d + pz
     heard = _line_asr(path)
     if heard:
-        words = _align_words(words, heard)
+        words = _align_words(words, heard, (t0, t1))
     return audio, words
 
 

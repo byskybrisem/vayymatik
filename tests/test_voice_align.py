@@ -31,6 +31,14 @@ class AlignWords(unittest.TestCase):
         out = _align_words(words, [])
         self.assertEqual([(w["start"], w["end"]) for w in out], [(0.0, 0.5), (0.5, 1.0)])
 
+    def test_bounds_keep_words_inside_measured_speech(self):
+        words = est(("Siz", 0.2, 0.5), ("trene", 0.5, 0.9), ("bindim.", 0.9, 1.3))
+        heard = [{"word": "Siz", "start": 0.08, "end": 0.4}, {"word": "trene", "start": 0.5, "end": 0.9}, {"word": "bindim", "start": 1.4, "end": 1.6}]
+        out = _align_words(words, heard, (0.2, 1.3))
+        self.assertGreaterEqual(out[0]["start"], 0.2)
+        self.assertLessEqual(out[-1]["start"], 1.3 - 0.1)
+        self.assertLessEqual(out[-1]["end"], 1.3 + 1e-9)
+
 
 if __name__ == "__main__":
     unittest.main()
