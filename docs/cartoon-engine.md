@@ -97,15 +97,61 @@ The complete QA is still required. Failed QA retains the MP4 as a diagnostic art
 approved publication. Metadata and reports are internal; send only the MP4 to the user and put
 platform-specific title/description/tags in the conversation. Do not attach a thumbnail unless requested.
 
-The distributed composite cache is conservative: exact complete input digest, encoder and browser
-versions, settings, and frame range. Explicit REMOTION_BROWSER is required for persistent reuse;
-without it, workers render the range. A changed complete input invalidates distributed composite
-checkpoints; do not claim per-range reuse across changed timelines until verified dependency-aware
-caching is implemented. Existing local checkpoints remain separate.
+### Cost-balanced shards
 
-Layout QA batches the same every-third-frame samples using renderFrames; the deterministic 13-frame
-fixture checks identical overflow findings at frames 3 and 9. Benchmark run 46893718986 measured
-1417 ms serial versus 430 ms batched for five samples. This is not a full-video speed guarantee.
-Production still requires real end-to-end validation, a trusted worker pool, and enough RAM, disk,
-network bandwidth and authorized capacity. Transferring the complete prepared input to every worker
-can be expensive; benchmark with real assets before choosing the number of workers.
+`partition()` cuts the global timeline into contiguous ranges whose *estimated cost*, not just frame count,
+is equal (within one frame). A scene's cost per frame comes from measured history
+(`.cache/cartoon-cost.json`, or `VAYY_COST_HISTORY` on a shared mount; each shard writes seconds/frame next to its
+MP4 and `collect` merges them), else the authored `props.renderCost` hint (relative, 1 = typical), else 1.
+Equal costs reproduce the exact 79–80-frame split. Measured seconds include per-shard Remotion start-up, so
+ratios are slightly compressed; this errs toward balance, never toward dropping frames.
+
+### Per-scene dependency cache
+
+A plate key uses `cartoon.scene_digest(entry)`: the entry file, every topic-local module it imports
+(transitively) and the `vayy-topic/` assets it references. npm packages and upstream modules are pinned by
+the revision. If a scene uses a dynamic `import()`/`require` the whole topic source is hashed; a non-literal
+`staticFile()` hashes the whole `cartoon/public` folder. Editing one scene (or a shared module only it imports)
+therefore invalidates that scene's plates only. Workers recheck their own scenes' digests before rendering.
+Plate keys changed format once (`crf12-v2`); existing plates are rendered again once.
+
+### Final composite reuse (range keys)
+
+Each composite range has a content key (`checkpoint.window_key`): the scenes, transitions, captions and
+disclaimers overlapping its frames, brand/global timeline fields, absolute frame numbers and the SHA-256 of the
+plates it references; plus a code fingerprint (engine sources, public assets, lock file, render scripts, CRF,
+preset) and a runtime identity (browser, ffmpeg, node). Audio is muted in these renders, so audio-only edits
+change no range. A validated shard with the same key is copied from the host cache
+(`VAYY_COMPOSITE_CACHE`, may be a shared mount; writes are atomic) instead of rendered. Frame count and
+dimensions are still validated, the join is a stream copy, and the audio is mixed and muxed once.
+Cross-host reuse needs a shared cache mount; without one, a range is reused only when it lands on a host that
+rendered it before. The `plan` step prints which ranges changed since the previous plan on that host.
+Local checkpoints (`studio/checkpoint.py`) share the same key and now ignore `--concurrency/--out/--log/--frames`.
+
+### Layout QA (batched, shardable)
+
+Layout QA samples every third frame (527 of 1,581) in one batched `renderFrames` run and never drops samples.
+`audit.mjs --shard I/N` takes interleaved samples; `--merge` joins shards and refuses missing, duplicate or
+mismatched ones; `run_qa` reuses a precomputed audit only for the identical input identity and full coverage.
+The workflow runs the sharded audit concurrently with the composite. `Audit.tsx` now re-measures text that is
+still parked off-screen on a tab's first paint: before this, a one-still-per-frame audit measured nothing on any
+sample and missed real overflows (0 findings versus 31 on the benchmark fixture).
+
+Measured on this repository's 4-core container, full-size fixture (1080×1920, 1,581 frames, 13 plate scenes,
+all transitions, captions, 527 samples), identical 527 frames and identical 31 findings in every mode:
+
+| Layout audit | Time |
+| --- | --- |
+| Legacy one-still-per-frame loop | 762.1 s |
+| Batched, concurrency 2 | 65.4 s (11.65×) |
+| Batched, concurrency 4 (QA default `slots(4)`) | 47.3 s (16.11×) |
+| 2 shard processes on the same host | 53.5 s (no gain on one host; sharding only helps across hosts) |
+
+Real-Remotion range test (`tests/composite_range_equivalence.py`): ranges rendered separately and joined equal the
+sequential render frame by frame (min PSNR 39.6 dB between two independent lossy encodes), frame order proven
+with a shifted-frame check, coded slices byte-identical to the shards (stream copy), missing/duplicate shards
+rejected, a one-page caption edit re-rendered 1 of 5 ranges, an untouched rerun rendered none.
+
+This is measured on one 4-core host. 20 runners were not available, so no 20-runner wall-clock time is claimed.
+`VAYY_RENDER_POOL_SIZE` (repository variable, set by the operator to the number of online trusted
+`vayymatik-render` runners, 1–20) caps the workflow; GitHub's API cannot be used by the workflow to verify it.
