@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: bu-sehirde-s01e01-render
   cancel-in-progress: false
@@ -99,6 +100,17 @@ jobs:
         with:
           pattern: plates-*
           path: plates-in
+          merge-multiple: false
+      - name: Reuse verified plates of the earlier run (no re-render)
+        run: |
+          RUN=$(jq -r '.reuse_run // empty' topics/$TOPIC/render_plan.json)
+          if [ -n "$RUN" ]; then
+            mkdir -p plates-in
+            gh run download "$RUN" --pattern 'plates-*' --dir plates-prev
+            cp -r plates-prev/. plates-in/ 2>/dev/null || true
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Place verified plates into the plate cache
         run: PYTHONPATH=. python scripts/cartoon_collect.py $TOPIC plates-in
       - name: Composite (Furkan voice, music, Foley, word captions), QA, delivery

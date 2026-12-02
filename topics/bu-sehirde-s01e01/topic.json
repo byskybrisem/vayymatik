@@ -6,7 +6,7 @@
   "provider": "external",
   "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
   "lead_in": 0.12,
-  "tail": 3.8
+  "tail": 4.2
  },
  "lines": [
   {
@@ -96,7 +96,20 @@
    "note": "Meydandaki Sayaç ekranına gökten dalış; isimler tek tek belirir",
    "props": {
     "entry": "Scene01_hook.tsx",
-    "seed": 1
+    "seed": 1,
+    "titles": [
+     {
+      "text": "Kızılırmak Meydanı",
+      "from": 2.6,
+      "dur": 1.8,
+      "kind": "rise",
+      "y": 330,
+      "size": 68,
+      "color": "gold",
+      "plate": false,
+      "kicker": "BU ŞEHİRDE"
+     }
+    ]
    }
   },
   {
@@ -138,7 +151,19 @@
    "note": "Karakolda Sabri arşiv dolabından eski dosyayı masaya koyar",
    "props": {
     "entry": "Scene04_polis.tsx",
-    "seed": 4
+    "seed": 4,
+    "titles": [
+     {
+      "text": "Karakol · Arşiv Odası",
+      "from": 2.2,
+      "dur": 1.8,
+      "kind": "rise",
+      "y": 330,
+      "size": 68,
+      "color": "gold",
+      "plate": false
+     }
+    ]
    }
   },
   {
@@ -180,7 +205,19 @@
    "note": "Mert koridorda yürür; kapı altındaki mektubu alır",
    "props": {
     "entry": "Scene07_mektup.tsx",
-    "seed": 7
+    "seed": 7,
+    "titles": [
+     {
+      "text": "Mert'in Evi · 3. Kat",
+      "from": 2.6,
+      "dur": 1.8,
+      "kind": "rise",
+      "y": 330,
+      "size": 68,
+      "color": "gold",
+      "plate": false
+     }
+    ]
    }
   },
   {
@@ -208,7 +245,19 @@
    "note": "Tren bileti ve 03:16",
    "props": {
     "entry": "Scene09_bilet.tsx",
-    "seed": 9
+    "seed": 9,
+    "titles": [
+     {
+      "text": "Son Tren · 03:16",
+      "from": 2.5,
+      "dur": 1.8,
+      "kind": "rise",
+      "y": 330,
+      "size": 68,
+      "color": "gold",
+      "plate": false
+     }
+    ]
    }
   },
   {
@@ -236,7 +285,20 @@
    "note": "Deniz yakın planda uyarır; kırmızı ışık yükselir",
    "props": {
     "entry": "Scene11_uyari.tsx",
-    "seed": 11
+    "seed": 11,
+    "titles": [
+     {
+      "text": "Deniz Aydın",
+      "from": 2.4,
+      "dur": 1.8,
+      "kind": "rise",
+      "y": 330,
+      "size": 68,
+      "color": "gold",
+      "plate": false,
+      "kicker": "Yıllardır Kayıp"
+     }
+    ]
    }
   },
   {
@@ -264,7 +326,43 @@
    "note": "Final: Mert karar anında; A/B seçenek ekranı",
    "props": {
     "entry": "Scene13_final.tsx",
-    "seed": 13
+    "seed": 13,
+    "titles": [
+     {
+      "text": "İstasyon · 03:16",
+      "from": 0.5,
+      "dur": 1.8,
+      "kind": "rise",
+      "y": 330,
+      "size": 68,
+      "color": "gold",
+      "plate": false
+     },
+     {
+      "text": "Kararı Sen Ver",
+      "from": 4.0,
+      "dur": 1.8,
+      "kind": "rise",
+      "y": 1580,
+      "size": 72,
+      "color": "white",
+      "plate": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "type": "cartoon",
+   "start": "@end-0.4",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Loop: açılış karesine (meydana dalış) geri dönüş",
+   "props": {
+    "entry": "Scene01_hook.tsx",
+    "seed": 1
    }
   }
  ],
@@ -527,12 +625,12 @@
   },
   {
    "type": "pop",
-   "at": "@end-3.8",
+   "at": "@end-4.2",
    "gain": -8
   },
   {
    "type": "pop",
-   "at": "@end-3.4",
+   "at": "@end-3.8",
    "gain": -8
   }
  ],

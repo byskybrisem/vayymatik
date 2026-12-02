@@ -5,7 +5,7 @@
   1080,
   1920
  ],
- "total_frames": 1581,
+ "total_frames": 1593,
  "frames": {
   "final": 187,
   "hook": 170,
@@ -19,69 +19,17 @@
   "dosya": 90,
   "dakika": 83,
   "sistem": 71,
-  "tarih": 71
+  "tarih": 71,
+  "loop": 12
  },
  "runners": [
   {
-   "idx": 0,
-   "frames": 187,
+   "idx": 8,
+   "frames": 12,
    "scenes": [
-    "final"
-   ]
-  },
-  {
-   "idx": 1,
-   "frames": 170,
-   "scenes": [
-    "hook"
-   ]
-  },
-  {
-   "idx": 2,
-   "frames": 150,
-   "scenes": [
-    "mektup"
-   ]
-  },
-  {
-   "idx": 3,
-   "frames": 219,
-   "scenes": [
-    "sistem",
-    "bilet"
-   ]
-  },
-  {
-   "idx": 4,
-   "frames": 219,
-   "scenes": [
-    "tarih",
-    "uyari"
-   ]
-  },
-  {
-   "idx": 5,
-   "frames": 215,
-   "scenes": [
-    "polis",
-    "dakika"
-   ]
-  },
-  {
-   "idx": 6,
-   "frames": 211,
-   "scenes": [
-    "isim",
-    "dosya"
-   ]
-  },
-  {
-   "idx": 7,
-   "frames": 210,
-   "scenes": [
-    "yazi",
-    "kardes"
+    "loop"
    ]
   }
- ]
+ ],
+ "reuse_run": 46884585772
 }
