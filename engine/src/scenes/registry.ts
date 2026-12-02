@@ -13,6 +13,7 @@ import {World3DScene} from '../three/World3DScene';
 // Sahne türü -> bileşen. Yeni sahne türü eklemek için buraya kaydedin.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const SCENES: Record<string, React.FC<any>> = {
+	cartoon: Cinematic, // native plates rendered by the pinned cartoon skill; no legacy visual fallback
 	cinematic: Cinematic,
 	earth: EarthScene,
 	road: RoadScene,
