@@ -147,10 +147,13 @@ all transitions, captions, 527 samples), identical 527 frames and identical 31 f
 | Batched, concurrency 4 (QA default `slots(4)`) | 47.3 s (16.11×) |
 | 2 shard processes on the same host | 53.5 s (no gain on one host; sharding only helps across hosts) |
 
-Real-Remotion range test (`tests/composite_range_equivalence.py`): ranges rendered separately and joined equal the
-sequential render frame by frame (min PSNR 39.6 dB between two independent lossy encodes), frame order proven
+Real-Remotion range test (`tests/composite_range_equivalence.py`, 120 frames, 5 ranges cut inside transitions, run at 270×480 and at
+1080×1920): joined ranges are as faithful to a near-lossless reference as the sequential render (1080×1920: mean 46.51 dB joined vs
+44.67 dB sequential, worst frame 37.68 dB in both; 270×480: 42.82 vs 42.89 dB), frame order proven
 with a shifted-frame check, coded slices byte-identical to the shards (stream copy), missing/duplicate shards
-rejected, a one-page caption edit re-rendered 1 of 5 ranges, an untouched rerun rendered none.
+rejected, a one-page caption edit re-rendered 1 of 5 ranges, an untouched rerun rendered none. Each range pays its own
+Remotion start-up (about 10 s at 1080×1920 here: 5 ranges in series 47.8 s versus 28.7 s sequential), which is why very small
+ranges are not worth more runners.
 
 This is measured on one 4-core host. 20 runners were not available, so no 20-runner wall-clock time is claimed.
 `VAYY_RENDER_POOL_SIZE` (repository variable, set by the operator to the number of online trusted
