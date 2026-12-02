@@ -57,6 +57,7 @@ def setup() -> Path:
     actual = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     if actual != REVISION:
         raise RuntimeError("Cartoon upstream revision mismatch")
+    subprocess.run(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"], check=True)
     studio = root / "studio"
     marker = root / ".vayy-ready"
     if not marker.exists() or not (studio / "node_modules/.bin/remotion").exists():
@@ -123,7 +124,7 @@ def _render_clip(studio: Path, entry: str, data: dict, spec: dict, destination: 
         raise RuntimeError(f"Cartoon render failed ({proc.returncode}): {log}")
 
 
-def prepare(timeline: dict, current: Path, source: Path, concurrency: int, log_dir: Path):
+def prepare(timeline: dict, current: Path, source: Path, concurrency: int, log_dir: Path, *, render_missing: bool = True):
     from .studio import check_clip
     from .studio.performance import stage
 
@@ -158,6 +159,8 @@ def prepare(timeline: dict, current: Path, source: Path, concurrency: int, log_d
                 valid = True
             except (ValueError, KeyError, IndexError, subprocess.CalledProcessError):
                 pass
+        if not valid and not render_missing:
+            continue
         with stage(log_dir, "cartoon-plate", hit=valid, frames=scene["dur"], key=key):
             if not valid:
                 if studio is None:
