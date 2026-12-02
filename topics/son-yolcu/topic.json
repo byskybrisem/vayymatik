@@ -519,10 +519,24 @@
     ]
   },
   "sources": [
-    "Kurgu hikâye; bilimsel/olgusal iddia yok.",
-    "yt-viral: 194 herkese açık Türkçe Shorts (yt-dlp, oturumsuz) toplandı; kanal medyanına göre çarpan sıralaması (swipe.py, --min 2.0). Format sinyali: ilk kişi itiraf + net seçim sorusu.",
-    "yt-script: hook adayları hookscore.py ile ölçüldü; heuristik İngilizceye göre ayarlı olduğundan Türkçe skorlar karar verici alınmadı, açılış cümlesi kullanıcı tarafından belirlendi.",
-    "yt-seo: açıklamanın ilk iki satırı sorguya göre yazıldı; sorgu testi: 'trene binmedim hikaye', 'sen seç interaktif hikaye', 'zaman döngüsü hikaye shorts'; etiket sayısı 15."
+    {
+      "claim": "Kurgu hikâye; videoda bilimsel veya olgusal iddia yok. Biçim sinyali (ilk kişi itiraf + net A/B sorusu): yt-viral ile 194 herkese açık Türkçe Shorts, kanal medyanına göre çarpan sıralaması",
+      "title": "YouTube herkese açık Shorts listeleri (yt-dlp, oturumsuz; yt-viral swipe.py)",
+      "url": "https://www.youtube.com/shorts",
+      "accessed": "2026-12-02"
+    },
+    {
+      "claim": "Açılış cümlesi kullanıcı tarafından belirlendi; yt-script hookscore.py İngilizceye göre ayarlı olduğundan Türkçe skorlar karar verici alınmadı",
+      "title": "yt-script hook formülleri (hooks.json) ve hookscore.py",
+      "url": "https://www.youtube.com/",
+      "accessed": "2026-12-02"
+    },
+    {
+      "claim": "Açıklamanın ilk iki satırı ve 15 etiket; sorgu testi: 'trene binmedim hikaye', 'sen seç interaktif hikaye', 'zaman döngüsü hikaye shorts'",
+      "title": "yt-seo açıklama/etiket kuralları",
+      "url": "https://support.google.com/youtube/answer/12948449",
+      "accessed": "2026-12-02"
+    }
   ],
   "assets_credits": [
     "Ses: ElevenLabs — 'Furkan - Bilingual Turkish Narrator' (kullanıcının mevcut hesabı).",

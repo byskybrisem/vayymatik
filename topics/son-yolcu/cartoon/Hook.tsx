@@ -16,7 +16,7 @@ export default defineScene((c) => {
   if (f < b) {
     // A: yakın plan, arkasından tren akar
     c.camera([
-      { f: 0, p: [0.2, 1.9, 5.6], l: [-1.2, 2.05, 1.7], fov: 44, roll: -6 },
+      { f: 0, p: [0.2, 1.9, 4.7], l: [-1.2, 2.05, 1.7], fov: 44, roll: -6 },
       { f: 46, p: [-0.7, 2.1, 3.9], l: [-1.2, 2.1, 1.7], fov: 36, roll: -4 },
       { f: b, p: [-0.9, 2.15, 3.4], l: [-1.2, 2.15, 1.7], fov: 34, roll: -4 },
     ]);
