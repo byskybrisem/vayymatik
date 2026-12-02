@@ -164,7 +164,7 @@ def finish(topic, artifacts):
     b = build_dir(topic)
     join(p,artifacts,b/"video_noaudio.mp4",b/"render_log.json")
     finalize_picture(topic)
-    deliver(topic)
+    deliver(topic, thumbnail=False)
     return 0 if run_qa(topic) else 2
 
 def main():
