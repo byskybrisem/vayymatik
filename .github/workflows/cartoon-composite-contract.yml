@@ -2,9 +2,9 @@ name: Cartoon composite contract
 on:
   push:
     branches: [chore/parallel-ci-standard]
-    paths: ['vayy/composite_parallel.py','vayy/build.py','tests/test_composite_parallel.py','.github/workflows/cartoon-composite-contract.yml']
+    paths: ['vayy/composite_parallel.py','vayy/build.py','vayy/studio/checkpoint.py','vayy/qa.py','tests/test_composite_parallel.py','.github/workflows/cartoon-composite-contract.yml']
   pull_request:
-    paths: ['vayy/composite_parallel.py','vayy/build.py','tests/test_composite_parallel.py','.github/workflows/cartoon-composite-contract.yml']
+    paths: ['vayy/composite_parallel.py','vayy/build.py','vayy/studio/checkpoint.py','vayy/qa.py','tests/test_composite_parallel.py','.github/workflows/cartoon-composite-contract.yml']
 permissions:
   contents: read
 jobs:

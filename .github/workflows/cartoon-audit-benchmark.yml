@@ -2,7 +2,7 @@ name: Cartoon compositor audit benchmark
 on:
   push:
     branches: [chore/parallel-ci-standard]
-    paths: ['engine/audit.mjs','engine/tests/audit*','.github/workflows/cartoon-audit-benchmark.yml']
+    paths: ['engine/audit.mjs','engine/tests/audit*','engine/render.mjs','vayy/composite_parallel.py','vayy/studio/checkpoint.py','tests/composite_range_equivalence.py','.github/workflows/cartoon-audit-benchmark.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,3 +22,10 @@ jobs:
       - name: Compare serial and batched audit on deterministic fixture
         working-directory: engine
         run: node tests/audit-benchmark.mjs
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Real Remotion ranges join to the sequential render (order, transitions, captions, stream copy, cache)
+        run: |
+          python -m pip install numpy
+          python tests/composite_range_equivalence.py

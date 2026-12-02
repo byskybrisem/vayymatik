@@ -4,10 +4,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {bundle} from '@remotion/bundler';
 import {selectComposition,renderStill} from '@remotion/renderer';
-import {auditFrames,sampleFrames} from '../audit.mjs';
+import {auditFrames,mergeAudits,sampleFrames,shardFrames} from '../audit.mjs';
 assert.deepEqual(sampleFrames(1581,3).length,527);
 assert.deepEqual(sampleFrames(13,3),[0,3,6,9,12]);
 assert.throws(()=>sampleFrames(13,0));
+assert.deepEqual(shardFrames(sampleFrames(13,3),0,2),[0,6,12]);
+assert.deepEqual(shardFrames(sampleFrames(13,3),1,2),[3,9]);
+assert.throws(()=>shardFrames([0],2,2));
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'audit-regression-'));
 try {
  const serveUrl=await bundle({entryPoint:path.resolve('tests/audit-fixture.tsx')});
@@ -27,5 +30,14 @@ try {
  assert.deepEqual(findings(serial),[3,9]);
  assert.deepEqual(findings(actual.logs.map(l=>l.text)),findings(serial));
  assert.equal(actual.frames_checked,frames.length);
+ const shards=[];
+ for(const i of [0,1,2]) shards.push(await auditFrames({serveUrl,chromiumOptions,composition,step:3,concurrency:2,shard:[i,3],identity:'x'}));
+ const merged=mergeAudits([shards[2],shards[0],shards[1]]);
+ assert.equal(merged.frames_checked,actual.frames_checked);
+ assert.deepEqual(merged.logs,actual.logs);
+ assert.deepEqual(findings(merged.logs.map(l=>l.text)),[3,9]);
+ assert.throws(()=>mergeAudits([shards[0],shards[1]]),/Missing or extra/);
+ assert.throws(()=>mergeAudits([shards[0],shards[0],shards[1]]),/Duplicate/);
+ assert.throws(()=>mergeAudits([shards[0],shards[1],{...shards[2],identity:'y'}]),/different inputs/);
  console.log(JSON.stringify({baseline_ms:baseline,batched_ms:parallel,frames:actual.frames_checked,findings:findings(serial)}));
 } finally {fs.rmSync(tmp,{recursive:true,force:true});}
