@@ -1,5 +1,5 @@
 import React, {useLayoutEffect} from 'react';
-import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {continueRender, delayRender, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {SceneSpec} from '../types';
 import {useBrand} from '../lib/theme';
 
@@ -52,24 +52,54 @@ export const Audit: React.FC<{scenes: SceneSpec[]}> = ({scenes}) => {
 	const {width, height} = useVideoConfig();
 	const b = useBrand();
 	const inTransition = scenes.some((s) => s.transitionIn && s.transitionIn.type !== 'cut' && frame >= s.from && frame < s.from + s.transitionIn.dur + 2);
+	// The first paint of a fresh browser tab is measured while the page is still parked off-screen
+	// (|top| in the hundreds of thousands). Such elements used to be skipped, so every sample taken in
+	// a fresh tab (the old one-still-per-frame audit) silently measured nothing. Re-measure them on the
+	// next frames, holding the frame with delayRender, until the page has its real position.
 	useLayoutEffect(() => {
 		if (inTransition) return;
-		const els = Array.from(document.querySelectorAll<HTMLElement>('[data-safe]'));
-		for (const el of els) {
-			if (!settled(el)) continue;
-			const r = textRects(el);
-			if (!r || Math.abs(r.top) > 5000) continue;
-			const kind = el.dataset.safe;
-			const m = kind === 'tag' ? {l: 0, r: width, t: 0, b: height} : {l: b.safe.left - 24, r: width - b.safe.right + 70, t: b.safe.top - 70, b: height - b.safe.bottom + 40};
-			const issues: string[] = [];
-			if (r.left < m.l) issues.push(`sol ${Math.round(r.left)}<${m.l}`);
-			if (r.right > m.r) issues.push(`sağ ${Math.round(r.right)}>${m.r}`);
-			if (r.top < m.t) issues.push(`üst ${Math.round(r.top)}<${m.t}`);
-			if (r.bottom > m.b) issues.push(`alt ${Math.round(r.bottom)}>${m.b}`);
-			const box = el.getBoundingClientRect();
-			if (r.right - r.left > box.width + 4 && kind !== 'tag') issues.push(`metin kutudan geniş ${Math.round(r.right - r.left)}>${Math.round(box.width)}`);
-			if (issues.length) console.warn('[OVERFLOW] ' + JSON.stringify({frame, kind, issues, text: (el.innerText || '').slice(0, 60)}));
-		}
+		let handle: number | null = null;
+		let attempts = 0;
+		const measure = (): boolean => {
+			const els = Array.from(document.querySelectorAll<HTMLElement>('[data-safe]'));
+			let pending = false;
+			for (const el of els) {
+				if (!settled(el)) continue;
+				const r = textRects(el);
+				if (!r) continue;
+				if (Math.abs(r.top) > 5000) {
+					pending = true;
+					continue;
+				}
+				const kind = el.dataset.safe;
+				const m = kind === 'tag' ? {l: 0, r: width, t: 0, b: height} : {l: b.safe.left - 24, r: width - b.safe.right + 70, t: b.safe.top - 70, b: height - b.safe.bottom + 40};
+				const issues: string[] = [];
+				if (r.left < m.l) issues.push(`sol ${Math.round(r.left)}<${m.l}`);
+				if (r.right > m.r) issues.push(`sağ ${Math.round(r.right)}>${m.r}`);
+				if (r.top < m.t) issues.push(`üst ${Math.round(r.top)}<${m.t}`);
+				if (r.bottom > m.b) issues.push(`alt ${Math.round(r.bottom)}>${m.b}`);
+				const box = el.getBoundingClientRect();
+				if (r.right - r.left > box.width + 4 && kind !== 'tag') issues.push(`metin kutudan geniş ${Math.round(r.right - r.left)}>${Math.round(box.width)}`);
+				if (issues.length) console.warn('[OVERFLOW] ' + JSON.stringify({frame, kind, issues, text: (el.innerText || '').slice(0, 60)}));
+			}
+			return pending;
+		};
+		if (!measure()) return;
+		handle = delayRender('audit: page still off-screen');
+		const retry = () => {
+			attempts++;
+			if (measure() && attempts < 40) {
+				setTimeout(retry, 50);
+				return;
+			}
+			if (handle !== null) continueRender(handle);
+			handle = null;
+		};
+		setTimeout(retry, 50);
+		return () => {
+			if (handle !== null) continueRender(handle);
+			handle = null;
+		};
 	});
 	return null;
 };
