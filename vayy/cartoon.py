@@ -84,6 +84,84 @@ def _digest(source: Path) -> str:
     return digest.hexdigest()
 
 
+# --- Per-scene dependency tracking -------------------------------------------------
+# A plate depends on its entry file, every topic-local module it (transitively) imports and the
+# topic assets it references. Everything else (npm packages, upstream bridge modules, models)
+# is pinned by REVISION. Anything the static scan cannot resolve falls back to the whole source
+# (or whole public folder), so a cache hit is never claimed on incomplete evidence.
+_MODULE_EXT = (".tsx", ".ts", ".jsx", ".js", ".mjs", ".json")
+_SPECIFIER = re.compile(
+    r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*|\bimport\s+)(['"])([^'"\n]+)\1""")
+_DYNAMIC = re.compile(r"""\b(?:import|require)\s*\(\s*(?!['"])""")
+_STATIC_CALL = re.compile(r"\bstaticFile\s*\(")
+_STATIC_LITERAL = re.compile(r"""\bstaticFile\s*\(\s*(['"])([^'"\n$`]*)\1\s*\)""")
+_ASSET_REF = re.compile(r"""vayy-topic/([^'"`\s)$]*)""")
+
+
+def _resolve_module(base: Path, specifier: str, source: Path):
+    target = (base.parent / specifier).resolve()
+    if not target.is_relative_to(source.resolve()):
+        return None  # upstream module of the pinned revision
+    candidates = [target] + [target.with_name(target.name + ext) for ext in _MODULE_EXT]
+    candidates += [target / ("index" + ext) for ext in _MODULE_EXT]
+    return next((c for c in candidates if c.is_file()), None)
+
+
+def scene_dependencies(source: Path, entry: str) -> dict:
+    """Files a scene entry can read, or fallback markers when the scan is not exhaustive."""
+    source = source.resolve()
+    public = source / "public"
+    modules, assets = set(), set()
+    whole_source = whole_public = False
+    pending = [scene_entry(source, entry).resolve()]
+    while pending:
+        path = pending.pop()
+        if path in modules:
+            continue
+        modules.add(path)
+        if path.suffix not in {".tsx", ".ts", ".jsx", ".js", ".mjs"}:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if _DYNAMIC.search(text):
+            whole_source = True
+        if len(_STATIC_CALL.findall(text)) != len(_STATIC_LITERAL.findall(text)):
+            whole_public = True
+        for _, spec in _SPECIFIER.findall(text):
+            if spec.startswith("."):
+                found = _resolve_module(path, spec, source)
+                if found is not None:
+                    pending.append(found)
+        for ref in [m[1] for m in _STATIC_LITERAL.findall(text)] + _ASSET_REF.findall(text):
+            ref = ref.removeprefix("vayy-topic/")
+            if not ref or ref.endswith("/"):
+                whole_public = whole_public or public.is_dir()
+                continue
+            asset = (public / ref).resolve()
+            if asset.is_file() and asset.is_relative_to(public):
+                assets.add(asset)
+            elif asset.is_dir() and asset.is_relative_to(public):
+                assets.update(p.resolve() for p in asset.rglob("*") if p.is_file())
+    return dict(modules=sorted(modules), assets=sorted(assets), whole_source=whole_source, whole_public=whole_public)
+
+
+def scene_digest(source: Path, entry: str) -> str:
+    """Content identity of one scene's real dependencies (see scene_dependencies)."""
+    dep = scene_dependencies(source, entry)
+    if dep["whole_source"]:
+        return _digest(source)
+    root = source.resolve()
+    files = set(dep["modules"]) | set(dep["assets"])
+    if dep["whole_public"] and (root / "public").is_dir():
+        files |= {p.resolve() for p in _files(root / "public")}
+    digest = hashlib.sha256(b"scene-deps-v1\0" + entry.encode() + b"\0")
+    for path in sorted(files):
+        if path.is_symlink():
+            raise ValueError(f"Symlink is not allowed in cartoon sources: {path}")
+        digest.update(str(path.relative_to(root)).encode() + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def _stage_source(studio: Path, source: Path):
     # One build at a time per workspace (same contract as engine/public/current).
     target = studio / "src/videos/vayy-topic"
@@ -130,14 +208,17 @@ def _render_clip(studio: Path, entry: str, data: dict, spec: dict, destination: 
 
 
 def plate_identity(timeline: dict, scene: dict, source_hash: str, gl: str):
-    """Canonical identity shared by local rendering and distributed workers."""
+    """Canonical identity shared by local rendering and distributed workers.
+
+    source_hash is the scene's own dependency digest (scene_digest), so editing one scene
+    never invalidates the plates of unrelated scenes."""
     props = scene["props"]
     data = {k: v for k, v in props.items() if k not in {
-        "entry", "titles", "plateTitles", "src", "sourceSize", "renderProfile", "renderBackend"
+        "entry", "titles", "plateTitles", "src", "sourceSize", "renderProfile", "renderBackend", "renderCost"
     }}
     spec = dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"], frames=scene["dur"])
     key = hashlib.sha256(json.dumps(
-        [REVISION, source_hash, props["entry"], data, spec, gl, "crf12-v1"], sort_keys=True
+        [REVISION, source_hash, props["entry"], data, spec, gl, "crf12-v2"], sort_keys=True
     ).encode()).hexdigest()
     return data, spec, key
 
@@ -149,9 +230,11 @@ def prepare(timeline: dict, current: Path, source: Path, concurrency: int, log_d
     scenes = [s for s in timeline["scenes"] if s["type"] == "cartoon"]
     if not scenes:
         return
-    source_hash = _digest(source)
+    digests = {}
     for scene in scenes:
-        scene_entry(source, scene["props"].get("entry"))
+        entry = scene["props"].get("entry")
+        scene_entry(source, entry)
+        digests.setdefault(entry, scene_digest(source, entry))
     gl = os.environ.get("VAYY_CARTOON_GL", "swangle")
     if gl not in {"swangle", "angle", "egl", "vulkan", "swiftshader"}:
         raise ValueError("Invalid VAYY_CARTOON_GL")
@@ -162,7 +245,7 @@ def prepare(timeline: dict, current: Path, source: Path, concurrency: int, log_d
     for scene in scenes:
         props = scene["props"]
         entry = props["entry"]
-        data, spec, key = plate_identity(timeline, scene, source_hash, gl)
+        data, spec, key = plate_identity(timeline, scene, digests[entry], gl)
         clip = folder / (key + ".mp4")
         valid = False
         if clip.exists():

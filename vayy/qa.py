@@ -175,6 +175,34 @@ def _contact_sheet(path: Path, dur: float, out: Path, n: int = 18, size=(270,480
     return ts
 
 
+AUDIT_STEP = 3  # every 3rd frame: never reduced
+
+
+def audit_identity() -> str:
+    """Hash of everything the layout audit can see: engine code, audit settings, the whole timeline
+    window and the plates it references. Equal identity means an equal audit result."""
+    from .paths import ENGINE_PUBLIC
+    from .studio.checkpoint import fingerprint, window_key
+    timeline = json.loads((ENGINE_PUBLIC / "current/timeline.json").read_text(encoding="utf-8"))
+    media: dict = {}
+    code = fingerprint(["node", "audit.mjs", "--step", str(AUDIT_STEP)], media)
+    return code + window_key(timeline, 0, timeline["durationInFrames"], media)
+
+
+def reusable_audit(path: Path):
+    """A previously computed full-coverage audit (e.g. sharded across runners) for the same inputs."""
+    try:
+        audit = json.loads(path.read_text(encoding="utf-8"))
+        from .paths import ENGINE_PUBLIC
+        frames = json.loads((ENGINE_PUBLIC / "current/timeline.json").read_text(encoding="utf-8"))["durationInFrames"]
+        if (audit.get("identity") == audit_identity() and audit["step"] == AUDIT_STEP
+                and audit["frames_checked"] == -(-frames // AUDIT_STEP) and isinstance(audit["logs"], list)):
+            return audit
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
 def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
     from .build import load_topic
 
@@ -301,8 +329,12 @@ def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
     from .paths import ENGINE
 
     audit_p = bdir / "audit_log.json"
-    subprocess.run(["node", "audit.mjs", "--step", "3", "--out", str(audit_p)], cwd=ENGINE, check=True)
-    audit = json.loads(audit_p.read_text(encoding="utf-8"))
+    audit = reusable_audit(audit_p)
+    if audit is None:
+        from .studio.performance import slots
+        subprocess.run(["node", "audit.mjs", "--step", str(AUDIT_STEP), "--concurrency", str(slots(4)),
+                        "--identity", audit_identity(), "--out", str(audit_p)], cwd=ENGINE, check=True)
+        audit = json.loads(audit_p.read_text(encoding="utf-8"))
     over = [json.loads(e["text"].split("[OVERFLOW] ", 1)[1]) for e in audit["logs"]]
     frames_bad = sorted({o["frame"] for o in over})
     add("Taşan/güvenli alan dışı metin yok (yerleşmiş karelerde)", len(over) == 0,

@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -14,6 +15,7 @@ from pathlib import Path
 
 from .paths import ENGINE, ENGINE_PUBLIC, build_dir
 from .studio import check_clip
+from .studio.checkpoint import fingerprint, window_key
 from .studio.performance import slots
 from .cartoon_parallel import safe_topic
 
@@ -33,22 +35,36 @@ def ranges(total, workers):
 def spec(timeline, frames):
     return dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"], frames=frames)
 
-def digest_inputs():
-    # Conservative identity: every visual input, source, dependency lock and render script.
-    # Includes audio/timeline to avoid stale results across edits. No unsafe partial reuse.
-    h = hashlib.sha256()
-    for folder in ("src", "public"):
-        for p in sorted((ENGINE/folder).rglob("*")):
-            if p.is_file():
-                h.update(str(p.relative_to(ENGINE)).encode()+b"\0")
-                with p.open("rb") as f:
-                    h.update(hashlib.file_digest(f,"sha256").digest())
-    for name in ("package-lock.json","render.mjs","lib.mjs"):
-        h.update((ENGINE/name).read_bytes())
-    return h.hexdigest()
+def settings(crf, preset):
+    # Pixel-relevant render flags only (see studio.checkpoint.VOLATILE); render.mjs/lib.mjs, the
+    # engine sources, lock file and public assets are hashed by checkpoint.fingerprint.
+    return ["node", "render.mjs", "--crf", str(crf), "--preset", preset]
+
+
+def identities(timeline, rngs, crf, preset):
+    """Code/settings fingerprint plus one content key per frame range.
+
+    A range key covers only what can change its pixels: the scenes, captions, disclaimers and
+    plate files overlapping the range, brand and global timeline fields, and its absolute frame
+    numbers (grain, springs and transitions are frame-driven). Audio is muted in these renders, so
+    audio-only edits never invalidate a range, and an edit invalidates only the ranges it touches."""
+    media = {}
+    code = fingerprint(settings(crf, preset), media)
+    keys = {r["idx"]: window_key(timeline, r["first"], r["last"]+1, media) for r in rngs}
+    return code, keys
+
+
+def affected(old, new):
+    """Indices of ranges in `new` whose content key is absent from `old` (same frame bounds)."""
+    if old is None or old.get("fingerprint") != new["fingerprint"]:
+        return [r["idx"] for r in new["ranges"]]
+    before = {(r["first"], r["last"], old["keys"][str(r["idx"])]) for r in old["ranges"]}
+    return [r["idx"] for r in new["ranges"] if (r["first"], r["last"], new["keys"][str(r["idx"])]) not in before]
+
 
 def plan_path(topic):
     return build_dir(safe_topic(topic))/"composite-plan.json"
+
 
 def plan(topic, workers):
     from .build import load_topic
@@ -58,51 +74,104 @@ def plan(topic, workers):
         raise ValueError("Expected prepared native cartoon timeline")
     if timeline["fps"] != 30 or (timeline["width"],timeline["height"]) not in {(1080,1920),(1920,1080)}:
         raise ValueError("Expected native full HD, 30 FPS")
-    data = dict(topic=topic, digest=digest_inputs(), ranges=ranges(timeline["durationInFrames"],workers),
+    rngs = ranges(timeline["durationInFrames"], workers)
+    crf, preset = brand["render"]["crf"], brand["render"].get("preset", "slow")
+    code, keys = identities(timeline, rngs, crf, preset)
+    data = dict(topic=topic, fingerprint=code, keys={str(i): k for i, k in keys.items()}, ranges=rngs,
                 total=timeline["durationInFrames"], width=timeline["width"], height=timeline["height"],
-                fps=timeline["fps"], crf=brand["render"]["crf"], preset=brand["render"].get("preset","slow"))
-    plan_path(topic).write_text(json.dumps(data,sort_keys=True))
+                fps=timeline["fps"], crf=crf, preset=preset)
+    old = None
+    try:
+        old = json.loads(plan_path(topic).read_text())
+        if old.get("topic") != topic:
+            old = None
+    except (OSError, ValueError):
+        pass
+    data["affected"] = affected(old, data)
+    plan_path(topic).write_text(json.dumps(data, sort_keys=True))
     return data
+
 
 def read_plan(topic):
     p = json.loads(plan_path(topic).read_text())
-    if p["topic"] != topic or p["ranges"] != ranges(p["total"],len(p["ranges"])) or p["digest"] != digest_inputs():
+    if p["topic"] != topic or p["ranges"] != ranges(p["total"], len(p["ranges"])):
+        raise ValueError("Composite input or frame coverage mismatch")
+    timeline = json.loads((ENGINE_PUBLIC/"current/timeline.json").read_text())
+    if timeline["durationInFrames"] != p["total"]:
+        raise ValueError("Composite input or frame coverage mismatch")
+    code, keys = identities(timeline, p["ranges"], p["crf"], p["preset"])
+    if code != p["fingerprint"] or {str(i): k for i, k in keys.items()} != p["keys"]:
         raise ValueError("Composite input or frame coverage mismatch")
     return p
+
+
+def _browser():
+    # Mirrors engine/lib.mjs findBrowser so the cache is bound to the executable that renders.
+    explicit = os.environ.get("REMOTION_BROWSER")
+    if explicit and Path(explicit).is_file():
+        return explicit
+    base = Path("/opt/pw-browsers")
+    if base.is_dir():
+        found = sorted(base.glob("chromium_headless_shell*/chrome-headless-shell-linux64/chrome-headless-shell"), reverse=True)
+        if found:
+            return str(found[0])
+    return None  # Remotion-managed browser: pinned by package-lock.json (already fingerprinted)
+
+
+def runtime_identity():
+    parts = [platform.system(), platform.machine()]
+    for command in (["ffmpeg", "-version"], ["node", "--version"]):
+        parts.append(subprocess.check_output(command, text=True).splitlines()[0])
+    browser = _browser()
+    parts.append(subprocess.check_output([browser, "--version"], text=True).strip() if browser else "remotion-managed")
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+
+def cache_dir(p, runtime=None):
+    root = Path(os.environ.get("VAYY_COMPOSITE_CACHE", str(Path.home()/".cache/vayymatik/composite")))
+    folder = root/(runtime or runtime_identity())[:24]/p["fingerprint"][:32]
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def cache_name(p, r):
+    return f"{r['first']:08d}-{r['last']-r['first']+1}-{p['keys'][str(r['idx'])]}.mp4"
+
 
 def filename(r):
     return f"{r['idx']:03d}-{r['first']:08d}-{r['last']:08d}.mp4"
 
 def render(topic, idx):
-    p = read_plan(topic)
+    return render_range(read_plan(topic), idx)
+
+
+def render_range(p, idx):
     r = next(x for x in p["ranges"] if x["idx"]==idx)
     name = filename(r)
     count = r["last"]-r["first"]+1
     out = Path("composite-out")
     out.mkdir(exist_ok=True)
-    # Cache only identical complete input/render settings on the selected trusted worker.
-    # Bind browser/encoder versions when an explicit browser is configured; otherwise avoid persistent cache.
-    browser = os.environ.get("REMOTION_BROWSER")
-    cache = None
-    if browser and Path(browser).is_file():
-        identity = hashlib.sha256(json.dumps([p["digest"],p["crf"],p["preset"],
-            subprocess.check_output([browser,"--version"],text=True),
-            subprocess.check_output(["ffmpeg","-version"],text=True)],sort_keys=True).encode()).hexdigest()
-        cache = Path(os.environ.get("VAYY_COMPOSITE_CACHE",str(Path.home()/".cache/vayymatik/composite")))/identity
-        cache.mkdir(parents=True,exist_ok=True)
+    cache = cache_dir(p)
+    stored = cache/cache_name(p, r)
+
     def validate(clip):
-        check_clip(clip,spec(p,count))
-    if cache:
-        old = cache/name
-        try:
-            validate(old)
-            logs = json.loads(old.with_suffix(".json").read_text())
-            if not isinstance(logs,list): raise ValueError("Invalid checkpoint log")
-            shutil.copy2(old,out/name)
-            shutil.copy2(old.with_suffix(".json"),(out/name).with_suffix(".json"))
-            return
-        except (OSError,ValueError,KeyError,IndexError,subprocess.CalledProcessError):
-            pass
+        check_clip(clip, spec(p, count))
+
+    def emit(clip, log):
+        shutil.copy2(clip, out/name)
+        shutil.copy2(log, (out/name).with_suffix(".json"))
+
+    # Reuse only a validated range with the identical content key, settings, engine and runtime.
+    try:
+        validate(stored)
+        if not isinstance(json.loads(stored.with_suffix(".json").read_text()), list):
+            raise ValueError("Invalid checkpoint log")
+        emit(stored, stored.with_suffix(".json"))
+        print(f"[composite] range {idx} frames {r['first']}-{r['last']}: verified cache hit", flush=True)
+        return
+    except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError):
+        pass
+    print(f"[composite] range {idx} frames {r['first']}-{r['last']}: rendering", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         clip = Path(tmp)/name
         log = clip.with_suffix(".json")
@@ -111,15 +180,14 @@ def render(topic, idx):
                         "--crf",str(p["crf"]),"--preset",p["preset"]],cwd=ENGINE,check=True)
         validate(clip)
         if not isinstance(json.loads(log.read_text()),list): raise ValueError("Invalid render log")
-        shutil.copy2(clip,out/name)
-        shutil.copy2(log,(out/name).with_suffix(".json"))
-        if cache:
-            with tempfile.TemporaryDirectory(dir=cache) as d:
-                candidate = Path(d)/name
-                shutil.copy2(clip,candidate)
-                shutil.copy2(log,candidate.with_suffix(".json"))
-                candidate.with_suffix(".json").replace((cache/name).with_suffix(".json"))
-                candidate.replace(cache/name)
+        emit(clip, log)
+        # Atomic publication: concurrent writers on a shared cache can only race to identical content.
+        with tempfile.TemporaryDirectory(dir=cache) as d:
+            candidate = Path(d)/stored.name
+            shutil.copy2(clip, candidate)
+            shutil.copy2(log, candidate.with_suffix(".json"))
+            os.replace(candidate.with_suffix(".json"), stored.with_suffix(".json"))
+            os.replace(candidate, stored)
 
 def join(p, artifacts, output, log_path):
     if p["ranges"] != ranges(p["total"],len(p["ranges"])):
@@ -174,6 +242,7 @@ def main():
         from .build import build
         build(topic,render=False,prepare_composite=True)
         p=plan(topic,int(args[0]))
+        print("COMPOSITE_AFFECTED="+json.dumps(p["affected"]))
         print("COMPOSITE_MATRIX="+json.dumps({"include":[{"idx":r["idx"]} for r in p["ranges"]]}))
     elif action=="render":
         render(topic,int(args[0]))

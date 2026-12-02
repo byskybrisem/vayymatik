@@ -9,8 +9,37 @@ from ..paths import ENGINE
 from . import check_clip
 
 
+# Values that never change a frame's pixels. Keeping them out of the identity lets a build with a
+# different worker count, output path or frame range reuse every verified chunk.
+VOLATILE = {"--out", "--log", "--concurrency", "--frames"}
+
+
+def normalized(command):
+    kept, skip = [], False
+    for part in command:
+        if skip:
+            skip = False
+        elif part in VOLATILE:
+            skip = True
+        else:
+            kept.append(part)
+    return kept
+
+
+def window_key(timeline, first, last, media):
+    """Identity of frames [first, last): only the scenes, captions and disclaimers that overlap the
+    window (transitions live in their own scene spec) plus the digests of the plates they reference."""
+    view = {k: v for k, v in timeline.items() if k not in ("audioSrc", "scenes", "captions", "disclaimer")}
+    view["scenes"] = [s for s in timeline.get("scenes", []) if s["from"] < last and s["from"]+s["dur"] > first]
+    for k in ("captions", "disclaimer"):
+        view[k] = [v for v in timeline.get(k, []) if v["from"] < last and v["to"] > first]
+    props = json.dumps(view, sort_keys=True)
+    relevant = {k: v for k, v in media.items() if k in props}
+    return hashlib.sha256((props + json.dumps(relevant, sort_keys=True)).encode()).hexdigest()
+
+
 def fingerprint(command, media):
-    digest = hashlib.sha256(json.dumps(command).encode())
+    digest = hashlib.sha256(json.dumps(normalized(command)).encode())
     for folder in ("src", "public"):
         for path in sorted((ENGINE / folder).rglob("*")):
             if path.is_file():
@@ -38,13 +67,7 @@ def render_chunks(command, timeline, directory, output, chunk_size=120, runner=N
         for first in range(0, timeline["durationInFrames"], chunk_size):
             count = min(chunk_size, timeline["durationInFrames"] - first)
             last=first+count
-            view={k:v for k,v in timeline.items() if k not in ("audioSrc","scenes","captions","disclaimer")}
-            view["scenes"]=[s for s in timeline.get("scenes",[]) if s["from"]<last and s["from"]+s["dur"]>first]
-            for k in ("captions","disclaimer"):
-                view[k]=[v for v in timeline.get(k,[]) if v["from"]<last and v["to"]>first]
-            props=json.dumps(view,sort_keys=True)
-            relevant={k:v for k,v in media.items() if k in props}
-            key=hashlib.sha256((props+json.dumps(relevant,sort_keys=True)).encode()).hexdigest()
+            key=window_key(timeline,first,last,media)
             clip = folder / f"{first:08d}-{count}-{key}.mp4"
             spec = dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"], frames=count)
             valid = False
