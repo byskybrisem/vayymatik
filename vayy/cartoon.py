@@ -97,7 +97,7 @@ def _stage_source(studio: Path, source: Path):
 
 
 def _render_clip(studio: Path, entry: str, data: dict, spec: dict, destination: Path,
-                 concurrency: int, log: Path, gl: str):
+                 concurrency: int, log: Path, gl: str, frame_range: tuple[int, int] | None = None):
     root = studio / "src/vayy-root.tsx"
     main = studio / "src/vayy-entry.ts"
     module = "./videos/vayy-topic/" + entry.removesuffix(".tsx")
@@ -117,11 +117,29 @@ def _render_clip(studio: Path, entry: str, data: dict, spec: dict, destination: 
     command = ["npx", "--no-install", "remotion", "render", "src/vayy-entry.ts", "VayyCartoon",
                str(destination.resolve()), "--muted", f"--gl={gl}", f"--concurrency={concurrency}",
                "--timeout=180000", "--crf=12", "--log=verbose"]
+    if frame_range is not None:
+        first, last = frame_range
+        if not 0 <= first <= last < spec["frames"]:
+            raise ValueError("Invalid cartoon frame range")
+        command.append(f"--frames={first}-{last}")
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", encoding="utf-8") as stream:
         proc = subprocess.run(command, cwd=studio, stdout=stream, stderr=subprocess.STDOUT)
     if proc.returncode:
         raise RuntimeError(f"Cartoon render failed ({proc.returncode}): {log}")
+
+
+def plate_identity(timeline: dict, scene: dict, source_hash: str, gl: str):
+    """Canonical identity shared by local rendering and distributed workers."""
+    props = scene["props"]
+    data = {k: v for k, v in props.items() if k not in {
+        "entry", "titles", "plateTitles", "src", "sourceSize", "renderProfile", "renderBackend"
+    }}
+    spec = dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"], frames=scene["dur"])
+    key = hashlib.sha256(json.dumps(
+        [REVISION, source_hash, props["entry"], data, spec, gl, "crf12-v1"], sort_keys=True
+    ).encode()).hexdigest()
+    return data, spec, key
 
 
 def prepare(timeline: dict, current: Path, source: Path, concurrency: int, log_dir: Path, *, render_missing: bool = True):
@@ -144,13 +162,7 @@ def prepare(timeline: dict, current: Path, source: Path, concurrency: int, log_d
     for scene in scenes:
         props = scene["props"]
         entry = props["entry"]
-        data = {k: v for k, v in props.items() if k not in {
-            "entry", "titles", "plateTitles", "src", "sourceSize", "renderProfile", "renderBackend"
-        }}
-        spec = dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"], frames=scene["dur"])
-        key = hashlib.sha256(json.dumps(
-            [REVISION, source_hash, entry, data, spec, gl, "crf12-v1"], sort_keys=True
-        ).encode()).hexdigest()
+        data, spec, key = plate_identity(timeline, scene, source_hash, gl)
         clip = folder / (key + ".mp4")
         valid = False
         if clip.exists():
@@ -163,6 +175,8 @@ def prepare(timeline: dict, current: Path, source: Path, concurrency: int, log_d
             continue
         with stage(log_dir, "cartoon-plate", hit=valid, frames=scene["dur"], key=key):
             if not valid:
+                if os.environ.get('VAYY_CARTOON_REQUIRE_CACHE') == '1':
+                    raise RuntimeError(f'Missing validated distributed plate: {scene["id"]}')
                 if studio is None:
                     studio = setup()
                     _stage_source(studio, source)
