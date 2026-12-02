@@ -1,0 +1,127 @@
+name: Cartoon distributed renderer
+# Production content runs only on explicitly provisioned, trusted render hosts.
+# Do not attach persistent self-hosted runners to an untrusted public PR workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Authored topic ID (or topic@wide)
+        required: true
+        type: string
+      workers:
+        description: Maximum parallel render jobs (1-20)
+        required: true
+        default: '20'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cartoon-distributed-production
+  cancel-in-progress: false
+env:
+  TOPIC: ${{ inputs.topic }}
+  VAYY_CARTOON_GL: ${{ vars.VAYY_CARTOON_GL || 'swangle' }}
+jobs:
+  plan:
+    # Operator must register isolated trusted hosts and explicitly enable the pool.
+    if: github.ref == 'refs/heads/main' && vars.VAYY_RENDER_POOL_READY == 'true'
+    runs-on: [self-hosted, linux, vayymatik-render]
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validate pre-provisioned tools and build timeline
+        env:
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          [[ "$TOPIC" =~ ^[A-Za-z0-9_-]+(@wide)?$ ]]
+          [[ "$WORKERS" =~ ^([1-9]|1[0-9]|20)$ ]]
+          command -v ffmpeg && command -v ffprobe
+          python -m pip install -r requirements.txt
+          python -m vayy audio "$TOPIC"
+      - id: plan
+        env:
+          WORKERS: ${{ inputs.workers }}
+        run: echo "matrix=$(python -m vayy.cartoon_parallel plan "$TOPIC" "$WORKERS")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributed-plan
+          path: build/${{ inputs.topic }}/distributed-plan.json
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 3
+  render:
+    needs: plan
+    runs-on: [self-hosted, linux, vayymatik-render]
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributed-plan
+          path: build/${{ inputs.topic }}
+      - name: Render assigned exact ranges
+        env:
+          IDX: ${{ matrix.idx }}
+        run: |
+          command -v ffmpeg && command -v ffprobe && command -v node
+          python -m vayy.cartoon_parallel render "$TOPIC" "$IDX"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartoon-shards-${{ matrix.idx }}
+          path: shards-out/
+          overwrite: true
+          if-no-files-found: warn
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartoon-logs-${{ matrix.idx }}
+          path: build/${{ inputs.topic }}/shard-${{ matrix.idx }}/
+          overwrite: true
+          if-no-files-found: ignore
+          retention-days: 3
+  assemble:
+    needs: [plan, render]
+    runs-on: [self-hosted, linux, vayymatik-render]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributed-plan
+          path: build/${{ inputs.topic }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cartoon-shards-*
+          path: shards-in
+      - name: Install compositor and validate all shards
+        run: |
+          python -m pip install -r requirements.txt
+          npm --prefix engine ci --no-audit --no-fund
+          python -m vayy audio "$TOPIC"
+          python -m vayy.cartoon_parallel collect "$TOPIC" shards-in
+      - name: Composite without regenerating missing plates; run full QA
+        env:
+          VAYY_CARTOON_REQUIRE_CACHE: '1'
+        run: python -m vayy build "$TOPIC"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: cartoon-final
+          path: deliverables/${{ inputs.topic }}/
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 7
