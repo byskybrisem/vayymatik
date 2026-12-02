@@ -1,0 +1,110 @@
+name: Cartoon native render benchmark
+on:
+  push:
+    branches: [test/cartoon-render-performance]
+    paths: ['.github/workflows/cartoon-performance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    name: "${{ matrix.variant.name }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        variant:
+          - {name: single-worker, concurrency: 1, frames: '100-111'}
+          - {name: two-workers, concurrency: 2, frames: '100-111'}
+          - {name: four-workers, concurrency: 4, frames: '100-111'}
+    env:
+      VARIANT: ${{ matrix.variant.name }}
+      WORKERS: ${{ matrix.variant.concurrency }}
+      FRAMES: ${{ matrix.variant.frames }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact previously rendered skill
+        run: |
+          git init "$RUNNER_TEMP/cartoon-demo"
+          git -C "$RUNNER_TEMP/cartoon-demo" fetch --depth=1 https://github.com/EssouliAnas/claude-animated-shorts.git 772f51f425fcc9e17f205d454946efe035134e6f
+          git -C "$RUNNER_TEMP/cartoon-demo" checkout --detach FETCH_HEAD
+      - name: Install locked dependencies and original assets
+        working-directory: ${{ runner.temp }}/cartoon-demo/studio
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/get-models.mjs
+          npx remotion browser ensure
+      - name: Render identical 12 native frames and collect timing
+        working-directory: ${{ runner.temp }}/cartoon-demo/studio
+        run: |
+          OUT="$RUNNER_TEMP/cartoon-benchmark"
+          mkdir -p "$OUT"
+          export OUT
+          lscpu > "$OUT/cpu.txt"
+          free -m > "$OUT/memory.txt"
+          cat /sys/fs/cgroup/cpu.max >> "$OUT/cpu.txt" || true
+          export START_NS="$(date +%s%N)"
+          set +e
+          npx --no-install remotion render src/index.ts BridgeShort "$OUT/demo.mp4" --frames="$FRAMES" --muted --gl=swangle --concurrency="$WORKERS" --timeout=180000 --crf=18 --log=verbose > "$OUT/render.log" 2>&1
+          export RENDER_EXIT=$?
+          set -e
+          export END_NS="$(date +%s%N)"
+          python3 - <<'PY'
+          import os, json, re
+          from pathlib import Path
+          out = Path(os.environ["OUT"])
+          log = re.sub(r"\x1b\[[0-9;]*m", "", (out/"render.log").read_text())
+          elapsed=(int(os.environ["END_NS"])-int(os.environ["START_NS"]))/1e9
+          match=re.search(r"Rendering frames done in\s+(\d+)ms",log)
+          frames=re.findall(r"Rendered (\d+)/12",log)
+          data=dict(variant=os.environ["VARIANT"],concurrency=int(os.environ["WORKERS"]),frames_requested=os.environ["FRAMES"],frames_reported=max(map(int,frames),default=0),wall_seconds=elapsed,render_seconds=int(match.group(1))/1000 if match else None,exit_code=int(os.environ["RENDER_EXIT"]),file_bytes=(out/"demo.mp4").stat().st_size if (out/"demo.mp4").exists() else 0)
+          (out/"metrics.json").write_text(json.dumps(data,indent=2))
+          print(json.dumps(data,indent=2))
+          if data["exit_code"] or data["frames_reported"]!=12 or not data["file_bytes"]:
+              raise SystemExit("Render did not complete")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-${{ matrix.variant.name }}
+          path: ${{ runner.temp }}/cartoon-benchmark/
+          if-no-files-found: warn
+          retention-days: 3
+  compare:
+    if: always()
+    needs: benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: benchmark-*
+          path: results
+      - name: Compare measurements (not estimated final-video time)
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          rows=[json.loads(p.read_text()) for p in Path("results").glob("*/metrics.json")]
+          rows.sort(key=lambda x:x["concurrency"])
+          ok=[x for x in rows if x["exit_code"]==0 and x["frames_reported"]==12 and x["render_seconds"] and x["file_bytes"]]
+          base=next((x for x in ok if x["concurrency"]==2),None)
+          lines=["# Native cartoon benchmark","Identical frames 100–111, swangle, CRF 18, original post chain.","| Workers | Render seconds | Wall seconds | Speed vs 2 workers |","|---:|---:|---:|---:|"]
+          for row in ok:
+              ratio=f'{base["render_seconds"]/row["render_seconds"]:.2f}x' if base else "N/A"
+              lines.append(f'| {row["concurrency"]} | {row["render_seconds"]:.2f} | {row["wall_seconds"]:.2f} | {ratio} |')
+          if len(ok)!=3: lines.append("Incomplete comparison: one or more jobs did not produce all frames.")
+          text="\n".join(lines)
+          print(text)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f: f.write(text+"\n")
+          Path("results/comparison.json").write_text(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-performance-report
+          path: results/
+          retention-days: 3
