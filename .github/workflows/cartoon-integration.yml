@@ -1,0 +1,51 @@
+name: Cartoon engine integration test
+on:
+  push:
+    branches: [feat/cartoon-primary-engine]
+    paths: ['.github/workflows/cartoon-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests -p test_cartoon.py -v
+      - run: python -m compileall -q vayy
+      - working-directory: engine
+        run: npm ci --no-audit --no-fund && npm run typecheck
+  native-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ensure ffmpeg and ffprobe
+        run: |
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version
+      - name: Render and verify native cartoon plate
+        run: PYTHONPATH=. python tests/cartoon_render_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartoon-integration-smoke
+          path: build/cartoon-integration-smoke/
+          if-no-files-found: warn
+          retention-days: 3
