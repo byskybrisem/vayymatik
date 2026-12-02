@@ -55,6 +55,24 @@ visuals for regression tests; they are not new-video templates.
   before re-rendering. A new video cannot be produced without authored scene code.
 
 
+## Runner modes (GitHub-hosted ubuntu-24.04 + optional self-hosted)
+
+- **Hosted `ubuntu-24.04`** (default, free standard runner; GitHub Free allows 20 concurrent jobs, the real limit).
+  `.github/workflows/ci.yml` runs every independent software check as its own job: one unit job per
+  `tests/test_*.py` module, engine typecheck, a native Cartoon plate render smoke test and the real-Remotion
+  composite range-equivalence test (270×480, bounded), then one `gate` job. Nothing is padded to reach 20: the
+  concurrent job count is the number of independent checks, and GitHub's queue enforces the account limit.
+  `.github/actions/setup-hosted` installs Python 3.12, Node 22, ffmpeg and content-keyed caches (lock-file hash).
+- **`cartoon-distributed.yml`** takes `runner: ubuntu-24.04 | self-hosted`. A `select` job picks the runner and the
+  real worker cap (hosted: min(requested, 20, optional `VAYY_HOSTED_JOBS`); self-hosted: the operator-attested
+  `VAYY_RENDER_POOL_SIZE`). Hosted mode accepts only bounded validation topics (`"validation": true` in topic.json):
+  GitHub's terms do not allow Actions as a general content-render farm, so continuous content production uses the
+  local engine (`python3 -m vayy build <topic>`). Self-hosted stays an alternative for an authorized, verified pool;
+  it is not required. Native render shards, parallel final composite, per-scene plate cache, range-keyed composite
+  reuse and batched layout QA are unchanged in both modes; a final `verify` job requires every stage to succeed.
+- No larger/paid runners and no add-on subscriptions. `tests/test_ci_contract.py` enforces: only `ubuntu-24.04` or the
+  self-hosted label set, `fail-fast: false`, `max-parallel` ≤ 20, a gate over all jobs.
+
 ## Permanent 20-way render orchestration
 
 `vayy/cartoon_parallel.py` plans exact frame ranges, not just whole scenes. A 1,581-frame episode

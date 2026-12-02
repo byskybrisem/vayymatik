@@ -1,0 +1,91 @@
+name: CI (hosted ubuntu-24.04)
+# Software development, integration and bounded render-validation jobs on standard GitHub-hosted
+# ubuntu-24.04 runners (free on this public repository; no larger/paid runners, no add-on plan).
+# Every job below is independent real work; the number of concurrent jobs is the number of
+# independent checks (GitHub Free allows 20 concurrent jobs; the account limit, not padding, decides).
+# Continuous video production is NOT run here: it uses the local engine (see docs/cartoon-engine.md).
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONPATH: .
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        module: [test_cartoon, test_cartoon_parallel, test_composite_parallel, test_qa_audit_reuse, test_scene_deps, test_ci_contract]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+      - run: python -m pip install pyyaml==6.0.2
+      - run: python -m compileall -q vayy
+      - run: python -m unittest tests.${{ matrix.module }} -v
+  typecheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        with:
+          engine-deps: 'true'
+          python-requirements: 'false'
+      - working-directory: engine
+        run: npm run typecheck
+  render-smoke:
+    # Real native Cartoon plate render + validation on a hosted runner (bounded fixture, not content production).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+      - run: python tests/cartoon_render_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-render-smoke
+          path: build/cartoon-integration-smoke/
+          if-no-files-found: warn
+          retention-days: 3
+  range-equivalence:
+    # Real Remotion composite ranges joined by stream copy vs. a near-lossless reference (270x480, bounded).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      REMOTION_BROWSER: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        with:
+          engine-deps: 'true'
+      - run: python tests/composite_range_equivalence.py 270x480
+  gate:
+    # Single required result: every independent job above must have succeeded.
+    if: always()
+    needs: [unit, typecheck, render-smoke, range-equivalence]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || { echo "::error::a required CI job did not succeed ($r)"; exit 1; }; done

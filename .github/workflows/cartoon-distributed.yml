@@ -1,6 +1,10 @@
 name: Cartoon distributed renderer
-# Production content runs only on explicitly provisioned, trusted render hosts.
-# Do not attach persistent self-hosted runners to an untrusted public PR workflow.
+# Two runner modes (input `runner`):
+#   ubuntu-24.04  standard GitHub-hosted runners, free, up to 20 concurrent jobs on GitHub Free.
+#                 Allowed only for bounded validation topics (topic.json "validation": true);
+#                 continuous content production is refused here and uses the local engine.
+#   self-hosted   explicitly provisioned trusted render hosts (alternative, needs VAYY_RENDER_POOL_*).
+# Never attach persistent self-hosted runners to an untrusted public PR workflow.
 on:
   workflow_dispatch:
     inputs:
@@ -9,10 +13,18 @@ on:
         required: true
         type: string
       workers:
-        description: Maximum parallel render jobs (1-20)
+        description: Maximum parallel render jobs (1-20); capped by real capacity
         required: true
         default: '20'
         type: string
+      runner:
+        description: Runner mode
+        required: true
+        default: ubuntu-24.04
+        type: choice
+        options:
+          - ubuntu-24.04
+          - self-hosted
 permissions:
   contents: read
 concurrency:
@@ -22,30 +34,72 @@ env:
   TOPIC: ${{ inputs.topic }}
   VAYY_CARTOON_GL: ${{ vars.VAYY_CARTOON_GL || 'swangle' }}
 jobs:
-  plan:
-    # Operator must register isolated trusted hosts and explicitly enable the pool.
-    if: github.ref == 'refs/heads/main' && vars.VAYY_RENDER_POOL_READY == 'true'
-    runs-on: [self-hosted, linux, vayymatik-render]
-    timeout-minutes: 45
+  select:
+    # Chooses the runner mode and the real worker cap. Cheap hosted job; never exceeds 20.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-      workers: ${{ steps.capacity.outputs.workers }}
+      ok: ${{ steps.pick.outputs.ok }}
+      hosted: ${{ steps.pick.outputs.hosted }}
+      runs_on: ${{ steps.pick.outputs.runs_on }}
+      workers: ${{ steps.pick.outputs.workers }}
     steps:
-      - id: capacity
-        # Never exceed what the operator attests is registered and online (VAYY_RENDER_POOL_SIZE,
-        # at most 20). GitHub's API does not let this workflow verify runner count itself.
-        env:
-          REQUESTED: ${{ inputs.workers }}
-          DECLARED: ${{ vars.VAYY_RENDER_POOL_SIZE }}
-        run: |
-          [[ "$REQUESTED" =~ ^([1-9]|1[0-9]|20)$ ]]
-          [[ "$DECLARED" =~ ^([1-9]|1[0-9]|20)$ ]] || { echo "::error::Set repository variable VAYY_RENDER_POOL_SIZE (1-20) to the number of online trusted vayymatik-render runners"; exit 1; }
-          workers=$(( REQUESTED < DECLARED ? REQUESTED : DECLARED ))
-          echo "workers=$workers" >> "$GITHUB_OUTPUT"
-          echo "Requested $REQUESTED, operator-declared pool $DECLARED: using $workers worker(s). Capacity is attested, not verified, by this workflow." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - id: pick
+        env:
+          RUNNER_MODE: ${{ inputs.runner }}
+          REQUESTED: ${{ inputs.workers }}
+          POOL_READY: ${{ vars.VAYY_RENDER_POOL_READY }}
+          DECLARED: ${{ vars.VAYY_RENDER_POOL_SIZE }}
+          HOSTED_CAP: ${{ vars.VAYY_HOSTED_JOBS }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          [[ "$TOPIC" =~ ^[A-Za-z0-9_-]+(@wide)?$ ]]
+          [[ "$REQUESTED" =~ ^([1-9]|1[0-9]|20)$ ]]
+          if [ "$RUNNER_MODE" = ubuntu-24.04 ]; then
+            # Bounded validation only: GitHub's terms do not allow Actions as a general content-render farm.
+            python - "$TOPIC" <<'PY'
+          import json, sys
+          topic = sys.argv[1].split("@")[0]
+          if not json.load(open(f"topics/{topic}/topic.json")).get("validation") is True:
+              sys.exit("::error::Hosted ubuntu-24.04 runs only bounded validation topics (topic.json \"validation\": true). Continuous content production uses the local engine (python3 -m vayy build) or an authorized self-hosted pool.")
+          PY
+            cap=20
+            if [[ "$HOSTED_CAP" =~ ^([1-9]|1[0-9]|20)$ ]]; then cap=$HOSTED_CAP; fi
+            workers=$(( REQUESTED < cap ? REQUESTED : cap ))
+            { echo "ok=true"; echo "hosted=true"; echo 'runs_on="ubuntu-24.04"'; echo "workers=$workers"; } >> "$GITHUB_OUTPUT"
+            echo "Hosted ubuntu-24.04: requested $REQUESTED, GitHub Free concurrency limit/cap $cap: using $workers worker(s)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            [ "$REF" = refs/heads/main ] || { echo "::error::Self-hosted production runs only from main"; exit 1; }
+            [ "$POOL_READY" = true ] || { echo "::error::Set VAYY_RENDER_POOL_READY=true only after the trusted pool is verified"; exit 1; }
+            [[ "$DECLARED" =~ ^([1-9]|1[0-9]|20)$ ]] || { echo "::error::Set repository variable VAYY_RENDER_POOL_SIZE (1-20) to the number of online trusted vayymatik-render runners"; exit 1; }
+            workers=$(( REQUESTED < DECLARED ? REQUESTED : DECLARED ))
+            { echo "ok=true"; echo "hosted=false"; echo 'runs_on=["self-hosted","linux","vayymatik-render"]'; echo "workers=$workers"; } >> "$GITHUB_OUTPUT"
+            echo "Self-hosted: requested $REQUESTED, operator-declared pool $DECLARED: using $workers worker(s). Capacity is attested, not verified." >> "$GITHUB_STEP_SUMMARY"
+          fi
+  plan:
+    needs: select
+    if: needs.select.outputs.ok == 'true'
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      workers: ${{ needs.select.outputs.workers }}
+    steps:
+      - id: capacity
+        env:
+          WORKERS: ${{ needs.select.outputs.workers }}
+        run: echo "workers=$WORKERS" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        if: needs.select.outputs.hosted == 'true'
+        with:
+          engine-deps: 'true'
       - name: Validate pre-provisioned tools and build timeline
         env:
           WORKERS: ${{ steps.capacity.outputs.workers }}
@@ -67,8 +121,8 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   render:
-    needs: plan
-    runs-on: [self-hosted, linux, vayymatik-render]
+    needs: [select, plan]
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
     timeout-minutes: 360
     strategy:
       fail-fast: false
@@ -78,6 +132,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        if: needs.select.outputs.hosted == 'true'
+        with:
+          engine-deps: 'true'
       - uses: actions/download-artifact@v4
         with:
           name: distributed-plan
@@ -105,8 +163,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
   prepare-composite:
-    needs: [plan, render]
-    runs-on: [self-hosted, linux, vayymatik-render]
+    needs: [select, plan, render]
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
     timeout-minutes: 360
     outputs:
       matrix: ${{ steps.prepare.outputs.matrix }}
@@ -115,6 +173,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        if: needs.select.outputs.hosted == 'true'
+        with:
+          engine-deps: 'true'
       - uses: actions/download-artifact@v4
         with:
           name: distributed-plan
@@ -162,8 +224,8 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   composite:
-    needs: prepare-composite
-    runs-on: [self-hosted, linux, vayymatik-render]
+    needs: [select, prepare-composite]
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
     timeout-minutes: 360
     strategy:
       fail-fast: false
@@ -173,6 +235,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        if: needs.select.outputs.hosted == 'true'
+        with:
+          engine-deps: 'true'
       - uses: actions/download-artifact@v4
         with:
           name: composite-input
@@ -195,8 +261,8 @@ jobs:
           retention-days: 3
   audit:
     # Runs concurrently with `composite`: the layout audit reads the prepared timeline, not the final MP4.
-    needs: prepare-composite
-    runs-on: [self-hosted, linux, vayymatik-render]
+    needs: [select, prepare-composite]
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -206,6 +272,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        if: needs.select.outputs.hosted == 'true'
+        with:
+          engine-deps: 'true'
       - uses: actions/download-artifact@v4
         with:
           name: composite-input
@@ -230,13 +300,17 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   assemble:
-    needs: [prepare-composite, composite, audit]
-    runs-on: [self-hosted, linux, vayymatik-render]
+    needs: [select, prepare-composite, composite, audit]
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        if: needs.select.outputs.hosted == 'true'
+        with:
+          engine-deps: 'true'
       - uses: actions/download-artifact@v4
         with:
           name: composite-input
@@ -283,3 +357,15 @@ jobs:
           overwrite: true
           if-no-files-found: warn
           retention-days: 7
+  verify:
+    # Single result: every stage must have succeeded (no partial success is reported as done).
+    if: always() && needs.select.outputs.ok == 'true'
+    needs: [select, plan, render, prepare-composite, composite, audit, assemble]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || { echo "::error::a stage did not succeed ($r)"; exit 1; }; done
