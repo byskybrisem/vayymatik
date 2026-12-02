@@ -270,9 +270,9 @@ export class Station {
     this.doorPool = pool(R, 4, 3.6, 3.4, [0.0, 0.5, 0.36]);
     const mkLetter = (ch: string, col: string) => {
       const c = new Cv(256, 256);
-      c.draw(ch, (g, w, h) => { g.clearRect(0, 0, w, h); g.font = `bold 230px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 16; g.strokeStyle = "#12060a"; g.strokeText(ch, w / 2, h / 2 + 10); g.fillStyle = col; g.fillText(ch, w / 2, h / 2 + 10); });
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: c.tex, transparent: true, depthWrite: false, color: new THREE.Color(2.6, 2.6, 2.6), fog: false }));
-      m.layers.set(NOINK); m.visible = false; m.rotation.y = Math.PI; R.add(m); return m;
+      c.draw(ch, (g, w, h) => { g.clearRect(0, 0, w, h); g.font = `bold 190px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 9; g.strokeStyle = "#12060a"; g.strokeText(ch, w / 2, h / 2 + 8); g.fillStyle = col; g.fillText(ch, w / 2, h / 2 + 8); });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: c.tex, transparent: true, depthWrite: false, depthTest: false, color: new THREE.Color(2.6, 2.6, 2.6), fog: false }));
+      m.renderOrder = 20; m.layers.set(NOINK); m.visible = false; m.rotation.y = Math.PI; R.add(m); return m;
     };
     this.letA = mkLetter("A", "#ff6a4a"); this.letA.position.set(-4, 4.5, 4.6);
     this.letB = mkLetter("B", "#5affb4"); this.letB.position.set(4, 4.5, 4.6);
