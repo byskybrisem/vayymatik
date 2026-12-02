@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import os
 import re
 import shutil
@@ -34,16 +33,24 @@ def partition(scenes, workers=MAX_WORKERS):
     if any(type(s["dur"]) is not int or s["dur"] < 1 for s in scenes):
         raise ValueError("Scene durations must be positive frame counts")
     total = sum(s["dur"] for s in scenes)
-    target = math.ceil(total / workers)
-    parts = [
-        {"scene": s["id"], "first": first, "last": min(s["dur"], first+target)-1}
-        for s in scenes for first in range(0, s["dur"], target)
-    ]
-    bins = [{"idx": i, "frames": 0, "parts": []} for i in range(min(workers, len(parts)))]
-    for p in sorted(parts, key=lambda p: (-(p["last"]-p["first"]+1), p["scene"], p["first"])):
-        b = min(bins, key=lambda b: (b["frames"], b["idx"]))
-        b["parts"].append(p)
-        b["frames"] += p["last"]-p["first"]+1
+    count = min(workers, total)
+    base, extra = divmod(total, count)
+    bins = []
+    scene_index, first = 0, 0
+    for idx in range(count):
+        budget = base + int(idx < extra)
+        runner = {"idx": idx, "frames": budget, "parts": []}
+        remaining = budget
+        while remaining:
+            s = scenes[scene_index]
+            take = min(remaining, s["dur"] - first)
+            runner["parts"].append({"scene": s["id"], "first": first, "last": first+take-1})
+            remaining -= take
+            first += take
+            if first == s["dur"]:
+                scene_index += 1
+                first = 0
+        bins.append(runner)
     return bins
 
 
