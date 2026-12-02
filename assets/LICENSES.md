@@ -39,4 +39,4 @@ V2.1 parametrik varlıkları aynı deponun üretim dallarından seçildi. Şerit
 | Dosya | Kaynak | Lisans | SHA-256 |
 |---|---|---|---|
 | `models/human/human_mpfb_clean_rig.glb` | MPFB2 v2.0.18 temel insan; yardımcı grupları (HelperGeometry, JointCubes, helper-skirt/tights/hair/genital) silindi; nötr cilt materyali; 163 kemikli default rig; `scripts/anatomy/mpfb_export_clean.py` | Aynı: temel varlık CC0 1.0, çıktı kısıtsız | `e46a7483aba733586d26a92d72b770156ceebf4b6f22739d97c881dcc3caa0ae` |
-| `models/human/human_mpfb_clean_anim.glb` | Yukarıdaki + `idle` ve `gesture_right_arm` klipleri; `scripts/anatomy/mpfb_add_clips.py` | Aynı | `c7e5ff7cc43241e6cb1093c144551216ee1a070da488152adcc193ac67feffd7` |
+| `models/human/human_mpfb_clean_anim.glb` | Yukarıdaki + `idle`, `gesture_right_arm` ve `grip_right` (sağ parmak kıvırma) klipleri; `scripts/anatomy/mpfb_add_grip.py`; `scripts/anatomy/mpfb_add_clips.py` | Aynı | `e834309a1b23a7cb725940045af18b5b3c7d47fe64aa1fd4afba7f0f9a553063` |
