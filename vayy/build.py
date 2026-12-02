@@ -96,6 +96,8 @@ def _inject_talk(obj, lines_by_id: dict, scene_start: float):
 def build(topic_id: str, render: bool = True, stills: list[int] | None = None, concurrency: int = 4, crf: int | None = None) -> dict:
     t_start = time.time()
     topic, brand = load_topic(topic_id)
+    from .cartoon import validate_topic
+    cartoon = validate_topic(topic_id, topic)
     from .studio.performance import slots, stage
     concurrency = slots(concurrency)
     fps = brand["render"]["fps"]
@@ -208,6 +210,10 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     log(f"    {astats}")
 
     # 6) Motor girdileri
+    if cartoon and (render or stills):
+        from .cartoon import prepare as prepare_cartoon
+        with stage(bdir, "cartoon-preparation"):
+            prepare_cartoon(timeline, cur, TOPICS / topic_id.removesuffix("@wide") / "cartoon", concurrency, bdir)
     log("6/8 Motor girdileri (engine/public/current)")
     geo = topic.get("geo", {})
     make_mask(cur / "geo_mask.png", geo.get("highlight_a"), geo.get("highlight_b"))
