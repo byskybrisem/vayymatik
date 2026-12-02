@@ -40,6 +40,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Ensure ffmpeg and ffprobe
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version | head -1
       - name: Python dependencies
         run: python -m pip install -r requirements.txt
       - name: Restore already verified plates and the pinned upstream
@@ -79,6 +85,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Ensure ffmpeg and ffprobe
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version | head -1
       - name: Dependencies
         run: |
           python -m pip install -r requirements.txt
