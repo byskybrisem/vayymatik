@@ -1,7 +1,9 @@
 from vayy.studio.checkpoint import render_chunks
+from vayy.studio import clip_cache
 from vayy.paths import BUILD
 from pathlib import Path
 import tempfile
+from unittest.mock import patch
 BUILD.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=BUILD) as temp:
     d=Path(temp)
@@ -16,12 +18,21 @@ subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=64x64:rat
     cmd=['python',str(script),'--out',str(d/'final.mp4')]
     def run():
         render_chunks(cmd,dict(width=64,height=64,fps=30,durationInFrames=9),d/'cache',d/'final.mp4',3)
-    run()
-    run()
-    sorted((d/'cache').rglob('*.mp4'))[1].write_bytes(b'incomplete')
-    run()
-    assert script.with_suffix('.calls').read_text().splitlines()==['0','3','6','3']
-    print('PASS: cold, warm and corrupt-chunk recovery')
+    with patch.object(clip_cache, 'check_clip', wraps=clip_cache.check_clip) as check:
+        run()
+        assert check.call_count == 4
+        picture = (d/'final.mp4').read_bytes()
+        check.reset_mock()
+        run()
+        assert check.call_count == 0
+        (d/'final.mp4').write_bytes(b'incomplete')
+        run()
+        assert (d/'final.mp4').read_bytes() == picture
+        assert script.with_suffix('.calls').read_text().splitlines() == ['0', '3', '6']
+        sorted((d/'cache').rglob('*.mp4'))[1].write_bytes(b'incomplete')
+        run()
+        assert script.with_suffix('.calls').read_text().splitlines() == ['0', '3', '6', '3']
+    print('PASS: cold validation, warm reuse, corrupt picture and corrupt chunk recovery')
 
 # Simulate a cancelled process between verified ranges, then edit one caption.
 with tempfile.TemporaryDirectory(dir=BUILD) as temp:
@@ -57,3 +68,17 @@ subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=64x64:rat
     run_with(record)
     assert seen[-1]=='3-5' and len(seen)==4,seen
     print('PASS: interrupted continuation and selective invalidation')
+
+    # Append directly to an older output without first rebuilding at its original length.
+    seen.clear()
+    timeline['durationInFrames'] = 12
+    timeline['scenes'] = [{'from': 9, 'dur': 3, 'transitionIn': {'type': 'cut', 'dur': 0}}]
+    render_chunks(cmd, timeline, d/'cache', d/'result.mp4', 3, runner=record, append_safe=True)
+    assert seen == ['9-11'], seen
+
+    # A one-frame flash can affect the next chunk through the layout audit.
+    timeline['scenes'] = [{'from': 8, 'dur': 1, 'transitionIn': {'type': 'flash', 'dur': 1}}]
+    seen.clear()
+    render_chunks(cmd, timeline, d/'cache', d/'result.mp4', 3, runner=record, append_safe=True)
+    assert seen == ['6-8', '9-11'], seen
+    print('PASS: legacy adoption, chapter append and cross-chunk transition invalidation')

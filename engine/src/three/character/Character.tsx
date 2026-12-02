@@ -9,11 +9,14 @@ import {StateKey, stateWeights, VecKey, vec, NumKey, num} from '../core/math';
 import {applyWalk, blendExpr, blendPose, blink, talkAmount, TalkWord, WalkSpec} from './rig';
 
 import {gait, solve} from './contact';
+import {MPFBCharacter, type CharacterClip} from './MPFBCharacter';
 
 export type ContactMotion = {steps: number; stepTime: number; stride: number; hand: VecKey[]; grip?: NumKey[]};
 export type Outfit = {skin?: string; hair?: string; suit?: string; shirt?: string; tie?: string; pants?: string; shoes?: string; beard?: boolean};
 
 export type CharacterProps = {
+	model?: 'mpfb' | 'legacy';
+	animation?: CharacterClip;
 	pose?: StateKey[] | string;
 	expr?: StateKey[] | string;
 	talk?: TalkWord[];
@@ -90,7 +93,7 @@ const Hand: React.FC<{side: 1 | -1; curl: number; point: number; m: {skin: THREE
 	);
 };
 
-export const Character: React.FC<CharacterProps> = ({pose = 'stand', expr = 'neutral', talk, walk, contact, look, outfit = {}, seed = 1, idle = 1}) => {
+const LegacyCharacter: React.FC<CharacterProps> = ({pose = 'stand', expr = 'neutral', talk, walk, contact, look, outfit = {}, seed = 1, idle = 1}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const m = useMemo(
@@ -240,3 +243,6 @@ export const Character: React.FC<CharacterProps> = ({pose = 'stand', expr = 'neu
 		</group>
 	);
 };
+
+export const Character: React.FC<CharacterProps> = ({model, animation, ...props}) =>
+	model === 'mpfb' ? <MPFBCharacter animation={animation} /> : <LegacyCharacter {...props} />;

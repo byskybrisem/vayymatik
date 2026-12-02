@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import shutil
 import subprocess
@@ -18,6 +19,7 @@ from .audio.music import compose
 from .audio.sfx import render_sfx
 from .geo import make_mask
 from .paths import BRAND, ENGINE, ENGINE_PUBLIC, TOPICS, build_dir, deliver_dir
+from .studio.clip_cache import digest_file, read_json, write_json
 from .timeline import Resolver, build_scenes, visual_events, _convert
 from .voice import SR_OUT, layout, render_voice_track, synth_lines
 
@@ -93,7 +95,14 @@ def _inject_talk(obj, lines_by_id: dict, scene_start: float):
             _inject_talk(v, lines_by_id, scene_start)
 
 
-def build(topic_id: str, render: bool = True, stills: list[int] | None = None, concurrency: int = 4, crf: int | None = None) -> dict:
+def _picture_recipe(timeline, scenes_src, geo):
+    picture = {key: value for key, value in timeline.items() if key != "audioSrc"}
+    inputs = [picture, [scene.get("drop") for scene in scenes_src], geo]
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+
+
+def build(topic_id: str, render: bool = True, stills: list[int] | None = None, concurrency: int = 4,
+          crf: int | None = None, *, reuse_picture: bool = False) -> dict:
     t_start = time.time()
     topic, brand = load_topic(topic_id)
     from .studio.performance import slots, stage
@@ -154,10 +163,18 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
         "foreignWords": topic.get("foreign_words", []),
     }
 
-    if render:
+    if render or reuse_picture:
         for scene in scenes:
             if scene["type"]=="world3d":
                 scene["props"].setdefault("stage",{})["scale"]=1
+    geo = topic.get("geo", {})
+    proof = bdir / "picture-origin.json"
+    recipe = _picture_recipe(timeline, scenes_src, geo) if render or reuse_picture else None
+    origin = read_json(proof) if reuse_picture else None
+    if reuse_picture and not isinstance(origin, dict):
+        raise ValueError("Kaynak çözünürlük kaydı eksik. Önce doğal çözünürlükte build çalıştırın.")
+    if origin is not None and "recipe" in origin and origin["recipe"] != recipe:
+        raise ValueError("Sahne veya altyazı zamanlaması değişti. Yeniden build çalıştırın.")
     ensure_public()
     cur = ENGINE_PUBLIC / "current"
     if cur.exists():
@@ -176,7 +193,8 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     sections = {k: res.abs(v) for k, v in m["sections"].items()}
     hits = [(res.abs(h["at"]), h["kind"]) for h in m.get("hits", [])]
     risers = [(res.abs(r["to"]), r["dur"]) for r in m.get("risers", [])]
-    music = compose(total, sections, hits, risers, bpm=m.get("bpm", 120), seed=m.get("seed", 7), style=m.get("style", "story"))
+    with stage(bdir, "audio-music"):
+        music = compose(total, sections, hits, risers, bpm=m.get("bpm", 120), seed=m.get("seed", 7), style=m.get("style", "story"))
 
     # 4) Efektler
     log("4/8 Ses efektleri")
@@ -194,22 +212,23 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
         e = dict(e)
         e["t"] = res.abs(e.pop("at"))
         events.append(e)
-    sfx = render_sfx(events, total)
+    with stage(bdir, "audio-foley"):
+        sfx = render_sfx(events, total)
 
     event_sync = [{"type": event["type"], "visual_frame": round(event["t"] * fps),
                    "parameters": {"seed": event["seed"]}} for event in baked_events]
     # 5) Miks
     log("5/8 Miks + loudness")
-    voice = render_voice_track(lines, total)
-    mixed, astats = mixmod.master(voice, music, sfx, brand.get("mix"))
-    sf.write(bdir / "mix.wav", mixed, SR_OUT, subtype="PCM_24")
-    sf.write(bdir / "voice_dry.wav", voice, SR_OUT, subtype="PCM_24")
-    sf.write(bdir / "music.wav", music, SR_OUT, subtype="PCM_16")
+    with stage(bdir, "audio-mix"):
+        voice = render_voice_track(lines, total)
+        mixed, astats = mixmod.master(voice, music, sfx, brand.get("mix"))
+        sf.write(bdir / "mix.wav", mixed, SR_OUT, subtype="PCM_24")
+        sf.write(bdir / "voice_dry.wav", voice, SR_OUT, subtype="PCM_24")
+        sf.write(bdir / "music.wav", music, SR_OUT, subtype="PCM_16")
     log(f"    {astats}")
 
     # 6) Motor girdileri
     log("6/8 Motor girdileri (engine/public/current)")
-    geo = topic.get("geo", {})
     make_mask(cur / "geo_mask.png", geo.get("highlight_a"), geo.get("highlight_b"))
     shutil.copy2(bdir / "mix.wav", cur / "mix.wav")
     (cur / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False), encoding="utf-8")
@@ -251,19 +270,14 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
         with stage(bdir,"remotion-composite",frames=timeline["durationInFrames"]):
             if topic.get("checkpoints", True):
                 from .studio.checkpoint import render_chunks
-                render_chunks(cmd, picture, bdir / "checkpoints", raw, runner=session.run)
+                render_chunks(cmd, picture, bdir / "checkpoints", raw, runner=session.run, append_safe=True)
             else:
                 session.run(cmd)
     # QA and thumbnail tools use the authored timeline.
     (cur / "timeline.json").write_text(json.dumps(timeline,ensure_ascii=False))
 
-    import hashlib
-    with raw.open("rb") as stream:
-        digest=hashlib.file_digest(stream,"sha256").hexdigest()
-    proof=bdir/"picture-origin.json"
-    temporary=proof.with_suffix(".tmp")
-    temporary.write_text(json.dumps(dict(sha256=digest,timeline={k:timeline[k] for k in ("fps","width","height","scenes")})))
-    temporary.replace(proof)
+    write_json(proof, dict(sha256=digest_file(raw), recipe=recipe,
+                           timeline={k: timeline[k] for k in ("fps", "width", "height", "scenes")}))
     # 8) Mux
     out["video"] = str(mux(topic_id))
     log(f"Video: {out['video']} · toplam {time.time() - t_start:.0f} sn")
@@ -279,13 +293,11 @@ def mux(topic_id: str) -> Path:
     final = ddir / f"{topic['output_name']}.mp4"
     from tempfile import TemporaryDirectory
     from .studio.delivery import validate, native_sources
-    import hashlib
     proof=bdir/"picture-origin.json"
     if proof.exists():
         origin=json.loads(proof.read_text())
-        with raw.open("rb") as stream:
-            if hashlib.file_digest(stream,"sha256").hexdigest()!=origin["sha256"]:
-                raise ValueError("Görüntü değişmiş; doğrulanmış render gerekli")
+        if digest_file(raw) != origin["sha256"]:
+            raise ValueError("Görüntü değişmiş; doğrulanmış render gerekli")
         native_sources(origin["timeline"],topic_id.endswith("@wide"))
     else:
         raise ValueError("Kaynak çözünürlük kaydı eksik. Önce doğal çözünürlükte build çalıştırın.")

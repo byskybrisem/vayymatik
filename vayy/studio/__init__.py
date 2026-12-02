@@ -32,6 +32,8 @@ def check_clip(path, job):
 
 
 def render(props, width, height, fps, frames, *, cpu_only=False):
+    from .clip_cache import publish, verify
+
     catalog = asset_catalog()
     template = props.get("template")
     if template not in catalog:
@@ -67,10 +69,10 @@ def render(props, width, height, fps, frames, *, cpu_only=False):
             events=json.loads(beats.read_text())
             if not isinstance(events,list) or not all(isinstance(b,dict) and type(b.get("frame")) is int and 0<=b["frame"]<frames and isinstance(b.get("type"),str) for b in events):
                 raise ValueError("Bozuk fizik olayları")
-            check_clip(clip, job)
-            with stage(cache,"blender-cache",hit=True,key=key):
-                return clip
-        except (ValueError, KeyError, IndexError, subprocess.CalledProcessError):
+            with stage(cache, "blender-cache", hit=True, key=key):
+                verify(clip, job)
+            return clip
+        except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError):
             pass
     if template=="fracture":
         bake=hashlib.sha256(sources+version.encode()+json.dumps([template,fps,frames,job["seed"]]).encode()).hexdigest()
@@ -93,10 +95,12 @@ def render(props, width, height, fps, frames, *, cpu_only=False):
                     return render(props,width,height,fps,frames,cpu_only=True)
                 raise RuntimeError(error)
         out = root / "clip.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-framerate", str(fps), "-start_number", "1",
-                        "-i", str(root / "frame%04d.png"), "-c:v", "libx264", "-crf", "17",
-                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
-        check_clip(out, job)
+        with stage(cache, "ffmpeg-blender-encode", frames=frames, key=key):
+            subprocess.run(["ffmpeg", "-v", "error", "-framerate", str(fps), "-start_number", "1",
+                            "-i", str(root / "frame%04d.png"), "-c:v", "libx264", "-crf", "17",
+                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
+        with stage(cache, "blender-clip-validation", frames=frames, key=key):
+            verify(out, job)
         metrics=root/"frame.timing"
         if metrics.exists():
             metrics.replace(clip.with_suffix(".timing"))
@@ -104,7 +108,7 @@ def render(props, width, height, fps, frames, *, cpu_only=False):
         settings.write_text(json.dumps({k:job[k] for k in ("engine","device","profile","samples")}))
         settings.replace(clip.with_suffix(".settings"))
         (root / "frame.json").replace(beats)
-        out.replace(clip)
+        publish(out, clip)
     return clip
 
 

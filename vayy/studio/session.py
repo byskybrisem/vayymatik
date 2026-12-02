@@ -7,8 +7,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from ..paths import ENGINE, CACHE
-from . import check_clip
+from ..paths import ENGINE, CACHE, MPFB_MODEL
+from .clip_cache import digest_file, publish, verify
 from .performance import stage
 
 
@@ -48,14 +48,20 @@ class Session:
         folder=CACHE/"world3d"
         folder.mkdir(parents=True,exist_ok=True)
         deps=hashlib.sha256()
-        for directory in (ENGINE/"src",ENGINE/"public/shared"):
-            for f in sorted(directory.rglob("*")):
+        public = ENGINE / "public"
+        # Rigged character assets may use their own static directories.
+        directories = [ENGINE / "src", *sorted(p for p in public.iterdir() if p.name != "current")]
+        for directory in directories:
+            files = [directory] if directory.is_file() else sorted(directory.rglob("*"))
+            for f in files:
                 if f.is_file():
                     deps.update(str(f.relative_to(ENGINE)).encode())
                     with f.open("rb") as inp:
                         deps.update(hashlib.file_digest(inp,"sha256").digest())
         for name in ("package-lock.json","render.mjs","lib.mjs"):
             deps.update((ENGINE/name).read_bytes())
+        if MPFB_MODEL.is_file():
+            deps.update(digest_file(MPFB_MODEL).encode())
         browser=os.environ.get("REMOTION_BROWSER")
         if not browser:
             # Include the installed headless-shell revision when using Remotion discovery.
@@ -76,11 +82,9 @@ class Session:
             clip=folder/(key.hexdigest()+".mp4")
             spec=dict(size=[t["width"],t["height"]],fps=t["fps"],frames=s["dur"])
             try:
-                if not clip.exists():
-                    raise ValueError()
-                check_clip(clip,spec)
+                verify(clip, spec)
                 hit=True
-            except (ValueError,IndexError,KeyError,subprocess.CalledProcessError):
+            except (OSError, ValueError, IndexError, KeyError, subprocess.CalledProcessError):
                 hit=False
             with stage(self.folder,"three-plate",hit=hit,frames=s["dur"],key=clip.stem):
                 if not hit:
@@ -90,8 +94,8 @@ class Session:
                         data.write_text(json.dumps(dict(timeline=t)))
                         self.run(["node","render.mjs","--comp","WorldPlate","--props",str(data),
                                   "--crf","12","--preset","fast","--out",str(out),"--concurrency",str(concurrency)])
-                        check_clip(out,spec)
-                        out.replace(clip)
+                        verify(out, spec)
+                        publish(out, clip)
                 if not (current/clip.name).exists():
                     shutil.copy2(clip,current/clip.name)
             s.update(type="cinematic",props=dict(src="current/"+clip.name,plateTitles=titles))
