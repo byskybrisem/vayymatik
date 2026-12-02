@@ -1,0 +1,23 @@
+name: Cartoon composite contract
+on:
+  push:
+    branches: [chore/parallel-ci-standard]
+    paths: ['vayy/composite_parallel.py','vayy/build.py','tests/test_composite_parallel.py','.github/workflows/cartoon-composite-contract.yml']
+  pull_request:
+    paths: ['vayy/composite_parallel.py','vayy/build.py','tests/test_composite_parallel.py','.github/workflows/cartoon-composite-contract.yml']
+permissions:
+  contents: read
+jobs:
+  composite-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check exact ranges, frame order, and failure paths
+        run: |
+          command -v ffmpeg && command -v ffprobe
+          python -m compileall -q vayy
+          python -m unittest discover -s tests -p 'test_composite_parallel.py' -v
