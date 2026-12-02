@@ -47,6 +47,8 @@ def native_sources(timeline, wide):
         raise ValueError("Önizleme zaman çizelgesi teslim edilemez")
     for scene in timeline["scenes"]:
         p=scene["props"]
+        if scene["type"]=="cartoon" and (p.get("sourceSize")!=expected or p.get("renderProfile")!="PRODUCTION" or not p.get("renderBackend","").startswith("cartoon-skill@")):
+            raise ValueError("Cartoon kaynak klibi doğal Full HD ve doğrulanmış olmalı")
         if scene["type"]=="cinematic" and (p.get("sourceSize")!=expected or p.get("renderProfile")=="PREVIEW"):
             raise ValueError("Blender kaynak klibi doğal Full HD olmalı")
         if scene["type"]=="world3d" and p.get("stage",{}).get("scale",1)<1:
