@@ -1,0 +1,44 @@
+name: Setup VAYYMATİK on a GitHub-hosted ubuntu-24.04 runner
+description: >
+  Python 3.12, Node 22, ffmpeg/ffprobe and content-keyed caches. Installs no paid or
+  larger-runner software. Persistent self-hosted hosts already have these tools and skip it.
+inputs:
+  engine-deps:
+    description: Install engine/ npm dependencies from the lock file ("true"/"false")
+    default: 'false'
+  python-requirements:
+    description: pip install -r requirements.txt ("true"/"false")
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+        cache: pip
+        cache-dependency-path: requirements.txt
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: ffmpeg and ffprobe
+      shell: bash
+      run: |
+        if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+        fi
+        ffmpeg -version | head -1
+    - name: Python requirements
+      if: inputs.python-requirements == 'true'
+      shell: bash
+      run: python -m pip install -r requirements.txt
+    - name: Cache engine node_modules (key = lock file content)
+      if: inputs.engine-deps == 'true'
+      uses: actions/cache@v4
+      with:
+        path: engine/node_modules
+        key: engine-node22-${{ runner.os }}-${{ hashFiles('engine/package-lock.json') }}
+    - name: Engine dependencies (exact lock install, skipped when the cache is current)
+      if: inputs.engine-deps == 'true'
+      shell: bash
+      run: scripts/ensure-engine-deps.sh
