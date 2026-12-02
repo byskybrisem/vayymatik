@@ -210,10 +210,10 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     log(f"    {astats}")
 
     # 6) Motor girdileri
-    if cartoon and (render or stills):
+    if cartoon:
         from .cartoon import prepare as prepare_cartoon
         with stage(bdir, "cartoon-preparation"):
-            prepare_cartoon(timeline, cur, TOPICS / topic_id.removesuffix("@wide") / "cartoon", concurrency, bdir)
+            prepare_cartoon(timeline, cur, TOPICS / topic_id.removesuffix("@wide") / "cartoon", concurrency, bdir, render_missing=bool(render or stills))
     log("6/8 Motor girdileri (engine/public/current)")
     geo = topic.get("geo", {})
     make_mask(cur / "geo_mask.png", geo.get("highlight_a"), geo.get("highlight_b"))
@@ -293,6 +293,10 @@ def mux(topic_id: str) -> Path:
             if hashlib.file_digest(stream,"sha256").hexdigest()!=origin["sha256"]:
                 raise ValueError("Görüntü değişmiş; doğrulanmış render gerekli")
         native_sources(origin["timeline"],topic_id.endswith("@wide"))
+        if any(s["type"] == "cartoon" for s in origin["timeline"]["scenes"]):
+            current_timeline = json.loads((bdir / "timeline.json").read_text())
+            if current_timeline["scenes"] != origin["timeline"]["scenes"]:
+                raise ValueError("Cartoon timeline or source plates changed; run build before remux")
     else:
         raise ValueError("Kaynak çözünürlük kaydı eksik. Önce doğal çözünürlükte build çalıştırın.")
     from .studio.performance import stage
