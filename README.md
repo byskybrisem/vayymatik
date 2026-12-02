@@ -1,5 +1,7 @@
 # VAYYMATİK — Shorts Üretim Merkezi
 
+**Yeni üretim standardı:** [Cartoon 3D Short skill motoru](docs/cartoon-engine.md). Yeni konular yalnız `cartoon` sahneleriyle üretilir; eski görsel motor aşağıda tarihsel teknik referans olarak korunur. Furkan seslendirme, altyazı, Foley, kompozit ve QA devam eder. `python3 -m vayy.cartoon` ile gerçek, sabitlenmiş upstream kurulabilir.
+
 VAYYMATİK YouTube kanalı için **tek komutla**, yüklemeye hazır dikey video (YouTube Shorts / TikTok / Instagram Reels) üreten modüler sistem.
 Konu bir JSON dosyasıdır. Sistem seslendirmeyi, kelime düzeyinde senkron altyazıyı, özgün müziği ve efektleri, sinematik WebGL sahnelerini, render'ı ve kalite kontrolünü otomatik yapar.
 
