@@ -18,15 +18,19 @@ jobs:
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      has_render: ${{ steps.m.outputs.has_render }}
       digest: ${{ steps.m.outputs.digest }}
     steps:
       - uses: actions/checkout@v5
       - id: m
         run: |
-          echo "matrix=$(jq -c '{include: .runners}' topics/$TOPIC/render_plan.json)" >> "$GITHUB_OUTPUT"
+          N=$(jq '.runners|length' topics/$TOPIC/render_plan.json)
+          echo "has_render=$([ "$N" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(jq -c 'if (.runners|length)>0 then {include: .runners} else {include:[{idx:-1,frames:0,scenes:[]}]} end' topics/$TOPIC/render_plan.json)" >> "$GITHUB_OUTPUT"
           echo "digest=$(cat topics/$TOPIC/topic.json topics/$TOPIC/render_plan.json topics/$TOPIC/cartoon/*.tsx topics/$TOPIC/voice/*.mp3 vayy/cartoon.py | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
+    if: ${{ needs.plan.outputs.has_render == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
@@ -75,6 +79,7 @@ jobs:
           retention-days: 3
   assemble:
     needs: [plan, render]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -113,6 +118,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Place verified plates into the plate cache
         run: PYTHONPATH=. python scripts/cartoon_collect.py $TOPIC plates-in
+      - name: Timeline, then derive the seamless loop plate from the verified hook plate
+        run: |
+          python -m vayy audio $TOPIC
+          PYTHONPATH=. python scripts/cartoon_loop_plate.py $TOPIC
       - name: Composite (Furkan voice, music, Foley, word captions), QA, delivery
         run: python -m vayy build $TOPIC
       - name: Collect output

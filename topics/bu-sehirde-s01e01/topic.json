@@ -137,7 +137,20 @@
    "note": "Mert ekranda kendi adını görür; saat 03:17 belirir",
    "props": {
     "entry": "Scene03_isim.tsx",
-    "seed": 3
+    "seed": 3,
+    "titles": [
+     {
+      "text": "Mert Aydın",
+      "kicker": "29 yaşında",
+      "from": 1.5,
+      "dur": 1.9,
+      "kind": "rise",
+      "y": 330,
+      "size": 68,
+      "color": "gold",
+      "plate": false
+     }
+    ]
    }
   },
   {

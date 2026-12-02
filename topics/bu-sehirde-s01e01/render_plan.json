@@ -22,14 +22,9 @@
   "tarih": 71,
   "loop": 12
  },
- "runners": [
-  {
-   "idx": 8,
-   "frames": 12,
-   "scenes": [
-    "loop"
-   ]
-  }
- ],
+ "runners": [],
+ "derived": {
+  "loop": "reverse of the first 12 frames of the verified hook plate (scripts/cartoon_loop_plate.py)"
+ },
  "reuse_run": 46884585772
 }
