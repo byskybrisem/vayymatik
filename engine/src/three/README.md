@@ -65,3 +65,6 @@ Gölge: en fazla 2 gölgeli ışık (spot 1024, dir 2048). Şehir tek mesh/varya
 GLB içinde klip varsa `"animation":{"clip":"klip-adı","startFrame":0,"loop":true}` ile sahneye göre
 kare bazında seçilir. `startFrame` birimi karedir. GLB şu anda `idle`, `gesture_right_arm`, `grip_right` ve `grip_full_right` kliplerini içerir. Klip seçilmediğinde dinlenme pozu kullanılır.
 Mevcut karakter JSON’ları stilize karakteri kullanır. MPFB2 klipleri kendi rig ve malzemesini kullanır.
+`walk` klibi GLB’deki 0,84 m/sn hızını kullanır ve modelin yerel +Z yönünde,
+ölçeğiyle birlikte ilerler. `"animation":{"clip":"walk","loop":true}` sürekli yürür.
+Sahne kendi konum animasyonunu veriyorsa `"rootMotion":false` ile otomatik ilerleme kapatılabilir.

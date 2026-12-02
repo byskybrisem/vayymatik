@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
-import {createClipPlayer} from '../engine/src/three/character/mpfbPlayback.ts';
+import {clipTravel, createClipPlayer} from '../engine/src/three/character/mpfbPlayback.ts';
 
 const require = createRequire(new URL('../engine/package.json', import.meta.url));
 const locate = (path) => pathToFileURL(require.resolve(path)).href;
@@ -92,3 +92,28 @@ closeTo(wrist.quaternion, wristRest);
 assert(Math.abs(thumbDistance() - thumbOpen) < 1e-6);
 fullGripPlayer.stop();
 console.log('PASS: full grip moves the wrist and curls the thumb, then returns to rest');
+
+const walk = gltf.animations.find(({name}) => name === 'walk');
+assert(walk);
+assert.equal(walk.userData.groundSpeedMetersPerSecond, 0.84);
+const walker = createClipPlayer(first, walk);
+for (const [name, startFrame] of [['footR', 0], ['footL', 20], ['footR', 40]]) {
+	const foot = first.getObjectByName(name);
+	assert(foot?.isBone);
+	const sample = (frame) => {
+		const elapsed = frame / 30;
+		walker.sample(elapsed, true);
+		const position = foot.getWorldPosition(new Vector3());
+		position.z += clipTravel(walk, elapsed, true);
+		return position;
+	};
+	const planted = sample(startFrame);
+	for (let frame = startFrame + 1; frame <= startFrame + 22; frame++) {
+		assert(sample(frame).distanceTo(planted) < 1e-3, `${name} slipped at frame ${frame}`);
+	}
+}
+assert.equal(clipTravel(walk, -1, true), 0);
+assert.equal(clipTravel(walk, 10, false), 0.84 * walk.duration);
+assert.equal(clipTravel(gesture, 10, true), 0);
+walker.stop();
+console.log('PASS: matching walk travel keeps both stance feet planted across a loop');

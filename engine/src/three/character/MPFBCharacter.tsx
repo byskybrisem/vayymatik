@@ -4,11 +4,11 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {Box3, SkinnedMesh, Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {createClipPlayer} from './mpfbPlayback';
+import {clipTravel, createClipPlayer} from './mpfbPlayback';
 
 const modelUrl = new URL('../../../../assets/models/human/human_mpfb_clean_anim.glb', import.meta.url).href;
 
-export type CharacterClip = {clip: string; loop?: boolean; startFrame?: number};
+export type CharacterClip = {clip: string; loop?: boolean; startFrame?: number; rootMotion?: boolean};
 
 export const MPFBCharacter: React.FC<{animation?: CharacterClip}> = ({animation}) => {
 	const frame = useCurrentFrame();
@@ -40,18 +40,22 @@ export const MPFBCharacter: React.FC<{animation?: CharacterClip}> = ({animation}
 		if (!clip || !Number.isFinite(clip.duration) || clip.duration <= 0) {
 			throw new Error(`MPFB GLB: animation "${name}" is unavailable`);
 		}
-		return createClipPlayer(rig.model, clip);
+		return {clip, ...createClipPlayer(rig.model, clip)};
 	}, [gltf, rig, name]);
 
+	const elapsed = (frame - (animation?.startFrame ?? 0)) / fps;
+	const loop = animation?.loop ?? false;
+	const travel = player && animation?.rootMotion !== false ? clipTravel(player.clip, elapsed, loop) : 0;
+
 	useLayoutEffect(() => {
-		player?.sample((frame - (animation?.startFrame ?? 0)) / fps, animation?.loop ?? false);
-	}, [player, frame, fps, animation?.loop, animation?.startFrame]);
+		player?.sample(elapsed, loop);
+	}, [player, elapsed, loop]);
 
 	useLayoutEffect(() => () => player?.stop(), [player]);
 
 	return (
 		<group scale={rig.scale}>
-			<group position={rig.offset}>
+			<group position={[rig.offset[0], rig.offset[1], rig.offset[2] + travel]}>
 				<primitive object={rig.model} />
 			</group>
 		</group>
