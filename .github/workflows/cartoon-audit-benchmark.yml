@@ -1,0 +1,24 @@
+name: Cartoon compositor audit benchmark
+on:
+  push:
+    branches: [chore/parallel-ci-standard]
+    paths: ['engine/audit.mjs','engine/tests/audit*','.github/workflows/cartoon-audit-benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - working-directory: engine
+        run: npm ci --no-audit --no-fund
+      - name: Compare serial and batched audit on deterministic fixture
+        working-directory: engine
+        run: node tests/audit-benchmark.mjs
