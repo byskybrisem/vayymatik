@@ -6,7 +6,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {createClipPlayer} from './mpfbPlayback';
 
-const modelUrl = new URL('../../../../assets/models/human/human_mpfb_default_rig.glb', import.meta.url).href;
+const modelUrl = new URL('../../../../assets/models/human/human_mpfb_clean_anim.glb', import.meta.url).href;
 
 export type CharacterClip = {clip: string; loop?: boolean; startFrame?: number};
 

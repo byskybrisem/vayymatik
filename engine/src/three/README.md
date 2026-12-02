@@ -63,5 +63,5 @@ Gölge: en fazla 2 gölgeli ışık (spot 1024, dir 2048). Şehir tek mesh/varya
 
 `objects` içinde `{"kind":"character","model":"mpfb"}` mevcut MPFB2 modelini bağlar.
 GLB içinde klip varsa `"animation":{"clip":"klip-adı","startFrame":0,"loop":true}` ile sahneye göre
-kare bazında seçilir. `startFrame` birimi karedir. Temel GLB tek başına dinlenme pozunu içerir.
+kare bazında seçilir. `startFrame` birimi karedir. GLB şu anda `idle` ve `gesture_right_arm` kliplerini içerir. Klip seçilmediğinde dinlenme pozu kullanılır.
 Mevcut karakter JSON’ları stilize karakteri kullanır. MPFB2 klipleri kendi rig ve malzemesini kullanır.

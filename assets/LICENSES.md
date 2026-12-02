@@ -31,3 +31,12 @@ V2.1 parametrik varlıkları aynı deponun üretim dallarından seçildi. Şerit
 | `models/human/human_mpfb_default_rig.glb` | MPFB2 v2.0.18 (MakeHuman Community, `makehumancommunity/mpfb2`) ile üretilmiş temel insan + `default` rig + skin weights, glTF 2.0 export | Kod: GPL-3.0-or-later (üretici araç, çıktıya bulaşmaz); temel varlıklar: CC0 1.0 (`LICENSE.md` §C); üretilen çıktı: kısıtsız (`LICENSE.md` §D) | `e60b9814eb39680622e90c9a239c5e0c18d7c6c77ccc0fe268aca53fad80a244` |
 
 Üretim betiği: `scripts/anatomy/mpfb_export_base.py` (Blender 4.2.5 headless, MPFB2 extension olarak yüklü). Üçüncü taraf kıyafet/saç eklenmeden önce her biri ayrı doğrulanıp bu tabloya eklenecek.
+| `models/human/human_mpfb_anim_v2.glb` | Aynı MPFB2 temel insan + rig; `scripts/anatomy/mpfb_add_clips.py` ile `idle` (göğüs nefesi) ve `gesture_right_arm` (sağ kol yan kaldırma, dirsek 60°) klipleri eklendi | Aynı: temel varlıklar CC0 1.0, çıktı kısıtsız | `341e1e004adc19c3dad92c78353c7bc0fdf88e17a800c4526e2c0eb8b5b51e48` |
+
+### Güncel insan modeli (yardımcı geometri temizlendi)
+Önceki iki GLB (`human_mpfb_default_rig.glb`, `human_mpfb_anim_v2.glb`) MPFB yardımcı geometrisini (saç kartları, etek, taytlar, eklem küpleri, genital helper) içeriyordu; kaldırıldı.
+
+| Dosya | Kaynak | Lisans | SHA-256 |
+|---|---|---|---|
+| `models/human/human_mpfb_clean_rig.glb` | MPFB2 v2.0.18 temel insan; yardımcı grupları (HelperGeometry, JointCubes, helper-skirt/tights/hair/genital) silindi; nötr cilt materyali; 163 kemikli default rig; `scripts/anatomy/mpfb_export_clean.py` | Aynı: temel varlık CC0 1.0, çıktı kısıtsız | `e46a7483aba733586d26a92d72b770156ceebf4b6f22739d97c881dcc3caa0ae` |
+| `models/human/human_mpfb_clean_anim.glb` | Yukarıdaki + `idle` ve `gesture_right_arm` klipleri; `scripts/anatomy/mpfb_add_clips.py` | Aynı | `c7e5ff7cc43241e6cb1093c144551216ee1a070da488152adcc193ac67feffd7` |
