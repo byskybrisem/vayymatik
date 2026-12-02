@@ -1,0 +1,611 @@
+{
+ "id": "bu-sehirde-s01e01",
+ "output_name": "BU_SEHIRDE_S01E01",
+ "language": "tr",
+ "voice": {
+  "provider": "external",
+  "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+  "lead_in": 0.12,
+  "tail": 3.8
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Bu şehirde ölecek insanların isimleri, ölümlerinden bir gün önce meydandaki ekranda belirirdi.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "sistem",
+   "text": "Yirmi üç yıldır sistem hiç yanılmamıştı.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "isim",
+   "text": "Bir sabah Mert, ekranda kendi ismini gördü.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "saat",
+   "text": "Ölüm saati: {g:03:17|üç on yedi}.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "polis",
+   "text": "Polise gittiğinde memur, ona hiçbir şey söylemeden eski bir dosya çıkardı.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "dosya",
+   "text": "Dosyada Mert'in cansız bedeninin fotoğrafları vardı.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "tarih",
+   "text": "Ama fotoğraflar {g:on yedi yıl} önce çekilmişti.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "mektup",
+   "text": "Mert eve döndüğünde, kapısının altında kendi el yazısıyla yazılmış bir mektup buldu.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "yazi",
+   "text": "{Bu döngüde de polise gittin.} Aynı hatayı bir daha yapma.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "bilet",
+   "text": "Mektubun içinde bir tren bileti vardı.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "tren",
+   "text": "Şehirden ayrılan son tren, {g:üç on altıdaydı.}",
+   "pause_after": 0.25
+  },
+  {
+   "id": "kardes",
+   "text": "Arkasını çevirdiğinde, yıllardır kayıp olan kardeşini gördü.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "uyari",
+   "text": "Kardeşi yalnızca şunu söyledi: {Trene binersen, bu şehirdeki herkes ölecek.}",
+   "pause_after": 0.25
+  },
+  {
+   "id": "dakika",
+   "text": "Mert'in karar vermek için bir {dakikası} vardı.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "soru",
+   "text": "Trene binsin mi, şehirde mi kalsın? {Kararı sen ver.}"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "cartoon",
+   "start": "@start",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Meydandaki Sayaç ekranına gökten dalış; isimler tek tek belirir",
+   "props": {
+    "entry": "Scene01_hook.tsx",
+    "seed": 1
+   }
+  },
+  {
+   "id": "sistem",
+   "type": "cartoon",
+   "start": "@sistem.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Meydanda yan yana bakan kalabalık; ‘23 YIL · HATA 0’",
+   "props": {
+    "entry": "Scene02_sistem.tsx",
+    "seed": 2
+   }
+  },
+  {
+   "id": "isim",
+   "type": "cartoon",
+   "start": "@isim.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Mert ekranda kendi adını görür; saat 03:17 belirir",
+   "props": {
+    "entry": "Scene03_isim.tsx",
+    "seed": 3
+   }
+  },
+  {
+   "id": "polis",
+   "type": "cartoon",
+   "start": "@polis.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Karakolda Sabri arşiv dolabından eski dosyayı masaya koyar",
+   "props": {
+    "entry": "Scene04_polis.tsx",
+    "seed": 4
+   }
+  },
+  {
+   "id": "dosya",
+   "type": "cartoon",
+   "start": "@dosya.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Dosya açılır; fotoğraflar (yalnız tebeşir silüeti, grafik görüntü yok)",
+   "props": {
+    "entry": "Scene05_dosya.tsx",
+    "seed": 5
+   }
+  },
+  {
+   "id": "tarih",
+   "type": "cartoon",
+   "start": "@tarih.start-0.1",
+   "transition": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "note": "Fotoğraf kenarındaki tarih mührü: on yedi yıl önce",
+   "props": {
+    "entry": "Scene06_tarih.tsx",
+    "seed": 6
+   }
+  },
+  {
+   "id": "mektup",
+   "type": "cartoon",
+   "start": "@mektup.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Mert koridorda yürür; kapı altındaki mektubu alır",
+   "props": {
+    "entry": "Scene07_mektup.tsx",
+    "seed": 7
+   }
+  },
+  {
+   "id": "yazi",
+   "type": "cartoon",
+   "start": "@yazi.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Mektup, Mert'in el yazısıyla yazılır",
+   "props": {
+    "entry": "Scene08_yazi.tsx",
+    "seed": 8
+   }
+  },
+  {
+   "id": "bilet",
+   "type": "cartoon",
+   "start": "@bilet.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Tren bileti ve 03:16",
+   "props": {
+    "entry": "Scene09_bilet.tsx",
+    "seed": 9
+   }
+  },
+  {
+   "id": "kardes",
+   "type": "cartoon",
+   "start": "@kardes.start-0.1",
+   "transition": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "note": "Işıklar titrer; Mert arkasını döner; karanlıktan kardeşi çıkar",
+   "props": {
+    "entry": "Scene10_kardes.tsx",
+    "seed": 10
+   }
+  },
+  {
+   "id": "uyari",
+   "type": "cartoon",
+   "start": "@uyari.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "Deniz yakın planda uyarır; kırmızı ışık yükselir",
+   "props": {
+    "entry": "Scene11_uyari.tsx",
+    "seed": 11
+   }
+  },
+  {
+   "id": "dakika",
+   "type": "cartoon",
+   "start": "@dakika.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0.0
+   },
+   "note": "İstasyon, tren, saat; vinç hareketi şehri ve Sayaç'ı gösterir",
+   "props": {
+    "entry": "Scene12_dakika.tsx",
+    "seed": 12
+   }
+  },
+  {
+   "id": "final",
+   "type": "cartoon",
+   "start": "@soru.start-0.1",
+   "transition": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "note": "Final: Mert karar anında; A/B seçenek ekranı",
+   "props": {
+    "entry": "Scene13_final.tsx",
+    "seed": 13
+   }
+  }
+ ],
+ "disclaimers": [],
+ "music": {
+  "style": "story",
+  "bpm": 84,
+  "seed": 317,
+  "sections": {
+   "hook": "@start",
+   "origin": "@sistem.start",
+   "rise": "@polis.start-0.1",
+   "drive": "@mektup.start-0.1",
+   "break": "@kardes.start-0.1",
+   "climax": "@uyari.start+2.0",
+   "resolve": "@dakika.start",
+   "end": "@end"
+  },
+  "hits": [
+   {
+    "at": "@start",
+    "kind": "impact"
+   },
+   {
+    "at": "@saat.start+0.5",
+    "kind": "braam"
+   },
+   {
+    "at": "@kardes.start+2.65",
+    "kind": "boom"
+   }
+  ],
+  "risers": [
+   {
+    "to": "@saat.start+0.5",
+    "dur": 1.5
+   },
+   {
+    "to": "@uyari.start+3.0",
+    "dur": 2.2
+   },
+   {
+    "to": "@soru.start",
+    "dur": 1.4
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "type": "night_bed",
+   "at": "@start",
+   "dur": 64,
+   "gain": -13
+  },
+  {
+   "type": "crowd",
+   "at": "@start",
+   "dur": 9,
+   "gain": -19
+  },
+  {
+   "type": "whoosh",
+   "at": "@start",
+   "gain": -6,
+   "dur": 1.4
+  },
+  {
+   "type": "glitch",
+   "at": "@isim.start+1.9",
+   "gain": -8
+  },
+  {
+   "type": "static",
+   "at": "@isim.start+1.95",
+   "gain": -12
+  },
+  {
+   "type": "impact",
+   "at": "@saat.word:03",
+   "gain": -3
+  },
+  {
+   "type": "heartbeat",
+   "at": "@saat.start+0.8",
+   "gain": -8
+  },
+  {
+   "type": "whoosh",
+   "at": "@polis.start-0.2",
+   "gain": -12,
+   "dur": 0.8
+  },
+  {
+   "type": "paper",
+   "at": "@polis.start+3.75",
+   "gain": -8
+  },
+  {
+   "type": "footstep",
+   "at": "@polis.start+0.4",
+   "gain": -14
+  },
+  {
+   "type": "paper",
+   "at": "@dosya.start+0.45",
+   "gain": -6,
+   "dur": 0.7
+  },
+  {
+   "type": "impact",
+   "at": "@tarih.start+0.95",
+   "gain": -2
+  },
+  {
+   "type": "ticks",
+   "at": "@tarih.start",
+   "dur": 2.5,
+   "gain": -16
+  },
+  {
+   "type": "train_horn",
+   "at": "@tarih.start+0.3",
+   "gain": -15,
+   "dur": 2.6
+  },
+  {
+   "type": "footstep",
+   "at": "@mektup.start+0.30",
+   "gain": -8
+  },
+  {
+   "type": "footstep",
+   "at": "@mektup.start+0.80",
+   "gain": -8
+  },
+  {
+   "type": "footstep",
+   "at": "@mektup.start+1.30",
+   "gain": -8
+  },
+  {
+   "type": "footstep",
+   "at": "@mektup.start+1.80",
+   "gain": -8
+  },
+  {
+   "type": "footstep",
+   "at": "@mektup.start+2.30",
+   "gain": -8
+  },
+  {
+   "type": "footstep",
+   "at": "@mektup.start+2.80",
+   "gain": -8
+  },
+  {
+   "type": "paper",
+   "at": "@mektup.start+4.0",
+   "gain": -7
+  },
+  {
+   "type": "paper",
+   "at": "@yazi.start+0.2",
+   "gain": -12,
+   "dur": 0.6
+  },
+  {
+   "type": "ticks",
+   "at": "@yazi.start",
+   "dur": 3.4,
+   "gain": -17
+  },
+  {
+   "type": "paper",
+   "at": "@bilet.start+0.1",
+   "gain": -9,
+   "dur": 0.5
+  },
+  {
+   "type": "train_horn",
+   "at": "@bilet.start+2.4",
+   "gain": -9
+  },
+  {
+   "type": "light",
+   "at": "@kardes.start+1.1",
+   "gain": -7
+  },
+  {
+   "type": "glitch",
+   "at": "@kardes.start+1.2",
+   "gain": -9
+  },
+  {
+   "type": "riser",
+   "at": "@kardes.start+1.6",
+   "dur": 1.0,
+   "gain": -6
+  },
+  {
+   "type": "whoosh",
+   "at": "@kardes.start+2.55",
+   "gain": -4,
+   "up": false,
+   "dur": 1.2
+  },
+  {
+   "type": "impact",
+   "at": "@kardes.start+2.65",
+   "gain": -1
+  },
+  {
+   "type": "heartbeat",
+   "at": "@uyari.start+0.6",
+   "gain": -8
+  },
+  {
+   "type": "heartbeat",
+   "at": "@uyari.start+1.6",
+   "gain": -7
+  },
+  {
+   "type": "riser",
+   "at": "@uyari.start+2.0",
+   "dur": 2.2,
+   "gain": -8
+  },
+  {
+   "type": "impact",
+   "at": "@uyari.word:herkes",
+   "gain": -2
+  },
+  {
+   "type": "ticks",
+   "at": "@dakika.start",
+   "dur": 3.0,
+   "gain": -9
+  },
+  {
+   "type": "train_horn",
+   "at": "@dakika.start+0.2",
+   "gain": -8,
+   "dur": 2.8
+  },
+  {
+   "type": "heartbeat",
+   "at": "@dakika.start+0.3",
+   "gain": -6
+  },
+  {
+   "type": "heartbeat",
+   "at": "@dakika.start+1.4",
+   "gain": -5
+  },
+  {
+   "type": "ticks",
+   "at": "@soru.start",
+   "dur": 5.5,
+   "gain": -14
+  },
+  {
+   "type": "pop",
+   "at": "@end-3.8",
+   "gain": -8
+  },
+  {
+   "type": "pop",
+   "at": "@end-3.4",
+   "gain": -8
+  }
+ ],
+ "metadata": {
+  "title": "BU ŞEHİRDE ÖLECEĞİN GÜNÜ HERKES BİLİYOR | Bölüm 1",
+  "title_alternatives": [
+   "BU ŞEHİRDE: Henüz Ölmedin | S01E01",
+   "Ekranda Kendi İsmini Gördü… Ölüm Saati 03:17",
+   "BU ŞEHİRDE Bölüm 1: Trene Bin mi, Şehirde Kal mı?"
+  ],
+  "description": [
+   "Bu şehirde ölecek insanların isimleri, ölümlerinden bir gün önce meydandaki ekranda belirir. 23 yıldır sistem hiç yanılmadı.",
+   "Bir sabah Mert ekranda kendi ismini görür: ölüm saati 03:17.",
+   "",
+   "BU ŞEHİRDE · Sezon 1: Kayıp Dakika · Bölüm 1: Henüz Ölmedin",
+   "Gizem, psikolojik gerilim ve zaman paradoksu içeren interaktif animasyon dizisi.",
+   "",
+   "⚠️ KARAR SENİN: Trene binsin mi, şehirde mi kalsın?",
+   "A: Trene bin",
+   "B: Şehirde kal",
+   "Yorumlara A veya B yaz. En çok desteklenen karar 2. bölümün hikâyesini belirleyecek.",
+   "",
+   "Seslendirme: ElevenLabs (Furkan). Görsel: VAYYMATİK Cartoon 3D motoru. Müzik ve ses efektleri özgündür."
+  ],
+  "hashtags": [
+   "#Shorts",
+   "#BuŞehirde",
+   "#Gizem",
+   "#Animasyon",
+   "#InteraktifDizi",
+   "#ZamanDöngüsü",
+   "#Gerilim",
+   "#BilimKurgu",
+   "#Bölüm1",
+   "#KararSenin",
+   "#VAYYMATİK"
+  ],
+  "tiktok": {
+   "description": "Bu şehirde ölecek insanların isimleri meydandaki ekranda belirir. Bir sabah Mert, ekranda kendi adını gördü: 03:17. 🕒 Trene binsin mi, şehirde mi kalsın? Yorumlara A veya B yaz, 2. bölümü sen belirle! 👇",
+   "hashtags": [
+    "#buşehirde",
+    "#gizem",
+    "#animasyon",
+    "#interaktif",
+    "#zamandöngüsü",
+    "#gerilim",
+    "#bilimkurgu",
+    "#kararsenin",
+    "#fyp",
+    "#keşfet",
+    "#vayymatik"
+   ]
+  },
+  "thumbnail": {
+   "kicker": "BU ŞEHİRDE · BÖLÜM 1",
+   "lines": [
+    {
+     "text": "Ölüm saati"
+    },
+    {
+     "text": "03:17",
+     "color": "gold"
+    }
+   ],
+   "badge": "A mı, B mi?",
+   "pitch": 6
+  }
+ },
+ "sources": [],
+ "assets_credits": [
+  "Ses: ElevenLabs — 'Furkan - Bilingual Turkish Narrator' (Dzgub2SzfGvifooR4JMV).",
+  "Görsel motor: Cartoon 3D Short skill (MIT) — EssouliAnas/claude-animated-shorts@772f51f, mromidev/claude-animated-shorts (Mr omi). Dünya, karakterler ve sahneler özgündür.",
+  "Müzik/SFX: prosedürel, özgün (VAYYMATİK).",
+  "Kurgu özgündür; gerçek kişi, marka veya telifli görüntü kullanılmamıştır."
+ ]
+}

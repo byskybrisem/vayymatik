@@ -1,0 +1,108 @@
+name: BU ŞEHİRDE S01E01 distributed render
+on:
+  push:
+    branches: [claude/bu-sehirde-episode-1-abvotu]
+    paths: ['.github/workflows/bu-sehirde-render.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bu-sehirde-s01e01-render
+  cancel-in-progress: false
+env:
+  TOPIC: bu-sehirde-s01e01
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      digest: ${{ steps.m.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        run: |
+          echo "matrix=$(jq -c '{include: .runners}' topics/$TOPIC/render_plan.json)" >> "$GITHUB_OUTPUT"
+          echo "digest=$(cat topics/$TOPIC/topic.json topics/$TOPIC/render_plan.json topics/$TOPIC/cartoon/*.tsx topics/$TOPIC/voice/*.mp3 vayy/cartoon.py | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Restore already verified plates and the pinned upstream
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/cartoon-plates
+            .cache/cartoon-upstream
+          key: cartoon-${{ env.TOPIC }}-r${{ matrix.idx }}-${{ needs.plan.outputs.digest }}
+      - name: Timeline (audio build, no render)
+        run: python -m vayy audio $TOPIC
+      - name: Render assigned scenes (${{ join(matrix.scenes, ', ') }})
+        run: PYTHONPATH=. python scripts/cartoon_ci_job.py $TOPIC ${{ matrix.idx }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plates-${{ matrix.idx }}
+          path: plates-out/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.idx }}
+          path: build/${{ env.TOPIC }}/runner-${{ matrix.idx }}/
+          if-no-files-found: warn
+          retention-days: 3
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          (cd engine && npm ci --no-audit --no-fund)
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plates-*
+          path: plates-in
+      - name: Place verified plates into the plate cache
+        run: PYTHONPATH=. python scripts/cartoon_collect.py $TOPIC plates-in
+      - name: Composite (Furkan voice, music, Foley, word captions), QA, delivery
+        run: python -m vayy build $TOPIC
+      - name: Collect output
+        if: always()
+        run: |
+          mkdir -p out
+          cp -r deliverables/$TOPIC/. out/ 2>/dev/null || true
+          cp build/$TOPIC/*.json out/ 2>/dev/null || true
+          cp build/$TOPIC/*.log out/ 2>/dev/null || true
+          find . -maxdepth 4 -name "*.mp4" -path "*$TOPIC*" -not -path "./plates-in/*" -not -path "./.cache/*" | head -5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bu-sehirde-s01e01-final
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14

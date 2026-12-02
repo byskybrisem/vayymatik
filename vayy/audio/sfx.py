@@ -232,6 +232,35 @@ def ignition(seed=42):
     return dsp.stereo(.35 * flame * dsp.expdec(n, .10))
 
 
+def train_horn(dur=2.4, seed=60, distance=0.7):
+    """Uzak tren düdüğü: iki ton (≈311/392 Hz), yumuşak atak, uzaklık için alçak geçiren + yankı."""
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    env = np.clip(t / 0.18, 0, 1) * np.exp(-np.maximum(t - dur * 0.45, 0) / (dur * 0.22))
+    tone = sum(dsp.saw(f * (1 + 0.004 * np.sin(2 * np.pi * 5 * t)), n) * a for f, a in ((311, 0.5), (392, 0.45), (622, 0.12)))
+    x = dsp.lp(tone + 0.08 * dsp.noise(n, seed), 2400 - 1500 * distance) * env * 0.5
+    return dsp.reverb(dsp.stereo(x), wet=0.45, decay=2.8, seed=seed)
+
+
+def paper(dur=0.45, seed=61):
+    """Kağıt / dosya hışırtısı: kısa parlak gürültü patlamaları."""
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    env = (np.clip(t / 0.02, 0, 1) * np.exp(-t / (dur * 0.35))) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t) ** 2)
+    x = dsp.bp(dsp.noise(n, seed), 1800, 9000) * env * 0.55
+    return dsp.stereo(x)
+
+
+def night_bed(dur=60.0, seed=62):
+    """Gece şehri zemini: alçak rüzgâr + uzak trafik uğultusu + elektronik ekran vızıltısı (100 Hz)."""
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    gust = 0.55 + 0.45 * np.sin(2 * np.pi * t / 7.3 + 1.1) * np.sin(2 * np.pi * t / 3.1)
+    wind_ = dsp.lp(dsp.pink(n, seed), 520) * gust * 0.9
+    hum = (dsp.sine(100, n) * 0.04 + dsp.sine(200, n) * 0.02) * (0.7 + 0.3 * np.sin(2 * np.pi * t * 0.3))
+    return dsp.stereo((wind_ + hum) * 0.7)
+
+
 SFX = {
     "tile_impact": tile_impact, "water_baffle": water_baffle, "ignition": ignition,
     "footstep": footstep,
@@ -239,7 +268,7 @@ SFX = {
     "whoosh": whoosh, "impact": impact, "riser": riser, "wind": wind, "engine": engine_flyby,
     "engine_idle": engine_idle, "light": light_clunk, "tick": tick, "ticks": ticks, "flaps": flap_clicks,
     "shutter": shutter, "pop": ui_pop, "heartbeat": heartbeat, "crowd": crowd, "static": static_burst,
-    "glitch": glitch, "cash": cash, "tv": tv_static,
+    "glitch": glitch, "cash": cash, "tv": tv_static, "train_horn": train_horn, "paper": paper, "night_bed": night_bed,
 }
 
 

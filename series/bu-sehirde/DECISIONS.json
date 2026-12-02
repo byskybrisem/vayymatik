@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "kararlar": [
+    {
+      "bolum": "S01E01",
+      "soru": "Trene binsin mi, şehirde mi kalsın?",
+      "secenekler": {"A": "TRENE BİN", "B": "ŞEHİRDE KAL"},
+      "izleyici_sonucu": null,
+      "durum": "yorum_bekleniyor",
+      "yorum_sayilari": {"A": null, "B": null},
+      "dallanma_notlari": {
+        "A": "Mert döngü dışına çıkar; şehir kapanışa girer; Deniz'in sözü sınanır. Bilinmeyen: şehir gerçekten ölür mü, yoksa 'kayıt' mı kapanır?",
+        "B": "Mert kapanışta şehirde kalır; Sabri + ekran kayıtları açılır. Bilinmeyen: Mert 03:17'de ne olur, Deniz tek başına ne yapar?"
+      }
+    }
+  ],
+  "kural": "İzleyici kararı yalnızca gerçek yorum sayısıyla yazılır; uydurma sonuç girilmez."
+}
