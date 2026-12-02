@@ -45,9 +45,10 @@ def native_sources(timeline, wide):
     expected=[1920,1080] if wide else [1080,1920]
     if [timeline["width"],timeline["height"]]!=expected or timeline["fps"]!=30:
         raise ValueError("Önizleme zaman çizelgesi teslim edilemez")
+    from ..cartoon import REVISION
     for scene in timeline["scenes"]:
         p=scene["props"]
-        if scene["type"]=="cartoon" and (p.get("sourceSize")!=expected or p.get("renderProfile")!="PRODUCTION" or not p.get("renderBackend","").startswith("cartoon-skill@")):
+        if scene["type"]=="cartoon" and (p.get("sourceSize")!=expected or p.get("renderProfile")!="PRODUCTION" or p.get("renderBackend")!="cartoon-skill@"+REVISION):
             raise ValueError("Cartoon kaynak klibi doğal Full HD ve doğrulanmış olmalı")
         if scene["type"]=="cinematic" and (p.get("sourceSize")!=expected or p.get("renderProfile")=="PREVIEW"):
             raise ValueError("Blender kaynak klibi doğal Full HD olmalı")
