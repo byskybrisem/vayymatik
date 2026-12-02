@@ -7,8 +7,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from ..paths import ENGINE, CACHE
-from .clip_cache import publish, verify
+from ..paths import ENGINE, CACHE, MPFB_MODEL
+from .clip_cache import digest_file, publish, verify
 from .performance import stage
 
 
@@ -60,6 +60,8 @@ class Session:
                         deps.update(hashlib.file_digest(inp,"sha256").digest())
         for name in ("package-lock.json","render.mjs","lib.mjs"):
             deps.update((ENGINE/name).read_bytes())
+        if MPFB_MODEL.is_file():
+            deps.update(digest_file(MPFB_MODEL).encode())
         browser=os.environ.get("REMOTION_BROWSER")
         if not browser:
             # Include the installed headless-shell revision when using Remotion discovery.

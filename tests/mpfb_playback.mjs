@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import {createClipPlayer} from '../engine/src/three/character/mpfbPlayback.ts';
+
+const require = createRequire(new URL('../engine/package.json', import.meta.url));
+const locate = (path) => pathToFileURL(require.resolve(path)).href;
+const {AnimationClip, Quaternion, QuaternionKeyframeTrack, Vector3} = await import(locate('three/src/Three.js'));
+const {GLTFLoader} = await import(locate('three/addons/loaders/GLTFLoader.js'));
+const {clone} = await import(locate('three/addons/utils/SkeletonUtils.js'));
+const data = await readFile(new URL('../assets/models/human/human_mpfb_default_rig.glb', import.meta.url));
+const gltf = await new GLTFLoader().parseAsync(Uint8Array.from(data).buffer, '');
+const first = clone(gltf.scene);
+const second = clone(gltf.scene);
+const bone = first.getObjectByName('upperarm01R');
+assert(bone?.isBone);
+const other = second.getObjectByName(bone.name);
+assert.notEqual(bone, other);
+const rest = bone.quaternion.clone();
+const raised = rest.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), 0.6));
+const clip = new AnimationClip('arm-test', 1, [
+	new QuaternionKeyframeTrack(`${bone.name}.quaternion`, [0, 1], [...rest.toArray(), ...raised.toArray()]),
+]);
+const player = createClipPlayer(first, clip);
+const closeTo = (q, expected) => assert(1 - Math.abs(q.dot(expected)) < 1e-6);
+player.sample(0.5, false);
+const middle = bone.quaternion.clone();
+assert(middle.angleTo(rest) > 0.2);
+player.sample(9, false);
+closeTo(bone.quaternion, raised);
+player.sample(0.5, false);
+closeTo(bone.quaternion, middle);
+player.sample(1.5, true);
+closeTo(bone.quaternion, middle);
+player.sample(-1, false);
+closeTo(bone.quaternion, rest);
+closeTo(other.quaternion, rest);
+player.stop();
+console.log('PASS: real MPFB bone, independent skeletons, looping and out-of-order seek');

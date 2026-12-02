@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from ..paths import ENGINE
+from ..paths import ENGINE, MPFB_MODEL
 from .clip_cache import digest_file, publish, read_json, verify, write_json
 from .performance import stage
 
@@ -25,6 +25,8 @@ def fingerprint(command, media):
                     digest.update(hashlib.file_digest(stream, "sha256").digest())
     for name in ("package-lock.json", "render.mjs", "lib.mjs"):
         digest.update((ENGINE / name).read_bytes())
+    if MPFB_MODEL.is_file():
+        digest.update(digest_file(MPFB_MODEL).encode())
     return digest.hexdigest()
 
 

@@ -16,7 +16,7 @@ Rastgelelik yalnızca `core/math.ts → rng(seed)`. Dokular koddan (`core/textur
 | `camera/CameraRig.tsx` | Anahtar kare yolu (pos/target/fov/roll), global hız eğrisi, el kamerası titreşimi |
 | `lighting/LightRig.tsx` | ambient/hemi/dir/point/spot; yoğunluk/konum anahtar kareli, titreşim, gölge |
 | `character/rig.ts` | Pozlar (`POSES`), ifadeler (`EXPRESSIONS`), yürüyüş, konuşma (dudak), göz kırpma |
-| `character/Character.tsx` | Eklemli low-poly karakter, kıyafet renkleri (`outfit`) |
+| `character/Character.tsx` | Karakter seçimi, mevcut stilize karakter ve MPFB2 GLB |
 | `objects/props.tsx` | desk, chair, lamp, laptop, banknote, cash, coin(s), goldBar, goldPile, car, glow |
 | `objects/Animated.tsx` | Her nesnede: `pos`/`rot`/`scale` (anahtar kare) + `show` giriş/çıkış (pop/rise/drop/grow/spin) |
 | `env/Room.tsx` | İç mekân (panjurlu pencere); `open` 0→1 duvarları devirir |
@@ -58,3 +58,10 @@ Python hattı (`vayy/timeline.py`) bunları sahne başına göre **kareye** çev
 ## Performans (GPU'suz, SwiftShader `swangle`)
 1080×1920, 4 çekirdek: ≈ 3–5 sn/kare (önizleme kareleri). Hızlı deneme: `stage.scale: 0.5` veya `python3 -m vayy stills <konu> 0,90`.
 Gölge: en fazla 2 gölgeli ışık (spot 1024, dir 2048). Şehir tek mesh/varyant, trafik ve parçacıklar instanced.
+
+### Rigged MPFB2 karakteri
+
+`objects` içinde `{"kind":"character","model":"mpfb"}` mevcut MPFB2 modelini bağlar.
+GLB içinde klip varsa `"animation":{"clip":"klip-adı","startFrame":0,"loop":true}` ile sahneye göre
+kare bazında seçilir. `startFrame` birimi karedir. Temel GLB tek başına dinlenme pozunu içerir.
+Mevcut karakter JSON’ları stilize karakteri kullanır. MPFB2 klipleri kendi rig ve malzemesini kullanır.
