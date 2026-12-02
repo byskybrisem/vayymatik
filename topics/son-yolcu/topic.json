@@ -1,0 +1,472 @@
+{
+ "id": "son-yolcu",
+ "output_name": "BuSehirde_S1B2_SonYolcu_VAYYMATIK",
+ "language": "tr",
+ "voice": {
+  "provider": "external",
+  "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+  "lead_in": 0.12,
+  "tail": 1.8
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Siz trene binmememi seçtiniz. Ama {keşke} binseydim.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "tren",
+   "text": "Tren, saat {üç on altıda} kalktı. Ben peronda kaldım.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "dur",
+   "text": "Üç on yedi olduğunda, şehirdeki bütün saatler {durdu}.",
+   "pause_after": 0.2
+  },
+  {
+   "id": "dur2",
+   "text": "Hiçbir saat ilerlemiyordu. Şehir nefesini tutmuştu.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "sil",
+   "text": "Ölüm saatim ekrandan {silindi}. Sonra herkesin ölüm saati, aynı anda değişti: {üç on sekiz}.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "bilek",
+   "text": "Perondaki herkes aynı anda bileğine baktı. Kimse kıpırdayamadı.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "kamera",
+   "text": "Güvenlik kamerasında, kayıp {kardeşimi} gördüm. Bana bakıp konuştu:",
+   "pause_after": 0.2
+  },
+  {
+   "id": "kardes",
+   "text": "Mert, sen trene binmeyince {döngü bozuldu}.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "dakika",
+   "text": "Bir dakikam vardı. Kırmızı acil durum düğmesinin üstünde, benim el yazımla bir not duruyordu:",
+   "pause_after": 0.2
+  },
+  {
+   "id": "not",
+   "text": "Bu düğmeye {daha önce} bastın.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "secim",
+   "text": "Şimdi sen seç. {A}: kırmızı düğmeye bas. {B}: güvenlik odasına gir, kardeşimi bul.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "text": "Yorumlara {A} ya da {B} yaz."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "cartoon",
+   "start": "@start",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "props": {
+    "entry": "Hook.tsx",
+    "seed": 21,
+    "beats": [
+     "@tren.start"
+    ]
+   }
+  },
+  {
+   "id": "clocks",
+   "type": "cartoon",
+   "start": "@dur.start-0.15",
+   "transition": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "props": {
+    "entry": "Clocks.tsx",
+    "seed": 22,
+    "beats": [
+     "@dur.w2",
+     "@dur.word:durdu",
+     "@dur2.start"
+    ]
+   }
+  },
+  {
+   "id": "wrist",
+   "type": "cartoon",
+   "start": "@sil.start-0.15",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "props": {
+    "entry": "Wrist.tsx",
+    "seed": 23,
+    "beats": [
+     "@sil.word:silindi",
+     "@sil.word:Sonra",
+     "@sil.word:değişti",
+     "@sil.word:üç",
+     "@bilek.start"
+    ]
+   }
+  },
+  {
+   "id": "monitor",
+   "type": "cartoon",
+   "start": "@kamera.start-0.1",
+   "transition": {
+    "type": "whip",
+    "dur": 0.25
+   },
+   "props": {
+    "entry": "Monitor.tsx",
+    "seed": 24,
+    "beats": [
+     "@kamera.word:gördüm",
+     "@kardes.start",
+     "@kardes.word:döngü"
+    ]
+   }
+  },
+  {
+   "id": "button",
+   "type": "cartoon",
+   "start": "@dakika.start-0.1",
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "props": {
+    "entry": "Button.tsx",
+    "seed": 25,
+    "beats": [
+     "@dakika.word:Kırmızı",
+     "@dakika.word:not",
+     "@not.start"
+    ]
+   }
+  },
+  {
+   "id": "choice",
+   "type": "cartoon",
+   "start": "@secim.start-0.15",
+   "transition": {
+    "type": "zoom",
+    "dur": 0.25
+   },
+   "props": {
+    "entry": "Choice.tsx",
+    "seed": 26,
+    "beats": [
+     "@secim.word:A:",
+     "@secim.word:B:",
+     "@secim.word:bul",
+     "@cta.start"
+    ]
+   }
+  }
+ ],
+ "disclaimers": [],
+ "music": {
+  "style": "story",
+  "bpm": 72,
+  "seed": 316,
+  "sections": {
+   "hook": "@start",
+   "origin": "@tren.start",
+   "rise": "@dur.start-0.2",
+   "drive": "@sil.start-0.1",
+   "break": "@kamera.start",
+   "climax": "@dakika.start",
+   "resolve": "@secim.start",
+   "end": "@end"
+  },
+  "hits": [
+   {
+    "at": "@start",
+    "kind": "impact"
+   },
+   {
+    "at": "@dur.word:durdu",
+    "kind": "braam"
+   },
+   {
+    "at": "@sil.word:üç",
+    "kind": "boom"
+   },
+   {
+    "at": "@not.start",
+    "kind": "braam"
+   }
+  ],
+  "risers": [
+   {
+    "to": "@dur.word:durdu",
+    "dur": 1.2
+   },
+   {
+    "to": "@sil.word:üç",
+    "dur": 1.1
+   },
+   {
+    "to": "@secim.start",
+    "dur": 1.0
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "type": "engine",
+   "at": "@start",
+   "dur": 3.6,
+   "gain": -4
+  },
+  {
+   "type": "whoosh",
+   "at": "@start+0.05",
+   "gain": -3
+  },
+  {
+   "type": "impact",
+   "at": "@start+0.02",
+   "gain": -2
+  },
+  {
+   "type": "wind",
+   "at": "@tren.start",
+   "dur": 6.0,
+   "gain": -16
+  },
+  {
+   "type": "tick",
+   "at": "@dur.start-0.9",
+   "gain": -10
+  },
+  {
+   "type": "tick",
+   "at": "@dur.start-0.4",
+   "gain": -10
+  },
+  {
+   "type": "impact",
+   "at": "@dur.w2",
+   "gain": -4
+  },
+  {
+   "type": "ticks",
+   "at": "@dur.w2",
+   "dur": 1.2,
+   "gain": -9
+  },
+  {
+   "type": "light",
+   "at": "@dur.word:durdu"
+  },
+  {
+   "type": "glitch",
+   "at": "@dur.word:durdu+0.1",
+   "gain": -6
+  },
+  {
+   "type": "static",
+   "at": "@dur2.start",
+   "dur": 0.5,
+   "gain": -14
+  },
+  {
+   "type": "heartbeat",
+   "at": "@dur2.start+0.7",
+   "gain": -8
+  },
+  {
+   "type": "glitch",
+   "at": "@sil.word:silindi-0.3",
+   "dur": 0.5,
+   "gain": -4
+  },
+  {
+   "type": "static",
+   "at": "@sil.word:silindi",
+   "dur": 0.6,
+   "gain": -8
+  },
+  {
+   "type": "pop",
+   "at": "@sil.word:değişti",
+   "gain": -2
+  },
+  {
+   "type": "whoosh",
+   "at": "@sil.word:Sonra-0.15",
+   "gain": -8
+  },
+  {
+   "type": "impact",
+   "at": "@sil.word:üç",
+   "gain": -1
+  },
+  {
+   "type": "heartbeat",
+   "at": "@bilek.start+0.2",
+   "gain": -6
+  },
+  {
+   "type": "heartbeat",
+   "at": "@bilek.start+1.1",
+   "gain": -6
+  },
+  {
+   "type": "crowd",
+   "at": "@bilek.start",
+   "dur": 3.0,
+   "gain": -18
+  },
+  {
+   "type": "footstep",
+   "at": "@kamera.start-0.1",
+   "gain": -10
+  },
+  {
+   "type": "footstep",
+   "at": "@kamera.start+0.45",
+   "gain": -10
+  },
+  {
+   "type": "footstep",
+   "at": "@kamera.start+0.95",
+   "gain": -10
+  },
+  {
+   "type": "footstep",
+   "at": "@kamera.start+1.45",
+   "gain": -10
+  },
+  {
+   "type": "tv",
+   "at": "@kamera.start+0.9",
+   "dur": 1.2,
+   "gain": -10
+  },
+  {
+   "type": "whoosh",
+   "at": "@kamera.start-0.25",
+   "gain": -8
+  },
+  {
+   "type": "glitch",
+   "at": "@kamera.word:gördüm",
+   "gain": -6
+  },
+  {
+   "type": "static",
+   "at": "@kardes.start",
+   "dur": 0.3,
+   "gain": -12
+  },
+  {
+   "type": "glitch",
+   "at": "@kardes.word:döngü",
+   "gain": -7
+  },
+  {
+   "type": "riser",
+   "at": "@dakika.start-0.9",
+   "dur": 0.9,
+   "gain": -8
+  },
+  {
+   "type": "tick",
+   "at": "@dakika.start+0.6",
+   "gain": -8
+  },
+  {
+   "type": "ticks",
+   "at": "@dakika.start+1.0",
+   "dur": 5.0,
+   "rate0": 2,
+   "rate1": 2,
+   "gain": -12
+  },
+  {
+   "type": "heartbeat",
+   "at": "@dakika.word:Kırmızı",
+   "gain": -6
+  },
+  {
+   "type": "shutter",
+   "at": "@not.start-0.1",
+   "gain": -6
+  },
+  {
+   "type": "impact",
+   "at": "@not.start+0.6",
+   "gain": -5
+  },
+  {
+   "type": "whoosh",
+   "at": "@secim.word:A:-0.2",
+   "gain": -6
+  },
+  {
+   "type": "pop",
+   "at": "@secim.word:A:",
+   "gain": -3
+  },
+  {
+   "type": "whoosh",
+   "at": "@secim.word:B:-0.2",
+   "gain": -6
+  },
+  {
+   "type": "pop",
+   "at": "@secim.word:B:",
+   "gain": -3
+  },
+  {
+   "type": "heartbeat",
+   "at": "@secim.word:bul",
+   "gain": -6
+  },
+  {
+   "type": "engine_idle",
+   "at": "@cta.start",
+   "dur": 2.4,
+   "gain": -12
+  },
+  {
+   "type": "wind",
+   "at": "@cta.start",
+   "dur": 3.0,
+   "gain": -16
+  }
+ ],
+ "metadata": {
+  "title": "Trene Binmedin... Şimdi Ne Olacak? ⏱️ BU ŞEHİRDE · Bölüm 2",
+  "description": [],
+  "hashtags": [],
+  "tiktok": {
+   "description": "",
+   "hashtags": []
+  }
+ },
+ "sources": [],
+ "assets_credits": [
+  "Ses: ElevenLabs — 'Furkan - Bilingual Turkish Narrator' (kullanıcının mevcut hesabı).",
+  "Görsel motor: Cartoon 3D Short skill (MIT) — mromidev/claude-animated-shorts, pinned fork 772f51f; sahne kodu ve dünya özgündür.",
+  "Müzik/SFX: prosedürel, özgün."
+ ]
+}
