@@ -99,6 +99,11 @@ def main():
                         "--crf", str(crf), "--preset", preset], cwd=ENGINE, check=True, stdout=subprocess.DEVNULL)
         t_full = time.time()-t
 
+        ref = work/"reference.mp4"   # near-lossless render of the same frames = ground truth
+        subprocess.run(["node", "render.mjs", "--out", str(ref), "--log", str(work/"ref.json"), "--concurrency", "2",
+                        "--crf", "1", "--preset", "ultrafast", "--maxrate", "800M", "--bufsize", "1600M"],
+                       cwd=ENGINE, check=True, stdout=subprocess.DEVNULL)
+
         code, keys = cp.identities(tl, rngs, crf, preset)
         p = dict(topic="fixture", fingerprint=code, keys={str(i): k for i, k in keys.items()}, ranges=rngs, total=N,
                  width=W, height=H, fps=FPS, crf=crf, preset=preset)
@@ -131,7 +136,12 @@ def main():
         assert a.shape == b.shape == (N, H, W, 3), (a.shape, b.shape)
         aligned = psnr(a, b)
         shifted = psnr(a[1:], b[:-1])
-        assert aligned.min() > 38, f"min PSNR {aligned.min():.1f} at frame {int(aligned.argmin())}"
+        truth = decode(ref)
+        q_full, q_join = psnr(truth, a), psnr(truth, b)
+        # Non-inferiority against ground truth: the joined video is as faithful as the sequential encode.
+        assert q_join.mean() >= q_full.mean() - 0.5, (q_join.mean(), q_full.mean())
+        assert q_join.min() >= q_full.min() - 1.5, (q_join.min(), q_full.min(), int(q_join.argmin()))
+        assert aligned.min() > 30, f"min PSNR {aligned.min():.1f} at frame {int(aligned.argmin())}"
         assert (aligned[1:] > shifted).all(), "frame order or timing is off by one"
         for r in rngs[1:]:  # seam frames: previous and next frame of the joint
             i = r["first"]
@@ -185,6 +195,7 @@ def main():
             else:
                 raise AssertionError(f"{victim} range accepted")
         print(json.dumps(dict(ok=True, size=f"{W}x{H}", frames=N, ranges=RANGES, min_psnr_db=round(float(aligned.min()), 1),
+                              vs_truth_db=dict(sequential_mean=round(float(q_full.mean()), 2), joined_mean=round(float(q_join.mean()), 2), sequential_min=round(float(q_full.min()), 2), joined_min=round(float(q_join.min()), 2)),
                               full_s=round(t_full, 1), ranges_serial_s=round(t_parts, 1), reused_after_edit=RANGES-len(touched))))
     finally:
         os.chdir(cwd)
