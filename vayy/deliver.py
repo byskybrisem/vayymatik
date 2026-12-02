@@ -73,6 +73,9 @@ def deliver(topic_id: str, thumbnail: bool = True) -> None:
                 ]
     src += ["", "## Görsel, ses ve yazı tipi lisansları", ""]
     src += ["- " + c for c in topic.get("assets_credits", [])]
+    if any(s["type"] == "cartoon" for s in scenes):
+        from .cartoon import REVISION
+        src += [f"- Cartoon skill: Mr omi / EssouliAnas contributors, MIT, https://github.com/EssouliAnas/claude-animated-shorts/tree/{REVISION}", "- Kenney Nature Kit / Fantasy Town Kit (CC0), https://kenney.nl/"]
     if topic["id"] == "redbull":
         src += ["", "Temsili sahneler (stratosfer POV, kapsül, F1 pisti, otoyol, ürün kutusu, spor siluetleri, izleyici noktaları) videoda **\"TEMSİLİ\"** etiketiyle işaretlenmiştir; gerçek arşiv görüntüsü olarak sunulmamıştır. Red Bull logosu veya ticari görselleri kullanılmamıştır.", ""]
     (ddir / "Sources.md").write_text("\n".join(src), encoding="utf-8")
