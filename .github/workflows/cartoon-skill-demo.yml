@@ -28,7 +28,7 @@ jobs:
         working-directory: ${{ runner.temp }}/cartoon-demo/studio
         run: |
           mkdir -p "$RUNNER_TEMP/cartoon-output"
-          npx remotion render src/index.ts BridgeShort "$RUNNER_TEMP/cartoon-output/demo.mp4" --frames=100-159 --muted --gl=swangle --concurrency=2
+          npx remotion render src/index.ts BridgeShort "$RUNNER_TEMP/cartoon-output/demo.mp4" --frames=100-159 --muted --gl=swangle --concurrency=2 --timeout=180000 --log=verbose
           test -s "$RUNNER_TEMP/cartoon-output/demo.mp4"
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames,duration -of json "$RUNNER_TEMP/cartoon-output/demo.mp4"
       - uses: actions/upload-artifact@v4
