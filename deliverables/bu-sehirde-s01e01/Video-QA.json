@@ -1,0 +1,246 @@
+{
+  "video": "BU_SEHIRDE_S01E01.mp4",
+  "generated_at": "2026-12-02T15:10:33Z",
+  "overall_pass": true,
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "critical_failed": []
+  },
+  "specs": {
+    "duration_s": 52.5,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_bitrate_kbps": 17994,
+    "size_mb": 120.35
+  },
+  "checks": [
+    {
+      "check": "Format ile çözünürlük eşleşiyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    {
+      "check": "Süre 45–55 sn",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "seconds": 52.5
+      }
+    },
+    {
+      "check": "FPS konu ayarıyla eşleşiyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "fps": 30.0
+      }
+    },
+    {
+      "check": "Beklenen kare sayısı ve ortalama FPS",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "expected": 1575,
+        "encoded": "1575",
+        "duration_s": "52.500000"
+      }
+    },
+    {
+      "check": "Video codec H.264 yuv420p",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High"
+      }
+    },
+    {
+      "check": "Ses akışı AAC 48 kHz stereo",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "Full HD, CFR paket zamanları, faststart ve tam decode",
+      "pass": true,
+      "critical": true,
+      "detail": {}
+    },
+    {
+      "check": "Siyah kare yok",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "black_segments": []
+      }
+    },
+    {
+      "check": "Donmuş görüntü yok (>1,2 sn)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "freezes": []
+      }
+    },
+    {
+      "check": "Statik slayt değil (her 1 sn'de hareket)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "mean_frame_diff": 12.33,
+        "min_1s_window": 0.63,
+        "windows_below_0.6": 0,
+        "windows": 52
+      }
+    },
+    {
+      "check": "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "max_gap_s": 3.7,
+        "events": 23
+      }
+    },
+    {
+      "check": "Ölçülen sahne kesmeleri (ffmpeg scene>0.18)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "cuts": 18,
+        "max_gap_s": 6.2
+      }
+    },
+    {
+      "check": "Loudness −14 LUFS ±1",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "integrated_lufs": -14.0,
+        "lra_lu": 1.7,
+        "true_peak_dbfs": -1.4
+      }
+    },
+    {
+      "check": "Gerçek tepe ≤ −1,0 dBTP",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "true_peak_dbtp": -1.4
+      }
+    },
+    {
+      "check": "Müzik konuşmanın en az 8 dB altında",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "music_under_voice_db": 10.1
+      }
+    },
+    {
+      "check": "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "script_tokens": 122,
+        "asr_tokens": 126,
+        "matched_tokens": 118,
+        "match_ratio": 0.952,
+        "wer": 0.066,
+        "sync_pairs": 118,
+        "offset_median_ms": 42.0,
+        "offset_abs_median_ms": 77.5,
+        "offset_abs_p90_ms": 165.0
+      }
+    },
+    {
+      "check": "Seslendirme anlaşılırlığı (ASR WER ≤ %25, kuru ses)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer": 0.066,
+        "match_ratio": 0.952
+      }
+    },
+    {
+      "check": "Müzik altında anlaşılırlık (ASR WER, final miks)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer_mix": 0.066,
+        "wer_dry": 0.066
+      }
+    },
+    {
+      "check": "Satır başı zamanları ses enerjisiyle uyumlu (≤ 100 ms)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "max_abs_ms": 28.0,
+        "median_abs_ms": 6.0,
+        "lines": 15
+      }
+    },
+    {
+      "check": "Altyazı sayfaları kelime zamanlarını kapsıyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "words": 120,
+        "outside": 0
+      }
+    },
+    {
+      "check": "Taşan/güvenli alan dışı metin yok (yerleşmiş karelerde)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "frames_checked": 525,
+        "issues": 0,
+        "frames": [],
+        "examples": []
+      }
+    },
+    {
+      "check": "Tekrar izleme döngüsü (ilk/son kare benzerliği)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "mean_abs_diff": 1.06
+      }
+    }
+  ],
+  "facts": [],
+  "frame_samples_s": [
+    1.46,
+    4.38,
+    7.29,
+    10.21,
+    13.12,
+    16.04,
+    18.96,
+    21.88,
+    24.79,
+    27.71,
+    30.62,
+    33.54,
+    36.46,
+    39.38,
+    42.29,
+    45.21,
+    48.12,
+    51.04
+  ],
+  "qa_seconds": 1573.3
+}

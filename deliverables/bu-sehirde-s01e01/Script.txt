@@ -1,0 +1,61 @@
+BU ŞEHİRDE ÖLECEĞİN GÜNÜ HERKES BİLİYOR | Bölüm 1
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 52.5 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.12 – 00:05.53]  Bu şehirde ölecek insanların isimleri, ölümlerinden bir gün önce meydandaki ekranda belirirdi.
+      sahne: hook — Meydandaki Sayaç ekranına gökten dalış; isimler tek tek belirir
+[00:05.78 – 00:07.89]  Yirmi üç yıldır sistem hiç yanılmamıştı.
+      sahne: sistem — Meydanda yan yana bakan kalabalık; ‘23 YIL · HATA 0’
+[00:08.14 – 00:10.37]  Bir sabah Mert, ekranda kendi ismini gördü.
+      sahne: isim — Mert ekranda kendi adını görür; saat 03:17 belirir
+[00:10.62 – 00:11.91]  Ölüm saati: 03:17.
+      sahne: isim — Mert ekranda kendi adını görür; saat 03:17 belirir
+      okunuş (TTS): Ölüm saati: üç on yedi.
+[00:12.16 – 00:16.32]  Polise gittiğinde memur, ona hiçbir şey söylemeden eski bir dosya çıkardı.
+      sahne: polis — Karakolda Sabri arşiv dolabından eski dosyayı masaya koyar
+[00:16.57 – 00:19.12]  Dosyada Mert'in cansız bedeninin fotoğrafları vardı.
+      sahne: dosya — Dosya açılır; fotoğraflar (yalnız tebeşir silüeti, grafik görüntü yok)
+      okunuş (TTS): Dosyada Mertin cansız bedeninin fotoğrafları vardı.
+[00:19.37 – 00:21.48]  Ama fotoğraflar on yedi yıl önce çekilmişti.
+      sahne: tarih — Fotoğraf kenarındaki tarih mührü: on yedi yıl önce
+[00:21.73 – 00:26.50]  Mert eve döndüğünde, kapısının altında kendi el yazısıyla yazılmış bir mektup buldu.
+      sahne: mektup — Mert koridorda yürür; kapı altındaki mektubu alır
+[00:26.75 – 00:29.80]  Bu döngüde de polise gittin. Aynı hatayı bir daha yapma.
+      sahne: yazi — Mektup, Mert'in el yazısıyla yazılır
+[00:30.05 – 00:31.80]  Mektubun içinde bir tren bileti vardı.
+      sahne: bilet — Tren bileti ve 03:16
+[00:32.05 – 00:34.51]  Şehirden ayrılan son tren, üç on altıdaydı.
+      sahne: bilet — Tren bileti ve 03:16
+[00:34.76 – 00:38.21]  Arkasını çevirdiğinde, yıllardır kayıp olan kardeşini gördü.
+      sahne: kardes — Işıklar titrer; Mert arkasını döner; karanlıktan kardeşi çıkar
+[00:38.46 – 00:43.14]  Kardeşi yalnızca şunu söyledi: Trene binersen, bu şehirdeki herkes ölecek.
+      sahne: uyari — Deniz yakın planda uyarır; kırmızı ışık yükselir
+[00:43.39 – 00:45.73]  Mert'in karar vermek için bir dakikası vardı.
+      sahne: dakika — İstasyon, tren, saat; vinç hareketi şehri ve Sayaç'ı gösterir
+      okunuş (TTS): Mertin karar vermek için bir dakikası vardı.
+[00:45.98 – 00:48.29]  Trene binsin mi, şehirde mi kalsın? Kararı sen ver.
+      sahne: final — Final: Mert karar anında; A/B seçenek ekranı
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:05.67  hook            [cartoon]  geçiş: cut  Meydandaki Sayaç ekranına gökten dalış; isimler tek tek belirir
+00:05.67 – 00:08.03  sistem          [cartoon]  geçiş: cut  Meydanda yan yana bakan kalabalık; ‘23 YIL · HATA 0’
+00:08.03 – 00:12.07  isim            [cartoon]  geçiş: cut  Mert ekranda kendi adını görür; saat 03:17 belirir
+00:12.07 – 00:16.47  polis           [cartoon]  geçiş: cut  Karakolda Sabri arşiv dolabından eski dosyayı masaya koyar
+00:16.47 – 00:19.47  dosya           [cartoon]  geçiş: cut  Dosya açılır; fotoğraflar (yalnız tebeşir silüeti, grafik görüntü yok)
+00:19.27 – 00:21.63  tarih           [cartoon]  geçiş: flash  Fotoğraf kenarındaki tarih mührü: on yedi yıl önce
+00:21.63 – 00:26.63  mektup          [cartoon]  geçiş: cut  Mert koridorda yürür; kapı altındaki mektubu alır
+00:26.63 – 00:29.93  yazi            [cartoon]  geçiş: cut  Mektup, Mert'in el yazısıyla yazılır
+00:29.93 – 00:34.87  bilet           [cartoon]  geçiş: cut  Tren bileti ve 03:16
+00:34.67 – 00:38.37  kardes          [cartoon]  geçiş: flash  Işıklar titrer; Mert arkasını döner; karanlıktan kardeşi çıkar
+00:38.37 – 00:43.30  uyari           [cartoon]  geçiş: cut  Deniz yakın planda uyarır; kırmızı ışık yükselir
+00:43.30 – 00:46.07  dakika          [cartoon]  geçiş: cut  İstasyon, tren, saat; vinç hareketi şehri ve Sayaç'ı gösterir
+00:45.87 – 00:52.10  final           [cartoon]  geçiş: flash  Final: Mert karar anında; A/B seçenek ekranı
+00:52.10 – 00:52.50  loop            [cartoon]  geçiş: cut  Loop: açılış karesine (meydana dalış) geri dönüş
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 84 BPM · Re minör
+Miks: {"integrated_lufs": -14.01, "true_peak_dbtp": -1.59, "voice_lufs": -16.0, "music_under_voice_db": 10.1}
