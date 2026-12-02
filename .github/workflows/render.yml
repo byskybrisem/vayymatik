@@ -6,15 +6,9 @@ on:
       topic:
         description: "Konu klasörü (topics/<konu>)"
         required: true
-        default: "redbull"
-  push:
-    branches: ["main", "claude/**"]
-    paths: ["topics/**", "engine/**", "vayy/**", "brand/**", "assets/**", ".github/workflows/render.yml"]
-  pull_request:
-    paths: ["topics/**", "engine/**", "vayy/**", "brand/**", "assets/**", ".github/workflows/render.yml"]
 
 concurrency:
-  group: render-${{ github.ref }}-${{ github.event.inputs.topic || 'redbull' }}
+  group: render-${{ github.ref }}-${{ github.event.inputs.topic }}
   cancel-in-progress: true
 
 jobs:
@@ -44,9 +38,9 @@ jobs:
   render:
     if: github.event.inputs.topic != 'studio-benchmarks'
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 360
     env:
-      TOPIC: ${{ github.event.inputs.topic || 'redbull' }}
+      TOPIC: ${{ github.event.inputs.topic }}
     steps:
       - uses: actions/checkout@v5
 
@@ -109,8 +103,9 @@ jobs:
             .cache/cinema/*.settings
             .cache/physics
             .cache/world3d/*.mp4
-          key: shots-v21-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: shots-v21-${{ runner.os }}-${{ env.TOPIC }}-
+            .cache/cartoon-plates/*.mp4
+          key: shots-cartoon-v1-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: shots-cartoon-v1-${{ runner.os }}-${{ env.TOPIC }}-
 
       - name: Video üret (tek komut) + QA
         run: python -m vayy build "$TOPIC" --concurrency "$(nproc)"
@@ -126,7 +121,8 @@ jobs:
             .cache/cinema/*.settings
             .cache/physics
             .cache/world3d/*.mp4
-          key: shots-v21-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
+            .cache/cartoon-plates/*.mp4
+          key: shots-cartoon-v1-${{ runner.os }}-${{ env.TOPIC }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Üretim performans kaydı
         if: success()
