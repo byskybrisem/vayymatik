@@ -46,9 +46,68 @@ def _resample(x: np.ndarray, sr: int) -> np.ndarray:
     return resample_poly(x, SR_OUT // g, sr // g).astype(np.float32)
 
 
+_ALIGN_MODEL = {}
+
+
+def _line_asr(path: Path, log=print) -> list[dict] | None:
+    """Satır MP3'ünün gerçek kelime zamanları (faster-whisper, 16 kHz, önbellekli). Başarısızsa None."""
+    from .paths import CACHE
+
+    key = hashlib.sha256(path.read_bytes()).hexdigest()[:24]
+    cf = CACHE / "voice-align" / f"small-{key}.json"
+    if cf.exists():
+        return json.loads(cf.read_text(encoding="utf-8"))
+    try:
+        import subprocess, tempfile
+        from faster_whisper import WhisperModel
+
+        if "m" not in _ALIGN_MODEL:
+            _ALIGN_MODEL["m"] = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+        with tempfile.TemporaryDirectory() as td:
+            wav = Path(td) / "x.wav"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000", str(wav)], check=True)
+            x, _ = sf.read(wav, dtype="float32")
+        segs, _ = _ALIGN_MODEL["m"].transcribe(x, language="tr", word_timestamps=True, beam_size=5, vad_filter=False,
+                                                condition_on_previous_text=False)
+        out = [{"word": w.word.strip(), "start": float(w.start), "end": float(w.end)} for sg in segs for w in (sg.words or [])]
+    except Exception as exc:  # hizalayıcı yoksa/başarısızsa hece tahmini kalır
+        log(f"  [ses] kelime hizalama kullanılamadı ({type(exc).__name__}); hece tahmini")
+        return None
+    cf.parent.mkdir(parents=True, exist_ok=True)
+    cf.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def _align_words(words: list[dict], heard: list[dict]) -> list[dict]:
+    """Tahmini kelime zamanlarını duyulan kelime başlangıçlarına oturt; eşleşmeyen kelime tahminde kalır."""
+    import difflib
+    from .qa import _norm_words
+
+    s_tok, s_idx, a_tok, a_idx = [], [], [], []
+    for i, w in enumerate(words):
+        for t in _norm_words(w["text"]):
+            s_tok.append(t); s_idx.append(i)
+    for j, w in enumerate(heard):
+        for t in _norm_words(w["word"]):
+            a_tok.append(t); a_idx.append(j)
+    starts: dict[int, float] = {}
+    for blk in difflib.SequenceMatcher(a=s_tok, b=a_tok, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            starts.setdefault(s_idx[blk.a + k], heard[a_idx[blk.b + k]]["start"])
+    cur = [starts.get(i, words[i]["start"]) for i in range(len(words))]
+    for i in range(1, len(cur)):
+        cur[i] = max(cur[i], cur[i - 1] + 0.05)  # sıra bozulmaz
+    out = []
+    for i, w in enumerate(words):
+        end = cur[i + 1] if i + 1 < len(words) else max(w["end"], cur[i] + 0.1)
+        out.append({"text": w["text"], "start": round(cur[i], 4), "end": round(end, 4)})
+    return out
+
+
 def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dict]]:
     """Harici (ör. ElevenLabs) ses dosyası: 48 kHz'e çevir, baş/son sessizliği bul, kelime
-    zamanlarını heceye (ünlü sayısı) + virgül duraklarına göre konuşma aralığına dağıt."""
+    zamanlarını önce heceye (ünlü sayısı) + virgül duraklarına göre konuşma aralığına dağıt, sonra satırın
+    gerçek kelime zamanlarına (faster-whisper) oturt; hizalayıcı yoksa tahmin kalır."""
     import subprocess, tempfile
 
     with tempfile.TemporaryDirectory() as td:
@@ -78,6 +137,9 @@ def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dic
         d = wt * scale
         words.append({"text": w, "start": round(t, 4), "end": round(t + d, 4)})
         t += d + pz
+    heard = _line_asr(path)
+    if heard:
+        words = _align_words(words, heard)
     return audio, words
 
 
