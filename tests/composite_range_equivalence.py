@@ -56,7 +56,7 @@ def timeline(plates):
 
 def decode(path):
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
-    return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.float32)
+    return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)  # uint8: 1080x1920x120 frames must fit in RAM
 
 
 def packets(path):
@@ -66,7 +66,7 @@ def packets(path):
 
 
 def psnr(a, b):
-    mse = np.mean((a-b)**2, axis=(1, 2, 3))
+    mse = np.array([np.mean((x.astype(np.float32)-y.astype(np.float32))**2) for x, y in zip(a, b)])
     return 10*np.log10(255**2/np.maximum(mse, 1e-9))
 
 
