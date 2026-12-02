@@ -133,7 +133,10 @@ export class Clock {
     this.hh = hand(r * 0.55, r * 0.075, 0, "#1b1e2c"); this.mm = hand(r * 0.82, r * 0.05, 0.02, "#1b1e2c");
     this.ss = hand(r * 0.9, r * 0.018, 0.04, "#d63a2f", glow(2.0, 0.25, 0.2)); this.ss.visible = withSeconds;
   }
+  /** çift yüzlü saat: arka yüz (aynı konum, ters bakan ikinci saat) */
+  pair?: Clock;
   set(h: number, m: number, s = 0) {
+    this.pair?.set(h, m, s);
     this.ss.rotation.z = -(s / 60) * Math.PI * 2;
     this.mm.rotation.z = -((m + s / 60) / 60) * Math.PI * 2;
     this.hh.rotation.z = -(((h % 12) + m / 60) / 12) * Math.PI * 2;
@@ -250,6 +253,7 @@ export class Station {
     // saatler
     this.clockHang = new Clock(R, 0.75, 1.8, 3.65, 0.95, 0, 1.9); bx(R, lam("#2c3248"), 0.08, 0.5, 0.08, 1.8, 4.35, 0.95);
     this.clockHang.g.add(new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.05, 8, 40), lam("#2c3248")));
+    this.clockHang.pair = new Clock(R, 0.75, 1.8, 3.65, 0.95, Math.PI, 1.9);
     this.clockWall = new Clock(R, 0.8, 0, FLOOR + 3.0, 4.95, Math.PI, 1.7);
     // pano (kalkış)
     this.board = new Cv(1024, 256);
@@ -350,7 +354,20 @@ export class Station {
       g.save(); g.beginPath(); g.rect(0, 0, w * (p / 60) + 4, h); g.clip();
       g.fillStyle = "#1a2a8c"; g.textBaseline = "alphabetic"; g.textAlign = "left";
       const lines = ["Bu düğmeye", "daha önce bastın."];
-      lines.forEach((ln, li) => { let x = 52 + li * 24; const y = 190 + li * 150; for (let i = 0; i < ln.length; i++) { const ch = ln[i]; g.save(); g.translate(x, y + (hash(i + li * 40, 3) - 0.5) * 14); g.rotate((hash(i + li * 40, 4) - 0.5) * 0.16); g.font = `italic bold ${108 + hash(i, 5) * 14}px "DejaVu Serif", Georgia, serif`; g.fillText(ch, 0, 0); g.restore(); x += g.measureText(ch).width * 1.0 + 3; } });
+      lines.forEach((ln, li) => {
+        // harf genişliği, çizimle aynı fontla ölçülür; satır tuvale sığacak şekilde ölçeklenir
+        const fs = (i: number) => 1 + hash(i + li * 40, 5) * 0.12;
+        const fontOf = (i: number, base: number) => `italic bold ${base * fs(i)}px "DejaVu Serif", Georgia, serif`;
+        const widthAt = (base: number) => { let tot = 0; for (let i = 0; i < ln.length; i++) { g.font = fontOf(i, base); tot += g.measureText(ln[i]).width + base * 0.03; } return tot; };
+        const room = w - 100 - li * 20;
+        const base = Math.min(84, 84 * room / widthAt(84));
+        let x = 50 + li * 20; const y = 170 + li * 150;
+        for (let i = 0; i < ln.length; i++) {
+          g.font = fontOf(i, base); const adv = g.measureText(ln[i]).width + base * 0.03;
+          g.save(); g.translate(x, y + (hash(i + li * 40, 3) - 0.5) * 10); g.rotate((hash(i + li * 40, 4) - 0.5) * 0.12); g.fillText(ln[i], 0, 0); g.restore();
+          x += adv;
+        }
+      });
       g.restore();
     });
   }
