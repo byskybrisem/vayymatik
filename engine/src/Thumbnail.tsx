@@ -16,7 +16,7 @@ const t0 = (t?: ThumbSpec) => Boolean(t?.scene);
 export const Thumbnail: React.FC<ShortProps & {thumb?: ThumbSpec}> = ({timeline, thumb}) => {
 	const wide = timeline && timeline.width > timeline.height;
 	const brand = {...DEFAULT_BRAND, ...(timeline?.brand ?? {})};
-	const bgScene = t0(thumb) && timeline?.scenes.find((s) => s.id === thumb!.scene);
+	const bgScene = (t0(thumb) ? timeline?.scenes.find((s) => s.id === thumb!.scene) : undefined) ?? timeline?.scenes.find((s) => s.type === 'cartoon');
 	const hook = bgScene ? undefined : timeline?.scenes.find((s) => s.type === 'earth');
 	const BG = bgScene ? SCENES[bgScene.type] : null;
 	const t: ThumbSpec = thumb ?? {kicker: 'Red Bull', lines: [{text: 'Neden?'}]};
@@ -25,7 +25,7 @@ export const Thumbnail: React.FC<ShortProps & {thumb?: ThumbSpec}> = ({timeline,
 			<AbsoluteFill style={{background: '#000'}}>
 				{BG && bgScene ? (
 					<Freeze frame={thumb?.frame ?? 0}>
-						<BG {...(bgScene.props as object)} titles={[]} />
+						<BG {...(bgScene.props as object)} titles={[]} plateTitles={undefined} />
 					</Freeze>
 				) : null}
 				{hook ? <EarthScene {...(hook.props as object)} keys={[{t: 0, lat: 33.4, lon: -104.5, alt: 39, heading: 75, pitch: t.pitch ?? 6, roll: -4, fov: 100, fisheye: 0.85}]} titles={[]} labels={[]} /> : null}
