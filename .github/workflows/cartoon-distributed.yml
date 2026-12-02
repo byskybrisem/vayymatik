@@ -1,0 +1,208 @@
+name: Cartoon distributed renderer
+# Production content runs only on explicitly provisioned, trusted render hosts.
+# Do not attach persistent self-hosted runners to an untrusted public PR workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Authored topic ID (or topic@wide)
+        required: true
+        type: string
+      workers:
+        description: Maximum parallel render jobs (1-20)
+        required: true
+        default: '20'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cartoon-distributed-production
+  cancel-in-progress: false
+env:
+  TOPIC: ${{ inputs.topic }}
+  VAYY_CARTOON_GL: ${{ vars.VAYY_CARTOON_GL || 'swangle' }}
+jobs:
+  plan:
+    # Operator must register isolated trusted hosts and explicitly enable the pool.
+    if: github.ref == 'refs/heads/main' && vars.VAYY_RENDER_POOL_READY == 'true'
+    runs-on: [self-hosted, linux, vayymatik-render]
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validate pre-provisioned tools and build timeline
+        env:
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          [[ "$TOPIC" =~ ^[A-Za-z0-9_-]+(@wide)?$ ]]
+          [[ "$WORKERS" =~ ^([1-9]|1[0-9]|20)$ ]]
+          command -v ffmpeg && command -v ffprobe
+          python -m pip install -r requirements.txt
+          python -m vayy audio "$TOPIC"
+      - id: plan
+        env:
+          WORKERS: ${{ inputs.workers }}
+        run: echo "matrix=$(python -m vayy.cartoon_parallel plan "$TOPIC" "$WORKERS")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributed-plan
+          path: build/${{ inputs.topic }}/distributed-plan.json
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 3
+  render:
+    needs: plan
+    runs-on: [self-hosted, linux, vayymatik-render]
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributed-plan
+          path: build/${{ inputs.topic }}
+      - name: Render assigned exact ranges
+        env:
+          IDX: ${{ matrix.idx }}
+        run: |
+          command -v ffmpeg && command -v ffprobe && command -v node
+          python -m vayy.cartoon_parallel render "$TOPIC" "$IDX"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartoon-shards-${{ matrix.idx }}
+          path: shards-out/
+          overwrite: true
+          if-no-files-found: warn
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartoon-logs-${{ matrix.idx }}
+          path: build/${{ inputs.topic }}/shard-${{ matrix.idx }}/
+          overwrite: true
+          if-no-files-found: ignore
+          retention-days: 3
+  prepare-composite:
+    needs: [plan, render]
+    runs-on: [self-hosted, linux, vayymatik-render]
+    timeout-minutes: 360
+    outputs:
+      matrix: ${{ steps.prepare.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributed-plan
+          path: build/${{ inputs.topic }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cartoon-shards-*
+          path: shards-in
+      - name: Collect validated native plates
+        run: |
+          python -m pip install -r requirements.txt
+          python -m vayy audio "$TOPIC"
+          python -m vayy.cartoon_parallel collect "$TOPIC" shards-in
+      - id: prepare
+        name: Prepare one canonical full-resolution composite input
+        env:
+          VAYY_CARTOON_REQUIRE_CACHE: '1'
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          set -o pipefail
+          python -m vayy.composite_parallel prepare "$TOPIC" "$WORKERS" | tee /tmp/vayy-composite-plan.log
+          sed -n 's/^COMPOSITE_MATRIX=/matrix=/p' /tmp/vayy-composite-plan.log >> "$GITHUB_OUTPUT"
+          tar -cf composite-input.tar engine/public "build/$TOPIC/timeline.json" "build/$TOPIC/build_meta.json" "build/$TOPIC/composite-plan.json" "build/$TOPIC/scene-manifest.json" "build/$TOPIC/mix.wav" "build/$TOPIC/voice_dry.wav" "build/$TOPIC/music.wav" "deliverables/$TOPIC/Subtitles.srt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composite-input
+          path: composite-input.tar
+          overwrite: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+  composite:
+    needs: prepare-composite
+    runs-on: [self-hosted, linux, vayymatik-render]
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prepare-composite.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: composite-input
+      - name: Render exact range with the original full timeline
+        env:
+          IDX: ${{ matrix.idx }}
+        run: |
+          rm -rf engine/public
+          tar -xf composite-input.tar
+          npm --prefix engine ci --no-audit --no-fund
+          python -m vayy.composite_parallel render "$TOPIC" "$IDX"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: composite-part-${{ matrix.idx }}
+          path: composite-out/
+          overwrite: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+  assemble:
+    needs: [prepare-composite, composite]
+    runs-on: [self-hosted, linux, vayymatik-render]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: composite-input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: composite-part-*
+          path: composite-in
+      - name: Validate exact coverage, join without re-encode, mux once, run full QA
+        run: |
+          rm -rf engine/public
+          tar -xf composite-input.tar
+          python -m pip install -r requirements.txt
+          npm --prefix engine ci --no-audit --no-fund
+          python -m vayy.composite_parallel finish "$TOPIC" composite-in
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartoon-final
+          path: deliverables/${{ inputs.topic }}/*.mp4
+          overwrite: true
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartoon-internal-qa
+          path: |
+            deliverables/${{ inputs.topic }}/*.json
+            deliverables/${{ inputs.topic }}/*.txt
+            build/${{ inputs.topic }}/*.json
+          overwrite: true
+          if-no-files-found: warn
+          retention-days: 7

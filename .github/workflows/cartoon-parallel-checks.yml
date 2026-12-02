@@ -1,0 +1,21 @@
+name: Cartoon parallel contract checks
+on:
+  push:
+    branches: [chore/parallel-ci-standard]
+    paths: ['vayy/cartoon*.py', 'tests/test_cartoon*.py', '.github/workflows/cartoon-parallel-checks.yml']
+  pull_request:
+    paths: ['vayy/cartoon*.py', 'tests/test_cartoon*.py', '.github/workflows/cartoon-parallel-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  partition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q vayy/cartoon.py vayy/cartoon_parallel.py
+      - run: python -m unittest discover -s tests -p 'test_cartoon*.py' -v

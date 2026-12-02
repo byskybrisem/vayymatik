@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import os
 import json
 import shutil
 import subprocess
@@ -93,11 +94,15 @@ def _inject_talk(obj, lines_by_id: dict, scene_start: float):
             _inject_talk(v, lines_by_id, scene_start)
 
 
-def build(topic_id: str, render: bool = True, stills: list[int] | None = None, concurrency: int = 4, crf: int | None = None) -> dict:
+def build(topic_id: str, render: bool = True, stills: list[int] | None = None, concurrency: int = 4, crf: int | None = None, *, prepare_composite: bool = False) -> dict:
     t_start = time.time()
     topic, brand = load_topic(topic_id)
     from .cartoon import validate_topic
     cartoon = validate_topic(topic_id, topic)
+    if prepare_composite and (not cartoon or render or stills):
+        raise ValueError('Composite preparation is only for native cartoon scenes without a local render')
+    if prepare_composite and os.environ.get('VAYY_CARTOON_REQUIRE_CACHE') != '1':
+        raise ValueError('Distributed preparation requires validated plate cache')
     from .studio.performance import slots, stage
     concurrency = slots(concurrency)
     fps = brand["render"]["fps"]
@@ -213,7 +218,7 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     if cartoon:
         from .cartoon import prepare as prepare_cartoon
         with stage(bdir, "cartoon-preparation"):
-            prepare_cartoon(timeline, cur, TOPICS / topic_id.removesuffix("@wide") / "cartoon", concurrency, bdir, render_missing=bool(render or stills))
+            prepare_cartoon(timeline, cur, TOPICS / topic_id.removesuffix("@wide") / "cartoon", concurrency, bdir, render_missing=bool(render or stills or prepare_composite))
     log("6/8 Motor girdileri (engine/public/current)")
     geo = topic.get("geo", {})
     make_mask(cur / "geo_mask.png", geo.get("highlight_a"), geo.get("highlight_b"))
@@ -263,17 +268,27 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     # QA and thumbnail tools use the authored timeline.
     (cur / "timeline.json").write_text(json.dumps(timeline,ensure_ascii=False))
 
+    out["video"] = str(finalize_picture(topic_id))
+    log(f"Video: {out['video']} · toplam {time.time() - t_start:.0f} sn")
+    return out
+
+
+def finalize_picture(topic_id: str) -> Path:
+    """Record the validated picture origin, then mux once; shared by local and distributed builds."""
     import hashlib
+    from .studio import check_clip
+    bdir = build_dir(topic_id)
+    raw = bdir / "video_noaudio.mp4"
+    timeline = json.loads((bdir / "timeline.json").read_text())
+    check_clip(raw, dict(size=[timeline["width"], timeline["height"]], fps=timeline["fps"],
+                         frames=timeline["durationInFrames"]))
     with raw.open("rb") as stream:
         digest=hashlib.file_digest(stream,"sha256").hexdigest()
     proof=bdir/"picture-origin.json"
     temporary=proof.with_suffix(".tmp")
     temporary.write_text(json.dumps(dict(sha256=digest,timeline={k:timeline[k] for k in ("fps","width","height","scenes")})))
     temporary.replace(proof)
-    # 8) Mux
-    out["video"] = str(mux(topic_id))
-    log(f"Video: {out['video']} · toplam {time.time() - t_start:.0f} sn")
-    return out
+    return mux(topic_id)
 
 
 def mux(topic_id: str) -> Path:
