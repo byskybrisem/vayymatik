@@ -64,6 +64,8 @@ def make_plan(topic, workers=MAX_WORKERS):
     if gl not in {"swangle", "angle", "egl", "vulkan", "swiftshader"}:
         raise ValueError("Invalid rendering backend")
     scenes = {}
+    if len({s["id"] for s in tl["scenes"]}) != len(tl["scenes"]):
+        raise ValueError("Duplicate scene IDs")
     for s in tl["scenes"]:
         cartoon.scene_entry(source, s["props"]["entry"])
         data, spec, key = cartoon.plate_identity(tl, s, source_hash, gl)
@@ -76,8 +78,9 @@ def plan_path(topic):
     return build_dir(safe_topic(topic))/"distributed-plan.json"
 
 
-def part_name(key, first, last):
-    return f"{key}-{first:08d}-{last:08d}.mp4"
+def part_name(key, first, last, scene):
+    tag = hashlib.sha256(scene.encode()).hexdigest()[:16]
+    return f"{key}-{tag}-{first:08d}-{last:08d}.mp4"
 
 
 def valid_clip(path, spec):
@@ -109,7 +112,7 @@ def render(topic, idx):
         s = plan["scenes"][p["scene"]]
         a, b = p["first"], p["last"]
         spec = dict(s["spec"], frames=b-a+1)
-        name = part_name(s["key"], a, b)
+        name = part_name(s["key"], a, b, p["scene"])
         clip = cache/name
         if not valid_clip(clip, spec):
             if studio is None:
@@ -141,7 +144,7 @@ def collect(topic, artifacts):
         for p in runner["parts"]:
             s = plan["scenes"][p["scene"]]
             expected.setdefault(p["scene"], []).append((p["first"],p["last"],
-                part_name(s["key"],p["first"],p["last"])))
+                part_name(s["key"],p["first"],p["last"],p["scene"])))
     names = {n for parts in expected.values() for _,_,n in parts}
     if names != set(found):
         raise ValueError(f"Missing or unexpected shards: {names ^ set(found)}")
