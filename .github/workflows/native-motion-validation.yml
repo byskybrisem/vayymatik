@@ -1,0 +1,149 @@
+name: Native animated motion validation
+on:
+  push:
+    branches: [test/hosted-render-capacity-20]
+    paths: ['.github/workflows/native-motion-validation.yml']
+permissions:
+  contents: read
+concurrency:
+  group: native-motion-validation
+  cancel-in-progress: false
+env:
+  PYTHONPATH: .
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+      - name: Render exact full-size technical fixture range
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import tempfile
+          from vayy import cartoon
+          from vayy.studio import check_clip
+          from vayy.studio.performance import slots
+          shard=int(os.environ["SHARD"])
+          count=5 if shard<10 else 4
+          first=5*min(shard,10)+4*max(shard-10,0)
+          out=Path("capacity-out")
+          out.mkdir(exist_ok=True)
+          log=Path("capacity-logs")/f"render-{shard:02d}.log"
+          dest=out/f"part-{shard:02d}.mp4"
+          with tempfile.TemporaryDirectory() as folder:
+              source=Path(folder)
+              (source/"Smoke.tsx").write_text(
+                  "import React from 'react';\n"
+                  "import {BridgeShort} from '../bridge/Bridge';\n"
+                  "const Smoke: React.FC<{data: Record<string,unknown>}> = () => <BridgeShort/>;\n"
+                  "export default Smoke;\n")
+              studio=cartoon.setup()
+              cartoon._stage_source(studio,source)
+              spec=dict(size=[1080,1920],fps=30,frames=90)
+              try:
+                  cartoon._render_clip(studio,"Smoke.tsx",{},spec,dest,slots(2),log,"swangle",(first,first+count-1))
+                  check_clip(dest,dict(spec,frames=count))
+              except Exception:
+                  if log.exists():
+                      print(log.read_text()[-18000:])
+                  raise
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-logs-${{ matrix.shard }}
+          path: capacity-logs/
+          if-no-files-found: ignore
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-part-${{ matrix.shard }}
+          path: capacity-out/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  verify:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        with:
+          python-requirements: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: motion-part-*
+          merge-multiple: true
+          path: parts
+      - name: Validate all ninety fixture frames in order
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          files = sorted(Path("parts").glob("*.mp4"))
+          assert [p.name for p in files] == [f"part-{i:02d}.mp4" for i in range(20)]
+          def probe(p, frames):
+              stream = json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-count_frames","-show_entries","stream=width,height,r_frame_rate,nb_read_frames","-of","json",str(p)]))["streams"][0]
+              assert (stream["width"],stream["height"],stream["r_frame_rate"],int(stream["nb_read_frames"])) == (1080,1920,"30/1",frames), stream
+          for i,p in enumerate(files):
+              probe(p,5 if i < 10 else 4)
+          Path("parts/concat.txt").write_text("ffconcat version 1.0\n"+"".join(f"file '{p.name}'\nduration {(5 if i<10 else 4)/30:.9f}\n" for i,p in enumerate(files)))
+          subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","0","-i","parts/concat.txt","-c","copy","-video_track_timescale","90000","raw-join.mp4"],check=True)
+          from fractions import Fraction
+          def packet_info(p):
+              return json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_streams","-show_packets","-show_entries","stream=time_base:packet=pts,dts","-of","json",str(p)]))
+          raw=packet_info("raw-join.mp4")
+          unit=Fraction(raw["streams"][0]["time_base"])
+          assert unit==Fraction(1,90000),unit
+          pts=sorted(int(p["pts"]) for p in raw["packets"])
+          assert len(pts)==90 and all(abs(t*unit-Fraction(i,30))<Fraction(1,60) for i,t in enumerate(pts)), "Drift too large for timestamp-only correction"
+          print("Raw timestamp deviation in ticks:", max(abs(t-i*3000) for i,t in enumerate(pts)))
+          subprocess.run(["ffmpeg","-v","error","-i","raw-join.mp4","-map","0:v:0","-c:v","copy","-bsf:v","setts=pts=round(PTS/3000)*3000:dts=round(DTS/3000)*3000:duration=3000","-video_track_timescale","90000","-movflags","+faststart","joined.mp4"],check=True)
+          probe("joined.mp4",90)
+          final=packet_info("joined.mp4")
+          assert Fraction(final["streams"][0]["time_base"])==Fraction(1,90000)
+          assert sorted(int(p["pts"]) for p in final["packets"])==list(range(0,270000,3000)), "Nonuniform presentation timestamps"
+          def hashes(p):
+              raw=subprocess.check_output(["ffmpeg","-v","error","-xerror","-i",str(p),"-map","0:v:0","-fps_mode","passthrough","-f","framemd5","-"],text=True)
+              return [row.split(",")[-1].strip() for row in raw.splitlines() if row and not row.startswith("#")]
+          expected=[h for p in files for h in hashes(p)]
+          assert len(expected)==90 and hashes("joined.mp4")==expected, "Decoded frames changed or reordered"
+          # Motion QA: decoded luminance differences on a small analysis copy only.
+          # The actual full-HD video is not scaled or re-encoded.
+          samples=subprocess.check_output(["ffmpeg","-v","error","-i","joined.mp4","-map","0:v:0","-vf","scale=135:240,format=gray","-f","rawvideo","-pix_fmt","gray","-"])
+          size=135*240
+          assert len(samples)==90*size
+          views=[memoryview(samples)[i*size:(i+1)*size] for i in range(90)]
+          diffs=[sum(abs(x-y) for x,y in zip(a,b))/size for a,b in zip(views,views[1:])]
+          motion=sum(d>=0.5 for d in diffs)
+          unique=len(set(expected))
+          stats=dict(frames=90,unique_decoded_frames=unique,moving_adjacent_pairs=motion,total_adjacent_pairs=89,mean_adjacent_luma_change=sum(diffs)/89)
+          Path("motion-qa.json").write_text(json.dumps(stats,indent=2))
+          print(json.dumps(stats,indent=2))
+          assert unique>=85 and motion>=80, "Motion QA failed: frozen or near-static scene"
+          print("PASS: original full-resolution animated scene, visible motion, exact 30 FPS and lossless assembly.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-animated-3s-validation
+          path: |
+            joined.mp4
+            motion-qa.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
