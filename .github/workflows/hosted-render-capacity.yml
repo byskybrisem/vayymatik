@@ -31,21 +31,44 @@ jobs:
           python - <<'PY'
           import os
           from pathlib import Path
-          source = Path("tests/cartoon_render_smoke.py").read_text()
-          needle = "100+frame"
-          assert source.count(needle) == 1
-          shard = int(os.environ["SHARD"])
-          frames = 5 if shard < 10 else 4
-          first = 100 + 5*min(shard,10) + 4*max(shard-10,0)
-          code = source.replace(needle, f"{first}+frame")
-          for old,new in [("dur=2,",f"dur={frames},"),("source, 2, logs",f"source, {frames}, logs"),("frames=2)",f"frames={frames})")]:
-              assert code.count(old) == 1, old
-              code = code.replace(old,new)
-          exec(compile(code, "tests/cartoon_render_smoke.py", "exec"))
+          import tempfile
+          from vayy import cartoon
+          from vayy.studio import check_clip
+          from vayy.studio.performance import slots
+          shard=int(os.environ["SHARD"])
+          count=5 if shard<10 else 4
+          first=5*min(shard,10)+4*max(shard-10,0)
+          out=Path("capacity-out")
+          out.mkdir(exist_ok=True)
+          log=Path("capacity-logs")/f"render-{shard:02d}.log"
+          dest=out/f"part-{shard:02d}.mp4"
+          with tempfile.TemporaryDirectory() as folder:
+              source=Path(folder)
+              (source/"Smoke.tsx").write_text(
+                  "import React from 'react';\n"
+                  "import {Freeze,useCurrentFrame} from 'remotion';\n"
+                  "import {BridgeShort} from '../bridge/Bridge';\n"
+                  "const Smoke: React.FC<{data: Record<string,unknown>}> = () => {"
+                  "const frame=useCurrentFrame(); return <Freeze frame={100+frame}><BridgeShort/></Freeze>;};\n"
+                  "export default Smoke;\n")
+              studio=cartoon.setup()
+              cartoon._stage_source(studio,source)
+              spec=dict(size=[1080,1920],fps=30,frames=90)
+              try:
+                  cartoon._render_clip(studio,"Smoke.tsx",{},spec,dest,slots(4),log,"swangle",(first,first+count-1))
+                  check_clip(dest,dict(spec,frames=count))
+              except Exception:
+                  if log.exists():
+                      print(log.read_text()[-18000:])
+                  raise
           PY
-          printf -v part '%02d' "$SHARD"
-          mkdir -p capacity-out
-          cp build/cartoon-integration-smoke/smoke.mp4 "capacity-out/part-$part.mp4"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capacity-logs-${{ matrix.shard }}
+          path: capacity-logs/
+          if-no-files-found: ignore
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
           name: capacity-part-${{ matrix.shard }}
@@ -58,6 +81,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        with:
+          python-requirements: 'false'
       - uses: actions/download-artifact@v4
         with:
           pattern: capacity-part-*
@@ -75,8 +104,8 @@ jobs:
               assert (stream["width"],stream["height"],stream["r_frame_rate"],int(stream["nb_read_frames"])) == (1080,1920,"30/1",frames), stream
           for i,p in enumerate(files):
               probe(p,5 if i < 10 else 4)
-          Path("parts/concat.txt").write_text("".join(f"file '{p.name}'\n" for p in files))
-          subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","0","-i","parts/concat.txt","-c","copy","joined.mp4"],check=True)
+          Path("parts/concat.txt").write_text("ffconcat version 1.0\n"+"".join(f"file '{p.name}'\nduration {(5 if i<10 else 4)/30:.9f}\n" for i,p in enumerate(files)))
+          subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","0","-i","parts/concat.txt","-c","copy","-video_track_timescale","90000","-movflags","+faststart","joined.mp4"],check=True)
           probe("joined.mp4",90)
           print("PASS: twenty independent technical render shards, ninety full-size frames, stream-copy assembly.")
           PY
