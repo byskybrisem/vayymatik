@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "sehir": "Kızılırmak Yakası (kurgusal Türk şehri)",
+  "saat_kurali": "Her sahne gece; 03:17 'kapanış'. Işık: gece mavisi, soğuk yeşil gölge, amber sokak lambaları.",
+  "mekanlar": {
+    "meydan": {
+      "id": "meydan", "aciklama": "Eski belediye meydanı: taş döşeme, çınar ağacı, saat kulesi, kuzey duvarında 'Sayaç' ekranı (14 m x 6 m).",
+      "parcalar": ["taş zemin", "amber sokak lambası x6", "Sayaç ekranı", "apartman cepheleri (5-6 kat)", "çınar"],
+      "koordinat": {"ekran": [0, 9, -22], "merkez": [0, 0, 0]}
+    },
+    "polis_merkezi": {
+      "id": "polis", "aciklama": "Meydanın doğu köşesi; zemin kat, sararmış duvar, yeşil abajurlu masa lambası, dosya dolapları.",
+      "parcalar": ["masa", "lamba", "dolap", "pencere (meydana bakar)"]
+    },
+    "mert_evi": {
+      "id": "ev", "aciklama": "Meydandan iki sokak ötede 4 katlı apartman, 3. kat 7 numara; dar koridor, ahşap kapı, kapı altı aralığı.",
+      "parcalar": ["koridor", "kapı", "paspas", "duvar saati"]
+    },
+    "tren_istasyonu": {
+      "id": "istasyon", "aciklama": "Şehrin güneyinde küçük tren istasyonu; tek peron, büyük saat, son tren 03:16.",
+      "parcalar": ["peron", "tren", "saat", "tabela", "uzak şehir silueti"]
+    }
+  },
+  "harita": "Meydan merkez; polis doğuda 40 m; ev kuzeybatıda 220 m; istasyon güneyde 900 m (yaya 12 dk).",
+  "moduler_varliklar": "series/bu-sehirde/cartoon/world.ts: building(), lamp(), plane(), screen(), train(), clock(), desk(), door()"
+}

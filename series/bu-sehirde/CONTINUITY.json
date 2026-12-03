@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "bolumler": [
+    {
+      "bolum": "S01E01",
+      "baslik": "Henüz Ölmedin",
+      "sure_sn": "≈58",
+      "olaylar": [
+        "Meydandaki ekranda Mert'in adı ve 03:17 belirir.",
+        "Mert polise gider; Sabri 17 yıllık dosyayı hiçbir şey söylemeden çıkarır.",
+        "Dosyadaki fotoğraflar 17 yıl önce çekilmiş; (sadece ima: silüet).",
+        "Kapı altında Mert'in el yazısıyla mektup: 'Bu döngüde de polise gittin. Aynı hatayı bir daha yapma.'",
+        "Mektupta 03:16 tren bileti.",
+        "Deniz karanlıktan çıkar: 'Trene binersen bu şehirdeki herkes ölecek.'",
+        "Karar: A trene bin / B şehirde kal."
+      ],
+      "durum_sonu": "Mert istasyon çıkışında, saat 03:16'ya bir dakika kala."
+    },
+    {
+      "bolum": "S01E02",
+      "baslik": "Ölüler Treni",
+      "sure_sn": "≈44",
+      "onceki_karar": "B (şehirde kal)",
+      "olaylar": [
+        "Mert merdiven koridorunda saklanır; dışarıdaki bütün sesler bir anda kesilir.",
+        "Bilinmeyen numaradan mesaj: 'Son tren kalkmadan istasyona ulaş.'",
+        "03:16'da perona eski bir tren yanaşır; yolcuların hiçbiri kıpırdamaz.",
+        "Pencerelerden birinde Mert kendi yüzünü görür.",
+        "Mert trene binmez; tren kalkarken tüm yolcular aynı anda başlarını ona çevirir.",
+        "Hoparlörden anons: 'Mert, sen zaten bu trendesin.' Ekran kararır.",
+        "Karar: A trenin peşinden git / B güvenlik odasına gir."
+      ],
+      "durum_sonu": "Mert boş peronda, tren karanlığa çekilmiş; saat 03:16 sonrası, kapanışa bir dakikadan az."
+    }
+  ],
+  "ipuclari": [
+    "Ekran 23 yıldır yanılmıyor ama fotoğraflar 17 yıl önce.",
+    "Mektup 'bu döngüde de' diyor → tekrar var.",
+    "Sabri hiçbir şey söylemeden dosyayı hazır tutuyordu.",
+    "Deniz'in yara izi Mert'inkiyle aynı.",
+    "Mesaj bilinmeyen numaradan — tren biletiyle aynı saat (03:16).",
+    "Trendeki Mert ölü gibi sabit; gözünü kırpmıyor.",
+    "Anons Mert'in adını biliyor."
+  ],
+  "acik_gizemler": [
+    "Ekran kayıt mı okuyor, yoksa kehanet mi?",
+    "Mektubu bırakan kim, hangi Mert?",
+    "Deniz gerçekten döngünün dışında mı?",
+    "Sabri döngüyü hatırlıyor mu?",
+    "Tren Mert'i nereye götürür?",
+    "Trendeki Mert önceki döngüden mi?",
+    "Mesajı kim gönderdi — Deniz mi, mektubu yazan Mert mi?"
+  ],
+  "iliskiler": {
+    "mert-deniz": "Yıllardır kayıp kardeş; sevgi + güvensizlik",
+    "mert-sabri": "Memur-vatandaş; Sabri'nin bildiği belirsiz",
+    "mert-sehir": "Şehri tehdit altında bırakmaktan korkuyor"
+  }
+}
