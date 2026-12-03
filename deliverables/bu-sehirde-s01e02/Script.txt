@@ -1,0 +1,48 @@
+SON TREN GELDİ… YOLCULARIN HEPSİ ONA DÖNDÜ | Bu Şehirde Bölüm 2
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 43.7 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.12 – 00:02.77]  Ölüm saatine dakikalar kala, Mert saklandı.
+      sahne: hook — Kırmızı yanıp sönen koridorda kameranın hızla saklanan Mert'e dalışı
+[00:03.12 – 00:05.90]  Sonra dışarıdaki bütün sesler, bir anda kesildi.
+      sahne: sessiz — Işık sabitlenir, siren kesilir; Mert sessizliği dinler
+[00:06.40 – 00:11.56]  Telefonuna bilinmeyen bir numaradan mesaj geldi: Son tren kalkmadan istasyona ulaş.
+      sahne: mesaj — Telefon ekranı: Bilinmeyen Numara — 'Son tren kalkmadan istasyona ulaş.'
+[00:12.01 – 00:15.12]  Saat tam üç on altıda, perona eski bir tren yanaştı.
+      sahne: tren — Mert perona koşar; saat 03:16; eski tren karanlıktan farlarla yanaşır
+[00:15.52 – 00:18.35]  İçerideki yolcuların hiçbiri kıpırdamıyordu.
+      sahne: yolcular — Pencereler boyunca dolly: kıpırdamayan soluk yolcular
+[00:18.70 – 00:22.09]  Ve pencerelerden birinde… Mert kendi yüzünü gördü.
+      sahne: yuz — Mert'in yanından geçip penceredeki kendi yüzüne push-in
+[00:22.54 – 00:23.75]  Trene binmedi.
+      sahne: binmedi — Tren içinden açı: Mert geri geri uzaklaşır
+[00:24.10 – 00:28.46]  Tren hareket ettiğinde, bütün yolcular aynı anda başlarını ona çevirdi.
+      sahne: donus — Tren kalkar; 'başlarını' kelimesinde tüm yolcular aynı anda Mert'e döner
+[00:28.96 – 00:31.43]  Arkasındaki hoparlörden bir anons duyuldu:
+      sahne: anons1 — Ön planda kornalı hoparlör; Mert arkasını döner
+[00:31.73 – 00:34.14]  Mert… sen zaten bu trendesin.
+      sahne: anons2 — Mert'e yakın çekim, glitch; ekran kararır
+[00:35.04 – 00:39.50]  Trenin peşinden mi gitsin, güvenlik odasına mı girsin? Yorumlara A ya da B yaz.
+      sahne: karar — Karanlıkta uzaklaşan stop lambaları; A/B karar kartları
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:03.03  hook            [cartoon]  geçiş: cut  Kırmızı yanıp sönen koridorda kameranın hızla saklanan Mert'e dalışı
+00:03.03 – 00:06.30  sessiz          [cartoon]  geçiş: cut  Işık sabitlenir, siren kesilir; Mert sessizliği dinler
+00:06.30 – 00:11.90  mesaj           [cartoon]  geçiş: cut  Telefon ekranı: Bilinmeyen Numara — 'Son tren kalkmadan istasyona ulaş.'
+00:11.90 – 00:15.43  tren            [cartoon]  geçiş: cut  Mert perona koşar; saat 03:16; eski tren karanlıktan farlarla yanaşır
+00:15.43 – 00:18.60  yolcular        [cartoon]  geçiş: cut  Pencereler boyunca dolly: kıpırdamayan soluk yolcular
+00:18.60 – 00:22.43  yuz             [cartoon]  geçiş: cut  Mert'in yanından geçip penceredeki kendi yüzüne push-in
+00:22.43 – 00:24.00  binmedi         [cartoon]  geçiş: cut  Tren içinden açı: Mert geri geri uzaklaşır
+00:24.00 – 00:28.87  donus           [cartoon]  geçiş: cut  Tren kalkar; 'başlarını' kelimesinde tüm yolcular aynı anda Mert'e döner
+00:28.87 – 00:31.63  anons1          [cartoon]  geçiş: cut  Ön planda kornalı hoparlör; Mert arkasını döner
+00:31.63 – 00:34.93  anons2          [cartoon]  geçiş: cut  Mert'e yakın çekim, glitch; ekran kararır
+00:34.93 – 00:43.30  karar           [cartoon]  geçiş: cut  Karanlıkta uzaklaşan stop lambaları; A/B karar kartları
+00:43.30 – 00:43.70  loop            [cartoon]  geçiş: cut  Loop: açılıştaki koridora geri dönüş
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 76 BPM · Re minör
+Miks: {"integrated_lufs": -14.03, "true_peak_dbtp": -1.56, "voice_lufs": -16.0, "music_under_voice_db": 10.1}
