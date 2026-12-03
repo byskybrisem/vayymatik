@@ -16,6 +16,8 @@ FURKAN = "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JM
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
 class Produce(unittest.TestCase):
+    real_ensure = staticmethod(produce.ensure_engine_deps)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         root = self.root = Path(self.tmp.name)
@@ -34,7 +36,8 @@ class Produce(unittest.TestCase):
                             str(self.voice / f"{line}.mp3")], check=True)
         self.patches = [patch.object(m, "TOPICS", self.topics) for m in (build, cartoon, produce)]
         self.patches += [patch.object(produce, "build_dir", self.folder("build")),
-                         patch.object(produce, "deliver_dir", self.folder("deliverables"))]
+                         patch.object(produce, "deliver_dir", self.folder("deliverables")),
+                         patch.object(produce, "ensure_engine_deps", lambda: False)]
         for p in self.patches:
             p.start()
 
@@ -102,6 +105,25 @@ class Produce(unittest.TestCase):
         self.write_topic()
         with self.assertRaisesRegex(produce.PreflightError, "Konu"):
             produce.preflight("demo")
+
+    def test_engine_deps_installed_from_lockfile_only_when_missing(self):
+        engine = self.root / "engine"
+        engine.mkdir()
+        calls = []
+        def fake_run(cmd, cwd, **kw):
+            calls.append((cmd, cwd))
+            pkg = engine / "node_modules" / "@remotion" / "renderer"
+            pkg.mkdir(parents=True)
+            (pkg / "package.json").write_text("{}")
+        ensure = self.real_ensure
+        with patch.object(produce.subprocess, "run", fake_run):
+            self.assertTrue(ensure(engine))
+            self.assertFalse(ensure(engine))
+        self.assertEqual(calls, [(["npm", "ci", "--no-audit", "--no-fund"], engine)])
+        def failing(cmd, cwd, **kw):
+            raise subprocess.CalledProcessError(1, cmd)
+        with patch.object(produce.subprocess, "run", failing), self.assertRaises(produce.PreflightError):
+            ensure(self.root / "missing-engine")
 
     def test_report_on_pass_and_exit_codes(self):
         calls, run = self.fake_build(passed=True)

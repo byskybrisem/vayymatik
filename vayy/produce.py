@@ -14,13 +14,26 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .paths import TOPICS, build_dir, deliver_dir
+from .paths import ENGINE, TOPICS, build_dir, deliver_dir
 
 FURKAN = "Dzgub2SzfGvifooR4JMV"
 
 
 class PreflightError(RuntimeError):
     pass
+
+
+def ensure_engine_deps(engine: Path = ENGINE) -> bool:
+    """Compositor dependencies must exist before hours of plate rendering, not after: install them
+    from the committed lockfile (npm ci) when missing. Returns True if an install was needed."""
+    if (engine / "node_modules" / "@remotion" / "renderer" / "package.json").is_file():
+        return False
+    try:
+        subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=engine, check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise PreflightError(f"Motor bağımlılıkları kurulamadı (engine: npm ci): {error}") from error
+    return True
 
 
 def _decodable(path: Path) -> bool:
@@ -57,7 +70,8 @@ def preflight(topic_id: str) -> dict:
     if missing:
         raise PreflightError(f"Eksik/bozuk ses dosyası ({len(missing)}): " + ", ".join(missing)
                              + f" — topics/{name}/voice/<satır-id>.mp3 gerekli; render başlatılmadı")
-    return dict(lines=len(topic["lines"]), output_name=topic["output_name"])
+    installed = ensure_engine_deps()
+    return dict(lines=len(topic["lines"]), output_name=topic["output_name"], engine_deps_installed=installed)
 
 
 def _stage_rows(path: Path, offset: int) -> list[dict]:
