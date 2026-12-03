@@ -46,6 +46,29 @@ def _resample(x: np.ndarray, sr: int) -> np.ndarray:
     return resample_poly(x, SR_OUT // g, sr // g).astype(np.float32)
 
 
+def _provider_words(path: Path, parsed: ParsedLine, duration: float) -> list[dict] | None:
+    """Exact word times delivered by the voice provider (ElevenLabs alignment) next to the MP3:
+    <line>.words.json = [{"text","start","end"}] in seconds from the file start. Used only when it
+    matches the spoken words one-to-one and lies inside the audio; otherwise the estimate is used."""
+    side = path.with_suffix(".words.json")
+    if not side.is_file():
+        return None
+    try:
+        rows = json.loads(side.read_text(encoding="utf-8"))
+        words = [{"text": w, "start": round(float(r["start"]), 4), "end": round(float(r["end"]), 4)}
+                 for w, r in zip(parsed.spoken, rows)]
+    except (ValueError, KeyError, TypeError):
+        return None
+    if len(rows) != len(parsed.spoken):
+        return None
+    prev = 0.0
+    for w in words:
+        if not (prev - 1e-3 <= w["start"] <= w["end"] <= duration + 0.05):
+            return None
+        prev = w["start"]
+    return words
+
+
 def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dict]]:
     """Harici (ör. ElevenLabs) ses dosyası: 48 kHz'e çevir, baş/son sessizliği bul, kelime
     zamanlarını heceye (ünlü sayısı) + virgül duraklarına göre konuşma aralığına dağıt."""
@@ -60,6 +83,9 @@ def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dic
     e = np.convolve(env, np.ones(win) / win, mode="same")
     on = np.where(e > max(0.02 * e.max(), 1e-4))[0]
     t0, t1 = (on[0] / SR_OUT, on[-1] / SR_OUT) if len(on) else (0.0, len(audio) / SR_OUT)
+    aligned = _provider_words(path, parsed, len(audio) / SR_OUT)
+    if aligned is not None:
+        return audio, aligned
     weights = []
     for w in parsed.spoken:
         syl = max(1, sum(ch in "aeıioöuüAEIİOÖUÜ" for ch in w))

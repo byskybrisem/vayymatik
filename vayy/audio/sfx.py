@@ -232,7 +232,99 @@ def ignition(seed=42):
     return dsp.stereo(.35 * flame * dsp.expdec(n, .10))
 
 
+def thunder(dur=4.0, near=1.0, seed=31):
+    """Gök gürültüsü: yakınsa sert çatırtı + derin uzun gürleme; near<1 uzak (tiz kısmı yutulmuş) gürleme."""
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    r = dsp.rng(seed)
+    # rumble: low brown-ish noise amplitude-modulated by random rolling bursts (channel echoes)
+    rum = dsp.lp(dsp.pink(n, seed), 140 + 160 * near, 2) * 3.0
+    rolls = np.zeros(n, np.float32)
+    for k in range(7):
+        c = r.uniform(0.05, 0.75) * dur
+        w = r.uniform(0.25, 0.9)
+        rolls += r.uniform(0.4, 1.0) * np.exp(-((t - c) / w) ** 2)
+    attack = 0.02 if near > 0.6 else 0.25
+    env = np.minimum(1.0, t / attack) * np.exp(-t / (0.45 * dur)) * (0.35 + rolls / max(1e-6, rolls.max()))
+    x = rum * env
+    if near > 0.5:
+        crack = dsp.bp(dsp.noise(n, seed + 1), 400, 7000) * dsp.expdec(n, 0.06) * 1.2 * near
+        boom = dsp.sine(28 + 45 * np.exp(-t / 0.15), n) * dsp.expdec(n, 0.9) * 0.9 * near
+        x = x + crack + boom
+    return dsp.reverb(dsp.stereo(dsp.saturate(x * 0.8, 1.6)), wet=0.4, decay=3.0, seed=seed)
+
+
+def rain(dur=8.0, seed=33, intensity=1.0):
+    """Yağmur yatağı: tiz hışırtı + rastgele damla tıkırtıları, stereo geniş."""
+    n = n_of(dur)
+    r = dsp.rng(seed)
+    hiss = dsp.bp(dsp.noise(n, seed), 1500, 9000) * 0.18
+    drops = np.zeros(n, np.float32)
+    for i in r.integers(0, max(1, n - 400), int(dur * 90 * intensity)):
+        k = min(300, n - i)
+        drops[i:i + k] += r.uniform(0.05, 0.25) * np.exp(-np.arange(k) / 40.0) * np.sin(np.arange(k) * r.uniform(0.6, 1.4))
+    x = (hiss + dsp.hp(drops, 1200)) * intensity
+    env = np.minimum(1.0, dsp.tvec(n) / 0.6) * np.minimum(1.0, (dur - dsp.tvec(n)) / 0.6)
+    L = x * env
+    R = np.roll(x, n_of(0.021)) * env
+    return np.stack([L, R], -1).astype(np.float32)
+
+
+def train_horn(dur=2.4, seed=60, distance=0.7):
+    n = n_of(dur); t = dsp.tvec(n)
+    env = np.clip(t / 0.18, 0, 1) * np.exp(-np.maximum(t - dur * 0.45, 0) / (dur * 0.22))
+    tone = sum(dsp.saw(f * (1 + 0.004 * np.sin(2 * np.pi * 5 * t)), n) * a for f, a in ((311, 0.5), (392, 0.45), (622, 0.12)))
+    x = dsp.lp(tone + 0.08 * dsp.noise(n, seed), 2400 - 1500 * distance) * env * 0.5
+    return dsp.reverb(dsp.stereo(x), wet=0.45, decay=2.8, seed=seed)
+
+
+def paper(dur=0.45, seed=61):
+    n = n_of(dur); t = dsp.tvec(n)
+    env = (np.clip(t / 0.02, 0, 1) * np.exp(-t / (dur * 0.35))) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t) ** 2)
+    x = dsp.bp(dsp.noise(n, seed), 1800, 9000) * env * 0.55
+    return dsp.stereo(x)
+
+
+def night_bed(dur=60.0, seed=62):
+    n = n_of(dur); t = dsp.tvec(n)
+    gust = 0.55 + 0.45 * np.sin(2 * np.pi * t / 7.3 + 1.1) * np.sin(2 * np.pi * t / 3.1)
+    wind_ = dsp.lp(dsp.pink(n, seed), 520) * gust * 0.9
+    hum = (dsp.sine(100, n) * 0.04 + dsp.sine(200, n) * 0.02) * (0.7 + 0.3 * np.sin(2 * np.pi * t * 0.3))
+    return dsp.stereo((wind_ + hum) * 0.7)
+
+
+def train_rumble(dur=4.0, seed=63, speed0=1.0, speed1=1.0, fade_in=0.6, fade_out=0.8):
+    """Old train on rails: low body rumble + wheel clacks over rail joints. Clack rate follows a
+    linear speed ramp (speed0 -> speed1, 1.0 = ~60 km/h); speed 0 means standing (only rumble)."""
+    n = n_of(dur); t = dsp.tvec(n)
+    sp = np.clip(speed0 + (speed1 - speed0) * t / max(dur, 1e-3), 0, None)
+    body = dsp.lp(dsp.pink(n, seed), 180) * (0.35 + 0.65 * sp) * 1.4
+    squeal = dsp.bp(dsp.noise(n, seed + 1), 2600, 3400) * 0.05 * sp
+    phase = np.cumsum(sp * 2.2) / SR  # rail-joint passes per second at speed 1
+    k = np.floor(phase); frac = phase - k
+    clack = np.zeros(n, np.float32)
+    for off in (0.0, 0.14):  # bogie pair: two hits per joint
+        f2 = (frac - off) % 1.0
+        clack += np.exp(-f2 * 60.0) * (f2 < 0.2)
+    clack = dsp.bp(dsp.noise(n, seed + 2), 300, 2400) * clack * np.clip(sp, 0, 1) * 0.9
+    env = np.clip(t / max(fade_in, 1e-3), 0, 1) * np.clip((dur - t) / max(fade_out, 1e-3), 0, 1)
+    return dsp.reverb(dsp.stereo((body + squeal + clack) * env * 0.6), wet=0.3, decay=1.6, seed=seed)
+
+
+def pa_chime(seed=64):
+    """Station PA two-tone chime through a small horn speaker (band-limited, slight reverb)."""
+    out = []
+    for f in (659.25, 523.25):
+        n = n_of(0.55); t = dsp.tvec(n)
+        x = (dsp.sine(f, n) + 0.3 * dsp.sine(2 * f, n)) * np.exp(-t / 0.35) * np.clip(t / 0.01, 0, 1)
+        out.append(x)
+    x = dsp.bp(np.concatenate(out) * 0.5, 350, 3800)
+    return dsp.reverb(dsp.stereo(x), wet=0.5, decay=2.2, seed=seed)
+
+
 SFX = {
+    "thunder": thunder, "rain": rain,
+    "train_horn": train_horn, "paper": paper, "night_bed": night_bed, "train_rumble": train_rumble, "pa_chime": pa_chime,
     "tile_impact": tile_impact, "water_baffle": water_baffle, "ignition": ignition,
     "footstep": footstep,
     "ball_contact": ball_contact,
@@ -251,6 +343,7 @@ def render_sfx(events: list[dict], total: float) -> np.ndarray:
         kind = ev.pop("type")
         t = ev.pop("t")
         gain = ev.pop("gain", 0.0)
+        pan = float(ev.pop("pan", 0.0))  # -1 left .. +1 right, equal-power
         fn = SFX[kind]
         if kind == "wind" and "curve" in ev:
             curve = ev.pop("curve")  # [[t,v],...] sahne içi
@@ -258,5 +351,8 @@ def render_sfx(events: list[dict], total: float) -> np.ndarray:
             tt = np.linspace(0, dur, n_of(dur))
             ev["intensity"] = np.interp(tt, [c[0] for c in curve], [c[1] for c in curve]).astype(np.float32)
         x = fn(**ev)
+        if pan:
+            a = (max(-1.0, min(1.0, pan)) + 1.0) * np.pi / 4
+            x = x * np.array([np.cos(a), np.sin(a)], np.float32) * np.sqrt(2.0)
         dsp.place(buf, x, t, gain)
     return buf[: n_of(total)]
