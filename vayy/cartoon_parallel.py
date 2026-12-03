@@ -21,6 +21,7 @@ from pathlib import Path
 
 from . import cartoon
 from .paths import CACHE, TOPICS, build_dir
+from .joinutil import concat_exact
 from .studio import check_clip
 from .studio.performance import slots
 
@@ -228,6 +229,69 @@ def render(topic, idx):
                                      slots(4), logs/(name+".log"), plan["gl"], (a,b))
                 check_clip(tmp, spec)
                 tmp.replace(clip)
+            # Measured cost travels with the shard artifact; collect() feeds the next plan.
+            (out/(name+".cost.json")).write_text(json.dumps(dict(
+                key=f'{topic.removesuffix("@wide")}/{s["entry"]}', frames=b-a+1,
+                seconds=round(time.monotonic()-started, 3))))
+        shutil.copy2(clip, out/name)
+
+
+def collect(topic, artifacts):
+    plan = json.loads(plan_path(topic).read_text())
+    # Require the same canonical plan on the assembler, computed from its own audio timeline.
+    fresh = make_plan(topic, len(plan["runners"]))
+    for key in ("topic", "revision", "gl"):
+        if fresh[key] != plan[key]:
+            raise ValueError(f"Assembler plan mismatch: {key}")
+    # Scene identities (incl. dependency digests) must match; the cost estimate is advisory only.
+    identity = lambda scenes: {k: {f: v for f, v in s.items() if f != "cost"} for k, s in scenes.items()}
+    if identity(fresh["scenes"]) != identity(plan["scenes"]):
+        raise ValueError("Assembler plan mismatch: scenes")
+    found = {}
+    for p in Path(artifacts).rglob("*.mp4"):
+        if p.name in found:
+            raise ValueError(f"Duplicate shard: {p.name}")
+        found[p.name] = p
+    expected = {}
+    for runner in plan["runners"]:
+        for p in runner["parts"]:
+            s = plan["scenes"][p["scene"]]
+            expected.setdefault(p["scene"], []).append((p["first"],p["last"],
+                part_name(s["key"],p["first"],p["last"],p["scene"])))
+    measured = {}
+    for c in Path(artifacts).rglob("*.cost.json"):
+        try:
+            row = json.loads(c.read_text())
+            if row["frames"] >= 1 and row["seconds"] > 0:
+                total, frames = measured.get(row["key"], (0.0, 0))
+                measured[row["key"]] = (total + row["seconds"], frames + row["frames"])
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    record_history({k: t/f for k, (t, f) in measured.items()})
+    names = {n for parts in expected.values() for _,_,n in parts}
+    if names != set(found):
+        raise ValueError(f"Missing or unexpected shards: {names ^ set(found)}")
+    dest = CACHE/"cartoon-plates"
+    dest.mkdir(parents=True, exist_ok=True)
+    for scene, s in plan["scenes"].items():
+        parts = sorted(expected[scene])
+        next_frame = 0
+        for a,b,n in parts:
+            if a != next_frame or b < a:
+                raise ValueError(f"Gap or overlap: {scene}")
+            check_clip(found[n], dict(s["spec"],frames=b-a+1))
+            next_frame = b+1
+        if next_frame != s["spec"]["frames"]:
+            raise ValueError(f"Wrong frame coverage: {scene}")
+        clip = dest/(s["key"]+".mp4")
+        if valid_clip(clip, s["spec"]):
+            continue
+        with tempfile.TemporaryDirectory(dir=dest) as folder:
+            tmp = Path(folder)/"joined.mp4"
+            # Stream copy, exact frame-grid timestamps, decoded hashes equal to the shards' (joinutil).
+            concat_exact([(found[n], b-a+1) for a,b,n in parts], tmp, s["spec"]["fps"])
+            check_clip(tmp,s["spec"])
+            tmp.replace(clip)
             # Measured cost travels with the shard artifact; collect() feeds the next plan.
             (out/(name+".cost.json")).write_text(json.dumps(dict(
                 key=f'{topic.removesuffix("@wide")}/{s["entry"]}', frames=b-a+1,

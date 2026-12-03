@@ -14,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 from .paths import ENGINE, ENGINE_PUBLIC, build_dir
+from .joinutil import concat_exact
 from .studio import check_clip
 from .studio.checkpoint import fingerprint, window_key
 from .studio.performance import slots
@@ -201,25 +202,19 @@ def join(p, artifacts, output, log_path):
     output = Path(output)
     output.parent.mkdir(parents=True,exist_ok=True)
     logs = []
+    clips = []
+    for r in p["ranges"]:
+        clip = found[filename(r)]
+        count = r["last"]-r["first"]+1
+        check_clip(clip,spec(p,count))
+        part_logs = json.loads(clip.with_suffix(".json").read_text())
+        if not isinstance(part_logs,list): raise ValueError("Invalid shard log")
+        logs.extend(part_logs)
+        clips.append((clip,count))
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
-        work = Path(tmp)
-        listing = work/"clips.txt"
-        lines = ["ffconcat version 1.0"]
-        for i,r in enumerate(p["ranges"]):
-            clip = found[filename(r)]
-            count = r["last"]-r["first"]+1
-            check_clip(clip,spec(p,count))
-            part_logs = json.loads(clip.with_suffix(".json").read_text())
-            if not isinstance(part_logs,list): raise ValueError("Invalid shard log")
-            logs.extend(part_logs)
-            name = f"{i:03d}.mp4"
-            shutil.copy2(clip,work/name)
-            lines.extend([f"file {name}",f"duration {count/p['fps']:.9f}"])
-        listing.write_text("\n".join(lines)+"\n")
-        raw = work/"joined.mp4"
-        subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","1","-i",str(listing),
-                        "-map","0:v:0","-c","copy","-video_track_timescale","90000",
-                        "-movflags","+faststart",str(raw)],check=True)
+        raw = Path(tmp)/"joined.mp4"
+        # Stream copy, exact frame-grid timestamps, decoded hashes equal to the ranges' (joinutil).
+        concat_exact(clips,raw,p["fps"])
         check_clip(raw,spec(p,p["total"]))
         raw.replace(output)
     Path(log_path).write_text(json.dumps(logs))
