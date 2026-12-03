@@ -17,7 +17,7 @@ from .paths import ENGINE, ENGINE_PUBLIC, build_dir
 from .joinutil import concat_exact
 from .studio import check_clip
 from .studio.checkpoint import fingerprint, window_key
-from .studio.performance import slots
+from .studio.performance import render_attempts, slots
 from .cartoon_parallel import safe_topic
 
 def ranges(total, workers):
@@ -176,11 +176,24 @@ def render_range(p, idx):
     with tempfile.TemporaryDirectory() as tmp:
         clip = Path(tmp)/name
         log = clip.with_suffix(".json")
-        subprocess.run(["node","render.mjs","--out",str(clip),"--log",str(log),
-                        "--frames",f"{r['first']}-{r['last']}","--concurrency",str(slots(4)),
-                        "--crf",str(p["crf"]),"--preset",p["preset"]],cwd=ENGINE,check=True)
-        validate(clip)
-        if not isinstance(json.loads(log.read_text()),list): raise ValueError("Invalid render log")
+        # Tab count never changes pixels (--concurrency is excluded from every identity). A failed or
+        # invalid attempt is retried in a fresh process (fresh browser) with half the tabs.
+        tabs, attempts = slots(4), render_attempts()
+        for attempt in range(1, attempts+1):
+            try:
+                clip.unlink(missing_ok=True)
+                subprocess.run(["node","render.mjs","--out",str(clip),"--log",str(log),
+                                "--frames",f"{r['first']}-{r['last']}","--concurrency",str(tabs),
+                                "--crf",str(p["crf"]),"--preset",p["preset"]],cwd=ENGINE,check=True)
+                validate(clip)
+                if not isinstance(json.loads(log.read_text()),list): raise ValueError("Invalid render log")
+                break
+            except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError) as error:
+                if attempt == attempts:
+                    raise
+                print(f"[composite] range {idx} attempt {attempt}/{attempts} failed ({error}); "
+                      f"retrying with {max(1, tabs//2)} tab(s)", flush=True)
+                tabs = max(1, tabs//2)
         emit(clip, log)
         # Atomic publication: concurrent writers on a shared cache can only race to identical content.
         with tempfile.TemporaryDirectory(dir=cache) as d:

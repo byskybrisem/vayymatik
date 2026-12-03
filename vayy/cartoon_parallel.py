@@ -226,7 +226,8 @@ def render(topic, idx):
             with tempfile.TemporaryDirectory(dir=cache) as folder:
                 tmp = Path(folder)/name
                 cartoon._render_clip(studio, s["entry"], s["data"], s["spec"], tmp,
-                                     slots(4), logs/(name+".log"), plan["gl"], (a,b))
+                                     slots(4), logs/(name+".log"), plan["gl"], (a,b),
+                                     validate=lambda clip: check_clip(clip, spec))
                 check_clip(tmp, spec)
                 tmp.replace(clip)
             # Measured cost travels with the shard artifact; collect() feeds the next plan.
