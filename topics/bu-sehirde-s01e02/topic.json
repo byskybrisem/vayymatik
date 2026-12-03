@@ -198,7 +198,10 @@
       "note": "Tren kalkar; 'başlarını' kelimesinde tüm yolcular aynı anda Mert'e döner",
       "props": {
         "entry": "Scene08_donus.tsx",
-        "seed": 8
+        "seed": 8,
+        "beats": [
+          3.05
+        ]
       }
     },
     {
