@@ -177,7 +177,12 @@ const anons1: Spec = {
     return o;
   },
 };
-// ---------------- 10 "Mert… sen zaten bu trendesin." then black ----------------
+// Lost-signal static: moving red/white bars (never a pure black frame).
+const noise = (f: number, n = 7) => <>{Array.from({ length: n }, (_, i) => {
+  const r = hash(f * 7 + i, 1), h = 6 + hash(f * 7 + i, 2) * 34;
+  return <div key={i} style={{ position: "absolute", left: `${-10 + hash(f * 7 + i, 3) * 20}%`, width: "120%", top: `${r * 100}%`, height: h, background: i % 3 ? "rgba(255,70,60,0.45)" : "rgba(220,230,255,0.28)" }} />;
+})}</>;
+// ---------------- 10 "Mert… sen zaten bu trendesin." then the signal dies ----------------
 const anons2: Spec = {
   look: LOOK_STREET, shadowR: 18, cardGain: ({ t }) => 0.9 * (1 - 0.7 * smooth((t - 2.0) / 0.6)),
   build: (ctx) => { const s = station(ctx, { clockSec: clock(80), train: false }); const tr = ghostTrain(ctx, (t) => depart(DONUS + ANONS1 + t)); speaker(ctx.root); return (fr) => { s(fr); tr(fr); }; },
@@ -188,16 +193,17 @@ const anons2: Spec = {
   dof: () => ({ focus: [-1.7, 1.5, -15.8], cInf: 6 }),
   cast: ({ t, f }, cam) => { const o = empty(); add(o, front(cam, WHO.mert, -1.7, 0, -15.8, { mode: "stand", expr: t < 1.5 ? "nervous" : "shock", blink: blinkAt(f, 91), look: t < 1.5 ? 0.5 : 0 }, 0.95)); return o; },
   overlay: ({ t }) => {
-    const k = smooth((t - 2.25) / 0.45), g = t > 1.6 && t < 2.3 ? Math.floor(t * 30) % 3 : -1;
+    const k = 0.82 * smooth((t - 2.25) / 0.45), g = t > 1.6 && t < 2.3 ? Math.floor(t * 30) % 3 : -1;
     return <>
       {g >= 0 ? <div style={{ position: "absolute", left: 0, right: 0, top: `${20 + g * 23}%`, height: 26 + g * 8, background: "rgba(255,40,40,0.22)", mixBlendMode: "screen" }} /> : null}
       <div style={{ position: "absolute", inset: 0, background: `rgba(0,0,0,${k})` }} />
+      {t > 2.3 ? noise(Math.floor(t * 30)) : null}
     </>;
   },
 };
 // ---------------- 11 KARAR: black, the tail lights vanish, A / B ----------------
-const card = (letter: string, text: string, c: string, top: string, a: number, pulse: number) => (
-  <div style={{ position: "absolute", left: 54, right: 54, top, height: 300, borderRadius: 34, border: `7px solid ${c}`, background: "rgba(6,10,22,0.82)", boxShadow: `0 0 ${50 + 40 * pulse}px ${c}88, inset 0 0 40px ${c}33`, opacity: a, transform: `translateY(${(1 - a) * 40}px)`, display: "flex", alignItems: "center", padding: "0 36px", gap: 32 }}>
+const card = (letter: string, text: string, c: string, top: string, a: number, pulse: number, dx = 0, dy = 0) => (
+  <div style={{ position: "absolute", left: 54, right: 54, top, height: 300, borderRadius: 34, border: `7px solid ${c}`, background: "rgba(6,10,22,0.82)", boxShadow: `0 0 ${50 + 40 * pulse}px ${c}88, inset 0 0 40px ${c}33`, opacity: a, transform: `translate(${dx}px, ${(1 - a) * 40 + dy}px)`, display: "flex", alignItems: "center", padding: "0 36px", gap: 32 }}>
     <div style={{ fontFamily: MONO, fontWeight: 900, fontSize: 190, lineHeight: 1, color: c, textShadow: `0 0 ${24 + 24 * pulse}px ${c}` }}>{letter}</div>
     <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 70, lineHeight: 1.05, color: "#fff", letterSpacing: 1 }}>{text}</div>
   </div>
@@ -209,15 +215,31 @@ const karar: Spec = {
   dof: () => ({ focus: [TX, 1.0, 60], cInf: 3 }),
   cast: () => empty(),
   overlay: ({ t }) => {
-    const a = clamp01((t - 0.05) / 0.4), b = clamp01((t - 1.25) / 0.4), c = clamp01((t - 2.7) / 0.45), p = 0.5 + 0.5 * Math.sin(t * 4.2);
+    // Cards fade in fast out of the static, then float (A/B in opposite phase); at 5.0 s the signal glitches once more.
+    const f = Math.floor(t * 30), a = clamp01(t / 0.25), b = clamp01((t - 1.25) / 0.4), c = clamp01((t - 2.7) / 0.45), p = 0.5 + 0.5 * Math.sin(t * 4.2);
+    const gl = t >= 5.0 && t < 5.3, jx = gl ? (hash(f, 4) - 0.5) * 60 : 0;
+    const fa = 14 * Math.sin(t * 1.9), fb = -14 * Math.sin(t * 1.9 + 0.6), cs = 1 + 0.04 * Math.sin(t * 5.2);
     return <>
       <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.86)" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: "6%", textAlign: "center", opacity: a, fontFamily: SANS, fontWeight: 900, fontSize: 46, letterSpacing: 6, color: "#9fb3d8" }}>BÖLÜM 3 · KARAR SENİN</div>
-      {card("A", "TRENİN PEŞİNDEN GİT", "#4dffb0", "12%", a, p)}
-      {card("B", "GÜVENLİK ODASINA GİR", "#ff5a4d", "33%", b, 1 - p)}
-      <div style={{ position: "absolute", left: 40, right: 40, top: "53%", textAlign: "center", opacity: c, fontFamily: SANS, fontWeight: 900, fontSize: 66, color: "#ffd36b", textShadow: "0 0 24px #000, 0 4px 10px #000" }}>YORUMA A VEYA B YAZ</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: "14.5%", textAlign: "center", opacity: a * (0.75 + 0.25 * Math.sin(t * 9)), fontFamily: SANS, fontWeight: 900, fontSize: 46, letterSpacing: 6, color: "#9fb3d8" }}>BÖLÜM 3 · KARAR SENİN</div>
+      {card("A", "TRENİN PEŞİNDEN GİT", "#4dffb0", "18.5%", a, p, jx, fa)}
+      {card("B", "GÜVENLİK ODASINA GİR", "#ff5a4d", "35.5%", b, 1 - p, -jx, fb)}
+      <div style={{ position: "absolute", left: 40, right: 40, top: "52.5%", textAlign: "center", opacity: c, transform: `scale(${cs})`, fontFamily: SANS, fontWeight: 900, fontSize: 66, color: "#ffd36b", textShadow: "0 0 24px #000, 0 4px 10px #000" }}>YORUMA A VEYA B YAZ</div>
+      {t < 0.3 || gl ? noise(f, t < 0.3 ? 7 : 5) : null}
     </>;
   },
 };
 
-export const SPECS: Record<string, Spec> = { hook, sessiz, mesaj, tren, yolcular, yuz, binmedi, donus, anons1, anons2, karar };
+// ---------------- 12 LOOP: the hook's opening run backwards, so the last frame is the first frame ----------------
+const HOOK_DUR = 3.03, LOOP_LAST = 11 / 30;
+const back = <T extends { t: number; u: number }>(fr: T): T => { const t = Math.max(0, LOOP_LAST - fr.t); return { ...fr, t, u: t / HOOK_DUR, f: Math.round(t * 30) } as T; };
+const loop: Spec = {
+  ...hook,
+  build: (ctx) => { const up = hook.build(ctx); return (fr) => up?.(back(fr)); },
+  cam: (fr) => hook.cam(back(fr)),
+  dof: (fr) => hook.dof!(back(fr)),
+  cast: (fr, cam) => hook.cast(back(fr), cam),
+  cardGain: (fr) => hook.cardGain!(back(fr)),
+};
+
+export const SPECS: Record<string, Spec> = { hook, sessiz, mesaj, tren, yolcular, yuz, binmedi, donus, anons1, anons2, karar, loop };
