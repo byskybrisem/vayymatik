@@ -273,6 +273,20 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     return out
 
 
+def build_deliver_qa(topic_id: str, concurrency: int = 4, crf: int | None = None, qa: bool = True) -> bool:
+    """`vayy build`: render (resumable caches/checkpoints), then delivery texts and the full QA."""
+    build(topic_id, render=True, concurrency=concurrency, crf=crf)
+    if not qa:
+        return True
+    from .deliver import deliver
+    from .qa import run_qa
+    from .studio.performance import stage
+    with stage(build_dir(topic_id), "metadata-thumbnail-delivery"):
+        deliver(topic_id)
+    with stage(build_dir(topic_id), "content-audio-qa"):
+        return run_qa(topic_id)
+
+
 def finalize_picture(topic_id: str) -> Path:
     """Record the validated picture origin, then mux once; shared by local and distributed builds."""
     import hashlib

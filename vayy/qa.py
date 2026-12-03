@@ -257,6 +257,13 @@ def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
             if intent.get(s["id"]) and s["from"]<=freeze["start"]*fps
             and (freeze["start"]+freeze["dur"])*fps<=s["from"]+s["dur"]),None)
     add("Donmuş görüntü yok (>1,2 sn)", len(freezes) == 0, {"freezes": freezes})
+    # Exact decoded-frame evidence (framemd5 of the delivered stream; analysis copy only, no re-encode):
+    # a run of >= 1.2 s of bit-identical decoded frames fails, like freezedetect's 1.2 s limit.
+    from .joinutil import motion_stats
+    decoded = motion_stats(video, size=(240, 135) if v["width"] > v["height"] else (135, 240))
+    decoded["max_identical_run_allowed"] = round(1.2 * fps) - 1
+    add("Çözülmüş karelerde hareket (≥1,2 sn özdeş kare dizisi yok)",
+        decoded["frames"] == expected_frames and decoded["longest_identical_run"] < round(1.2 * fps), decoded)
     motion = _motion_profile(video, fps)
     add("Statik slayt değil (her 1 sn'de hareket)", motion["windows_below_0.6"] == 0, motion)
 

@@ -1,6 +1,7 @@
 """Komut satırı: python -m vayy <komut> <konu>
 
   build <konu>        Ses + müzik + render + QA + teslim dosyaları (tek komut)
+  produce <konu>      Ön kontrol (konu, Furkan MP3'leri) + kapasite + build + QA + production-report.json
   audio <konu>        Yalnızca ses/zaman çizelgesi (render yok)
   remux <konu>        Sesi yeniden üret, mevcut görüntüyle birleştir (görüntü yeniden render edilmez)
   stills <konu> 0,90  Seçili kareleri PNG olarak üret
@@ -15,7 +16,7 @@ import sys
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="vayy", description="VAYYMATİK Shorts üretim hattı")
-    ap.add_argument("command", choices=["build", "audio", "remux", "stills", "qa", "deliver"])
+    ap.add_argument("command", choices=["build", "produce", "audio", "remux", "stills", "qa", "deliver"])
     ap.add_argument("topic")
     ap.add_argument("frames", nargs="?", default="")
     ap.add_argument("--concurrency", type=int, default=4)
@@ -37,19 +38,11 @@ def main(argv: list[str] | None = None) -> int:
         b.build(a.topic, render=False, stills=frames)
         return 0
     if a.command == "build":
-        b.build(a.topic, render=True, concurrency=a.concurrency, crf=a.crf)
-        if not a.no_qa:
-            from .qa import run_qa
-            from .deliver import deliver
+        return 0 if b.build_deliver_qa(a.topic, a.concurrency, a.crf, qa=not a.no_qa) else 2
+    if a.command == "produce":
+        from .produce import produce
 
-            from .paths import build_dir
-            from .studio.performance import stage
-            with stage(build_dir(a.topic), "metadata-thumbnail-delivery"):
-                deliver(a.topic)
-            with stage(build_dir(a.topic), "content-audio-qa"):
-                ok = run_qa(a.topic)
-            return 0 if ok else 2
-        return 0
+        return produce(a.topic, concurrency=a.concurrency, crf=a.crf)
     if a.command == "qa":
         from .qa import run_qa
 
