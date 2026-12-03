@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-hosted
-      - name: Render two distinct full-size technical fixture frames
+      - name: Render exact full-size technical fixture range
         env:
           SHARD: ${{ matrix.shard }}
         run: |
@@ -34,7 +34,13 @@ jobs:
           source = Path("tests/cartoon_render_smoke.py").read_text()
           needle = "100+frame"
           assert source.count(needle) == 1
-          code = source.replace(needle, f"{100+2*int(os.environ['SHARD'])}+frame")
+          shard = int(os.environ["SHARD"])
+          frames = 5 if shard < 10 else 4
+          first = 100 + 5*min(shard,10) + 4*max(shard-10,0)
+          code = source.replace(needle, f"{first}+frame")
+          for old,new in [("dur=2,",f"dur={frames},"),("source, 2, logs",f"source, {frames}, logs"),("frames=2)",f"frames={frames})")]:
+              assert code.count(old) == 1, old
+              code = code.replace(old,new)
           exec(compile(code, "tests/cartoon_render_smoke.py", "exec"))
           PY
           printf -v part '%02d' "$SHARD"
@@ -57,7 +63,7 @@ jobs:
           pattern: capacity-part-*
           merge-multiple: true
           path: parts
-      - name: Validate all forty fixture frames in order
+      - name: Validate all ninety fixture frames in order
         run: |
           python3 - <<'PY'
           import json, subprocess
@@ -67,10 +73,17 @@ jobs:
           def probe(p, frames):
               stream = json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-count_frames","-show_entries","stream=width,height,r_frame_rate,nb_read_frames","-of","json",str(p)]))["streams"][0]
               assert (stream["width"],stream["height"],stream["r_frame_rate"],int(stream["nb_read_frames"])) == (1080,1920,"30/1",frames), stream
-          for p in files:
-              probe(p,2)
+          for i,p in enumerate(files):
+              probe(p,5 if i < 10 else 4)
           Path("parts/concat.txt").write_text("".join(f"file '{p.name}'\n" for p in files))
           subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","0","-i","parts/concat.txt","-c","copy","joined.mp4"],check=True)
-          probe("joined.mp4",40)
-          print("PASS: twenty independent technical render shards, forty full-size frames, stream-copy assembly.")
+          probe("joined.mp4",90)
+          print("PASS: twenty independent technical render shards, ninety full-size frames, stream-copy assembly.")
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capacity-3s-video
+          path: joined.mp4
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
