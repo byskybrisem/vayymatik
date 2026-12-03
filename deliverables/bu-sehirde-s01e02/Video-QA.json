@@ -1,21 +1,19 @@
 {
   "video": "BU_SEHIRDE_S01E02.mp4",
-  "generated_at": "2026-12-03T21:50:47Z",
-  "overall_pass": false,
+  "generated_at": "2026-12-03T22:09:26Z",
+  "overall_pass": true,
   "summary": {
     "total": 23,
-    "passed": 22,
-    "critical_failed": [
-      "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)"
-    ]
+    "passed": 23,
+    "critical_failed": []
   },
   "specs": {
     "duration_s": 42.5,
     "width": 1080,
     "height": 1920,
     "fps": 30.0,
-    "video_bitrate_kbps": 15802,
-    "size_mb": 85.75
+    "video_bitrate_kbps": 15798,
+    "size_mb": 85.73
   },
   "checks": [
     {
@@ -122,11 +120,11 @@
     },
     {
       "check": "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
-      "pass": false,
+      "pass": true,
       "critical": true,
       "detail": {
-        "max_gap_s": 4.87,
-        "events": 19
+        "max_gap_s": 3.83,
+        "events": 20
       }
     },
     {
@@ -258,5 +256,5 @@
     38.96,
     41.32
   ],
-  "qa_seconds": 158.2
+  "qa_seconds": 166.7
 }

@@ -1056,7 +1056,10 @@
       "props": {
         "entry": "Scene08_donus.tsx",
         "seed": 8,
-        "src": "current/44587d723557403b819af5635772fe88bb9b126cbd2fa885e0b1b9d80d47c951.mp4",
+        "beats": [
+          92
+        ],
+        "src": "current/d1ddf3b12eba8543b696fb261b53a3dede777098e109609a298b6271619d2e1f.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
