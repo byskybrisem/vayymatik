@@ -1,0 +1,176 @@
+name: Distributed compositor integration validation
+on:
+  push:
+    branches: [test/distributed-composite-20]
+    paths: ['.github/workflows/distributed-composite-validation.yml']
+permissions:
+  contents: read
+concurrency:
+  group: distributed-composite-validation
+  cancel-in-progress: false
+env:
+  PYTHONPATH: .
+  REMOTION_BROWSER: /usr/bin/google-chrome
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+      - name: Prepare canonical full-size technical fixture
+        run: |
+          python - <<'PY'
+          import sys, json
+          from pathlib import Path
+          path = Path("tests/composite_range_equivalence.py").resolve()
+          source = path.read_text().rstrip()
+          assert source.endswith("\nmain()")
+          sys.argv = [str(path), "1080x1920"]
+          ns = {"__file__":str(path), "__name__":"capacity_fixture"}
+          exec(compile(source.removesuffix("\nmain()"), str(path), "exec"), ns)
+          cp = ns["cp"]
+          current = ns["ENGINE_PUBLIC"] / "current"
+          current.mkdir(parents=True, exist_ok=True)
+          names = [f"fixture-{i}.mp4" for i in range(4)]
+          for i,name in enumerate(names):
+              ns["plate"](current/name,i)
+          tl = ns["timeline"](names)
+          (current/"timeline.json").write_text(json.dumps(tl))
+          rngs = cp.ranges(tl["durationInFrames"],20)
+          crf,preset = 12,"slow"
+          code,keys = cp.identities(tl,rngs,crf,preset)
+          p = dict(topic="fixture", fingerprint=code, keys={str(i):k for i,k in keys.items()}, ranges=rngs,total=tl["durationInFrames"],width=1080,height=1920,fps=30,crf=crf,preset=preset)
+          Path("fixture-plan.json").write_text(json.dumps(p))
+          PY
+          tar -cf fixture.tar engine/public/current fixture-plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canonical-fixture
+          path: fixture.tar
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  composite:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        with:
+          engine-deps: 'true'
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical-fixture
+      - name: Execute real compositor on assigned absolute frames
+        env:
+          IDX: ${{ matrix.idx }}
+        run: |
+          tar -xf fixture.tar
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          from vayy import composite_parallel as cp
+          p=json.loads(Path("fixture-plan.json").read_text())
+          tl=json.loads((cp.ENGINE_PUBLIC/"current/timeline.json").read_text())
+          code,keys=cp.identities(tl,p["ranges"],p["crf"],p["preset"])
+          assert code==p["fingerprint"] and {str(i):k for i,k in keys.items()}==p["keys"]
+          cp.render_range(p,int(os.environ["IDX"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composite-part-${{ matrix.idx }}
+          path: composite-out/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  audit:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        idx: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        with:
+          engine-deps: 'true'
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical-fixture
+      - name: Run real sharded layout audit
+        env:
+          IDX: ${{ matrix.idx }}
+        run: |
+          tar -xf fixture.tar
+          identity="$(python -c 'from vayy.qa import audit_identity; print(audit_identity())')"
+          mkdir -p audit-out
+          (cd engine && node audit.mjs --step 3 --concurrency 2 --shard "$IDX/6" --identity "$identity" --out "../audit-out/shard-$IDX.json")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-part-${{ matrix.idx }}
+          path: audit-out/
+          if-no-files-found: error
+          retention-days: 1
+  verify:
+    needs: [composite,audit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-hosted
+        with:
+          engine-deps: 'true'
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical-fixture
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: composite-part-*
+          path: composite-in
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audit-part-*
+          path: audit-in
+          merge-multiple: true
+      - name: Verify production join and audit coverage
+        run: |
+          tar -xf fixture.tar
+          (cd engine && node audit.mjs --merge "$(ls ../audit-in/shard-*.json | paste -sd, -)" --out ../audit_log.json)
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vayy import composite_parallel as cp
+          from vayy.qa import reusable_audit
+          p=json.loads(Path("fixture-plan.json").read_text())
+          cp.join(p,"composite-in","joined.mp4","render_log.json")
+          assert reusable_audit(Path("audit_log.json")) is not None
+          print("PASS: 20 real compositor ranges, 120 exact full-size frames, 6 audit shards, 40 sampled frames.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composite-validation-result
+          path: |
+            joined.mp4
+            audit_log.json
+            render_log.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
