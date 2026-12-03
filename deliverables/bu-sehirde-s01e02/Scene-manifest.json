@@ -29,7 +29,7 @@
             "kicker": "BU ŞEHİRDE · BÖLÜM 2"
           }
         ],
-        "src": "current/7f1ca8697a6c49962460e64b1eca6d8d25c699f5709b2421546721a7185dc2e6.mp4",
+        "src": "current/14dc86f8425e439dd13766b5f433a34cd10958e08fe7ed2007ccfac85de9de8d.mp4",
         "plateTitles": [
           {
             "text": "ÖLÜLER TRENİ",
@@ -183,7 +183,7 @@
       "props": {
         "entry": "Scene02_sessiz.tsx",
         "seed": 2,
-        "src": "current/f97116e3d20b8a4045f299f3e68c79bba1f041fcdaef618b08427e446a83e629.mp4",
+        "src": "current/2ba3623014fc7b82aab7d19b90cb20ead1e499317ee991303aa5c83a3cf6e06f.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -324,7 +324,11 @@
       "props": {
         "entry": "Scene03_mesaj.tsx",
         "seed": 3,
-        "src": "current/625c1d3f26b9fb1e32d6cac7751fe0b45dcc73dc9053ad030466e26136f3f496.mp4",
+        "beats": [
+          26,
+          86
+        ],
+        "src": "current/9b44f6f7e478907dadeeedc8a7d0a1952d061d794131868b42ef2f2aff3969fd.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -531,7 +535,7 @@
       "props": {
         "entry": "Scene04_tren.tsx",
         "seed": 4,
-        "src": "current/f19a0659607b6d8d86f4ee04dd9d814d5629896aa2dab2eb990ca3a47e69ee21.mp4",
+        "src": "current/8ec1c794c88d00b5b67de045e9b70ef7a39d5bd358f5dd487f1082fd19a8cd16.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -727,7 +731,7 @@
       "props": {
         "entry": "Scene05_yolcular.tsx",
         "seed": 5,
-        "src": "current/96aebe6ca171599bf12afe0b128a9a918a6e93d9a5c997c3e70c2c244548a23a.mp4",
+        "src": "current/212c79a639c0946fcf93f180ec81ee5ded15317ae6dada94f48d30e39ea3496f.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -827,7 +831,7 @@
       "props": {
         "entry": "Scene06_yuz.tsx",
         "seed": 6,
-        "src": "current/3bbe204cd88f7071a4aa2f3e01d6866f2416dcdefb48010fd74782c1090bd274.mp4",
+        "src": "current/5bd5943af53ba5cf1fe564691c408b5cf861eb0379a3a3fc93ef81da4b53de79.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -982,7 +986,7 @@
       "props": {
         "entry": "Scene07_binmedi.tsx",
         "seed": 7,
-        "src": "current/80401f8d49f2c89953794fa06db144f65c346b664a3e0fe8c4f9642b6979a57c.mp4",
+        "src": "current/844effd43481aad40c39b7d01bb9c7c9255caa2d4ba99f7dc64b852f72b52160.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -995,19 +999,19 @@
         {
           "id": "binmedi",
           "start": 22.542,
-          "end": 23.749000000000002,
+          "end": 23.689000000000004,
           "text": "Trene binmedi.",
           "tts": "Trene binmedi.",
           "words": [
             {
               "text": "Trene",
               "start": 22.542,
-              "end": 22.925
+              "end": 22.865
             },
             {
               "text": "binmedi.",
-              "start": 22.96,
-              "end": 23.749
+              "start": 22.9,
+              "end": 23.689
             }
           ]
         }
@@ -1020,13 +1024,13 @@
             {
               "text": "Trene",
               "from": 676,
-              "to": 688,
+              "to": 686,
               "style": "plain"
             },
             {
               "text": "binmedi.",
-              "from": 689,
-              "to": 712,
+              "from": 687,
+              "to": 711,
               "style": "plain"
             }
           ]
@@ -1052,7 +1056,7 @@
       "props": {
         "entry": "Scene08_donus.tsx",
         "seed": 8,
-        "src": "current/c94c0d23c45ae48d889479ebcc980545cd1c1f22a2d3e604f0e5ce9ac99d5574.mp4",
+        "src": "current/44587d723557403b819af5635772fe88bb9b126cbd2fa885e0b1b9d80d47c951.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -1130,13 +1134,13 @@
             {
               "text": "Trene",
               "from": 676,
-              "to": 688,
+              "to": 686,
               "style": "plain"
             },
             {
               "text": "binmedi.",
-              "from": 689,
-              "to": 712,
+              "from": 687,
+              "to": 711,
               "style": "plain"
             }
           ]
@@ -1270,7 +1274,7 @@
       "props": {
         "entry": "Scene09_anons1.tsx",
         "seed": 9,
-        "src": "current/291ed42d40fca3e14fb95d4934e6cb42b6c6dcdfa976d9f9729b5d2edae75203.mp4",
+        "src": "current/2a09835801bec4195feb46eac52010411df3858d30056b3351785eddabfa161f.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -1381,7 +1385,7 @@
       "props": {
         "entry": "Scene10_anons2.tsx",
         "seed": 10,
-        "src": "current/410cff7bb22930bb894d4f886729e5d3e2eeabb34fcdd54a24822a77ccbe8fcd.mp4",
+        "src": "current/72ac46e385ca2b81a572b37e117c3a95743a53b27efb3216ae457f6d0c5e4a8a.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -1494,13 +1498,18 @@
     {
       "id": "karar",
       "from_frame": 1048,
-      "until_frame": 1299,
+      "until_frame": 1263,
       "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
       "direction": {},
       "props": {
         "entry": "Scene11_karar.tsx",
         "seed": 11,
-        "src": "current/3f3483a2f795f75eec5f26399cd9f45f342d23154def513431f277f55918078f.mp4",
+        "beats": [
+          38,
+          81,
+          150
+        ],
+        "src": "current/a105a9ccd4dfd03bf0621b165bf58e6a76bee094005cd0a4b74e8877c00656f9.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,
@@ -1723,20 +1732,20 @@
         },
         {
           "type": "whoosh",
-          "t": 43.25
+          "t": 42.05
         }
       ]
     },
     {
       "id": "loop",
-      "from_frame": 1299,
-      "until_frame": 1311,
+      "from_frame": 1263,
+      "until_frame": 1275,
       "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
       "direction": {},
       "props": {
-        "entry": "Scene01_hook.tsx",
+        "entry": "Scene12_loop.tsx",
         "seed": 1,
-        "src": "current/1b49f58cf31be0aa21054d0f7dd3e1f7958386225ec85036aa668f9c8b27e606.mp4",
+        "src": "current/2266af1fdf63f764f29b8b9192ee057f1f4275a6e5b0624813e19b51521de813.mp4",
         "plateTitles": null,
         "sourceSize": [
           1080,

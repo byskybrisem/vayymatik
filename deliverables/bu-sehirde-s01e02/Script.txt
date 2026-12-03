@@ -1,5 +1,5 @@
 SON TREN GELDİ… YOLCULARIN HEPSİ ONA DÖNDÜ | Bu Şehirde Bölüm 2
-VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 43.7 sn
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 42.5 sn
 
 SENARYO (zaman kodlu, seslendirme ile birebir)
 ============================================================
@@ -15,7 +15,7 @@ SENARYO (zaman kodlu, seslendirme ile birebir)
       sahne: yolcular — Pencereler boyunca dolly: kıpırdamayan soluk yolcular
 [00:18.70 – 00:22.09]  Ve pencerelerden birinde… Mert kendi yüzünü gördü.
       sahne: yuz — Mert'in yanından geçip penceredeki kendi yüzüne push-in
-[00:22.54 – 00:23.75]  Trene binmedi.
+[00:22.54 – 00:23.69]  Trene binmedi.
       sahne: binmedi — Tren içinden açı: Mert geri geri uzaklaşır
 [00:24.10 – 00:28.46]  Tren hareket ettiğinde, bütün yolcular aynı anda başlarını ona çevirdi.
       sahne: donus — Tren kalkar; 'başlarını' kelimesinde tüm yolcular aynı anda Mert'e döner
@@ -38,11 +38,11 @@ SAHNE LİSTESİ
 00:24.00 – 00:28.87  donus           [cartoon]  geçiş: cut  Tren kalkar; 'başlarını' kelimesinde tüm yolcular aynı anda Mert'e döner
 00:28.87 – 00:31.63  anons1          [cartoon]  geçiş: cut  Ön planda kornalı hoparlör; Mert arkasını döner
 00:31.63 – 00:34.93  anons2          [cartoon]  geçiş: cut  Mert'e yakın çekim, glitch; ekran kararır
-00:34.93 – 00:43.30  karar           [cartoon]  geçiş: cut  Karanlıkta uzaklaşan stop lambaları; A/B karar kartları
-00:43.30 – 00:43.70  loop            [cartoon]  geçiş: cut  Loop: açılıştaki koridora geri dönüş
+00:34.93 – 00:42.10  karar           [cartoon]  geçiş: cut  Karanlıkta uzaklaşan stop lambaları; A/B karar kartları
+00:42.10 – 00:42.50  loop            [cartoon]  geçiş: cut  Loop: koridor açılış karesine geri çekilir (son kare = ilk kare)
 
 SES
 ============================================================
 Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
 Müzik: özgün prosedürel kompozisyon · 76 BPM · Re minör
-Miks: {"integrated_lufs": -14.03, "true_peak_dbtp": -1.56, "voice_lufs": -16.0, "music_under_voice_db": 10.1}
+Miks: {"integrated_lufs": -14.02, "true_peak_dbtp": -1.56, "voice_lufs": -16.0, "music_under_voice_db": 10.1}
