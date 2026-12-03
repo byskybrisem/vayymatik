@@ -1,0 +1,56 @@
+name: Docker saved-output quality verification
+on:
+  push:
+    branches: [test/docker-render-startup]
+    paths: ['.github/workflows/docker-quality-recheck.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Install missing verification tools
+        run: |
+          if ! command -v ffprobe || ! command -v ffmpeg; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: docker-ab-comparison
+          run-id: 47138844774
+          github-token: ${{ github.token }}
+          path: benchmark
+      - name: Compare actual startup cost and native frame quality
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,re,os
+          from pathlib import Path
+          root=Path("benchmark")
+          def read(n): return json.loads((root/n).read_text())
+          def probe(n):
+              s=json.loads(subprocess.check_output(["ffprobe","-v","error","-count_frames","-select_streams","v:0","-show_streams","-of","json",str(root/n)]))["streams"][0]
+              assert (s["width"],s["height"],s["r_frame_rate"],int(s["nb_read_frames"]),s["codec_name"])==(1080,1920,"30/1",2,"h264"),s
+          probe("baseline.mp4")
+          probe("prepared.mp4")
+          proc=subprocess.run(["ffmpeg","-i",str(root/"baseline.mp4"),"-i",str(root/"prepared.mp4"),"-lavfi","psnr=stats_file=benchmark/psnr.txt","-f","null","-"],capture_output=True,text=True,check=True)
+          m=re.search(r"average:([\d.]+|inf)",proc.stderr)
+          assert m,proc.stderr
+          psnr=m.group(1)
+          a,b=read("baseline.json"),read("prepared.json")
+          result=dict(baseline=a,prepared=b,image=read("image.json"),saved_seconds=a["total_seconds"]-b["total_seconds"],psnr_db=psnr,quality_gate=(psnr=="inf" or float(psnr)>=45))
+          (root/"comparison.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Measured startup comparison\n\n```json\n"+json.dumps(result,indent=2)+"\n```\n")
+          assert result["quality_gate"], "Prepared image differs from baseline; do not adopt"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-ab-comparison
+          path: benchmark/
+          if-no-files-found: error
+          retention-days: 7
