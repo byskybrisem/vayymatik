@@ -5,6 +5,12 @@ name: Cartoon distributed renderer
 #                 continuous content production is refused here and uses the local engine.
 #   self-hosted   explicitly provisioned trusted render hosts (alternative, needs VAYY_RENDER_POOL_*).
 # Never attach persistent self-hosted runners to an untrusted public PR workflow.
+# Start-up hardening comes from the code: software GL caps browser tabs at half the CPUs, the Remotion
+# start-up timeout is 600 s and a failed shard/range retries once in a fresh browser with half the tabs.
+# Joins use vayy.joinutil.concat_exact (stream copy, exact PTS grid, decoded-hash equality).
+# Failed-shard recovery: use GitHub "Re-run failed jobs". Successful shard artifacts of the earlier attempt
+# stay in the run (uploads use overwrite: true), so only failed shards render again and later stages
+# assemble saved + new shards; a validated shard in VAYY_CARTOON_SHARD_CACHE is reused, never re-rendered.
 on:
   workflow_dispatch:
     inputs:

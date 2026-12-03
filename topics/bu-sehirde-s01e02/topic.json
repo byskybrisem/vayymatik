@@ -1,0 +1,633 @@
+{
+  "id": "bu-sehirde-s01e02",
+  "output_name": "BU_SEHIRDE_S01E02",
+  "language": "tr",
+  "voice": {
+    "provider": "external",
+    "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+    "lead_in": 0.12,
+    "tail": 3.0
+  },
+  "qa": {
+    "duration_range": [
+      40,
+      50
+    ]
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Ölüm saatine dakikalar kala, Mert saklandı.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "sessiz",
+      "text": "Sonra dışarıdaki bütün sesler, bir anda kesildi.",
+      "pause_after": 0.5
+    },
+    {
+      "id": "mesaj",
+      "text": "Telefonuna bilinmeyen bir numaradan mesaj geldi: Son tren kalkmadan istasyona ulaş.",
+      "pause_after": 0.45
+    },
+    {
+      "id": "tren",
+      "text": "Saat tam üç on altıda, perona eski bir tren yanaştı.",
+      "pause_after": 0.4
+    },
+    {
+      "id": "yolcular",
+      "text": "İçerideki yolcuların hiçbiri kıpırdamıyordu.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "yuz",
+      "text": "Ve pencerelerden birinde… Mert kendi yüzünü gördü.",
+      "pause_after": 0.45
+    },
+    {
+      "id": "binmedi",
+      "text": "Trene binmedi.",
+      "pause_after": 0.41
+    },
+    {
+      "id": "donus",
+      "text": "Tren hareket ettiğinde, bütün yolcular aynı anda başlarını ona çevirdi.",
+      "pause_after": 0.5
+    },
+    {
+      "id": "anons1",
+      "text": "Arkasındaki hoparlörden bir anons duyuldu:",
+      "pause_after": 0.3
+    },
+    {
+      "id": "anons2",
+      "text": "Mert… sen zaten bu trendesin.",
+      "pause_after": 0.9
+    },
+    {
+      "id": "karar",
+      "text": "Trenin peşinden mi gitsin, güvenlik odasına mı girsin? Yorumlara A ya da B yaz.",
+      "pause_after": 0.25
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "cartoon",
+      "start": "@start",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Kırmızı yanıp sönen koridorda kameranın hızla saklanan Mert'e dalışı",
+      "props": {
+        "entry": "Scene01_hook.tsx",
+        "seed": 1,
+        "titles": [
+          {
+            "text": "ÖLÜLER TRENİ",
+            "from": 0.35,
+            "dur": 2.2,
+            "kind": "rise",
+            "y": 330,
+            "size": 78,
+            "color": "gold",
+            "plate": false,
+            "kicker": "BU ŞEHİRDE · BÖLÜM 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sessiz",
+      "type": "cartoon",
+      "start": "@sessiz.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Işık sabitlenir, siren kesilir; Mert sessizliği dinler",
+      "props": {
+        "entry": "Scene02_sessiz.tsx",
+        "seed": 2
+      }
+    },
+    {
+      "id": "mesaj",
+      "type": "cartoon",
+      "start": "@mesaj.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Telefon ekranı: Bilinmeyen Numara — 'Son tren kalkmadan istasyona ulaş.'",
+      "props": {
+        "entry": "Scene03_mesaj.tsx",
+        "seed": 3,
+        "beats": [
+          0.85,
+          2.85
+        ]
+      }
+    },
+    {
+      "id": "tren",
+      "type": "cartoon",
+      "start": "@tren.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Mert perona koşar; saat 03:16; eski tren karanlıktan farlarla yanaşır",
+      "props": {
+        "entry": "Scene04_tren.tsx",
+        "seed": 4
+      }
+    },
+    {
+      "id": "yolcular",
+      "type": "cartoon",
+      "start": "@yolcular.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Pencereler boyunca dolly: kıpırdamayan soluk yolcular",
+      "props": {
+        "entry": "Scene05_yolcular.tsx",
+        "seed": 5
+      }
+    },
+    {
+      "id": "yuz",
+      "type": "cartoon",
+      "start": "@yuz.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Mert'in yanından geçip penceredeki kendi yüzüne push-in",
+      "props": {
+        "entry": "Scene06_yuz.tsx",
+        "seed": 6
+      }
+    },
+    {
+      "id": "binmedi",
+      "type": "cartoon",
+      "start": "@binmedi.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Tren içinden açı: Mert geri geri uzaklaşır",
+      "props": {
+        "entry": "Scene07_binmedi.tsx",
+        "seed": 7
+      }
+    },
+    {
+      "id": "donus",
+      "type": "cartoon",
+      "start": "@donus.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Tren kalkar; 'başlarını' kelimesinde tüm yolcular aynı anda Mert'e döner",
+      "props": {
+        "entry": "Scene08_donus.tsx",
+        "seed": 8,
+        "beats": [
+          3.05
+        ]
+      }
+    },
+    {
+      "id": "anons1",
+      "type": "cartoon",
+      "start": "@anons1.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Ön planda kornalı hoparlör; Mert arkasını döner",
+      "props": {
+        "entry": "Scene09_anons1.tsx",
+        "seed": 9
+      }
+    },
+    {
+      "id": "anons2",
+      "type": "cartoon",
+      "start": "@anons2.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Mert'e yakın çekim, glitch; ekran kararır",
+      "props": {
+        "entry": "Scene10_anons2.tsx",
+        "seed": 10
+      }
+    },
+    {
+      "id": "karar",
+      "type": "cartoon",
+      "start": "@karar.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Karanlıkta uzaklaşan stop lambaları; A/B karar kartları",
+      "props": {
+        "entry": "Scene11_karar.tsx",
+        "seed": 11,
+        "beats": [
+          1.25,
+          2.7,
+          5.0
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "type": "cartoon",
+      "start": "@end-0.4",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Loop: koridor açılış karesine geri çekilir (son kare = ilk kare)",
+      "props": {
+        "entry": "Scene12_loop.tsx",
+        "seed": 1
+      }
+    }
+  ],
+  "disclaimers": [],
+  "music": {
+    "style": "story",
+    "bpm": 76,
+    "seed": 402,
+    "sections": {
+      "hook": "@start",
+      "origin": "@sessiz.start+2.1",
+      "rise": "@tren.start-0.1",
+      "drive": "@yolcular.start",
+      "break": "@binmedi.start-0.1",
+      "climax": "@donus.start+3.05",
+      "resolve": "@anons2.start+2.4",
+      "end": "@end"
+    },
+    "hits": [
+      {
+        "at": "@start",
+        "kind": "impact"
+      },
+      {
+        "at": "@donus.start+3.05",
+        "kind": "braam"
+      },
+      {
+        "at": "@anons2.start+2.4",
+        "kind": "boom"
+      }
+    ],
+    "risers": [
+      {
+        "to": "@tren.start",
+        "dur": 1.2
+      },
+      {
+        "to": "@donus.start+3.05",
+        "dur": 2.2
+      },
+      {
+        "to": "@anons2.start+2.4",
+        "dur": 1.4
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "type": "night_bed",
+      "at": "@start",
+      "gain": -12,
+      "dur": 5.4
+    },
+    {
+      "type": "crowd",
+      "at": "@start",
+      "gain": -21,
+      "dur": 5.3
+    },
+    {
+      "type": "whoosh",
+      "at": "@start",
+      "gain": -6,
+      "dur": 1.2
+    },
+    {
+      "type": "glitch",
+      "at": "@start+0.05",
+      "gain": -12
+    },
+    {
+      "type": "heartbeat",
+      "at": "@start+0.3",
+      "gain": -7
+    },
+    {
+      "type": "heartbeat",
+      "at": "@start+1.3",
+      "gain": -8
+    },
+    {
+      "type": "heartbeat",
+      "at": "@sessiz.start+0.6",
+      "gain": -9
+    },
+    {
+      "type": "light",
+      "at": "@sessiz.start+2.15",
+      "gain": -10
+    },
+    {
+      "type": "ticks",
+      "at": "@sessiz.start+2.4",
+      "gain": -21,
+      "dur": 1.0
+    },
+    {
+      "type": "night_bed",
+      "at": "@mesaj.start",
+      "gain": -17,
+      "dur": 40
+    },
+    {
+      "type": "pop",
+      "at": "@mesaj.start+0.95",
+      "gain": -7
+    },
+    {
+      "type": "glitch",
+      "at": "@mesaj.start+2.9",
+      "gain": -14
+    },
+    {
+      "type": "heartbeat",
+      "at": "@mesaj.start+3.6",
+      "gain": -10
+    },
+    {
+      "type": "footstep",
+      "at": "@tren.start+0.10",
+      "gain": -11,
+      "pan": 0.4
+    },
+    {
+      "type": "footstep",
+      "at": "@tren.start+0.40",
+      "gain": -11,
+      "pan": 0.25
+    },
+    {
+      "type": "footstep",
+      "at": "@tren.start+0.70",
+      "gain": -10,
+      "pan": 0.1
+    },
+    {
+      "type": "footstep",
+      "at": "@tren.start+1.00",
+      "gain": -10,
+      "pan": -0.05
+    },
+    {
+      "type": "footstep",
+      "at": "@tren.start+1.30",
+      "gain": -10,
+      "pan": -0.15
+    },
+    {
+      "type": "train_horn",
+      "at": "@tren.start+0.15",
+      "gain": -6,
+      "dur": 2.4,
+      "pan": -0.45
+    },
+    {
+      "type": "train_rumble",
+      "at": "@tren.start",
+      "gain": -6,
+      "dur": 3.7,
+      "speed0": 1.7,
+      "speed1": 0.0,
+      "fade_in": 0.4,
+      "fade_out": 0.5,
+      "pan": -0.35
+    },
+    {
+      "type": "train_rumble",
+      "at": "@yolcular.start",
+      "gain": -15,
+      "dur": 8.8,
+      "speed0": 0.0,
+      "speed1": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.3,
+      "pan": -0.6
+    },
+    {
+      "type": "heartbeat",
+      "at": "@yuz.start+2.3",
+      "gain": -6
+    },
+    {
+      "type": "whoosh",
+      "at": "@yuz.start+1.6",
+      "gain": -14,
+      "dur": 0.8
+    },
+    {
+      "type": "footstep",
+      "at": "@binmedi.start+0.45",
+      "gain": -9,
+      "pan": 0.2
+    },
+    {
+      "type": "footstep",
+      "at": "@binmedi.start+0.95",
+      "gain": -9,
+      "pan": 0.3
+    },
+    {
+      "type": "train_rumble",
+      "at": "@donus.start+0.25",
+      "gain": -7,
+      "dur": 11.0,
+      "speed0": 0.0,
+      "speed1": 1.8,
+      "fade_in": 0.8,
+      "fade_out": 3.0,
+      "pan": -0.5
+    },
+    {
+      "type": "train_horn",
+      "at": "@donus.start+0.35",
+      "gain": -11,
+      "dur": 2.0,
+      "distance": 0.9,
+      "pan": -0.6
+    },
+    {
+      "type": "whoosh",
+      "at": "@donus.start+2.95",
+      "gain": -9,
+      "dur": 0.5
+    },
+    {
+      "type": "impact",
+      "at": "@donus.start+3.05",
+      "gain": -3
+    },
+    {
+      "type": "glitch",
+      "at": "@donus.start+3.05",
+      "gain": -10
+    },
+    {
+      "type": "pa_chime",
+      "at": "@anons1.start+1.55",
+      "gain": -5,
+      "pan": 0.55
+    },
+    {
+      "type": "static",
+      "at": "@anons2.start-0.05",
+      "gain": -13,
+      "pan": 0.5
+    },
+    {
+      "type": "glitch",
+      "at": "@anons2.start+1.65",
+      "gain": -8
+    },
+    {
+      "type": "impact",
+      "at": "@anons2.start+2.4",
+      "gain": -2
+    },
+    {
+      "type": "heartbeat",
+      "at": "@karar.start+0.3",
+      "gain": -11
+    },
+    {
+      "type": "train_horn",
+      "at": "@karar.start+1.2",
+      "gain": -19,
+      "dur": 2.6,
+      "distance": 1.0,
+      "pan": -0.7
+    },
+    {
+      "type": "whoosh",
+      "at": "@end-0.45",
+      "gain": -12,
+      "dur": 0.5
+    }
+  ],
+  "metadata": {
+    "title": "SON TREN GELDİ… YOLCULARIN HEPSİ ONA DÖNDÜ | Bu Şehirde Bölüm 2",
+    "title_alternatives": [
+      "BU ŞEHİRDE: Ölüler Treni | S01E02",
+      "Trenin Penceresinde Kendi Yüzünü Gördü… | Bölüm 2",
+      "“Sen Zaten Bu Trendesin” | BU ŞEHİRDE Bölüm 2"
+    ],
+    "description": [
+      "Ölüm saatine dakikalar kala Mert saklanır. Dışarıdaki bütün sesler bir anda kesilir ve bilinmeyen bir numaradan mesaj gelir: “Son tren kalkmadan istasyona ulaş.”",
+      "Saat 03:16'da perona eski bir tren yanaşır. Yolcuların hiçbiri kıpırdamaz… ve pencerelerden birinde Mert kendi yüzünü görür.",
+      "",
+      "BU ŞEHİRDE · Sezon 1: Kayıp Dakika · Bölüm 2: Ölüler Treni",
+      "1. bölümde izleyiciler B'yi seçti: Mert şehirde kaldı.",
+      "",
+      "⚠️ KARAR SENİN: Mert şimdi ne yapsın?",
+      "A: Trenin peşinden git",
+      "B: İstasyondaki güvenlik odasına gir",
+      "Yorumlara A veya B yaz. En çok desteklenen karar 3. bölümün hikâyesini belirleyecek.",
+      "",
+      "Seslendirme: ElevenLabs (Furkan). Görsel: VAYYMATİK Cartoon 3D motoru. Müzik ve ses efektleri özgündür."
+    ],
+    "hashtags": [
+      "#Shorts",
+      "#BuŞehirde",
+      "#Gizem",
+      "#Korku",
+      "#Animasyon",
+      "#InteraktifDizi",
+      "#ZamanDöngüsü",
+      "#Gerilim",
+      "#Bölüm2",
+      "#KararSenin",
+      "#VAYYMATİK"
+    ],
+    "tags": [
+      "bu şehirde",
+      "bu şehirde bölüm 2",
+      "ölüler treni",
+      "interaktif dizi",
+      "türkçe animasyon",
+      "gizem",
+      "korku",
+      "gerilim",
+      "zaman döngüsü",
+      "hayalet tren",
+      "son tren",
+      "kısa film",
+      "animasyon dizi",
+      "karar senin",
+      "vayymatik"
+    ],
+    "tiktok": {
+      "description": "Saat 03:16. Perona eski bir tren yanaştı… yolcuların hiçbiri kıpırdamıyordu. Pencerede kendi yüzünü gördü. 🚆 Mert şimdi ne yapsın? A: Trenin peşinden git / B: Güvenlik odasına gir. Yorumlara yaz, 3. bölümü sen belirle! 👇",
+      "hashtags": [
+        "#buşehirde",
+        "#ölülertreni",
+        "#gizem",
+        "#korku",
+        "#animasyon",
+        "#interaktif",
+        "#zamandöngüsü",
+        "#gerilim",
+        "#kararsenin",
+        "#fyp",
+        "#keşfet",
+        "#vayymatik"
+      ]
+    },
+    "thumbnail": {
+      "kicker": "BU ŞEHİRDE · BÖLÜM 2",
+      "lines": [
+        {
+          "text": "Ölüler"
+        },
+        {
+          "text": "Treni",
+          "color": "gold"
+        }
+      ],
+      "badge": "A mı, B mi?",
+      "pitch": 6
+    }
+  },
+  "sources": [],
+  "assets_credits": [
+    "Ses: ElevenLabs — 'Furkan - Bilingual Turkish Narrator' (Dzgub2SzfGvifooR4JMV).",
+    "Görsel motor: Cartoon 3D Short skill (MIT) — EssouliAnas/claude-animated-shorts@772f51f, mromidev/claude-animated-shorts (Mr omi). Dünya, karakterler ve sahneler özgündür.",
+    "Müzik/SFX: prosedürel, özgün (VAYYMATİK).",
+    "Kurgu özgündür; gerçek kişi, marka veya telifli görüntü kullanılmamıştır."
+  ]
+}

@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from ..joinutil import concat_exact
 from ..paths import ENGINE
 from . import check_clip
 
@@ -61,7 +62,7 @@ def render_chunks(command, timeline, directory, output, chunk_size=120, runner=N
     media={}
     folder = directory / fingerprint(command,media)
     folder.mkdir(parents=True, exist_ok=True)
-    chunks = []
+    chunks, counts = [], []
     with tempfile.TemporaryDirectory(dir=folder) as temp:
         work = Path(temp)
         for first in range(0, timeline["durationInFrames"], chunk_size):
@@ -96,11 +97,10 @@ def render_chunks(command, timeline, directory, output, chunk_size=120, runner=N
                     (work/"log.json").replace(log)
                 part.replace(clip)
             chunks.append(clip)
-        listing = work / "clips.txt"
-        listing.write_text("".join(f"file '../{p.name}'\n" for p in chunks))
+            counts.append(count)
         joined = work / "joined.mp4"
-        subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","0","-i",str(listing),
-                        "-c","copy",str(joined)],check=True)
+        # Stream copy, exact frame-grid timestamps, decoded hashes equal to the chunks' (joinutil).
+        concat_exact(list(zip(chunks, counts)), joined, timeline["fps"])
         check_clip(joined, dict(size=[timeline["width"],timeline["height"]],fps=timeline["fps"],
                                 frames=timeline["durationInFrames"]))
         joined.replace(output)

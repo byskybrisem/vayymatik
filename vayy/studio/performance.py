@@ -11,18 +11,68 @@ import threading
 from pathlib import Path
 
 
-def slots(requested=None):
+def cpus():
+    """Usable CPUs: scheduler affinity, capped by a cgroup v2 CPU quota."""
     cpu = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
-    mem = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
     try:
         quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
         if quota != "max":
             cpu = min(cpu, max(1, int(quota)//int(period)))
+    except (OSError, ValueError):
+        pass
+    return max(1, cpu)
+
+
+def memory():
+    """Available memory bytes: physical memory, capped by the cgroup v2 limit still unused."""
+    mem = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+    try:
         remaining = int(Path("/sys/fs/cgroup/memory.max").read_text()) - int(Path("/sys/fs/cgroup/memory.current").read_text())
         mem = min(mem, remaining)
     except (OSError, ValueError):
         pass
-    return max(1, min(cpu, max(1, mem//(1800*1024**2)), requested or 4))
+    return mem
+
+
+def slots(requested=None):
+    return max(1, min(cpus(), max(1, memory()//(1800*1024**2)), requested or 4))
+
+
+SOFTWARE_GL = frozenset({"swangle", "swiftshader"})
+
+
+def browser_tabs(requested, gl):
+    """Remotion browser tabs for a WebGL render. Tab count never changes pixels.
+
+    Measured on hosted 4-vCPU runners with software GL (swangle): 4 tabs needed 100-156 s per tab to
+    create the <ThreeCanvas/> and 7 of 20 shards timed out; 2 tabs succeeded 7/7 and then 20/20.
+    So software GL uses at most half the CPUs. VAYY_BROWSER_TABS overrides (operator decision)."""
+    override = os.environ.get("VAYY_BROWSER_TABS")
+    if override:
+        value = int(override)
+        if value < 1:
+            raise ValueError("VAYY_BROWSER_TABS must be >= 1")
+        return value
+    requested = max(1, int(requested or 1))
+    if gl in SOFTWARE_GL:
+        return min(requested, max(1, cpus()//2))
+    return requested
+
+
+def render_timeout_ms():
+    """delayRender start-up timeout for Remotion (default 600 s; slow software-GL start-up)."""
+    value = int(os.environ.get("VAYY_RENDER_TIMEOUT_MS", "600000"))
+    if value < 1000:
+        raise ValueError("VAYY_RENDER_TIMEOUT_MS must be >= 1000")
+    return value
+
+
+def render_attempts():
+    """Total render attempts per call (first try + retries with a fresh browser and half the tabs)."""
+    value = int(os.environ.get("VAYY_RENDER_RETRIES", "2"))
+    if value < 1:
+        raise ValueError("VAYY_RENDER_RETRIES must be >= 1")
+    return value
 
 
 @functools.lru_cache(maxsize=2)
@@ -93,8 +143,9 @@ def stage(folder, name, **extra):
                 return
     watcher=threading.Thread(target=poll,daemon=True)
     watcher.start()
+    late={}  # callers may add fields known only at the end (e.g. browser tabs used)
     try:
-        yield
+        yield late
         ok=True
     finally:
         finished.set()
@@ -109,6 +160,7 @@ def stage(folder, name, **extra):
                  cpu_seconds=sum(after[:4])-sum(before[:4]),success=ok,
                  child_peak_rss_kib_so_far=usage.ru_maxrss,
                  disk_free_bytes=shutil.disk_usage(folder).free,**extra)
+        row.update(late)
         if extra.get("frames"):
             row["seconds_per_frame"]=seconds/extra["frames"]
         with (folder/"performance.jsonl").open("a") as stream:

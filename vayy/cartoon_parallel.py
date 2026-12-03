@@ -21,6 +21,7 @@ from pathlib import Path
 
 from . import cartoon
 from .paths import CACHE, TOPICS, build_dir
+from .joinutil import concat_exact
 from .studio import check_clip
 from .studio.performance import slots
 
@@ -225,7 +226,8 @@ def render(topic, idx):
             with tempfile.TemporaryDirectory(dir=cache) as folder:
                 tmp = Path(folder)/name
                 cartoon._render_clip(studio, s["entry"], s["data"], s["spec"], tmp,
-                                     slots(4), logs/(name+".log"), plan["gl"], (a,b))
+                                     slots(4), logs/(name+".log"), plan["gl"], (a,b),
+                                     validate=lambda clip: check_clip(clip, spec))
                 check_clip(tmp, spec)
                 tmp.replace(clip)
             # Measured cost travels with the shard artifact; collect() feeds the next plan.
@@ -286,19 +288,9 @@ def collect(topic, artifacts):
         if valid_clip(clip, s["spec"]):
             continue
         with tempfile.TemporaryDirectory(dir=dest) as folder:
-            work = Path(folder)
-            # Controlled filenames avoid quoting/escaping arbitrary paths in ffconcat.
-            lines = ["ffconcat version 1.0"]
-            for i,(a,b,n) in enumerate(parts):
-                path = work/f"{i:05d}.mp4"
-                shutil.copy2(found[n], path)
-                lines.extend([f"file {path.name}", f"duration {(b-a+1)/s['spec']['fps']:.9f}"])
-            listing = work/"list.txt"
-            listing.write_text("\n".join(lines)+"\n")
-            tmp = work/"joined.mp4"
-            subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","1","-i",str(listing),
-                            "-map","0:v:0","-c","copy","-video_track_timescale","90000",
-                            "-movflags","+faststart",str(tmp)],check=True)
+            tmp = Path(folder)/"joined.mp4"
+            # Stream copy, exact frame-grid timestamps, decoded hashes equal to the shards' (joinutil).
+            concat_exact([(found[n], b-a+1) for a,b,n in parts], tmp, s["spec"]["fps"])
             check_clip(tmp,s["spec"])
             tmp.replace(clip)
 

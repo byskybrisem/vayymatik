@@ -1,6 +1,8 @@
 import json
 import os
 import random
+import shutil
+import subprocess
 import tempfile
 import unittest
 import unittest.mock
@@ -138,6 +140,49 @@ class ParallelCartoon(unittest.TestCase):
                 (topics/"demo/cartoon/lib/a.ts").write_text("export default 'tampered';")
                 s = weighted["scenes"]["a"]
                 self.assertNotEqual(cartoon_parallel.cartoon.scene_digest(topics/"demo/cartoon", s["entry"]), s["source_hash"])
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
+    def test_collect_joins_real_shards_exactly_and_rejects_missing(self):
+        from vayy.joinutil import frame_hashes, packet_times
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            topics, build, cache, shards = root/"topics", root/"build", root/"cache", root/"shards"
+            (topics/"demo/cartoon").mkdir(parents=True)
+            (build/"demo").mkdir(parents=True)
+            shards.mkdir()
+            (topics/"demo/cartoon/A.tsx").write_text("export default () => null;")
+            scenes = [{"id": "a", "type": "cartoon", "from": 0, "dur": 17, "props": {"entry": "A.tsx"}},
+                      {"id": "b", "type": "cartoon", "from": 17, "dur": 5, "props": {"entry": "A.tsx", "seed": 2}}]
+            (build/"demo/timeline.json").write_text(json.dumps(dict(width=64, height=64, fps=30, scenes=scenes)))
+            env = {"VAYY_COST_HISTORY": str(root/"cost.json"), "VAYY_CARTOON_GL": "swangle"}
+            with unittest.mock.patch.dict(os.environ, env), \
+                 unittest.mock.patch.object(cartoon_parallel, "TOPICS", topics), \
+                 unittest.mock.patch.object(cartoon_parallel, "CACHE", cache), \
+                 unittest.mock.patch.object(cartoon_parallel, "build_dir", lambda t: build/t.removesuffix("@wide")):
+                plan = cartoon_parallel.make_plan("demo", 4)
+                cartoon_parallel.plan_path("demo").write_text(json.dumps(plan))
+                for runner in plan["runners"]:
+                    for part in runner["parts"]:
+                        s = plan["scenes"][part["scene"]]
+                        name = part_name(s["key"], part["first"], part["last"], part["scene"])
+                        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=64x64:r=30", "-vf",
+                                        f"trim=start_frame={part['first']},setpts=PTS-STARTPTS",
+                                        "-frames:v", str(part["last"]-part["first"]+1), "-c:v", "libx264",
+                                        "-pix_fmt", "yuv420p",
+                                        str(shards/name)], check=True)
+                victim = next(shards.glob("*.mp4"))
+                held = victim.read_bytes()
+                victim.unlink()
+                with self.assertRaises(ValueError):
+                    cartoon_parallel.collect("demo", shards)
+                victim.write_bytes(held)
+                cartoon_parallel.collect("demo", shards)
+                for sid, s in plan["scenes"].items():
+                    plate = cache/"cartoon-plates"/(s["key"]+".mp4")
+                    parts = sorted((p["first"], p["last"]) for r in plan["runners"] for p in r["parts"] if p["scene"] == sid)
+                    expected = [h for a, b in parts for h in frame_hashes(shards/part_name(s["key"], a, b, sid))]
+                    self.assertEqual(frame_hashes(plate), expected)
+                    self.assertEqual(packet_times(plate)[1], list(range(0, s["spec"]["frames"]*3000, 3000)))
 
     def test_scene_artifact_identity(self):
         self.assertNotEqual(part_name("a"*64,0,5,"scene-a"),part_name("a"*64,0,5,"scene-b"))
