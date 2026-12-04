@@ -87,16 +87,16 @@ def shadowed(sprite, blur=26, off=(0, 20), alpha=0.30):
 # ------------------------------------------------------------------ kartlar
 # her kart: ad, giriş, çıkış, giriş stili, çıkış stili, merkez (x,y), genişlik, açı, katman ('arka'/'ön'), bulanıklık
 CARDS = [
- dict(img="personel", t0=5.00, t1=6.55, ein="sag",  eout="sag",  pos=(W - 70, 930),  w=520, rot=-4, layer="arka"),
- dict(img="alindi",   t0=5.55, t1=6.70, ein="pop",  eout="fade", pos=(150, 1130),    w=470, rot=3,  layer="on"),
- dict(img="uretim",   t0=6.80, t1=8.10, ein="ust",  eout="ust",  pos=(W // 2, 470),  w=820, rot=0,  layer="on"),
- dict(img="hammadde", t0=7.90, t1=9.55, ein="alt",  eout="alt",  pos=(W // 2, 1060), w=900, rot=-3, layer="on"),
- dict(img="order",    t0=12.85, t1=15.10, ein="sol", eout="sol", pos=(110, 930),     w=600, rot=3,  layer="arka"),
- dict(img="kabul",    t0=13.55, t1=15.00, ein="pop", eout="fade", pos=(W - 150, 1290), w=470, rot=-3, layer="on"),
- dict(img="pazarlik", t0=15.00, t1=16.40, ein="pop", eout="fade", pos=(170, 1330),  w=470, rot=3,  layer="on"),
- dict(img="teslim",   t0=16.50, t1=18.40, ein="ust", eout="ust", pos=(W // 2, 520), w=820, rot=0,  layer="on"),
- dict(img="satis",    t0=16.80, t1=18.40, ein="ust", eout="ust", pos=(W // 2, 640), w=820, rot=0,  layer="on"),
- dict(img="magaza",   t0=19.60, t1=21.80, ein="sag", eout="sag", pos=(W - 120, 1000), w=520, rot=-3, layer="arka"),
+ dict(img="personel", t0=5.00, t1=6.55, ein="sag",  eout="sag",  pos=(W - 175, 900),  w=460, rot=-4, layer="on"),
+ dict(img="alindi",   t0=5.55, t1=6.70, ein="pop",  eout="fade", pos=(190, 1150),     w=420, rot=3,  layer="on"),
+ dict(img="uretim",   t0=6.80, t1=8.10, ein="ust",  eout="ust",  pos=(W // 2, 470),   w=820, rot=0,  layer="on"),
+ dict(img="hammadde", t0=7.90, t1=9.55, ein="alt",  eout="alt",  pos=(W // 2, 1060),  w=900, rot=-3, layer="on"),
+ dict(img="order",    t0=12.85, t1=15.10, ein="sol", eout="sol", pos=(190, 880),      w=520, rot=3,  layer="on"),
+ dict(img="kabul",    t0=13.55, t1=15.00, ein="pop", eout="fade", pos=(W - 150, 1230), w=440, rot=-3, layer="on"),
+ dict(img="pazarlik", t0=15.00, t1=16.40, ein="pop", eout="fade", pos=(180, 1280),    w=440, rot=3,  layer="on"),
+ dict(img="teslim",   t0=16.50, t1=18.40, ein="ust", eout="ust", pos=(W // 2, 520),   w=820, rot=0,  layer="on"),
+ dict(img="satis",    t0=16.80, t1=18.40, ein="ust", eout="ust", pos=(W // 2, 640),   w=820, rot=0,  layer="on"),
+ dict(img="magaza",   t0=19.60, t1=21.80, ein="sag", eout="sag", pos=(W - 170, 1000), w=470, rot=-3, layer="on"),
 ]
 
 

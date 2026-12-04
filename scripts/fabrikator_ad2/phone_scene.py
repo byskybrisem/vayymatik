@@ -62,7 +62,9 @@ st.links.new(uvn.outputs["UV"], im.inputs["Vector"])
 st.links.new(im.outputs["Color"], sb.inputs["Emission Color"])
 sb.inputs["Emission Strength"].default_value = 1.0
 sb.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1)
-sb.inputs["Roughness"].default_value = 0.06
+sb.inputs["Roughness"].default_value = 0.10
+try: sb.inputs["Specular IOR Level"].default_value = float(os.environ.get("SPEC", "0.15"))
+except KeyError: pass
 try: sb.inputs["Coat Weight"].default_value = 0.0
 except KeyError: pass
 st.links.new(sb.outputs["BSDF"], so.inputs["Surface"])
@@ -85,16 +87,17 @@ co.rotation_euler = (math.radians(90), 0, math.radians(180))  # +Y'den -Y'ye bak
 
 # --- ışık: yumuşak stüdyo
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
-bg = w.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.9, 0.93, 0.98, 1); bg.inputs["Strength"].default_value = 0.55
+bg = w.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.9, 0.93, 0.98, 1); bg.inputs["Strength"].default_value = float(os.environ.get("WK", "0.3"))
 def box(name, loc, size, energy, rot):
     l = bpy.data.lights.new(name, "AREA"); l.shape = "RECTANGLE"; l.size, l.size_y = size; l.energy = energy
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = [math.radians(a) for a in rot]; o.visible_camera = False  # yansımada görünür, kamerada değil
-box("top", (-0.35, 0.55, 0.55), (0.7, 0.45), 90, (-48, 0, -32))
-box("strip", (0.5, 0.45, 0.1), (0.12, 0.9), 70, (-80, 0, 48))
-box("fill", (0.0, 0.7, -0.45), (0.9, 0.3), 25, (-110, 0, 0))
-box("rimL", (-0.55, -0.3, 0.1), (0.15, 0.8), 160, (90, 0, -60))
-box("rimR", (0.55, -0.3, 0.1), (0.15, 0.8), 160, (90, 0, 60))
+K = float(os.environ.get("LK", "0.4"))
+box("top", (-0.35, 0.55, 0.55), (0.7, 0.45), 90 * K, (-48, 0, -32))
+box("strip", (0.5, 0.45, 0.1), (0.12, 0.9), 70 * K, (-80, 0, 48))
+box("fill", (0.0, 0.7, -0.45), (0.9, 0.3), 25 * K, (-110, 0, 0))
+box("rimL", (-0.55, -0.3, 0.1), (0.15, 0.8), 160 * K, (90, 0, -60))
+box("rimR", (0.55, -0.3, 0.1), (0.15, 0.8), 160 * K, (90, 0, 60))
 
 # --- render
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = SAMPLES
@@ -112,7 +115,12 @@ sc.view_settings.look = "None"
 sc.render.threads_mode = "AUTO"
 sc.frame_start, sc.frame_end = 0, choreo.FRAMES
 
+TEST = os.environ.get("TESTPOSE")   # "yaw,pitch,frac" -> sabit poz (ışık ayarı için)
 def pose(f):
+    if TEST:
+        yaw, pitch, frac = [float(x) for x in TEST.split(",")]
+        d = choreo.DIST(frac)
+        return dict(x=0, y=0, yaw=yaw, pitch=pitch, roll=0, dist=d, visible=True)
     return choreo.blender_pose(f / choreo.FPS)
 def apply(f):
     p = pose(f)
