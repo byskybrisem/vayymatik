@@ -137,6 +137,11 @@ for f in range(F0, F1 + 1, STEP):
     if os.path.exists(dst) and os.path.getsize(dst) > 1000: continue
     p = pose(f)
     if not p["visible"]: continue
+    # hareket bulanıklığı yalnız belirgin hareketli karelerde (yavaş karelerde görsel fark yok, maliyet 2x)
+    a_, b_ = choreo.pose((f - 1) / choreo.FPS), choreo.pose((f + 1) / choreo.FPS)
+    mv = max(abs(b_["yaw"] - a_["yaw"]) / 2 / 1.2, abs(b_["pitch"] - a_["pitch"]) / 2 / 1.5, abs(b_["fx"] - a_["fx"]) / 2 / 0.004,
+             abs(b_["fy"] - a_["fy"]) / 2 / 0.004, abs(b_["frac"] - a_["frac"]) / 2 / 0.006)
+    sc.render.use_motion_blur = mv > 1.0
     sc.frame_set(f)
     # yalnız telefonun kapladığı bölgeyi hesapla (hız): kenar sınırı, tuval tam boyutlu kalır
     from bpy_extras.object_utils import world_to_camera_view
