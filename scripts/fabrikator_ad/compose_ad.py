@@ -340,7 +340,7 @@ def warp_into(content, quad, expand=1.0):
 
 KEYS = [(0.0, 1.00, 0.0, 0.0), (1.9, 1.05, 0.0, -0.01), (2.25, 1.06, 0.0, -0.01), (7.7, 1.02, 0.0, 0.0), (8.35, 1.30, 0.0, -0.02),
         (12.5, 1.24, 0.0, -0.02), (13.05, 1.02, 0.0, 0.0), (17.7, 1.06, 0.0, 0.0), (21.6, 1.08, 0.0, 0.0), (T_BRAND, 1.12, 0.0, 0.0),
-        (24.9, 2.15, 0.0, 0.0), (27.2, 2.15, 0.0, 0.0)]
+        (24.9, 1.55, 0.0, 0.0), (27.2, 1.55, 0.0, 0.0)]
 
 
 def camera(t, vcenter):
@@ -354,6 +354,9 @@ def camera(t, vcenter):
         z = KEYS[-1][1]
     # yaklaşırken pencere merkezi önizleme merkezine kayar
     k = smooth((z - 1.0) / 1.15)
+    if t > 21.6:  # marka bölümünde kamera önizleme penceresinin tam ortasına kilitlenir
+        m = smooth((t - 21.6) / (T_BRAND - 21.6 + 0.6))
+        k = k * (1 - m) + m
     cx = 0.5 + (vcenter[0] - 0.5) * k + math.sin(t * 0.9) * 0.0028 + math.sin(t * 2.3) * 0.0012
     cy = 0.5 + (vcenter[1] - 0.5) * k + math.sin(t * 0.7 + 1) * 0.0022 + math.sin(t * 1.9) * 0.0010
     return z, cx, cy
@@ -406,18 +409,23 @@ def render(args):
     refl = plate.crop((wx, wy, wx + warped.width, wy + warped.height))
     comp = ImageChops.screen(warped, Image.eval(refl, lambda v: int(v * 1.1)))
     plate2.paste(comp, (wx, wy), wm)
-    vc = ((np.array(q)[:, 0].mean() + 0) / PW_, (np.array(q)[:, 1].mean() - PH_ * 0.0) / PH_)
+    qa = np.array(q); u_, v_ = (VX + VW / 2) / CW, (VY + VH / 2) / CH
+    top = qa[0] * (1 - u_) + qa[1] * u_; bot = qa[3] * (1 - u_) + qa[2] * u_
+    vp = top * (1 - v_) + bot * v_
+    vc = (vp[0] / PW_, vp[1] / PH_) if t > 21.6 else ((qa[:, 0].mean()) / PW_, (qa[:, 1].mean()) / PH_)
     vcx = (wx + wm.width * (VX + VW / 2) / CW * 0 + np.array(q)[:, 0].mean()) / 1.0
-    z, cx, cy = camera(t, (vc[0], vc[1] - 0.02))
+    z, cx, cy = camera(t, (vc[0], vc[1] - (0.0 if t > 21.6 else 0.02)))
     ww, hh = PW_ / z, PH_ / z
     x0 = cx * PW_ - ww / 2; y0 = cy * PH_ - hh / 2
     x0 = min(max(0, x0), PW_ - ww); y0 = min(max(0, y0), PH_ - hh)
     frame = plate2.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + ww, y0 + hh))
     # bitiş kartına geçiş
     if t >= T_END:
-        a = smooth((t - T_END) / 0.55)
+        # önce laptop sahnesi koyulaşır, sonra portre kart içinden belirir (çift görüntü yok)
         end = brand_card(W, H, t - T_BRAND, False)
-        frame = Image.blend(frame, end, a)
+        a1 = smooth((t - T_END) / 0.3); a2 = smooth((t - T_END - 0.22) / 0.42)
+        frame = Image.blend(frame, Image.new("RGB", (W, H), (12, 11, 12)), a1)
+        frame = Image.blend(frame, end, a2)
     arr = bloom(frame)
     arr = vignette_grain(arr, np.random.default_rng(f))
     frame = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
