@@ -119,7 +119,6 @@ def apply(f):
     piv.location = (p["x"], 0, p["y"])      # kadraj düzleminde kayma (m)
     piv.rotation_euler = (math.radians(p["pitch"]), math.radians(p["roll"]), math.radians(p["yaw"]))
     co.location = (0, p["dist"], 0)
-    ph.hide_render = not p["visible"]
 # tüm kareler için anahtar: hareket bulanıklığı komşu karelerden hesaplanır
 for f in range(max(0, F0 - 2), min(choreo.FRAMES, F1 + 3)):
     apply(f)
