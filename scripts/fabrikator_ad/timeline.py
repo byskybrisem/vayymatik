@@ -15,7 +15,7 @@ FRAMES = round(TOTAL * FPS)
 # Telefon ekranı: (çıkış başlangıcı, çıkış bitişi, kayıt başlangıcı) saniye.
 SEGMENTS = [
     (1.9, 7.8, 1.6),     # işe alım, hat ataması
-    (7.8, 12.6, 13.6),   # hareketli 3B fabrika
+    (7.8, 12.6, 15.3),   # hareketli 3B fabrika (kayıtta 15-20,5 sn)
     (12.6, 17.6, 26.4),  # siparişler, kabul et
     (17.6, 22.4, 48.4),  # banka
 ]

@@ -3,7 +3,10 @@ from pathlib import Path
 from timeline import SEGMENTS, FPS, CROP_TOP
 rec = Path("/home/user/vayymatik/.cache/rec/rec1.mp4")
 out = Path("/home/user/vayymatik/.cache/fabrikator-reklam/screen")
-for a, b, src in SEGMENTS:
+ONLY = [int(x) for x in sys.argv[1:]]  # yalnız bu segment indeksleri
+for si, (a, b, src) in enumerate(SEGMENTS):
+    if ONLY and si not in ONLY:
+        continue
     f0 = round(a * FPS); n = round((b - a) * FPS)
     vf = (f"[0:v]fps={FPS},crop=1320:{2868-CROP_TOP}:0:{CROP_TOP},pad=1320:2868:0:{CROP_TOP}:color=0x090c12[a];"
           f"[a][1:v]overlay=0:0,scale=1080:-2:flags=lanczos")
