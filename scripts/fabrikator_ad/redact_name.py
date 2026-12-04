@@ -4,7 +4,7 @@ import os, re, sys, glob
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 D = "/home/user/vayymatik/.cache/fabrikator-reklam/screen/"
-BOX = (130, 176, 296, 236)          # ad metni + pay
+BOX = (130, 176, 296, 233)          # ad metni + pay (etiket çerçevesi 234. satırda başlar)
 FONT = ImageFont.truetype("/home/user/FABRIKATOR/assets/fonts/BarlowCondensed-Bold.ttf", 44)
 BG = (10, 13, 18)
 tmpl = np.asarray(Image.open(D + "s_0300.jpg").convert("RGB").crop(BOX)).astype(int)
