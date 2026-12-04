@@ -7,6 +7,7 @@ import choreo
 
 A = sys.argv[sys.argv.index("--") + 1:]
 OUT, F0, F1, RW, RH, SAMPLES = A[0], int(A[1]), int(A[2]), int(A[3]), int(A[4]), int(A[5])
+STEP = int(A[6]) if len(A) > 6 else 1
 ROOT = "/home/user/vayymatik/.cache/fabrikator-reklam/v2/"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=ROOT + "assets/iphone/gltf/scene.gltf")
@@ -124,7 +125,7 @@ for f in range(max(0, F0 - 2), min(choreo.FRAMES, F1 + 3)):
     apply(f)
     piv.keyframe_insert("location", frame=f); piv.keyframe_insert("rotation_euler", frame=f); co.keyframe_insert("location", frame=f)
 os.makedirs(OUT, exist_ok=True)
-for f in range(F0, F1 + 1):
+for f in range(F0, F1 + 1, STEP):
     dst = os.path.join(OUT, "p_%04d.png" % f)
     if os.path.exists(dst) and os.path.getsize(dst) > 1000: continue
     p = pose(f)
