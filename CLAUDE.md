@@ -55,6 +55,15 @@
 
 Bu bölüm yalnız Claude Code geliştirme oturumları içindir. Ürün davranışına, Codex'e, otomatik derleme veya yayın ayarlarına etki etmez. Router için Opus 5.5 + High ana oturumunu seç. Ayrı bir sınıflandırıcı model çağırmadan hedefe ve riskine göre karar ver. Bu bölüm yalnız model ve efor seçimini belirler; mevcut proje kapsamı, onaylar ve zorunlu kontroller aynen geçerlidir.
 
+### Delegasyon öncelikli çalışma (varsayılan)
+
+Opus bir yönetici ve son denetleyicidir; Opus seçili olması uygulama işinin Opus'ta yapılacağı anlamına gelmez. Kod değişikliği, araştırma, uzun log/diff taraması, test yazma/çalıştırma, dokümantasyon ve mekanik Git hazırlığı gerektiren her kapsamlı görevde önce uygun alt ajanı çağır. Alt ajan seçimi mevcut risk sınıflandırmasına göre yapılır; basit salt okunur işler Haiku, uygulama Sonnet. Tek satırlık cevap veya tek zorunlu kontrol için yeni ajan açma. Planı kısa tut; Opus'un rutin işi kendi yapması varsayılan değil istisnadır.
+
+- Opus yalnız hedefi, kabul ölçütünü, kritik kararları ve son incelemeyi üstlenir. Kritik karar sonrasında güvenle sınırlandırılabilen uygulamayı yine Sonnet'e ver; kritik yetki, zorunlu kullanıcı onayı, imzalama, yayın ve merge yetkisi devredilmez. Yetkili mekanik hazırlık ile karar verme birbirinden ayrılır.
+- Uygulayıcıya kısa görev paketi ver: kapsam, gerekli dosyalar, kısıtlar, test ve beklenen çıktı. Birbiriyle ilgili adımları tek ajan çağrısında birleştir; sonuç olarak yalnız değişiklik özeti, test kanıtı, açık risk ve gerekli diff bilgisi iste. Opus başarılı kontrolleri sebepsiz tekrar etmez.
+- Uygun alt ajan çağrılabiliyorsa rutin uygulamaya doğrudan Opus ile başlama. Çağrı kullanılamıyor, başarısız oluyor veya model doğrulanamıyorsa kısa gerekçe bildir; sessizce Opus'a geçip işi sürdürme. Kritik işler ve zorunlu kontroller bu tasarruf kuralından etkilenmez.
+- Görev sonunda mümkünse gerçek seçilen model, doğrulanan model, efor, kullanım ve süreyi ayırarak kısa ölçüm kaydet. Benzer görevlerin toplam kullanımını (önbellek dahil) ve kalite/test sonuçlarını karşılaştır. Talep edilen model/eforu doğrulanmış kullanım sayma; API tahminini abonelik kotasıyla karıştırma. Hedef gereksiz Opus kullanımını azaltmaktır, yapay bir yüzde kotası uğruna ek ajan çağırmak değildir.
+
 - **Haiku + low:** Dar, salt okunur inceleme veya kabul ölçütü net mekanik iş.
 - **Sonnet + low:** Kapsamı, dosyaları ve testi belli, kolay geri alınabilir uygulama.
 - **Sonnet + medium:** Birden fazla bileşene dokunan uygulama, belirsiz hata ayıklama veya test tasarımı. Kapsam net değilse Opus önce netleştirir.
