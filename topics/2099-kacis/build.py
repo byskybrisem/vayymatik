@@ -57,12 +57,12 @@ def build_ass(total):
 ScriptType: v4.00+
 PlayResX: {W}
 PlayResY: {H}
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Sub,DejaVu Sans,74,&H00FFFFFF,&H0000E6FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,6,2,2,70,70,330,1
+Style: Sub,DejaVu Sans,62,&H00FFFFFF,&H0000E6FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,6,2,2,70,70,330,1
 Style: CardA,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
 Style: Box,DejaVu Sans,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: Cta,DejaVu Sans,52,&H0000E6FF,&H0000E6FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,5,2,5,0,0,0,1
@@ -103,7 +103,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         ev.append(f"Dialogue: 2,{ass_time(a)},{ass_time(t1)},Box,,0,0,0,,{{\\fad(180,0)}}{rect(70, y, 940, bh, col, '&H55&')}")
         ev.append(
             f"Dialogue: 3,{ass_time(a)},{ass_time(t1)},CardA,,0,0,0,,"
-            f"{{\\an4\\pos(120,{y + bh // 2})\\fad(180,0)\\fs96}}{label}{{\\fs50}}  —  {rest}"
+            f"{{\\an4\\pos(120,{y + bh // 2})\\fad(180,0)\\fs96}}{label}{{\\fs42}}  —  {rest}"
         )
     ev.append(
         f"Dialogue: 3,{ass_time(t0 + 1.2)},{ass_time(t1)},Cta,,0,0,0,,"
@@ -185,7 +185,7 @@ def main():
     fc = ";".join(v_labels + [concat, post] + chains)
     out = OUT_DIR / "2099_bolum1_kacis.mp4"
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + vf_inputs + a_inputs + [
-        "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]",
+        "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-dn", "-map_metadata", "-1",
         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "16M", "-bufsize", "32M", "-profile:v", "high", "-pix_fmt", "yuv420p",
         "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{total:.3f}",
         str(out),
