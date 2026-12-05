@@ -94,9 +94,9 @@ CARDS = [
  dict(img="order",    t0=12.85, t1=15.10, ein="sol", eout="sol", pos=(190, 880),      w=520, rot=3,  layer="on"),
  dict(img="kabul",    t0=13.55, t1=15.00, ein="pop", eout="fade", pos=(W - 150, 1230), w=440, rot=-3, layer="on"),
  dict(img="pazarlik", t0=15.00, t1=16.40, ein="pop", eout="fade", pos=(180, 1280),    w=440, rot=3,  layer="on"),
- dict(img="teslim",   t0=16.50, t1=18.40, ein="ust", eout="ust", pos=(W // 2, 520),   w=820, rot=0,  layer="on"),
- dict(img="satis",    t0=16.80, t1=18.40, ein="ust", eout="ust", pos=(W // 2, 640),   w=820, rot=0,  layer="on"),
- dict(img="magaza",   t0=19.60, t1=21.80, ein="sag", eout="sag", pos=(W - 170, 1000), w=470, rot=-3, layer="on"),
+ dict(img="teslim",   t0=16.50, t1=18.40, ein="alt", eout="alt", pos=(W // 2, 1290),  w=820, rot=0,  layer="on"),
+ dict(img="satis",    t0=16.80, t1=18.40, ein="alt", eout="alt", pos=(W // 2, 1425),  w=820, rot=0,  layer="on"),
+ dict(img="magaza",   t0=19.60, t1=21.80, ein="sag", eout="sag", pos=(W - 235, 1010), w=430, rot=-3, layer="on"),
 ]
 
 
@@ -197,8 +197,8 @@ def caption_chunks():
             out.append((a, b, txt))
     return out
 CHUNKS = caption_chunks()
-_CF = font("BarlowCondensed-SemiBold.ttf", 82)
-def wrap(txt, maxw=860):
+_CF = font("BarlowCondensed-SemiBold.ttf", 68)
+def wrap(txt, maxw=960):
     words = txt.split(); lines = []; cur = ""
     d = ImageDraw.Draw(Image.new("RGB", (4, 4)))
     for wd in words:
@@ -213,7 +213,7 @@ _CAP = {}
 def caption_sprite(txt):
     if txt in _CAP: return _CAP[txt]
     lines = wrap(txt); d0 = ImageDraw.Draw(Image.new("RGB", (4, 4)))
-    tw = max(d0.textlength(l, font=_CF) for l in lines); lh = 88
+    tw = max(d0.textlength(l, font=_CF) for l in lines); lh = 78
     pw, ph = int(tw + 76), int(lh * len(lines) + 44)
     im = Image.new("RGBA", (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, pw - 1, ph - 1), radius=26, fill=(255, 255, 255, 255))
@@ -272,8 +272,8 @@ def draw_brand(canvas, t):
     ft = font("BarlowCondensed-ExtraBold.ttf", 214); txt = "FABRİKATÖR"; track = 10
     d0 = ImageDraw.Draw(Image.new("RGB", (4, 4)))
     widths = [d0.textlength(c, font=ft) + track for c in txt]; tw = sum(widths) - track
-    if tw > W - 90:
-        k = (W - 90) / tw; ft = font("BarlowCondensed-ExtraBold.ttf", int(214 * k)); track = int(10 * k)
+    if tw > W - 170:
+        k = (W - 170) / tw; ft = font("BarlowCondensed-ExtraBold.ttf", int(214 * k)); track = int(10 * k)
         widths = [d0.textlength(c, font=ft) + track for c in txt]; tw = sum(widths) - track
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     x = (W - tw) / 2; ty = 1130

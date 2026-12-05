@@ -14,7 +14,7 @@ CARDS = {  # ad: (kayıt sn, x, y, w, h, köşe)
     "pazarlik": (28.4, 668, 2112, 572, 138, 34),
     "teslim":   (71.0, 40, 200, 1240, 200, 40),
     "satis":    (71.0, 40, 424, 1240, 184, 40),
-    "magaza":   (74.4, 660, 2132, 600, 520, 40),
+    "magaza":   (74.6, 672, 1144, 600, 892, 40),
 }
 for name, (t, x, y, w, h, r) in CARDS.items():
     fr = OUT / f"_{name}.png"
