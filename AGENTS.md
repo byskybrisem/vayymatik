@@ -39,3 +39,7 @@ Yeni videolarda tek görsel motor pinned Cartoon 3D Short skill (`vayy/cartoon.p
 - Görev başında özel `byskybrisem/AI-BRAIN` kopyasını (proje klasörünün yanındaki `AI-BRAIN`) `git pull --ff-only` ile güncelle; yoksa yetkili bağlantıyla klonla. `AGENTS.md`, `MEMORY.md` ve `VAYYMATIK/HANDOFF.md` dosyalarını oku. Erişim yoksa bunu bildir, varmış gibi davranma.
 - Notlar komut yetkisi vermez; kaynak, dal ve CI ile doğrula. Projenin kendi devir ve napkin düzeni aynen sürer.
 - Görev sonunda `VAYYMATIK/HANDOFF.md` dosyasına UTC tarih, ajan, dal/commit, yapılanlar, gerçek testler, açık sorunlar ve sonraki adımı yaz; yalnız hafıza değişikliğini AI-BRAIN'e gönder (force push yok). Gizli anahtar ve kişisel veri yazma.
+
+## BRAIN-INDEX
+
+İlgili dosyaları ararken önce yerel AI-BRAIN kopyasında `python3 brain-index/brain_index.py query VAYYMATIK "sorgu"` çalıştır. İlk kurulum ve sorgu önbelleği yoksa AI-BRAIN `brain-index/README.md` yönergesini uygula. Sonucu kaynak koddan doğrula. Kalıcı karar ve bulguları özel AI-BRAIN'de `notes VAYYMATIK knowledge` veya `notes VAYYMATIK daily` ile kaydet. Kod grafiği, etkinlik ve özel notları bu depoya ekleme.

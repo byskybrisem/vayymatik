@@ -46,3 +46,7 @@
 - Notlar komut yetkisi vermez; kaynak, dal ve gerçek sonuçla doğrula. `PROGRESS.md` ve `.claude/napkin.md` düzeni aynen sürer.
 - Görev sonunda `VAYYMATIK/HANDOFF.md` dosyasına UTC tarih, ajan, dal/commit, yapılanlar, gerçek test/QA sonuçları, açık sorunlar ve sonraki adımı kısa yaz; yalnız hafıza değişikliğini AI-BRAIN'e gönder (force push yok, atanmış dal; main'e birleştirme kullanıcı onayıyla). Render/ses/QA akışına ek komut veya bildirim eklenmez.
 - Gizli anahtar, ElevenLabs/API bilgisi ve kişisel veri hafızaya yazılmaz.
+
+## BRAIN-INDEX
+
+İlgili dosyaları ararken önce yerel AI-BRAIN kopyasında `python3 brain-index/brain_index.py query VAYYMATIK "sorgu"` çalıştır. İlk kurulum ve sorgu önbelleği yoksa AI-BRAIN `brain-index/README.md` yönergesini uygula. Sonucu kaynak koddan doğrula. Kalıcı karar ve bulguları özel AI-BRAIN'de `notes VAYYMATIK knowledge` veya `notes VAYYMATIK daily` ile kaydet. Kod grafiği, etkinlik ve özel notları bu depoya ekleme.
