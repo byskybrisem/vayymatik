@@ -14,9 +14,10 @@ import tempfile
 from pathlib import Path
 
 from .paths import ENGINE, ENGINE_PUBLIC, build_dir
+from .joinutil import concat_exact
 from .studio import check_clip
 from .studio.checkpoint import fingerprint, window_key
-from .studio.performance import slots
+from .studio.performance import render_attempts, slots
 from .cartoon_parallel import safe_topic
 
 def ranges(total, workers):
@@ -175,11 +176,24 @@ def render_range(p, idx):
     with tempfile.TemporaryDirectory() as tmp:
         clip = Path(tmp)/name
         log = clip.with_suffix(".json")
-        subprocess.run(["node","render.mjs","--out",str(clip),"--log",str(log),
-                        "--frames",f"{r['first']}-{r['last']}","--concurrency",str(slots(4)),
-                        "--crf",str(p["crf"]),"--preset",p["preset"]],cwd=ENGINE,check=True)
-        validate(clip)
-        if not isinstance(json.loads(log.read_text()),list): raise ValueError("Invalid render log")
+        # Tab count never changes pixels (--concurrency is excluded from every identity). A failed or
+        # invalid attempt is retried in a fresh process (fresh browser) with half the tabs.
+        tabs, attempts = slots(4), render_attempts()
+        for attempt in range(1, attempts+1):
+            try:
+                clip.unlink(missing_ok=True)
+                subprocess.run(["node","render.mjs","--out",str(clip),"--log",str(log),
+                                "--frames",f"{r['first']}-{r['last']}","--concurrency",str(tabs),
+                                "--crf",str(p["crf"]),"--preset",p["preset"]],cwd=ENGINE,check=True)
+                validate(clip)
+                if not isinstance(json.loads(log.read_text()),list): raise ValueError("Invalid render log")
+                break
+            except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError) as error:
+                if attempt == attempts:
+                    raise
+                print(f"[composite] range {idx} attempt {attempt}/{attempts} failed ({error}); "
+                      f"retrying with {max(1, tabs//2)} tab(s)", flush=True)
+                tabs = max(1, tabs//2)
         emit(clip, log)
         # Atomic publication: concurrent writers on a shared cache can only race to identical content.
         with tempfile.TemporaryDirectory(dir=cache) as d:
@@ -201,25 +215,19 @@ def join(p, artifacts, output, log_path):
     output = Path(output)
     output.parent.mkdir(parents=True,exist_ok=True)
     logs = []
+    clips = []
+    for r in p["ranges"]:
+        clip = found[filename(r)]
+        count = r["last"]-r["first"]+1
+        check_clip(clip,spec(p,count))
+        part_logs = json.loads(clip.with_suffix(".json").read_text())
+        if not isinstance(part_logs,list): raise ValueError("Invalid shard log")
+        logs.extend(part_logs)
+        clips.append((clip,count))
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
-        work = Path(tmp)
-        listing = work/"clips.txt"
-        lines = ["ffconcat version 1.0"]
-        for i,r in enumerate(p["ranges"]):
-            clip = found[filename(r)]
-            count = r["last"]-r["first"]+1
-            check_clip(clip,spec(p,count))
-            part_logs = json.loads(clip.with_suffix(".json").read_text())
-            if not isinstance(part_logs,list): raise ValueError("Invalid shard log")
-            logs.extend(part_logs)
-            name = f"{i:03d}.mp4"
-            shutil.copy2(clip,work/name)
-            lines.extend([f"file {name}",f"duration {count/p['fps']:.9f}"])
-        listing.write_text("\n".join(lines)+"\n")
-        raw = work/"joined.mp4"
-        subprocess.run(["ffmpeg","-v","error","-f","concat","-safe","1","-i",str(listing),
-                        "-map","0:v:0","-c","copy","-video_track_timescale","90000",
-                        "-movflags","+faststart",str(raw)],check=True)
+        raw = Path(tmp)/"joined.mp4"
+        # Stream copy, exact frame-grid timestamps, decoded hashes equal to the ranges' (joinutil).
+        concat_exact(clips,raw,p["fps"])
         check_clip(raw,spec(p,p["total"]))
         raw.replace(output)
     Path(log_path).write_text(json.dumps(logs))

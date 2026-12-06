@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "style": "Stilize 2D karakter kartları (Cartoon 3D Short toon.ts / bodyFront), gerçek 3D gece dünyasında; yağız ink dış çizgi.",
+  "characters": {
+    "mert": {
+      "ad": "Mert Aydın", "yas": 29, "rol": "Ana karakter; döngünün çapası",
+      "yuz": {"kafa_tohumu": 3, "ten": "#f5c9a0", "sac": "kısa, koyu kahve #2b1d16", "ifade_varsayilan": "neutral", "ozellik": "sol kaşın üstünde ince yara izi"},
+      "kiyafet": {"ceket": "#8c3b4a", "pantolon": "#3b3f52", "bot": "#241726", "sapka": "hair"},
+      "boyut": {"build": "adult", "boy_cm": 178},
+      "sabit_ozellikler": ["yorgun bakış", "ceketinin sağ cebinde katlanmış kâğıt"]
+    },
+    "sabri": {
+      "ad": "Sabri Yılmaz", "yas": 52, "rol": "Komiser Yardımcısı / memur",
+      "yuz": {"kafa_tohumu": 5, "ten": "#ecd0b6", "bıyık": "#4a3020", "ifade_varsayilan": "stern"},
+      "kiyafet": {"ceket": "#2f4f7a", "pantolon": "#2b3548", "bot": "#241726", "sapka": "shako", "rozet": "#e8c45a"},
+      "boyut": {"build": "stout", "boy_cm": 174},
+      "sabit_ozellikler": ["bıyık", "dosyayı hiç yüzüne bakmadan uzatır"]
+    },
+    "deniz": {
+      "ad": "Deniz Aydın", "yas": 24, "rol": "Mert’in yıllardır kayıp kardeşi",
+      "yuz": {"kafa_tohumu": 6, "ten": "#f5c9a0", "sac": "omuz boyu, koyu #1d1b2a", "ifade_varsayilan": "stern", "ozellik": "Mert’le aynı yara izi, sağ kaşta"},
+      "kiyafet": {"ceket": "#2f5f6a", "pantolon": "#2b2f3b", "bot": "#241726", "sapka": "hair"},
+      "boyut": {"build": "adult", "boy_cm": 168},
+      "sabit_ozellikler": ["soğuk yeşil ceket", "ışıkta sadece yarım yüzü görünür"]
+    },
+    "halk": {
+      "ad": "Meydan kalabalığı", "rol": "Figüranlar", "kiyafet_paleti": ["#3f6fb5", "#5d7a3a", "#b5653f", "#7b5ac9"]
+    }
+  },
+  "renk_kodlari": {"mert": "#8c3b4a bordo", "sabri": "#2f4f7a lacivert", "deniz": "#2f5f6a soğuk yeşil", "ekran": "#ff3b3b kırmızı yazı / #ffd36b amber"},
+  "model_kaynagi": "series/bu-sehirde/cartoon/cast.ts (yeniden kullanılabilir; topics/*/cartoon içine kopyalanır)"
+}

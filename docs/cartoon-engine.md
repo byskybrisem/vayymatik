@@ -176,3 +176,82 @@ ranges are not worth more runners.
 This is measured on one 4-core host. 20 runners were not available, so no 20-runner wall-clock time is claimed.
 `VAYY_RENDER_POOL_SIZE` (repository variable, set by the operator to the number of online trusted
 `vayymatik-render` runners, 1–20) caps the workflow; GitHub's API cannot be used by the workflow to verify it.
+
+## Production hardening (integrated from validation branches)
+
+### Single command: `python3 -m vayy produce <topic>`
+
+Local engine, one host. Order: preflight → capacity → the same build/delivery/QA path as `vayy build`
+(`build.build_deliver_qa`) → `build/<topic>/production-report.json`. Preflight fails before any render if the
+topic is not an authored cartoon topic, the voice is not the external Furkan profile, or any narration line lacks a
+non-empty, ffprobe-decodable `topics/<topic>/voice/<line-id>.mp3` (exit 3). The report holds UTC start/finish, total
+seconds, this run's `performance.jsonl` stage records (summed per stage, cache hits counted), the capacity
+assessment, `max_concurrent_hosts: 1`, browser tabs actually used, the QA summary and the MP4 path, size and
+SHA-256. Exit 0 only if QA passed (2 otherwise). Re-running the same command reuses every validated plate, plate
+chunk and compositor checkpoint; nothing validated is rendered again.
+
+### Capacity: `python -m vayy.capacity`
+
+JSON with CPUs (affinity and cgroup quota), cgroup-aware memory, GL backend (`VAYY_CARTOON_GL`, default swangle),
+local slots, browser tabs for plates and compositor, and the pool. The pool is `self-hosted` only when the operator
+declares it (`VAYY_RENDER_POOL_READY=1`/`true` and `VAYY_RENDER_POOL_SIZE` 1–20); otherwise `local`, size 0. A
+declaration is an attestation, so `verified` is always false. GitHub-hosted runners stay validation-only.
+
+### Chromium start-up hardening (measured)
+
+On hosted 4-vCPU runners with software GL (swangle) and `--concurrency=4`, each tab needed 100–156 s to create the
+`<ThreeCanvas/>` and 7 of 20 shards failed with "Timeout (180000ms) exceeded rendering the component initially".
+Re-running only those 7 shards with 2 tabs succeeded 7/7, and a later 20-shard run with 2 tabs succeeded. Now:
+- `performance.browser_tabs`: software GL (swangle, swiftshader) uses at most half the CPUs; `VAYY_BROWSER_TABS`
+  overrides. The compositor keeps its measured `slots(4)` tabs (the 20-range distributed composite worked with it).
+- Remotion start-up timeout 600000 ms (`VAYY_RENDER_TIMEOUT_MS`).
+- A failed or invalid render is retried in a fresh process (fresh browser) with half the tabs; 2 attempts in total
+  (`VAYY_RENDER_RETRIES`). Each attempt keeps its full log (`<log>.attemptN`); the error names the last log.
+Tab count never changes pixels (`--concurrency` is excluded from every cache identity). Applies to local plates,
+distributed shards (`cartoon_parallel render`) and composite ranges (`composite_parallel render`).
+
+### Chunked, resumable plates
+
+A missing plate renders as contiguous chunks of at most `VAYY_PLATE_CHUNK` (300) frames, equal within one frame
+(a 700-frame scene → 234, 233, 233; a scene of at most 300 frames is one call). Each chunk is validated with `check_clip` and published
+atomically under `.cache/cartoon-plates/parts/<plate key>/`; a rerun renders only missing or corrupt chunks. The
+chunks are joined with `concat_exact`, the plate is validated and placed, and the chunk folder is removed (the plate
+is the checkpoint). Measured seconds/frame of rendered chunks go to the cost history (`<topic>/<entry>`) so the
+distributed planner balances on real cost.
+
+### Exact join (`vayy/joinutil.py`)
+
+`concat_exact(parts, output, fps)` is used by `cartoon_parallel.collect`, `composite_parallel.join` and
+`studio/checkpoint.render_chunks` (their own validations stay). ffconcat stream copy into a 1/90000 track; the raw
+timestamp drift must be below half a frame; a timestamp-only rewrite
+`-bsf:v setts=pts=round(PTS/T)*T:dts=round(DTS/T)*T:duration=T` (T = 90000/fps = 3000 at 30 FPS); then PTS must be
+exactly `[0, T, 2T, ...]` and the decoded `framemd5` hashes of the result must equal the parts' hashes in order
+(pixel-lossless, order preserved); `+faststart`; atomic publication. Validated on 20 hosted 1080×1920 shards.
+
+### Decoded-frame motion gate (QA)
+
+`run_qa` adds a critical check on the delivered MP4: decoded frame hashes (`framemd5`) must not contain a run of
+≥ 36 identical frames (1.2 s at 30 FPS, the same limit as `freezedetect`); it also reports unique decoded frames,
+moving adjacent pairs (mean luma change ≥ 0.5 on a small grey analysis copy) and the mean change. The delivered video
+is never scaled or re-encoded. Existing checks are unchanged.
+
+### Failed-shard recovery
+
+Distributed run: use GitHub "Re-run failed jobs". Successful shard artifacts of the earlier attempt stay in the run,
+so only the failed shards render again and the later stages assemble saved and new shards (validated: re-rendering
+only failed shards and assembling with saved successful shards worked). A validated shard in
+`VAYY_CARTOON_SHARD_CACHE` or a range in `VAYY_COMPOSITE_CACHE` is reused instead of rendered. Validated: a 20-range
+distributed composite plus 6 layout-audit shards (`audit.mjs --shard/--merge`) with the existing code.
+
+### Prepared render image (self-hosted pool hosts)
+
+`docker/render.Dockerfile`: ubuntu:24.04 + Node 22 + ffmpeg + Chrome runtime libraries + `npm ci` + pinned upstream
+models, pre-warmed by the native smoke render (its plate is deleted from the image). Validated: the same fixture
+rendered in the image on another VM was pixel-identical to the normal setup (PSNR inf). Build from tracked files only:
+
+    rm -rf /tmp/vayy-context && mkdir -p /tmp/vayy-context && git archive HEAD | tar -x -C /tmp/vayy-context
+    docker build -f docker/render.Dockerfile -t vayy-render:$(git rev-parse --short HEAD) /tmp/vayy-context
+    docker run --rm --shm-size=2g vayy-render:<rev> python -m vayy.capacity
+
+For authorized self-hosted pool hosts only; no workflow runs it on GitHub-hosted runners. No speed-up is claimed
+here beyond what was measured on the validation branch.
