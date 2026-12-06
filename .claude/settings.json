@@ -13,7 +13,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; echo '{}'",
+            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/nexus-fallback.py\"",
             "timeout": 5
           }
         ]
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; echo '{}'",
+            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/nexus-fallback.py\"",
             "timeout": 5
           }
         ]
@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; echo '{}'",
+            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/nexus-fallback.py\"",
             "timeout": 5
           }
         ]
@@ -66,7 +66,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; echo '{}'",
+            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/nexus-fallback.py\"",
             "timeout": 5
           }
         ]
@@ -77,7 +77,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; echo '{}'",
+            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/nexus-fallback.py\"",
             "timeout": 5
           }
         ]
@@ -89,7 +89,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; echo '{}'",
+            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/nexus-fallback.py\"",
             "timeout": 5
           }
         ]
@@ -101,7 +101,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; echo '{}'",
+            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/nexus-fallback.py\"",
             "timeout": 5
           }
         ]
@@ -113,7 +113,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; echo '{}'",
+            "command": "for d in \"$AI_BRAIN_DIR\" \"${CLAUDE_PROJECT_DIR:-$PWD}/../AI-BRAIN\" \"$HOME/AI-BRAIN\" /home/user/AI-BRAIN; do if [ -f \"$d/nexus/telemetry.py\" ]; then exec python3 \"$d/nexus/telemetry.py\" auto claude; fi; done; exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/nexus-fallback.py\"",
             "timeout": 5
           }
         ]
