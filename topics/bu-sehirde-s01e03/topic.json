@@ -1,0 +1,756 @@
+{
+  "id": "bu-sehirde-s01e03",
+  "output_name": "BU_SEHIRDE_S01E03_BOLUM4",
+  "language": "tr",
+  "series": {
+    "name": "BU ŞEHİRDE",
+    "season": 1,
+    "repo_episode": "S01E03",
+    "published_episode": 4,
+    "note": "Repo S01E02 = yayınlanan Bölüm 3; bu konu = yayınlanan Bölüm 4"
+  },
+  "voice": {
+    "provider": "external",
+    "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+    "lead_in": 0.12,
+    "tail": 2.4
+  },
+  "qa": {
+    "duration_range": [
+      40,
+      50
+    ]
+  },
+  "disclaimers": [],
+  "sources": [],
+  "assets_credits": [
+    "Ses: ElevenLabs — 'Furkan - Bilingual Turkish Narrator' (Dzgub2SzfGvifooR4JMV).",
+    "Görsel motor: Cartoon 3D Short skill (MIT) — EssouliAnas/claude-animated-shorts@772f51f, mromidev/claude-animated-shorts (Mr omi). Dünya, karakterler ve sahneler özgündür.",
+    "Müzik/SFX: prosedürel, özgün (VAYYMATİK).",
+    "Kurgu özgündür; gerçek kişi, marka veya telifli görüntü kullanılmamıştır."
+  ],
+  "music": {
+    "style": "story",
+    "bpm": 76,
+    "seed": 403,
+    "sections": {
+      "hook": "@start",
+      "origin": "@baglam.start-0.1",
+      "rise": "@kayit.start-0.1",
+      "drive": "@nefes.start",
+      "break": "@ses.start-0.1",
+      "climax": "@ses.start+1.62",
+      "resolve": "@karar.start",
+      "end": "@end"
+    },
+    "hits": [
+      {
+        "at": "@start",
+        "kind": "impact"
+      },
+      {
+        "at": "@ses.start+1.62",
+        "kind": "boom"
+      },
+      {
+        "at": "@don.start+1.93",
+        "kind": "braam"
+      }
+    ],
+    "risers": [
+      {
+        "to": "@ses.start+1.62",
+        "dur": 1.6
+      },
+      {
+        "to": "@don.start+1.93",
+        "dur": 1.8
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Sandalye boştu. Ama monitörde, Mert oturuyordu.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "baglam",
+      "text": "Trene binmeyen Mert, kapanışa saniyeler kala istasyonun güvenlik odasına sığınmıştı.",
+      "pause_after": 0.3
+    },
+    {
+      "id": "kameralar",
+      "text": "Duvardaki yirmi kameranın hepsi, aynı peronu gösteriyordu.",
+      "pause_after": 0.3
+    },
+    {
+      "id": "sarma",
+      "text": "Kayıtlar son bir dakikayı, durmadan baştan sarıyordu.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "kayit",
+      "text": "Anons masasında, tek bir kayıt hâlâ açıktı.",
+      "pause_after": 0.3
+    },
+    {
+      "id": "oynat",
+      "text": "Mert oynat tuşuna bastı.",
+      "pause_after": 0.8
+    },
+    {
+      "id": "nefes",
+      "text": "Önce yalnızca bir nefes duyuldu. Yavaş, ürkek… tanıdık.",
+      "pause_after": 0.45
+    },
+    {
+      "id": "ses",
+      "text": "Hoparlörden gelen ses… kendi sesiydi.",
+      "pause_after": 0.6
+    },
+    {
+      "id": "saat",
+      "text": "Kaydın saati: üç on yedi. Henüz yaşanmamış dakika.",
+      "pause_after": 0.45
+    },
+    {
+      "id": "don",
+      "text": "Monitördeki Mert, yavaşça ona doğru döndü.",
+      "pause_after": 0.7
+    },
+    {
+      "id": "karar",
+      "text": "Kaydı sonuna kadar mı dinlesin, yoksa mikrofona kendi mi konuşsun? Yorumlara A ya da B yaz.",
+      "pause_after": 0.25
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "cartoon",
+      "start": "@start",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Boş döner sandalye hâlâ dönüyor; kamera ana monitöre dalar → KAM 21 kaydı: Mert o sandalyede oturuyor",
+      "props": {
+        "entry": "Scene01_hook.tsx",
+        "seed": 1,
+        "beats": [
+          1.62
+        ],
+        "titles": [
+          {
+            "text": "GÜVENLİK ODASI",
+            "from": 0.3,
+            "dur": 2.1,
+            "kind": "rise",
+            "y": 420,
+            "size": 80,
+            "color": "gold",
+            "plate": false,
+            "kicker": "BU ŞEHİRDE · BÖLÜM 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "baglam",
+      "type": "cartoon",
+      "start": "@baglam.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "03:16 — Mert peron boyunca koşar, GÜVENLİK kapısından girer, kapı çarpar",
+      "props": {
+        "entry": "Scene02_baglam.tsx",
+        "seed": 2
+      }
+    },
+    {
+      "id": "kameralar",
+      "type": "cartoon",
+      "start": "@kameralar.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Tek ekrandan geri çekilme: yirmi ekranın hepsi aynı peron, ekranlar sırayla yanar",
+      "props": {
+        "entry": "Scene03_kameralar.tsx",
+        "seed": 3
+      }
+    },
+    {
+      "id": "sarma",
+      "type": "cartoon",
+      "start": "@sarma.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Zaman damgaları 03:16:59'a gelir, tüm ekranlar ◀◀ geri sarar, 03:16:00",
+      "props": {
+        "entry": "Scene04_sarma.tsx",
+        "seed": 4,
+        "beats": [
+          1.95,
+          2.95
+        ]
+      }
+    },
+    {
+      "id": "kayit",
+      "type": "cartoon",
+      "start": "@kayit.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Vinç inişi: anons masası, kasetli kayıt cihazı, '● AÇIK' yanıp söner",
+      "props": {
+        "entry": "Scene05_kayit.tsx",
+        "seed": 5
+      }
+    },
+    {
+      "id": "oynat",
+      "type": "cartoon",
+      "start": "@oynat.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Makro: parmak ▶ tuşuna basar, makaralar döner, LED yeşile döner",
+      "props": {
+        "entry": "Scene06_oynat.tsx",
+        "seed": 6,
+        "beats": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "nefes",
+      "type": "cartoon",
+      "start": "@nefes.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Duvar hoparlörü nefesle nabız gibi parlar; odak hoparlörden Mert'e kayar",
+      "props": {
+        "entry": "Scene07_nefes.tsx",
+        "seed": 7
+      }
+    },
+    {
+      "id": "ses",
+      "type": "cartoon",
+      "start": "@ses.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Mert'e dolly-zoom; 'kendi' kelimesinde şok, kırmızı glitch",
+      "props": {
+        "entry": "Scene08_ses.tsx",
+        "seed": 8,
+        "beats": [
+          1.71
+        ]
+      }
+    },
+    {
+      "id": "saat",
+      "type": "cartoon",
+      "start": "@saat.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Cihaz ekranı: KAYIT SAATİ 03:17 → duvar saatine whip-pan: hâlâ 03:16",
+      "props": {
+        "entry": "Scene09_saat.tsx",
+        "seed": 9,
+        "beats": [
+          1.25,
+          2.2
+        ]
+      }
+    },
+    {
+      "id": "don",
+      "type": "cartoon",
+      "start": "@don.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "KAM 21: sandalyedeki Mert yavaşça kameraya döner, 'döndü' kelimesinde bakış kilitlenir",
+      "props": {
+        "entry": "Scene10_don.tsx",
+        "seed": 10,
+        "beats": [
+          2.03
+        ]
+      }
+    },
+    {
+      "id": "karar",
+      "type": "cartoon",
+      "start": "@karar.start-0.1",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Mikrofon ve yanan ANONS lambası; A/B kartları, oda saati 03:17:00'ı geçer",
+      "props": {
+        "entry": "Scene11_karar.tsx",
+        "seed": 11,
+        "beats": [
+          0.1,
+          1.84,
+          3.95
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "type": "cartoon",
+      "start": "@end-0.4",
+      "transition": {
+        "type": "cut",
+        "dur": 0.0
+      },
+      "note": "Loop: hook açılış karesine geri (son kare = ilk kare)",
+      "props": {
+        "entry": "Scene12_loop.tsx",
+        "seed": 1
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "type": "impact",
+      "at": "@start",
+      "gain": -4
+    },
+    {
+      "type": "whoosh",
+      "at": "@start",
+      "gain": -7,
+      "dur": 1.0
+    },
+    {
+      "type": "monitor_hum",
+      "at": "@start",
+      "gain": -14,
+      "dur": 4.2
+    },
+    {
+      "type": "heartbeat",
+      "at": "@start+0.25",
+      "gain": -8
+    },
+    {
+      "type": "ticks",
+      "at": "@start+0.05",
+      "gain": -20,
+      "dur": 1.4
+    },
+    {
+      "type": "glitch",
+      "at": "@start+1.55",
+      "gain": -9
+    },
+    {
+      "type": "static",
+      "at": "@start+1.6",
+      "gain": -13
+    },
+    {
+      "type": "heartbeat",
+      "at": "@start+1.9",
+      "gain": -7
+    },
+    {
+      "type": "glitch",
+      "at": "@start+3.0",
+      "gain": -15
+    },
+    {
+      "type": "night_bed",
+      "at": "@baglam.start-0.1",
+      "gain": -15,
+      "dur": 5.5
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+0.10",
+      "gain": -11.0,
+      "pan": 0.1
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+0.47",
+      "gain": -10.4,
+      "pan": 0.15000000000000002
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+0.84",
+      "gain": -9.8,
+      "pan": 0.2
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+1.21",
+      "gain": -9.2,
+      "pan": 0.25
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+1.58",
+      "gain": -8.6,
+      "pan": 0.30000000000000004
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+1.95",
+      "gain": -8.0,
+      "pan": 0.35
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+2.32",
+      "gain": -7.4,
+      "pan": 0.4
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+2.69",
+      "gain": -7.4,
+      "pan": 0.45000000000000007
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+3.06",
+      "gain": -7.4,
+      "pan": 0.5
+    },
+    {
+      "type": "footstep",
+      "at": "@baglam.start+3.43",
+      "gain": -7.4,
+      "pan": 0.55
+    },
+    {
+      "type": "light",
+      "at": "@baglam.start+3.6",
+      "gain": -12,
+      "pan": 0.5
+    },
+    {
+      "type": "impact",
+      "at": "@baglam.start+4.45",
+      "gain": -9,
+      "pan": 0.5
+    },
+    {
+      "type": "monitor_hum",
+      "at": "@kameralar.start-0.1",
+      "gain": -13,
+      "dur": 37
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+0.55",
+      "gain": -17,
+      "pan": -0.6
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+0.64",
+      "gain": -17,
+      "pan": -0.54
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+0.73",
+      "gain": -17,
+      "pan": -0.48
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+0.82",
+      "gain": -17,
+      "pan": -0.42
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+0.91",
+      "gain": -17,
+      "pan": -0.36
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.00",
+      "gain": -17,
+      "pan": -0.3
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.09",
+      "gain": -17,
+      "pan": -0.24
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.18",
+      "gain": -17,
+      "pan": -0.18
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.27",
+      "gain": -17,
+      "pan": -0.12
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.36",
+      "gain": -17,
+      "pan": -0.05999999999999994
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.45",
+      "gain": -17,
+      "pan": 0.0
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.54",
+      "gain": -17,
+      "pan": 0.05999999999999994
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.63",
+      "gain": -17,
+      "pan": 0.12
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.72",
+      "gain": -17,
+      "pan": 0.18000000000000005
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.81",
+      "gain": -17,
+      "pan": 0.24
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.90",
+      "gain": -17,
+      "pan": 0.29999999999999993
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+1.99",
+      "gain": -17,
+      "pan": 0.36
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+2.08",
+      "gain": -17,
+      "pan": 0.42000000000000004
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+2.17",
+      "gain": -17,
+      "pan": 0.4800000000000001
+    },
+    {
+      "type": "tick",
+      "at": "@kameralar.start+2.26",
+      "gain": -17,
+      "pan": 0.5399999999999999
+    },
+    {
+      "type": "whoosh",
+      "at": "@kameralar.start+0.4",
+      "gain": -15,
+      "dur": 1.4
+    },
+    {
+      "type": "rewind",
+      "at": "@sarma.start+1.85",
+      "gain": -9,
+      "dur": 0.95
+    },
+    {
+      "type": "tv",
+      "at": "@sarma.start+1.85",
+      "gain": -18,
+      "dur": 1.0
+    },
+    {
+      "type": "glitch",
+      "at": "@sarma.start+2.85",
+      "gain": -14
+    },
+    {
+      "type": "pop",
+      "at": "@kayit.start+1.4",
+      "gain": -12
+    },
+    {
+      "type": "pop",
+      "at": "@kayit.start+2.2",
+      "gain": -14
+    },
+    {
+      "type": "button",
+      "at": "@oynat.start+0.9",
+      "gain": -4
+    },
+    {
+      "type": "static",
+      "at": "@oynat.start+1.05",
+      "gain": -20,
+      "dur": 0.6
+    },
+    {
+      "type": "breath",
+      "at": "@oynat.start+1.75",
+      "gain": -6,
+      "dur": 1.6,
+      "pan": 0.35
+    },
+    {
+      "type": "breath",
+      "at": "@nefes.start+1.95",
+      "gain": -12,
+      "dur": 1.6,
+      "pan": 0.35,
+      "seed": 69
+    },
+    {
+      "type": "breath",
+      "at": "@nefes.start+3.7",
+      "gain": -15,
+      "dur": 0.9,
+      "pan": 0.35,
+      "seed": 70,
+      "inhale": 0.7
+    },
+    {
+      "type": "heartbeat",
+      "at": "@nefes.start+3.6",
+      "gain": -9
+    },
+    {
+      "type": "static",
+      "at": "@ses.start+0.05",
+      "gain": -17,
+      "pan": 0.35
+    },
+    {
+      "type": "impact",
+      "at": "@ses.start+1.62",
+      "gain": -3
+    },
+    {
+      "type": "glitch",
+      "at": "@ses.start+1.62",
+      "gain": -10
+    },
+    {
+      "type": "heartbeat",
+      "at": "@ses.start+2.3",
+      "gain": -8
+    },
+    {
+      "type": "pop",
+      "at": "@saat.start+1.15",
+      "gain": -9
+    },
+    {
+      "type": "whoosh",
+      "at": "@saat.start+2.1",
+      "gain": -10,
+      "dur": 0.45
+    },
+    {
+      "type": "tick",
+      "at": "@saat.start+2.55",
+      "gain": -9,
+      "pan": -0.4
+    },
+    {
+      "type": "tick",
+      "at": "@saat.start+3.55",
+      "gain": -9,
+      "pan": -0.4
+    },
+    {
+      "type": "static",
+      "at": "@don.start",
+      "gain": -16
+    },
+    {
+      "type": "whoosh",
+      "at": "@don.start+1.95",
+      "gain": -11,
+      "dur": 0.4
+    },
+    {
+      "type": "impact",
+      "at": "@don.start+1.93",
+      "gain": -2
+    },
+    {
+      "type": "glitch",
+      "at": "@don.start+1.93",
+      "gain": -9
+    },
+    {
+      "type": "heartbeat",
+      "at": "@karar.start+0.3",
+      "gain": -11
+    },
+    {
+      "type": "glitch",
+      "at": "@karar.start+0.75",
+      "gain": -13
+    },
+    {
+      "type": "pa_chime",
+      "at": "@karar.start+1.6",
+      "gain": -17,
+      "pan": 0.5
+    },
+    {
+      "type": "glitch",
+      "at": "@karar.start+5.75",
+      "gain": -14
+    },
+    {
+      "type": "whoosh",
+      "at": "@end-0.45",
+      "gain": -12,
+      "dur": 0.5
+    }
+  ],
+  "metadata": {}
+}

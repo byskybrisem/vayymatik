@@ -322,7 +322,52 @@ def pa_chime(seed=64):
     return dsp.reverb(dsp.stereo(x), wet=0.5, decay=2.2, seed=seed)
 
 
+def breath(dur=1.6, seed=65, inhale=0.55):
+    """Close, nervous human breath: a shaky inhale then a longer exhale (formant-filtered noise)."""
+    n = n_of(dur); t = dsp.tvec(n)
+    ti = dur * inhale
+    env_in = np.clip(t / (ti * 0.8), 0, 1) * (t < ti)
+    env_out = np.exp(-np.maximum(t - ti, 0) / (dur * 0.28)) * np.clip((t - ti) / 0.06, 0, 1) * (t >= ti)
+    shake = 1.0 + 0.25 * np.sin(2 * np.pi * 9 * t) * np.sin(2 * np.pi * 2.3 * t)
+    a = dsp.bp(dsp.noise(n, seed), 900, 3200) * env_in * shake * 0.5
+    b = dsp.bp(dsp.noise(n, seed + 1), 350, 1800) * env_out * 0.55
+    return dsp.reverb(dsp.stereo((a + b).astype(np.float32)), wet=0.18, decay=0.6, seed=seed)
+
+
+def rewind(dur=1.2, seed=66, f0=900.0, f1=2600.0):
+    """Tape/video rewind: pitch-rising squeal + chattering head noise, ends in a clunk-stop."""
+    n = n_of(dur); t = dsp.tvec(n)
+    f = f0 + (f1 - f0) * np.clip(t / dur, 0, 1) ** 0.7
+    squeal = dsp.sine(f, n) * 0.12 + dsp.saw(f * 0.5, n) * 0.04
+    chat = dsp.bp(dsp.noise(n, seed), 1500, 7000) * (0.6 + 0.4 * np.sin(2 * np.pi * 37 * t) ** 2) * 0.3
+    env = np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / 0.04, 0, 1)
+    x = (squeal + chat) * env
+    stop = n_of(0.12); k = dsp.tvec(stop)
+    clunk = (dsp.lp(dsp.noise(stop, seed + 2), 900) * 0.7 + dsp.sine(120, stop) * 0.4) * np.exp(-k / 0.03)
+    return dsp.stereo(np.concatenate([x, clunk]).astype(np.float32))
+
+
+def button(seed=67, pitch=1.0):
+    """Mechanical push button / tape-deck play key: plastic click + small spring thunk."""
+    n = n_of(0.18); t = dsp.tvec(n)
+    click = dsp.bp(dsp.noise(n, seed), 2500 * pitch, 7500) * np.exp(-t / 0.004)
+    thunk = dsp.sine(180 * pitch, n) * np.exp(-t / 0.035) * np.clip((t - 0.012) / 0.002, 0, 1)
+    rel = dsp.bp(dsp.noise(n, seed + 1), 1800, 5000) * np.exp(-np.maximum(t - 0.07, 0) / 0.004) * (t >= 0.07) * 0.4
+    return dsp.stereo(((click * 0.8 + thunk * 0.45 + rel) * 0.6).astype(np.float32))
+
+
+def monitor_hum(dur=10.0, seed=68):
+    """Security-room bed: CRT line whine (high, faint), mains hum, fan noise."""
+    n = n_of(dur); t = dsp.tvec(n)
+    whine = dsp.sine(15734 * 0.5, n) * 0.006
+    hum = dsp.sine(50, n) * 0.05 + dsp.sine(100, n) * 0.035 + dsp.sine(150, n) * 0.012
+    fan = dsp.lp(dsp.pink(n, seed), 700) * (0.9 + 0.1 * np.sin(2 * np.pi * 0.7 * t)) * 0.35
+    env = np.clip(t / 0.4, 0, 1) * np.clip((dur - t) / 0.6, 0, 1)
+    return dsp.stereo(((whine + hum + fan) * env).astype(np.float32))
+
+
 SFX = {
+    "breath": breath, "rewind": rewind, "button": button, "monitor_hum": monitor_hum,
     "thunder": thunder, "rain": rain,
     "train_horn": train_horn, "paper": paper, "night_bed": night_bed, "train_rumble": train_rumble, "pa_chime": pa_chime,
     "tile_impact": tile_impact, "water_baffle": water_baffle, "ignition": ignition,
