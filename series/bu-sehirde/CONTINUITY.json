@@ -31,6 +31,26 @@
         "Karar: A trenin peşinden git / B güvenlik odasına gir."
       ],
       "durum_sonu": "Mert boş peronda, tren karanlığa çekilmiş; saat 03:16 sonrası, kapanışa bir dakikadan az."
+    },
+    {
+      "bolum": "S01E03",
+      "yayin_bolum": 4,
+      "baslik": "Güvenlik Odası",
+      "sure_sn": "≈46",
+      "onceki_karar": "B (güvenlik odasına gir)",
+      "olaylar": [
+        "Güvenlik odasında sandalye boş; ana monitördeki KAM 21 kaydında Mert o sandalyede oturuyor.",
+        "Trene binmeyen Mert, kapanışa saniyeler kala (03:16) güvenlik kapısından girmişti.",
+        "Duvardaki 20 kameranın hepsi aynı peronu gösteriyor; kayıtlarda peronda bekleyen küçük bir Mert figürü var.",
+        "Kayıtlar 03:16'nın son dakikasını sürekli baştan sarıyor.",
+        "Anons masasında tek kayıt açık; Mert oynat tuşuna basıyor.",
+        "Önce bir nefes; sonra hoparlörden gelen ses Mert'in kendi sesi.",
+        "Kaydın saati 03:17 — henüz yaşanmamış dakika; duvar saati hâlâ 03:16:5x.",
+        "Monitördeki Mert sandalyesiyle yavaşça kameraya (Mert'e) dönüyor.",
+        "Karar sırasında oda saati 03:17:00'ı geçiyor.",
+        "Karar: A kaydı sonuna kadar dinle / B mikrofona konuş."
+      ],
+      "durum_sonu": "Mert anons masasında, kayıt oynuyor; saat 03:17'yi geçti."
     }
   ],
   "ipuclari": [
@@ -55,5 +75,6 @@
     "mert-deniz": "Yıllardır kayıp kardeş; sevgi + güvensizlik",
     "mert-sabri": "Memur-vatandaş; Sabri'nin bildiği belirsiz",
     "mert-sehir": "Şehri tehdit altında bırakmaktan korkuyor"
-  }
+  },
+  "numaralandirma_notu": "Repo S01E0N kimliği üretim sırasıdır; yayın bölüm numarası: S01E02 = yayınlanan Bölüm 3, S01E03 = yayınlanan Bölüm 4."
 }

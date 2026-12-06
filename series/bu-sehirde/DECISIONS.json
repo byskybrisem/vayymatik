@@ -27,8 +27,8 @@
         "A": "TRENİN PEŞİNDEN GİT",
         "B": "GÜVENLİK ODASINA GİR"
       },
-      "izleyici_sonucu": null,
-      "durum": "yorum_bekleniyor",
+      "izleyici_sonucu": "B",
+      "durum": "uygulandi_S01E03",
       "yorum_sayilari": {
         "A": null,
         "B": null
@@ -36,6 +36,27 @@
       "dallanma_notlari": {
         "A": "Mert raylar boyunca treni izler; trenin döngünün içinden geçtiği yer açılır. Bilinmeyen: 'sen zaten bu trendesin' — penceredeki Mert kim?",
         "B": "İstasyon güvenlik odası: kamera kayıtları ve anons masası. Bilinmeyen: anonsu kim yaptı, kayıtlarda Mert trende mi görünüyor?"
+      },
+      "kaynak": "Kullanıcı bildirimi (2026-12-06): kazanan B; yorum sayıları sağlanmadı",
+      "yayin_bolum": 3
+    },
+    {
+      "bolum": "S01E03",
+      "yayin_bolum": 4,
+      "soru": "Kaydı sonuna kadar mı dinlesin, yoksa mikrofona kendi mi konuşsun?",
+      "secenekler": {
+        "A": "KAYDI SONUNA KADAR DİNLE",
+        "B": "MİKROFONA KONUŞ"
+      },
+      "izleyici_sonucu": null,
+      "durum": "yorum_bekleniyor",
+      "yorum_sayilari": {
+        "A": null,
+        "B": null
+      },
+      "dallanma_notlari": {
+        "A": "Kaydın devamı: 03:17'de ne olacağını Mert'in kendi sesi anlatır. Bilinmeyen: kayıt geleceği mi anlatıyor, yoksa onu mu kuruyor?",
+        "B": "Mert mikrofona konuşur; sesi hoparlörden bir an gecikmeyle değil, bir an ÖNCE gelir. Bilinmeyen: kaydı yapan şimdiki Mert mi?"
       }
     }
   ],
