@@ -752,5 +752,98 @@
       "dur": 0.5
     }
   ],
-  "metadata": {}
+  "metadata": {
+    "title": "Kayıttaki Ses KENDİ Sesiydi | Bu Şehirde Bölüm 4",
+    "title_alternatives": [
+      "Kaydın Saati 03:17… Henüz Yaşanmamış Dakika | Bölüm 4",
+      "Monitördeki Mert Ona Döndü | Bu Şehirde Bölüm 4",
+      "Boş Sandalyede Kendini Gördü | Bu Şehirde Bölüm 4"
+    ],
+    "description": [
+      "Bu Şehirde Bölüm 4: Güvenlik odasındaki sandalye boştu… ama monitörde Mert oturuyordu. Türkçe interaktif korku-gizem animasyonunda kararı sen veriyorsun.",
+      "Anons masasında hâlâ açık tek bir kayıt var. Hoparlörden gelen ses Mert'in kendi sesi — ve kaydın saati 03:17: henüz yaşanmamış dakika.",
+      "",
+      "BU ŞEHİRDE · Sezon 1: Kayıp Dakika · Bölüm 4: Güvenlik Odası",
+      "Önceki bölümde izleyiciler B'yi seçti: Mert trenin peşinden gitmedi, istasyonun güvenlik odasına girdi.",
+      "",
+      "⚠️ KARAR SENİN: Mert şimdi ne yapsın?",
+      "A: Kaydı sonuna kadar dinle",
+      "B: Mikrofona konuş",
+      "Yorumlara A veya B yaz. En çok desteklenen karar bir sonraki bölümün hikâyesini belirleyecek.",
+      "",
+      "Seslendirme: ElevenLabs (Furkan). Görsel: VAYYMATİK Cartoon 3D motoru. Müzik ve ses efektleri özgündür. Kurgu tamamen hayal ürünüdür."
+    ],
+    "hashtags": [
+      "#Shorts",
+      "#BuŞehirde",
+      "#Gizem",
+      "#Korku",
+      "#Animasyon",
+      "#InteraktifDizi",
+      "#ZamanDöngüsü",
+      "#Gerilim",
+      "#Bölüm4",
+      "#KararSenin",
+      "#VAYYMATİK"
+    ],
+    "tags": [
+      "bu şehirde",
+      "bu şehirde bölüm 4",
+      "güvenlik odası",
+      "interaktif dizi",
+      "türkçe animasyon",
+      "korku animasyon",
+      "gizem",
+      "gerilim",
+      "zaman döngüsü",
+      "03:17",
+      "kayıp dakika",
+      "animasyon dizi",
+      "karar senin",
+      "kısa film",
+      "vayymatik"
+    ],
+    "tiktok": {
+      "description": "Sandalye boştu… ama monitörde Mert oturuyordu. 📼 Kayıttaki ses kendi sesiydi ve kaydın saati 03:17 — henüz yaşanmamış dakika. Mert ne yapsın? A: Kaydı sonuna kadar dinle / B: Mikrofona konuş. Yorumlara yaz, sonraki bölümü sen belirle! 👇",
+      "hashtags": [
+        "#buşehirde",
+        "#güvenlikodası",
+        "#gizem",
+        "#korku",
+        "#animasyon",
+        "#interaktifdizi",
+        "#zamandöngüsü",
+        "#kararsenin",
+        "#bölüm4",
+        "#keşfet",
+        "#fyp"
+      ]
+    },
+    "thumbnail": {
+      "kicker": "BU ŞEHİRDE · BÖLÜM 4",
+      "lines": [
+        {
+          "text": "Boş"
+        },
+        {
+          "text": "Sandalye",
+          "color": "gold"
+        }
+      ],
+      "badge": "A mı, B mi?",
+      "pitch": 6
+    },
+    "seo_internal": {
+      "skills": [
+        "youtube-agent:yt-package (title.py: kazanan 98/100)",
+        "youtube-agent:yt-seo (sorgu testi)"
+      ],
+      "queries": [
+        "bu şehirde bölüm 4",
+        "türkçe korku animasyon",
+        "interaktif dizi karar senin"
+      ],
+      "voice_profile": "~/.claude/youtube/voice.md yok; ses dizi önceki bölüm metadata'sından çıkarıldı"
+    }
+  }
 }
