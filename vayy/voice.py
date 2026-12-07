@@ -69,7 +69,7 @@ def _provider_words(path: Path, parsed: ParsedLine, duration: float) -> list[dic
     return words
 
 
-def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dict]]:
+def _external_line(path: Path, parsed: ParsedLine, head_onset: bool = False) -> tuple[np.ndarray, list[dict]]:
     """Harici (ör. ElevenLabs) ses dosyası: 48 kHz'e çevir, baş/son sessizliği bul, kelime
     zamanlarını heceye (ünlü sayısı) + virgül duraklarına göre konuşma aralığına dağıt."""
     import subprocess, tempfile
@@ -85,6 +85,11 @@ def _external_line(path: Path, parsed: ParsedLine) -> tuple[np.ndarray, list[dic
     t0, t1 = (on[0] / SR_OUT, on[-1] / SR_OUT) if len(on) else (0.0, len(audio) / SR_OUT)
     aligned = _provider_words(path, parsed, len(audio) / SR_OUT)
     if aligned is not None:
+        # Opt-in (voice.align_head_to_onset): provider alignment puts the first word at 0 s although
+        # the MP3 opens with leading silence; start the first word at the measured speech onset so the
+        # line start (and the audio placement) matches the real voice energy.
+        if head_onset and aligned[0]["start"] < t0 < aligned[0]["end"] - 0.05:
+            aligned[0]["start"] = round(t0, 4)
         return audio, aligned
     weights = []
     for w in parsed.spoken:
@@ -115,7 +120,7 @@ def synth_lines(topic: dict, cache_dir: Path, log=print) -> list[LineAudio]:
         for line in topic["lines"]:
             parsed = parse_line(line["text"])
             src = TOPICS / topic["id"] / "voice" / f"{line['id']}.mp3"
-            audio, words = _external_line(src, parsed)
+            audio, words = _external_line(src, parsed, bool(v.get("align_head_to_onset")))
             out.append(LineAudio(id=line["id"], parsed=parsed, audio=audio, words=words, pause_after=line.get("pause_after", v.get("gap", 0.25))))
         log(f"  [ses] harici ses ({v.get('name', 'external')}): {len(out)} satır")
         return out

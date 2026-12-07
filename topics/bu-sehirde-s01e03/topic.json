@@ -13,7 +13,9 @@
     "provider": "external",
     "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
     "lead_in": 0.12,
-    "tail": 2.4
+    "tail": 2.478,
+    "align_head_to_onset": true,
+    "align_note": "Satır başı = MP3'teki ölçülen konuşma başlangıcı; pause_after/tail bu baş sessizlik kadar artırıldı, böylece zaman çizelgesi (sahne kareleri) önceki render ile aynı kalır."
   },
   "qa": {
     "duration_range": [
@@ -72,57 +74,57 @@
     {
       "id": "hook",
       "text": "Sandalye boştu. Ama monitörde, Mert oturuyordu.",
-      "pause_after": 0.35
+      "pause_after": 0.356
     },
     {
       "id": "baglam",
       "text": "Trene binmeyen Mert, kapanışa saniyeler kala istasyonun güvenlik odasına sığınmıştı.",
-      "pause_after": 0.3
+      "pause_after": 0.3939
     },
     {
       "id": "kameralar",
       "text": "Duvardaki yirmi kameranın hepsi, aynı peronu gösteriyordu.",
-      "pause_after": 0.3
+      "pause_after": 0.36
     },
     {
       "id": "sarma",
       "text": "Kayıtlar son bir dakikayı, durmadan baştan sarıyordu.",
-      "pause_after": 0.35
+      "pause_after": 0.4296
     },
     {
       "id": "kayit",
       "text": "Anons masasında, tek bir kayıt hâlâ açıktı.",
-      "pause_after": 0.3
+      "pause_after": 0.3425
     },
     {
       "id": "oynat",
       "text": "Mert oynat tuşuna bastı.",
-      "pause_after": 0.8
+      "pause_after": 0.8461
     },
     {
       "id": "nefes",
       "text": "Önce yalnızca bir nefes duyuldu. Yavaş, ürkek… tanıdık.",
-      "pause_after": 0.45
+      "pause_after": 0.5012
     },
     {
       "id": "ses",
       "text": "Hoparlörden gelen ses… kendi sesiydi.",
-      "pause_after": 0.6
+      "pause_after": 0.6806
     },
     {
       "id": "saat",
       "text": "Kaydın saati: üç on yedi. Henüz yaşanmamış dakika.",
-      "pause_after": 0.45
+      "pause_after": 0.5336
     },
     {
       "id": "don",
       "text": "Monitördeki Mert, yavaşça ona doğru döndü.",
-      "pause_after": 0.7
+      "pause_after": 0.7439
     },
     {
       "id": "karar",
       "text": "Kaydı sonuna kadar mı dinlesin, yoksa mikrofona kendi mi konuşsun? Yorumlara A ya da B yaz.",
-      "pause_after": 0.25
+      "pause_after": 0.328
     }
   ],
   "scenes": [
@@ -167,7 +169,10 @@
       "note": "03:16 — Mert peron boyunca koşar, GÜVENLİK kapısından girer, kapı çarpar",
       "props": {
         "entry": "Scene02_baglam.tsx",
-        "seed": 2
+        "seed": 2,
+        "beats": [
+          3.7
+        ]
       }
     },
     {
@@ -244,7 +249,11 @@
       "note": "Duvar hoparlörü nefesle nabız gibi parlar; odak hoparlörden Mert'e kayar",
       "props": {
         "entry": "Scene07_nefes.tsx",
-        "seed": 7
+        "seed": 7,
+        "beats": [
+          2.05,
+          3.6
+        ]
       }
     },
     {
