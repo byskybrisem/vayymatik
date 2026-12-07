@@ -1,0 +1,1994 @@
+{
+  "schema": 1,
+  "topic": "bu-sehirde-s01e03",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "from_frame": 0,
+      "until_frame": 121,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene01_hook.tsx",
+        "seed": 1,
+        "beats": [
+          49
+        ],
+        "titles": [
+          {
+            "text": "GÜVENLİK ODASI",
+            "from": 9,
+            "dur": 63,
+            "kind": "rise",
+            "y": 420,
+            "size": 80,
+            "color": "gold",
+            "plate": false,
+            "kicker": "BU ŞEHİRDE · BÖLÜM 4"
+          }
+        ],
+        "src": "current/a033aada56d12016ec04a8562b73e234b181bfe6fcc8245cb709dc4247a9b98f.mp4",
+        "plateTitles": [
+          {
+            "text": "GÜVENLİK ODASI",
+            "from": 9,
+            "dur": 63,
+            "kind": "rise",
+            "y": 420,
+            "size": 80,
+            "color": "gold",
+            "plate": false,
+            "kicker": "BU ŞEHİRDE · BÖLÜM 4"
+          }
+        ],
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.12,
+          "end": 3.783,
+          "text": "Sandalye boştu. Ama monitörde, Mert oturuyordu.",
+          "tts": "Sandalye boştu. Ama monitörde, Mert oturuyordu.",
+          "words": [
+            {
+              "text": "Sandalye",
+              "start": 0.12,
+              "end": 0.625
+            },
+            {
+              "text": "boştu.",
+              "start": 0.671,
+              "end": 1.194
+            },
+            {
+              "text": "Ama",
+              "start": 1.635,
+              "end": 1.844
+            },
+            {
+              "text": "monitörde,",
+              "start": 1.89,
+              "end": 2.61
+            },
+            {
+              "text": "Mert",
+              "start": 2.738,
+              "end": 2.97
+            },
+            {
+              "text": "oturuyordu.",
+              "start": 3.04,
+              "end": 3.783
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 46,
+          "words": [
+            {
+              "text": "Sandalye",
+              "from": 4,
+              "to": 19,
+              "style": "plain"
+            },
+            {
+              "text": "boştu.",
+              "from": 20,
+              "to": 36,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 47,
+          "to": 80,
+          "words": [
+            {
+              "text": "Ama",
+              "from": 49,
+              "to": 55,
+              "style": "plain"
+            },
+            {
+              "text": "monitörde,",
+              "from": 57,
+              "to": 78,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 80,
+          "to": 122,
+          "words": [
+            {
+              "text": "Mert",
+              "from": 82,
+              "to": 89,
+              "style": "plain"
+            },
+            {
+              "text": "oturuyordu.",
+              "from": 91,
+              "to": 113,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "impact",
+          "t": 0.0
+        },
+        {
+          "type": "whoosh",
+          "t": 0.0
+        },
+        {
+          "type": "monitor_hum",
+          "t": 0.0
+        },
+        {
+          "type": "heartbeat",
+          "t": 0.25
+        },
+        {
+          "type": "ticks",
+          "t": 0.05
+        },
+        {
+          "type": "glitch",
+          "t": 1.55
+        },
+        {
+          "type": "static",
+          "t": 1.6
+        },
+        {
+          "type": "heartbeat",
+          "t": 1.9
+        },
+        {
+          "type": "glitch",
+          "t": 3.0
+        }
+      ]
+    },
+    {
+      "id": "baglam",
+      "from_frame": 121,
+      "until_frame": 282,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene02_baglam.tsx",
+        "seed": 2,
+        "beats": [
+          111
+        ],
+        "src": "current/213481a538f2d418c3871d358a986fedb01c4bdd0a33c52c7301e1c21518ac05.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "baglam",
+          "start": 4.139,
+          "end": 9.1071,
+          "text": "Trene binmeyen Mert, kapanışa saniyeler kala istasyonun güvenlik odasına sığınmıştı.",
+          "tts": "Trene binmeyen Mert, kapanışa saniyeler kala istasyonun güvenlik odasına sığınmıştı.",
+          "words": [
+            {
+              "text": "Trene",
+              "start": 4.139,
+              "end": 4.417
+            },
+            {
+              "text": "binmeyen",
+              "start": 4.463,
+              "end": 4.834
+            },
+            {
+              "text": "Mert,",
+              "start": 4.893,
+              "end": 5.206
+            },
+            {
+              "text": "kapanışa",
+              "start": 5.229,
+              "end": 5.659
+            },
+            {
+              "text": "saniyeler",
+              "start": 5.717,
+              "end": 6.204
+            },
+            {
+              "text": "kala",
+              "start": 6.274,
+              "end": 6.576
+            },
+            {
+              "text": "istasyonun",
+              "start": 6.855,
+              "end": 7.482
+            },
+            {
+              "text": "güvenlik",
+              "start": 7.54,
+              "end": 7.876
+            },
+            {
+              "text": "odasına",
+              "start": 7.934,
+              "end": 8.248
+            },
+            {
+              "text": "sığınmıştı.",
+              "start": 8.306,
+              "end": 9.107
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 80,
+          "to": 122,
+          "words": [
+            {
+              "text": "Mert",
+              "from": 82,
+              "to": 89,
+              "style": "plain"
+            },
+            {
+              "text": "oturuyordu.",
+              "from": 91,
+              "to": 113,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 122,
+          "to": 144,
+          "words": [
+            {
+              "text": "Trene",
+              "from": 124,
+              "to": 133,
+              "style": "plain"
+            },
+            {
+              "text": "binmeyen",
+              "from": 134,
+              "to": 145,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 144,
+          "to": 154,
+          "words": [
+            {
+              "text": "Mert,",
+              "from": 147,
+              "to": 156,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 154,
+          "to": 186,
+          "words": [
+            {
+              "text": "kapanışa",
+              "from": 157,
+              "to": 170,
+              "style": "plain"
+            },
+            {
+              "text": "saniyeler",
+              "from": 172,
+              "to": 186,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 186,
+          "to": 224,
+          "words": [
+            {
+              "text": "kala",
+              "from": 188,
+              "to": 197,
+              "style": "plain"
+            },
+            {
+              "text": "istasyonun",
+              "from": 206,
+              "to": 224,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 224,
+          "to": 247,
+          "words": [
+            {
+              "text": "güvenlik",
+              "from": 226,
+              "to": 236,
+              "style": "plain"
+            },
+            {
+              "text": "odasına",
+              "from": 238,
+              "to": 247,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 247,
+          "to": 283,
+          "words": [
+            {
+              "text": "sığınmıştı.",
+              "from": 249,
+              "to": 273,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "night_bed",
+          "t": 4.039
+        },
+        {
+          "type": "footstep",
+          "t": 4.239
+        },
+        {
+          "type": "footstep",
+          "t": 4.609
+        },
+        {
+          "type": "footstep",
+          "t": 4.979
+        },
+        {
+          "type": "footstep",
+          "t": 5.349
+        },
+        {
+          "type": "footstep",
+          "t": 5.719
+        },
+        {
+          "type": "footstep",
+          "t": 6.089
+        },
+        {
+          "type": "footstep",
+          "t": 6.459
+        },
+        {
+          "type": "footstep",
+          "t": 6.829
+        },
+        {
+          "type": "footstep",
+          "t": 7.199
+        },
+        {
+          "type": "footstep",
+          "t": 7.569
+        },
+        {
+          "type": "light",
+          "t": 7.739
+        },
+        {
+          "type": "impact",
+          "t": 8.589
+        }
+      ]
+    },
+    {
+      "id": "kameralar",
+      "from_frame": 282,
+      "until_frame": 394,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene03_kameralar.tsx",
+        "seed": 3,
+        "src": "current/c9ca9812636b7f86abd15fa46dda89eae2deaed25a7e80bc9415e4f412f2ecd6.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "kameralar",
+          "start": 9.501000000000001,
+          "end": 12.878,
+          "text": "Duvardaki yirmi kameranın hepsi, aynı peronu gösteriyordu.",
+          "tts": "Duvardaki yirmi kameranın hepsi, aynı peronu gösteriyordu.",
+          "words": [
+            {
+              "text": "Duvardaki",
+              "start": 9.501,
+              "end": 10.01
+            },
+            {
+              "text": "yirmi",
+              "start": 10.045,
+              "end": 10.277
+            },
+            {
+              "text": "kameranın",
+              "start": 10.312,
+              "end": 10.765
+            },
+            {
+              "text": "hepsi,",
+              "start": 10.834,
+              "end": 11.252
+            },
+            {
+              "text": "aynı",
+              "start": 11.31,
+              "end": 11.531
+            },
+            {
+              "text": "peronu",
+              "start": 11.577,
+              "end": 11.879
+            },
+            {
+              "text": "gösteriyordu.",
+              "start": 11.914,
+              "end": 12.878
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 247,
+          "to": 283,
+          "words": [
+            {
+              "text": "sığınmıştı.",
+              "from": 249,
+              "to": 273,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 283,
+          "to": 307,
+          "words": [
+            {
+              "text": "Duvardaki",
+              "from": 285,
+              "to": 300,
+              "style": "plain"
+            },
+            {
+              "text": "yirmi",
+              "from": 301,
+              "to": 308,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 307,
+          "to": 337,
+          "words": [
+            {
+              "text": "kameranın",
+              "from": 309,
+              "to": 323,
+              "style": "plain"
+            },
+            {
+              "text": "hepsi,",
+              "from": 325,
+              "to": 338,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 337,
+          "to": 355,
+          "words": [
+            {
+              "text": "aynı",
+              "from": 339,
+              "to": 346,
+              "style": "plain"
+            },
+            {
+              "text": "peronu",
+              "from": 347,
+              "to": 356,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 355,
+          "to": 395,
+          "words": [
+            {
+              "text": "gösteriyordu.",
+              "from": 357,
+              "to": 386,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "monitor_hum",
+          "t": 9.401
+        },
+        {
+          "type": "tick",
+          "t": 10.051
+        },
+        {
+          "type": "tick",
+          "t": 10.141
+        },
+        {
+          "type": "tick",
+          "t": 10.231
+        },
+        {
+          "type": "tick",
+          "t": 10.321
+        },
+        {
+          "type": "tick",
+          "t": 10.411
+        },
+        {
+          "type": "tick",
+          "t": 10.501
+        },
+        {
+          "type": "tick",
+          "t": 10.591
+        },
+        {
+          "type": "tick",
+          "t": 10.681
+        },
+        {
+          "type": "tick",
+          "t": 10.771
+        },
+        {
+          "type": "tick",
+          "t": 10.861
+        },
+        {
+          "type": "tick",
+          "t": 10.951
+        },
+        {
+          "type": "tick",
+          "t": 11.041
+        },
+        {
+          "type": "tick",
+          "t": 11.131
+        },
+        {
+          "type": "tick",
+          "t": 11.221
+        },
+        {
+          "type": "tick",
+          "t": 11.311
+        },
+        {
+          "type": "tick",
+          "t": 11.401
+        },
+        {
+          "type": "tick",
+          "t": 11.491
+        },
+        {
+          "type": "tick",
+          "t": 11.581
+        },
+        {
+          "type": "tick",
+          "t": 11.671
+        },
+        {
+          "type": "tick",
+          "t": 11.761
+        },
+        {
+          "type": "whoosh",
+          "t": 9.901
+        }
+      ]
+    },
+    {
+      "id": "sarma",
+      "from_frame": 394,
+      "until_frame": 501,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene04_sarma.tsx",
+        "seed": 4,
+        "beats": [
+          58,
+          88
+        ],
+        "src": "current/29781c5702a0f4702f1c2f3371485f981c90f10b6499e22a1b19756d392d4b34.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "sarma",
+          "start": 13.238,
+          "end": 16.3624,
+          "text": "Kayıtlar son bir dakikayı, durmadan baştan sarıyordu.",
+          "tts": "Kayıtlar son bir dakikayı, durmadan baştan sarıyordu.",
+          "words": [
+            {
+              "text": "Kayıtlar",
+              "start": 13.238,
+              "end": 13.657
+            },
+            {
+              "text": "son",
+              "start": 13.727,
+              "end": 13.901
+            },
+            {
+              "text": "bir",
+              "start": 13.936,
+              "end": 14.029
+            },
+            {
+              "text": "dakikayı,",
+              "start": 14.052,
+              "end": 14.598
+            },
+            {
+              "text": "durmadan",
+              "start": 14.632,
+              "end": 15.074
+            },
+            {
+              "text": "baştan",
+              "start": 15.132,
+              "end": 15.468
+            },
+            {
+              "text": "sarıyordu.",
+              "start": 15.526,
+              "end": 16.362
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 355,
+          "to": 395,
+          "words": [
+            {
+              "text": "gösteriyordu.",
+              "from": 357,
+              "to": 386,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 395,
+          "to": 419,
+          "words": [
+            {
+              "text": "Kayıtlar",
+              "from": 397,
+              "to": 410,
+              "style": "plain"
+            },
+            {
+              "text": "son",
+              "from": 412,
+              "to": 417,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 418,
+              "to": 421,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 419,
+          "to": 437,
+          "words": [
+            {
+              "text": "dakikayı,",
+              "from": 422,
+              "to": 438,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 437,
+          "to": 463,
+          "words": [
+            {
+              "text": "durmadan",
+              "from": 439,
+              "to": 452,
+              "style": "plain"
+            },
+            {
+              "text": "baştan",
+              "from": 454,
+              "to": 464,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 463,
+          "to": 501,
+          "words": [
+            {
+              "text": "sarıyordu.",
+              "from": 466,
+              "to": 491,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "rewind",
+          "t": 15.088
+        },
+        {
+          "type": "tv",
+          "t": 15.088
+        },
+        {
+          "type": "glitch",
+          "t": 16.088
+        }
+      ]
+    },
+    {
+      "id": "kayit",
+      "from_frame": 501,
+      "until_frame": 592,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene05_kayit.tsx",
+        "seed": 5,
+        "src": "current/b6a8cdc823f1ddc7f457ba702a14676ac241aa120bc6f54e6368e0c4117e9585.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "kayit",
+          "start": 16.792,
+          "end": 19.4895,
+          "text": "Anons masasında, tek bir kayıt hâlâ açıktı.",
+          "tts": "Anons masasında, tek bir kayıt hâlâ açıktı.",
+          "words": [
+            {
+              "text": "Anons",
+              "start": 16.792,
+              "end": 17.098
+            },
+            {
+              "text": "masasında,",
+              "start": 17.18,
+              "end": 17.748
+            },
+            {
+              "text": "tek",
+              "start": 17.783,
+              "end": 17.957
+            },
+            {
+              "text": "bir",
+              "start": 18.014,
+              "end": 18.132
+            },
+            {
+              "text": "kayıt",
+              "start": 18.19,
+              "end": 18.432
+            },
+            {
+              "text": "hâlâ",
+              "start": 18.49,
+              "end": 18.782
+            },
+            {
+              "text": "açıktı.",
+              "start": 18.828,
+              "end": 19.49
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 501,
+          "to": 531,
+          "words": [
+            {
+              "text": "Anons",
+              "from": 504,
+              "to": 513,
+              "style": "plain"
+            },
+            {
+              "text": "masasında,",
+              "from": 515,
+              "to": 532,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 531,
+          "to": 552,
+          "words": [
+            {
+              "text": "tek",
+              "from": 533,
+              "to": 539,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 540,
+              "to": 544,
+              "style": "plain"
+            },
+            {
+              "text": "kayıt",
+              "from": 546,
+              "to": 553,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 552,
+          "to": 593,
+          "words": [
+            {
+              "text": "hâlâ",
+              "from": 555,
+              "to": 563,
+              "style": "plain"
+            },
+            {
+              "text": "açıktı.",
+              "from": 565,
+              "to": 585,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "pop",
+          "t": 18.192
+        },
+        {
+          "type": "pop",
+          "t": 18.992
+        }
+      ]
+    },
+    {
+      "id": "oynat",
+      "from_frame": 592,
+      "until_frame": 663,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene06_oynat.tsx",
+        "seed": 6,
+        "beats": [
+          30
+        ],
+        "src": "current/59ee90258b939863b161c278be696a01c92d9495ffb899406628c33174ad0bd6.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "oynat",
+          "start": 19.832,
+          "end": 21.364900000000002,
+          "text": "Mert oynat tuşuna bastı.",
+          "tts": "Mert oynat tuşuna bastı.",
+          "words": [
+            {
+              "text": "Mert",
+              "start": 19.832,
+              "end": 20.065
+            },
+            {
+              "text": "oynat",
+              "start": 20.099,
+              "end": 20.366
+            },
+            {
+              "text": "tuşuna",
+              "start": 20.401,
+              "end": 20.703
+            },
+            {
+              "text": "bastı.",
+              "start": 20.75,
+              "end": 21.365
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 552,
+          "to": 593,
+          "words": [
+            {
+              "text": "hâlâ",
+              "from": 555,
+              "to": 563,
+              "style": "plain"
+            },
+            {
+              "text": "açıktı.",
+              "from": 565,
+              "to": 585,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 593,
+          "to": 620,
+          "words": [
+            {
+              "text": "Mert",
+              "from": 595,
+              "to": 602,
+              "style": "plain"
+            },
+            {
+              "text": "oynat",
+              "from": 603,
+              "to": 611,
+              "style": "plain"
+            },
+            {
+              "text": "tuşuna",
+              "from": 612,
+              "to": 621,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 620,
+          "to": 651,
+          "words": [
+            {
+              "text": "bastı.",
+              "from": 622,
+              "to": 641,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "button",
+          "t": 20.732
+        },
+        {
+          "type": "static",
+          "t": 20.882
+        },
+        {
+          "type": "breath",
+          "t": 21.582
+        }
+      ]
+    },
+    {
+      "id": "nefes",
+      "from_frame": 663,
+      "until_frame": 809,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene07_nefes.tsx",
+        "seed": 7,
+        "beats": [
+          61,
+          108
+        ],
+        "src": "current/6866d7c4ffcc69c04029e2b5b79d6db98908abbf529831cac6ed99813bc8da2b.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "nefes",
+          "start": 22.211000000000002,
+          "end": 26.5718,
+          "text": "Önce yalnızca bir nefes duyuldu. Yavaş, ürkek… tanıdık.",
+          "tts": "Önce yalnızca bir nefes duyuldu. Yavaş, ürkek… tanıdık.",
+          "words": [
+            {
+              "text": "Önce",
+              "start": 22.211,
+              "end": 22.45
+            },
+            {
+              "text": "yalnızca",
+              "start": 22.52,
+              "end": 22.961
+            },
+            {
+              "text": "bir",
+              "start": 23.019,
+              "end": 23.135
+            },
+            {
+              "text": "nefes",
+              "start": 23.182,
+              "end": 23.449
+            },
+            {
+              "text": "duyuldu.",
+              "start": 23.507,
+              "end": 23.994
+            },
+            {
+              "text": "Yavaş,",
+              "start": 24.273,
+              "end": 24.795
+            },
+            {
+              "text": "ürkek…",
+              "start": 24.854,
+              "end": 25.48
+            },
+            {
+              "text": "tanıdık.",
+              "start": 25.759,
+              "end": 26.572
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 664,
+          "to": 693,
+          "words": [
+            {
+              "text": "Önce",
+              "from": 666,
+              "to": 673,
+              "style": "plain"
+            },
+            {
+              "text": "yalnızca",
+              "from": 676,
+              "to": 689,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 691,
+              "to": 694,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 693,
+          "to": 726,
+          "words": [
+            {
+              "text": "nefes",
+              "from": 695,
+              "to": 703,
+              "style": "plain"
+            },
+            {
+              "text": "duyuldu.",
+              "from": 705,
+              "to": 720,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 726,
+          "to": 743,
+          "words": [
+            {
+              "text": "Yavaş,",
+              "from": 728,
+              "to": 744,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 743,
+          "to": 770,
+          "words": [
+            {
+              "text": "ürkek…",
+              "from": 746,
+              "to": 764,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 770,
+          "to": 808,
+          "words": [
+            {
+              "text": "tanıdık.",
+              "from": 773,
+              "to": 797,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "breath",
+          "t": 24.161
+        },
+        {
+          "type": "breath",
+          "t": 25.911
+        },
+        {
+          "type": "heartbeat",
+          "t": 25.811
+        }
+      ]
+    },
+    {
+      "id": "ses",
+      "from_frame": 809,
+      "until_frame": 911,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene08_ses.tsx",
+        "seed": 8,
+        "beats": [
+          51
+        ],
+        "src": "current/f52e440a073992ea65ec02c10f25fd5013ec9c6b3da8ec8a6a5e051443783f57.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "ses",
+          "start": 27.073,
+          "end": 29.7784,
+          "text": "Hoparlörden gelen ses… kendi sesiydi.",
+          "tts": "Hoparlörden gelen ses… kendi sesiydi.",
+          "words": [
+            {
+              "text": "Hoparlörden",
+              "start": 27.073,
+              "end": 27.712
+            },
+            {
+              "text": "gelen",
+              "start": 27.747,
+              "end": 27.99
+            },
+            {
+              "text": "ses…",
+              "start": 28.06,
+              "end": 28.432
+            },
+            {
+              "text": "kendi",
+              "start": 28.606,
+              "end": 28.954
+            },
+            {
+              "text": "sesiydi.",
+              "start": 29.012,
+              "end": 29.778
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 810,
+          "to": 839,
+          "words": [
+            {
+              "text": "Hoparlörden",
+              "from": 812,
+              "to": 831,
+              "style": "plain"
+            },
+            {
+              "text": "gelen",
+              "from": 832,
+              "to": 840,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 839,
+          "to": 856,
+          "words": [
+            {
+              "text": "ses…",
+              "from": 842,
+              "to": 853,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 856,
+          "to": 904,
+          "words": [
+            {
+              "text": "kendi",
+              "from": 858,
+              "to": 869,
+              "style": "plain"
+            },
+            {
+              "text": "sesiydi.",
+              "from": 870,
+              "to": 893,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "static",
+          "t": 27.123
+        },
+        {
+          "type": "impact",
+          "t": 28.693
+        },
+        {
+          "type": "glitch",
+          "t": 28.693
+        },
+        {
+          "type": "heartbeat",
+          "t": 29.373
+        }
+      ]
+    },
+    {
+      "id": "saat",
+      "from_frame": 911,
+      "until_frame": 1039,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene09_saat.tsx",
+        "seed": 9,
+        "beats": [
+          38,
+          66
+        ],
+        "src": "current/d015ac81bdbebdda8e1ed199e03830e1562ae800817279d6cb380284101b963a.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "saat",
+          "start": 30.459,
+          "end": 34.1834,
+          "text": "Kaydın saati: üç on yedi. Henüz yaşanmamış dakika.",
+          "tts": "Kaydın saati: üç on yedi. Henüz yaşanmamış dakika.",
+          "words": [
+            {
+              "text": "Kaydın",
+              "start": 30.459,
+              "end": 30.781
+            },
+            {
+              "text": "saati:",
+              "start": 30.839,
+              "end": 31.362
+            },
+            {
+              "text": "üç",
+              "start": 31.571,
+              "end": 31.722
+            },
+            {
+              "text": "on",
+              "start": 31.803,
+              "end": 31.884
+            },
+            {
+              "text": "yedi.",
+              "start": 31.977,
+              "end": 32.325
+            },
+            {
+              "text": "Henüz",
+              "start": 32.569,
+              "end": 32.86
+            },
+            {
+              "text": "yaşanmamış",
+              "start": 32.918,
+              "end": 33.428
+            },
+            {
+              "text": "dakika.",
+              "start": 33.475,
+              "end": 34.183
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 911,
+          "to": 945,
+          "words": [
+            {
+              "text": "Kaydın",
+              "from": 914,
+              "to": 923,
+              "style": "plain"
+            },
+            {
+              "text": "saati:",
+              "from": 925,
+              "to": 941,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 945,
+          "to": 975,
+          "words": [
+            {
+              "text": "üç",
+              "from": 947,
+              "to": 952,
+              "style": "plain"
+            },
+            {
+              "text": "on",
+              "from": 954,
+              "to": 957,
+              "style": "plain"
+            },
+            {
+              "text": "yedi.",
+              "from": 959,
+              "to": 970,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 975,
+          "to": 1002,
+          "words": [
+            {
+              "text": "Henüz",
+              "from": 977,
+              "to": 986,
+              "style": "plain"
+            },
+            {
+              "text": "yaşanmamış",
+              "from": 988,
+              "to": 1003,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1002,
+          "to": 1036,
+          "words": [
+            {
+              "text": "dakika.",
+              "from": 1004,
+              "to": 1026,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "pop",
+          "t": 31.609
+        },
+        {
+          "type": "whoosh",
+          "t": 32.559
+        },
+        {
+          "type": "tick",
+          "t": 33.009
+        },
+        {
+          "type": "tick",
+          "t": 34.009
+        }
+      ]
+    },
+    {
+      "id": "don",
+      "from_frame": 1039,
+      "until_frame": 1135,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene10_don.tsx",
+        "seed": 10,
+        "beats": [
+          61
+        ],
+        "src": "current/accdb77f3eab914c6ef9cdb306c40b4b79261fd32d7e7462785f3e83a7d9596a.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "don",
+          "start": 34.717,
+          "end": 37.1811,
+          "text": "Monitördeki Mert, yavaşça ona doğru döndü.",
+          "tts": "Monitördeki Mert, yavaşça ona doğru döndü.",
+          "words": [
+            {
+              "text": "Monitördeki",
+              "start": 34.717,
+              "end": 35.381
+            },
+            {
+              "text": "Mert,",
+              "start": 35.439,
+              "end": 35.671
+            },
+            {
+              "text": "yavaşça",
+              "start": 35.718,
+              "end": 36.113
+            },
+            {
+              "text": "ona",
+              "start": 36.147,
+              "end": 36.287
+            },
+            {
+              "text": "doğru",
+              "start": 36.333,
+              "end": 36.565
+            },
+            {
+              "text": "döndü.",
+              "start": 36.6,
+              "end": 37.181
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1039,
+          "to": 1069,
+          "words": [
+            {
+              "text": "Monitördeki",
+              "from": 1042,
+              "to": 1061,
+              "style": "plain"
+            },
+            {
+              "text": "Mert,",
+              "from": 1063,
+              "to": 1070,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1069,
+          "to": 1096,
+          "words": [
+            {
+              "text": "yavaşça",
+              "from": 1072,
+              "to": 1083,
+              "style": "plain"
+            },
+            {
+              "text": "ona",
+              "from": 1084,
+              "to": 1089,
+              "style": "plain"
+            },
+            {
+              "text": "doğru",
+              "from": 1090,
+              "to": 1097,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1096,
+          "to": 1126,
+          "words": [
+            {
+              "text": "döndü.",
+              "from": 1098,
+              "to": 1115,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "static",
+          "t": 34.717
+        },
+        {
+          "type": "whoosh",
+          "t": 36.667
+        },
+        {
+          "type": "impact",
+          "t": 36.647
+        },
+        {
+          "type": "glitch",
+          "t": 36.647
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "from_frame": 1135,
+      "until_frame": 1370,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene11_karar.tsx",
+        "seed": 11,
+        "beats": [
+          3,
+          55,
+          118
+        ],
+        "src": "current/effb5d8c0dbb39436763580401beb489adf5813d29d7beea9d80d153121799f5.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "karar",
+          "start": 37.925,
+          "end": 43.559,
+          "text": "Kaydı sonuna kadar mı dinlesin, yoksa mikrofona kendi mi konuşsun? Yorumlara A ya da B yaz.",
+          "tts": "Kaydı sonuna kadar mı dinlesin, yoksa mikrofona kendi mi konuşsun? Yorumlara A ya da B yaz.",
+          "words": [
+            {
+              "text": "Kaydı",
+              "start": 37.925,
+              "end": 38.23
+            },
+            {
+              "text": "sonuna",
+              "start": 38.277,
+              "end": 38.59
+            },
+            {
+              "text": "kadar",
+              "start": 38.636,
+              "end": 38.904
+            },
+            {
+              "text": "mı",
+              "start": 38.95,
+              "end": 39.008
+            },
+            {
+              "text": "dinlesin,",
+              "start": 39.054,
+              "end": 39.554
+            },
+            {
+              "text": "yoksa",
+              "start": 39.588,
+              "end": 39.879
+            },
+            {
+              "text": "mikrofona",
+              "start": 39.937,
+              "end": 40.401
+            },
+            {
+              "text": "kendi",
+              "start": 40.459,
+              "end": 40.749
+            },
+            {
+              "text": "mi",
+              "start": 40.784,
+              "end": 40.854
+            },
+            {
+              "text": "konuşsun?",
+              "start": 40.889,
+              "end": 41.434
+            },
+            {
+              "text": "Yorumlara",
+              "start": 41.76,
+              "end": 42.259
+            },
+            {
+              "text": "A",
+              "start": 42.375,
+              "end": 42.445
+            },
+            {
+              "text": "ya",
+              "start": 42.561,
+              "end": 42.63
+            },
+            {
+              "text": "da",
+              "start": 42.677,
+              "end": 42.746
+            },
+            {
+              "text": "B",
+              "start": 42.793,
+              "end": 42.851
+            },
+            {
+              "text": "yaz.",
+              "start": 43.002,
+              "end": 43.559
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1135,
+          "to": 1166,
+          "words": [
+            {
+              "text": "Kaydı",
+              "from": 1138,
+              "to": 1147,
+              "style": "plain"
+            },
+            {
+              "text": "sonuna",
+              "from": 1148,
+              "to": 1158,
+              "style": "plain"
+            },
+            {
+              "text": "kadar",
+              "from": 1159,
+              "to": 1167,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1166,
+          "to": 1185,
+          "words": [
+            {
+              "text": "mı",
+              "from": 1168,
+              "to": 1170,
+              "style": "plain"
+            },
+            {
+              "text": "dinlesin,",
+              "from": 1172,
+              "to": 1187,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1185,
+          "to": 1211,
+          "words": [
+            {
+              "text": "yoksa",
+              "from": 1188,
+              "to": 1196,
+              "style": "plain"
+            },
+            {
+              "text": "mikrofona",
+              "from": 1198,
+              "to": 1212,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1211,
+          "to": 1250,
+          "words": [
+            {
+              "text": "kendi",
+              "from": 1214,
+              "to": 1222,
+              "style": "plain"
+            },
+            {
+              "text": "mi",
+              "from": 1224,
+              "to": 1226,
+              "style": "plain"
+            },
+            {
+              "text": "konuşsun?",
+              "from": 1227,
+              "to": 1243,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1250,
+          "to": 1278,
+          "words": [
+            {
+              "text": "Yorumlara",
+              "from": 1253,
+              "to": 1268,
+              "style": "plain"
+            },
+            {
+              "text": "A",
+              "from": 1271,
+              "to": 1273,
+              "style": "plain"
+            },
+            {
+              "text": "ya",
+              "from": 1277,
+              "to": 1279,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1278,
+          "to": 1317,
+          "words": [
+            {
+              "text": "da",
+              "from": 1280,
+              "to": 1282,
+              "style": "plain"
+            },
+            {
+              "text": "B",
+              "from": 1284,
+              "to": 1286,
+              "style": "plain"
+            },
+            {
+              "text": "yaz.",
+              "from": 1290,
+              "to": 1307,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "t": 38.225
+        },
+        {
+          "type": "glitch",
+          "t": 38.675
+        },
+        {
+          "type": "pa_chime",
+          "t": 39.525
+        },
+        {
+          "type": "glitch",
+          "t": 43.675
+        },
+        {
+          "type": "whoosh",
+          "t": 45.617
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "from_frame": 1370,
+      "until_frame": 1382,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Scene12_loop.tsx",
+        "seed": 1,
+        "src": "current/c3a36573c9209a0aa6a7a040640f8a290bbb0de010e89a840fcd3f5de8732709.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [],
+      "captions": [],
+      "sounds": []
+    }
+  ]
+}

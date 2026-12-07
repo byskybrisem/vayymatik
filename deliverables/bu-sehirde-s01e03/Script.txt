@@ -1,0 +1,48 @@
+Kayıttaki Ses KENDİ Sesiydi | Bu Şehirde Bölüm 4
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 46.1 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.12 – 00:03.78]  Sandalye boştu. Ama monitörde, Mert oturuyordu.
+      sahne: hook — Boş döner sandalye hâlâ dönüyor; kamera ana monitöre dalar → KAM 21 kaydı: Mert o sandalyede oturuyor
+[00:04.14 – 00:09.11]  Trene binmeyen Mert, kapanışa saniyeler kala istasyonun güvenlik odasına sığınmıştı.
+      sahne: baglam — 03:16 — Mert peron boyunca koşar, GÜVENLİK kapısından girer, kapı çarpar
+[00:09.50 – 00:12.88]  Duvardaki yirmi kameranın hepsi, aynı peronu gösteriyordu.
+      sahne: kameralar — Tek ekrandan geri çekilme: yirmi ekranın hepsi aynı peron, ekranlar sırayla yanar
+[00:13.24 – 00:16.36]  Kayıtlar son bir dakikayı, durmadan baştan sarıyordu.
+      sahne: sarma — Zaman damgaları 03:16:59'a gelir, tüm ekranlar ◀◀ geri sarar, 03:16:00
+[00:16.79 – 00:19.49]  Anons masasında, tek bir kayıt hâlâ açıktı.
+      sahne: kayit — Vinç inişi: anons masası, kasetli kayıt cihazı, '● AÇIK' yanıp söner
+[00:19.83 – 00:21.36]  Mert oynat tuşuna bastı.
+      sahne: oynat — Makro: parmak ▶ tuşuna basar, makaralar döner, LED yeşile döner
+[00:22.21 – 00:26.57]  Önce yalnızca bir nefes duyuldu. Yavaş, ürkek… tanıdık.
+      sahne: nefes — Duvar hoparlörü nefesle nabız gibi parlar; odak hoparlörden Mert'e kayar
+[00:27.07 – 00:29.78]  Hoparlörden gelen ses… kendi sesiydi.
+      sahne: ses — Mert'e dolly-zoom; 'kendi' kelimesinde şok, kırmızı glitch
+[00:30.46 – 00:34.18]  Kaydın saati: üç on yedi. Henüz yaşanmamış dakika.
+      sahne: saat — Cihaz ekranı: KAYIT SAATİ 03:17 → duvar saatine whip-pan: hâlâ 03:16
+[00:34.72 – 00:37.18]  Monitördeki Mert, yavaşça ona doğru döndü.
+      sahne: don — KAM 21: sandalyedeki Mert yavaşça kameraya döner, 'döndü' kelimesinde bakış kilitlenir
+[00:37.92 – 00:43.56]  Kaydı sonuna kadar mı dinlesin, yoksa mikrofona kendi mi konuşsun? Yorumlara A ya da B yaz.
+      sahne: karar — Mikrofon ve yanan ANONS lambası; A/B kartları, oda saati 03:17:00'ı geçer
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:04.03  hook            [cartoon]  geçiş: cut  Boş döner sandalye hâlâ dönüyor; kamera ana monitöre dalar → KAM 21 kaydı: Mert o sandalyede oturuyor
+00:04.03 – 00:09.40  baglam          [cartoon]  geçiş: cut  03:16 — Mert peron boyunca koşar, GÜVENLİK kapısından girer, kapı çarpar
+00:09.40 – 00:13.13  kameralar       [cartoon]  geçiş: cut  Tek ekrandan geri çekilme: yirmi ekranın hepsi aynı peron, ekranlar sırayla yanar
+00:13.13 – 00:16.70  sarma           [cartoon]  geçiş: cut  Zaman damgaları 03:16:59'a gelir, tüm ekranlar ◀◀ geri sarar, 03:16:00
+00:16.70 – 00:19.73  kayit           [cartoon]  geçiş: cut  Vinç inişi: anons masası, kasetli kayıt cihazı, '● AÇIK' yanıp söner
+00:19.73 – 00:22.10  oynat           [cartoon]  geçiş: cut  Makro: parmak ▶ tuşuna basar, makaralar döner, LED yeşile döner
+00:22.10 – 00:26.97  nefes           [cartoon]  geçiş: cut  Duvar hoparlörü nefesle nabız gibi parlar; odak hoparlörden Mert'e kayar
+00:26.97 – 00:30.37  ses             [cartoon]  geçiş: cut  Mert'e dolly-zoom; 'kendi' kelimesinde şok, kırmızı glitch
+00:30.37 – 00:34.63  saat            [cartoon]  geçiş: cut  Cihaz ekranı: KAYIT SAATİ 03:17 → duvar saatine whip-pan: hâlâ 03:16
+00:34.63 – 00:37.83  don             [cartoon]  geçiş: cut  KAM 21: sandalyedeki Mert yavaşça kameraya döner, 'döndü' kelimesinde bakış kilitlenir
+00:37.83 – 00:45.67  karar           [cartoon]  geçiş: cut  Mikrofon ve yanan ANONS lambası; A/B kartları, oda saati 03:17:00'ı geçer
+00:45.67 – 00:46.07  loop            [cartoon]  geçiş: cut  Loop: hook açılış karesine geri (son kare = ilk kare)
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 76 BPM · Re minör
+Miks: {"integrated_lufs": -14.03, "true_peak_dbtp": -1.56, "voice_lufs": -16.0, "music_under_voice_db": 10.5}
