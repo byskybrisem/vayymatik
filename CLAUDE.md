@@ -74,3 +74,14 @@ Kapsamı belli uygulama için yerleşik `Agent` aracında proje uygulayıcısı 
 İlgili en dar testi çalıştır; başarılıysa daha pahalı ajan çağırma. Gerçek test hatasında Haiku veya Sonnet low'dan Sonnet medium'a en fazla bir odaklı geçiş yap; sonuç hâlâ geçmiyorsa veya risk artarsa Opus inceleyip karar verir. Ortam, izin veya yapılandırma engeli model yükseltme nedeni değildir. Kullanım görünüyorsa model, efor, süre ve test sonucunu kısa not et; gizli bilgi, kişisel veri ve ham oturum kaydı ekleme.
 
 Render, ses, yayın ve dış hizmet kullanımı bu model seçimiyle otomatikleşmez. Mevcut render ve maliyet sınırlarını koru.
+
+
+## Token tasarrufu (ortak)
+
+- Dosya yolunu ve satır numarasını bilinen yerlerde doğrudan ver; büyük dosyayı baştan sona okuma, `offset`/`limit` veya `grep -n` kullan.
+- Aynı dosyayı değişmedikçe yeniden okuma.
+- Test, typecheck ve lint çıktısında başarıda tek satır özet ver; hata varsa yalnızca hatalı kısmı göster.
+- Tam test takımını her küçük düzenlemede değil, iş adımının sonunda bir kez çalıştır.
+- Basit düzenlemeleri doğrudan yap; küçük iş için yeni ajan açma.
+- Bağlam şişince kullanıcıya `/compact` veya yeni oturum öner.
+- Yanıtlar kısa olsun; gereksiz tekrar ve uzun dökümler yok.
