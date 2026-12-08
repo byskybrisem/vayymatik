@@ -232,7 +232,59 @@ def ignition(seed=42):
     return dsp.stereo(.35 * flame * dsp.expdec(n, .10))
 
 
+def notify(seed=21):
+    """Modern iki tonlu telefon bildirimi (~0.35 sn): kısa yükselen ding-ding."""
+    n = n_of(0.35)
+    t = dsp.tvec(n)
+    x = np.zeros(n, np.float32)
+    for f, t0, a in ((1175.0, 0.0, 0.5), (1568.0, 0.11, 0.42)):
+        k = n_of(t0)
+        m = n - k
+        tt = t[:m]
+        tone = np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * 2 * f * tt) + 0.08 * np.sin(2 * np.pi * 3 * f * tt)
+        x[k:] += (tone * dsp.expdec(m, 0.07) * a).astype(np.float32)
+    x *= np.minimum(1.0, t / 0.003).astype(np.float32)  # tık yapmasın
+    x *= np.clip((0.35 - t) / 0.03, 0.0, 1.0).astype(np.float32)
+    return dsp.reverb(dsp.stereo(x * 0.45), wet=0.12, decay=0.5, seed=seed)[:n]
+
+
+def fabric(dur=1.2, seed=22):
+    """Yatak çarşafı/kumaş hışırtısı: süzülmüş gürültü + hareket zarfı."""
+    n = n_of(dur)
+    p = np.linspace(0, 1, n)
+    move = (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * (1.3 * p + 0.15)))) * np.sin(np.pi * p) ** 0.8
+    grain = dsp.bp(dsp.noise(n, seed), 1500, 7000) * (0.55 + 0.45 * dsp.noise(n, seed + 1) ** 2)
+    body = dsp.bp(dsp.noise(n, seed + 2), 180, 900) * 0.5
+    x = (grain * 0.55 + body * 0.4) * move
+    x = dsp.fade(x.astype(np.float32), 0.02, 0.05)
+    return dsp.pan(x * 0.25, np.linspace(-0.25, 0.25, n))
+
+
+def city(dur=4.0, seed=23):
+    """Sabah şehir fonu: uzak trafik uğultusu + belli belirsiz kuş ve korna. Başı/sonu yumuşak."""
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    rumble = dsp.lp(dsp.pink(n, seed), 260, 2) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.21 * t + 0.7)) * 1.4
+    hiss = dsp.bp(dsp.noise(n, seed + 1), 600, 2200) * 0.05
+    r = dsp.rng(seed + 2)
+    birds = np.zeros(n, np.float32)
+    for _ in range(max(1, int(dur * 1.2))):
+        k = int(r.integers(0, max(1, n - n_of(0.2))))
+        m = min(n_of(0.09), n - k)
+        f = r.uniform(3200, 4800) * (1 + 0.12 * np.sin(2 * np.pi * 40 * dsp.tvec(m)))
+        birds[k:k + m] += (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.hanning(m) * 0.05).astype(np.float32)
+    horn = np.zeros(n, np.float32)
+    k = int(n * 0.62)
+    m = min(n_of(0.45), n - k)
+    if m > 0:
+        th = dsp.tvec(m)
+        horn[k:k + m] = (np.sin(2 * np.pi * 311 * th) + 0.6 * np.sin(2 * np.pi * 392 * th)).astype(np.float32) * np.hanning(m) * 0.03
+    x = dsp.reverb(dsp.pan((rumble + hiss + birds + horn).astype(np.float32) * 0.5, np.linspace(-0.2, 0.2, n)), wet=0.18, decay=1.4, seed=seed)[:n]
+    return dsp.fade(x, min(0.6, dur / 3), min(0.8, dur / 3))
+
+
 SFX = {
+    "notify": notify, "fabric": fabric, "city": city,
     "tile_impact": tile_impact, "water_baffle": water_baffle, "ignition": ignition,
     "footstep": footstep,
     "ball_contact": ball_contact,
