@@ -33,18 +33,18 @@ export const blinkAt = (f: number, seed = 1): number => {
   return n < 1 ? 0.5 : n < 3 ? 1 : n < 4 ? 0.5 : 0;
 };
 
-export const drawEmre = (p: Pen, o: EmreOpts) => {
+export const drawEmre = (p: Pen, o: EmreOpts, outfit?: Outfit) => {
   const fo: FrontOpts = {
     mode: o.mode ?? "stand", expr: o.expr ?? "neutral", blink: o.blink ?? 0, phase: o.phase ?? 0, look: o.look ?? 0, tilt: o.tilt ?? 0, headTilt: o.headTilt ?? 0,
-    hold: o.hold ?? null, hood: (o.shirt ?? "hoodie") === "hoodie", stubble: o.stubble ?? 1, forelock: true, glow: o.glow ?? 0, facing: 1, seed: 27, light: (-135 * Math.PI) / 180,
+    hold: o.hold ?? null, hood: !outfit && (o.shirt ?? "hoodie") === "hoodie", stubble: o.stubble ?? 1, forelock: !outfit, glow: o.glow ?? 0, facing: 1, seed: 27, light: (-135 * Math.PI) / 180,
   };
-  bodyFront(p, (o.shirt ?? "hoodie") === "hoodie" ? EMRE_HOODIE : EMRE_TEE, fo);
+  bodyFront(p, outfit ?? ((o.shirt ?? "hoodie") === "hoodie" ? EMRE_HOODIE : EMRE_TEE), fo);
   // thick brows read heavier than upstream's default: a second ink pass over each brow
 };
 
 const texCache = new Map<string, THREE.CanvasTexture>();
-const texFor = (o: EmreOpts, crop: Crop, k: number): THREE.CanvasTexture => {
-  const key = JSON.stringify([o, crop, k]);
+const texFor = (o: EmreOpts, crop: Crop, k: number, outfit?: Outfit): THREE.CanvasTexture => {
+  const key = JSON.stringify([o, crop, k, outfit ?? 0]);
   let t = texCache.get(key);
   if (t) return t;
   const [cx, cy, cw, ch] = crop;
@@ -52,7 +52,7 @@ const texFor = (o: EmreOpts, crop: Crop, k: number): THREE.CanvasTexture => {
   cv.width = Math.round(cw * k); cv.height = Math.round(ch * k);
   const g = cv.getContext("2d")!;
   g.setTransform(k, 0, 0, k, -cx * k, -cy * k);
-  drawEmre(new Pen(g), o);
+  drawEmre(new Pen(g), o, outfit);
   t = new THREE.CanvasTexture(cv);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   texCache.set(key, t);
@@ -68,7 +68,7 @@ export class EmreCard {
   private pivot: [number, number] = [300, 975];
   private crop: Crop = CROPS.full;
   private geos = new Map<string, THREE.PlaneGeometry>();
-  constructor() {
+  constructor(private outfit?: Outfit) {
     this.mat = new THREE.MeshBasicMaterial({ transparent: false, alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: true });
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.mat);
     this.mesh.layers.set(NOINK);
@@ -79,7 +79,7 @@ export class EmreCard {
   set(o: EmreOpts, crop: Crop = CROPS.full, pivot: [number, number] = [300, 975], k = 1.6, scale = 1) {
     this.crop = crop; this.pivot = pivot;
     const [cx, cy, cw, ch] = crop;
-    this.mat.map = texFor(o, crop, k); this.mat.needsUpdate = true;
+    this.mat.map = texFor(o, crop, k, this.outfit); this.mat.needsUpdate = true;
     const gk = `${cw}x${ch}`;
     let geo = this.geos.get(gk);
     if (!geo) { geo = new THREE.PlaneGeometry(cw * SU, ch * SU); this.geos.set(gk, geo); }
@@ -104,3 +104,8 @@ export class EmreCard {
 }
 
 export { INK };
+
+/** street extras (same Pen style, other outfits) */
+export const SIMITCI: Outfit = { jacket: "#e8e3d6", pants: "#3d3f48", boots: "#2a2c33", hat: "cap", cap: "#f1efe6", skin: "#e9b98f" };
+export const PASSERBY: Outfit = { jacket: "#4a6fa5", pants: "#2b2f3a", boots: "#2a2c33", hat: "hair", hair: "#1f1a18", skin: "#e8bd96" };
+export const PASSERBY2: Outfit = { jacket: "#b05a4a", pants: "#3a3d46", boots: "#d8d4cb", hat: "hair", hair: "#6a4a32", skin: "#f0c8a2" };

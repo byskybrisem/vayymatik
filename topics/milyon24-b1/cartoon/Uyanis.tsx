@@ -8,9 +8,9 @@ import { PhonePose, tl } from "./lib/phoneui";
 import { CROPS, blinkAt, EmreOpts } from "./lib/emre";
 
 const KEYS: CamKey[] = [
-  { f: 0, cam: { pos: [0.9, 1.35, 0.6], look: [-1.0, 0.8, -1.9], fov: 42, roll: 3 } },
-  { f: 22, cam: { pos: [0.55, 1.3, 0.2], look: [-0.98, 1.0, -1.9], fov: 40, roll: 0 } },
-  { f: 120, cam: { pos: [0.05, 1.3, -0.35], look: [-0.98, 1.2, -1.95], fov: 38, roll: 1 } },
+  { f: 0, cam: { pos: [1.2, 1.35, 0.9], look: [-1.0, 0.8, -1.9], fov: 42, roll: 3 } },
+  { f: 22, cam: { pos: [0.9, 1.3, 0.6], look: [-0.95, 1.0, -1.9], fov: 40, roll: 0 } },
+  { f: 120, cam: { pos: [0.55, 1.25, 0.35], look: [-0.9, 1.15, -1.95], fov: 40, roll: 1 } },
 ];
 const SIT: V3 = [-0.86, 0.58, -1.95], LIE: V3 = [-0.8, 0.72, -1.95];
 

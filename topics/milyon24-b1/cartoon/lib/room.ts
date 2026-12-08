@@ -138,9 +138,9 @@ export const buildRoom = (): Room => {
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.95), sm); bd.rotation.x = -Math.PI / 2; bd.position.set(x - 0.45, 0.67, bcz); bd.visible = x - 0.45 < BED.x1 && x - 0.45 > BED.x0;
     stripes.add(fl, bd);
   }
-  for (let i = 0; i < 7; i++) { // light bleeding diagonally across the back wall left of the window
-    const wl = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 2.6), sm);
-    wl.position.set(-1.7 + i * 0.2, 1.4, -2.385); wl.rotation.z = rad(24);
+  for (let i = 0; i < 9; i++) { // blind-slat light bands falling across the back wall left of the window
+    const wl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.05), sm);
+    wl.position.set(-1.15, 0.95 + i * 0.17, -2.385); wl.rotation.z = rad(9);
     stripes.add(wl);
   }
   stripes.children.forEach((c) => { c.renderOrder = 2; });

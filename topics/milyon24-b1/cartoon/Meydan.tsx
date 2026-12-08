@@ -4,16 +4,16 @@
 import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { CamKey, CamState, GRADE_MORNING, ToonShot, V3, camAt, clamp01, kick, lerp, lerp3, project, smooth } from "./lib/post";
+import { CamKey, CamState, GRADE_MORNING, NOINK, ToonShot, V3, camAt, clamp01, kick, lerp, lerp3, project, smooth } from "./lib/post";
 import { buildSquare, Square, BENCH } from "./lib/square";
 import { EmreCard, blinkAt } from "./lib/emre";
 import { PhoneOverlay, PhonePose } from "./lib/phoneui";
-import { box, blobShadow, toon } from "./lib/kit";
+import { box, blobShadow, toon, canvasTex } from "./lib/kit";
 
 const BAG_INSERT: V3 = [-1.0, 1.0, 3.6];
 const KEYS: CamKey[] = [
-  { f: 0, cam: { pos: [-13, 11, 19], look: [0, 1.5, -3], fov: 46, roll: -3 } },
-  { f: 48, cam: { pos: [-4.5, 4.2, 10.5], look: [0.2, 1.4, -1], fov: 42, roll: 1 } },
+  { f: 0, cam: { pos: [-13, 11, 19], look: [1, 7, -12], fov: 46, roll: -3 } },
+  { f: 48, cam: { pos: [-4.5, 4.2, 10.5], look: [0.2, 2.6, -2], fov: 42, roll: 1 } },
   { f: 49, cam: { pos: [-1.05, 1.58, 2.95], look: [-1.0, 1.1, 3.6], fov: 40, roll: -3 }, cut: true },
   { f: 99, cam: { pos: [-1.0, 1.5, 3.0], look: [-1.0, 1.08, 3.6], fov: 38, roll: 2 } },
   { f: 100, cam: { pos: [-3.6, 1.55, 7.6], look: [-0.4, 1.0, 2.0], fov: 40, roll: 2 }, cut: true },
@@ -60,14 +60,24 @@ const Meydan: React.FC<{ data?: Record<string, unknown> }> = () => {
           const sq = buildSquare();
           const card = new EmreCard(); const sh = blobShadow(0.5, 0.3, 0.45);
           const phone = new THREE.Group(); phone.add(box(0.072, 0.155, 0.0085, toon("#0b0c10"), 0, 0, 0, 0.007), box(0.066, 0.1432, 0.002, toon("#0d1017"), 0, 0, 0.0047));
-          sq.group.add(card.root, sh, phone);
-          sq.group.userData.w = { sq, card, sh, phone };
+          const handTex = canvasTex(256, 400, (g, w, h) => {
+            const ink = "#1a1420"; g.lineWidth = 9; g.strokeStyle = ink; g.lineJoin = "round";
+            g.fillStyle = "#d9a521"; g.beginPath(); g.moveTo(52, 0); g.lineTo(204, 0); g.lineTo(196, 150); g.lineTo(60, 150); g.closePath(); g.fill(); g.stroke(); // hoodie sleeve
+            g.fillStyle = "#b98a18"; g.fillRect(56, 120, 140, 34); g.strokeRect(56, 120, 140, 34); // cuff
+            g.fillStyle = "#f0c8a2"; g.beginPath(); g.moveTo(66, 152); g.quadraticCurveTo(128, 138, 190, 152); g.lineTo(204, 262); g.quadraticCurveTo(204, 322, 168, 340); g.lineTo(88, 340); g.quadraticCurveTo(52, 322, 52, 262); g.closePath(); g.fill(); g.stroke(); // back of the hand
+            g.lineWidth = 6; for (const x of [98, 128, 158]) { g.beginPath(); g.moveTo(x, 270); g.lineTo(x, 335); g.stroke(); } // finger gaps
+            g.fillStyle = "#0b0b0e"; g.fillRect(70, 174, 30, 20); // watch
+          });
+          const hand = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.155), new THREE.MeshBasicMaterial({ map: handTex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, toneMapped: true }));
+          hand.layers.set(NOINK); hand.rotation.y = Math.PI;
+          sq.group.add(card.root, sh, phone, hand);
+          sq.group.userData.w = { sq, card, sh, phone, hand };
           scene.add(sq.group);
           return sq.group;
         }}
         update={(root, ff, camera) => {
-          const { sq, card, sh, phone } = root.userData.w as { sq: Square; card: EmreCard; sh: THREE.Object3D; phone: THREE.Group };
-          sq.update(ff);
+          const { sq, card, sh, phone, hand } = root.userData.w as { sq: Square; card: EmreCard; sh: THREE.Object3D; phone: THREE.Group; hand: THREE.Mesh };
+          sq.update(ff, camera.position);
           const phaseW = (ff * 0.045) % 1;
           card.set({ shirt: "hoodie", mode: walking ? "stroll" : "stand", phase: phaseW, expr: ff < 100 ? "stern" : ff < 150 ? "stern" : "nervous", blink: blinkAt(ff, 4), hold, look: 0 }, undefined, [300, 975], 1.3);
           card.place(ep, camera.position as unknown as THREE.Vector3, 0); card.tint("#dbe6ee", 1.0);
@@ -75,6 +85,9 @@ const Meydan: React.FC<{ data?: Record<string, unknown> }> = () => {
           sh.position.set(ep[0], 0.012, ep[2]); sh.visible = !insert;
           sq.bag.visible = bagVisible; sq.bag.position.set(...bagP); sq.bag.scale.setScalar(insert ? 0.62 : 1);
           sq.bag.rotation.z = f >= 158 ? Math.sin(Math.PI * k) * 0.5 - 0.15 * k : 0;
+          const pp0 = phoneAt(ff), lift = smooth((ff - 86) / 12);
+          hand.visible = insert && ff >= 52 && ff < 99; hand.position.set(pp0.pos[0] + 0.01, pp0.pos[1] + 0.0775 + 0.058 + 0.14 * lift, pp0.pos[2] - 0.012);
+          hand.rotation.z = (pp0.rot[2] * Math.PI) / 180 * 0.8;
           phone.visible = insert; const pp = phoneAt(ff); phone.position.set(...pp.pos); phone.rotation.set(0, Math.PI, (pp.rot[2] * Math.PI) / 180);
         }}
       />

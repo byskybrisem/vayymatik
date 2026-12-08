@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { NOINK, V3, rnd } from "./post";
 import { box, canvasTex, cyl, glow, plane, rad, sph, toon } from "./kit";
+import { EmreCard, SIMITCI, PASSERBY, PASSERBY2, blinkAt } from "./emre";
 
 export const BENCH: V3 = [2, 0, 0];
 const RED = "#e0312b";
@@ -48,7 +49,7 @@ const building = (x: number, z: number, w: number, hgt: number, yaw: number, v: 
   // cumba bays on floors 2-4
   for (let i = 0; i < 2; i++) {
     const cx = (i ? 1 : -1) * w * 0.22, cum = new THREE.Group();
-    cum.add(box(2.4, 6.2, 1.1, toon("#bfae96"), 0, 0, 0), box(2.5, 0.25, 1.2, toon("#4a4540"), 0, 3.2, 0), box(2.5, 0.25, 1.2, toon("#4a4540"), 0, -3.1, 0));
+    cum.add(box(2.4, 6.2, 1.1, toon("#8e6a4c"), 0, 0, 0), box(2.6, 0.3, 1.25, toon("#3f342c"), 0, 3.2, 0), box(2.6, 0.3, 1.25, toon("#3f342c"), 0, -3.1, 0));
     for (let k = 0; k < 2; k++) cum.add(box(1.7, 1.4, 0.05, glow(rnd(v, k + i) < 0.3 ? "#ffb25a" : "#6f8fa0", 1), 0, -1.3 + k * 2.6, 0.58));
     cum.position.set(cx, 7.4, 5.0); g.add(cum);
   }
@@ -57,16 +58,56 @@ const building = (x: number, z: number, w: number, hgt: number, yaw: number, v: 
 };
 
 export const makeBag = () => {
-  const g = new THREE.Group(), m = toon("#343845", { emissive: "#101218" }), inner = toon("#050506", { side: THREE.BackSide });
-  const W = 0.34, D = 0.16, H = 0.32;
-  g.add(box(W, 0.015, D, m, 0, 0.0075, 0), box(W, H, 0.015, m, 0, H / 2, D / 2), box(W, H, 0.015, m, 0, H / 2, -D / 2), box(0.015, H, D, m, W / 2, H / 2, 0), box(0.015, H, D, m, -W / 2, H / 2, 0));
-  const hm = toon("#1f2128");
-  for (const s of [-1, 1]) { // one carrying arch per side
-    const z = s * (D / 2);
-    g.add(box(0.014, 0.14, 0.012, hm, -0.1, H + 0.06, z), box(0.014, 0.14, 0.012, hm, 0.1, H + 0.06, z), box(0.214, 0.014, 0.012, hm, 0, H + 0.13, z));
+  // black duffel / sports bag: rounded body, zipper seam with a metal pull, two carry handles, faint sheen
+  const g = new THREE.Group(), m = toon("#272a33", { emissive: "#161821", ei: 1 }), dark = toon("#16171d", { emissive: "#0c0d11" }), metal = toon("#c9ccd2", { emissive: "#6a6d73", ei: 0.5 });
+  const W = 0.34, D = 0.16, H = 0.32, t = 0.015;
+  g.add(box(W, 0.02, D, m, 0, 0.01, 0, 0.008), box(W, H, t, m, 0, H / 2, D / 2, 0.007), box(W, H, t, m, 0, H / 2, -D / 2, 0.007), box(t, H, D, dark, W / 2, H / 2, 0, 0.007), box(t, H, D, dark, -W / 2, H / 2, 0, 0.007));
+  // rounded end caps (duffel look) and rim bulge
+  for (const s of [-1, 1]) g.add(box(0.04, H * 0.9, D * 1.02, dark, s * (W / 2 + 0.012), H * 0.46, 0, 0.018));
+  // zipper tapes + teeth along the top rim (front and back) and metal pull
+  const rim = toon("#2c2e36"), teeth = toon("#9aa0aa");
+  for (const z of [D / 2, -D / 2]) g.add(box(W * 0.98, 0.02, 0.02, rim, 0, H, z, 0.005), box(W * 0.9, 0.006, 0.022, teeth, 0, H + 0.004, z));
+  const pull = new THREE.Group(); pull.add(box(0.026, 0.03, 0.01, metal, 0, 0, 0, 0.003), box(0.012, 0.045, 0.008, metal, 0, -0.035, 0.002, 0.003));
+  pull.position.set(0.06, H + 0.01, D / 2 + 0.014); g.add(pull);
+  // front pocket + stripe
+  g.add(box(W * 0.62, H * 0.42, 0.006, dark, 0, H * 0.4, D / 2 + 0.01, 0.004), box(W * 0.6, 0.008, 0.007, toon("#4a4d58"), 0, H * 0.62, D / 2 + 0.013));
+  // two carry handles (arches)
+  const hm = toon("#101114");
+  for (const s of [-1, 1]) {
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.013, 8, 20, Math.PI), hm);
+    arc.position.set(0, H, s * (D / 2 - 0.004)); g.add(arc);
+    g.add(box(0.05, 0.03, 0.02, dark, -0.1, H + 0.005, s * (D / 2)), box(0.05, 0.03, 0.02, dark, 0.1, H + 0.005, s * (D / 2)));
   }
-  g.add(box(W * 0.9, 0.03, 0.002, toon("#3b3e49"), 0, H * 0.8, D / 2 + 0.009));
+  // sheen: pale additive streak down the upper front
+  const sheen = new THREE.Mesh(new THREE.PlaneGeometry(0.1, H * 0.7), glow("#aab4c8", 1, { additive: true, opacity: 0.1 }));
+  sheen.position.set(-0.09, H * 0.52, D / 2 + 0.017); sheen.rotation.z = rad(16); sheen.layers.set(NOINK); g.add(sheen);
   return g;
+};
+
+const mosque = () => {
+  const g = new THREE.Group(), stone = toon("#c9d2d3"), domeM = toon("#8c9faa"), trim = toon("#aeb9bc");
+  g.add(cyl(7.6, 8.0, 14, stone, 0, 7, 0, 32), cyl(7.9, 7.9, 0.6, trim, 0, 14.2, 0, 32));
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(7.4, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), domeM); dome.position.y = 14.4; g.add(dome);
+  g.add(cyl(0.12, 0.12, 3, trim, 0, 23, 0), sph(0.3, toon("#d9b84a", { emissive: "#6a5518" }), 0, 24.6, 0));
+  const cres = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.07, 8, 20, Math.PI * 1.5), toon("#d9b84a", { emissive: "#6a5518" })); cres.position.set(0, 25.3, 0); cres.rotation.z = rad(-30); g.add(cres);
+  for (const [x, z] of [[-6.2, 6.6], [6.2, 6.6], [-8.6, 0], [8.6, 0]]) { const d = new THREE.Mesh(new THREE.SphereGeometry(3.0, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), domeM); d.position.set(x, 11.6, z); g.add(d, cyl(3.0, 3.1, 5.5, stone, x, 8.8, z, 20)); }
+  for (const x of [-12, 12]) { // two pencil minarets with balconies
+    g.add(cyl(0.85, 1.15, 34, stone, x, 17, 2, 18), cyl(1.7, 1.7, 0.5, trim, x, 25, 2, 18), cyl(1.3, 1.3, 0.35, trim, x, 29, 2, 18), cyl(1.0, 1.0, 0.3, trim, x, 33.4, 2, 18));
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(1.05, 6, 16), domeM); cone.position.set(x, 37, 2); g.add(cone, sph(0.2, toon("#d9b84a"), x, 40.2, 2));
+  }
+  return g;
+};
+
+const kiosk = (g: THREE.Group, x: number, z: number) => {
+  // cay ocagi: small tea kiosk with striped awning, hand-lettered sign (no brand), stools and a tulip-glass tray
+  const k = new THREE.Group();
+  k.add(box(2.8, 2.2, 1.8, toon("#9a7a58"), 0, 1.1, 0), box(3.2, 0.14, 2.3, toon("#4a3a2c"), 0, 2.25, 0.1));
+  for (let i = 0; i < 8; i++) { const a = box(0.4, 0.06, 1.1, toon(i % 2 ? "#e8e2d4" : "#b8322c"), -1.4 + 0.2 + i * 0.4, 2.0 - 0.0, 1.35); a.rotation.x = rad(18); k.add(a); }
+  k.add(box(2.5, 0.12, 0.6, toon("#6b5238"), 0, 1.05, 0.95), box(1.0, 1.0, 0.04, glow("#ffb25a", 1.2), -0.7, 1.55, 0.92));
+  const sign = canvasTex(512, 128, (c, w, h) => { c.fillStyle = "#17503b"; c.fillRect(0, 0, w, h); c.strokeStyle = "#e8e2d4"; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = "#f4efe2"; c.font = "bold 74px Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("ÇAY OCAĞI", w / 2, h / 2 + 4); });
+  const sp = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), glow("#ffffff", 1, { map: sign })); sp.position.set(0, 2.55, 1.02); sp.layers.set(NOINK); k.add(sp);
+  for (let i = 0; i < 3; i++) k.add(cyl(0.22, 0.2, 0.4, toon("#6b4a2e"), -1.0 + i * 1.0, 0.2, 2.5, 12), cyl(0.5, 0.5, 0.05, toon("#a9482f"), -1.0 + i * 1.0, 0.43, 2.5, 14));
+  k.position.set(x, 0, z); k.rotation.y = rad(12); g.add(k);
 };
 
 const pigeon = (s: number) => {
@@ -80,7 +121,7 @@ const pigeon = (s: number) => {
 export type Square = {
   group: THREE.Group; bench: THREE.Group; bag: THREE.Group; pigeons: THREE.Group[]; mist: THREE.Mesh[]; lampGlows: THREE.Mesh[];
   tree: THREE.Group;
-  update: (f: number) => void;
+  update: (f: number, camPos?: THREE.Vector3) => void;
 };
 
 export const buildSquare = (): Square => {
@@ -98,11 +139,8 @@ export const buildSquare = (): Square => {
   for (let i = 0, z = -16; z < 14; i++) { const w = 8 + rnd(i + 20, 1) * 4; ring.push([-26, z + w / 2, w, 14 + Math.floor(rnd(i + 20, 2) * 3) * 3.2, Math.PI / 2]); z += w + 0.4; }
   for (let i = 0, z = -16; z < 14; i++) { const w = 8 + rnd(i + 40, 1) * 4; ring.push([26, z + w / 2, w, 14 + Math.floor(rnd(i + 40, 2) * 3) * 3.2, -Math.PI / 2]); z += w + 0.4; }
   ring.forEach(([x, z, w, h, yaw], i) => g.add(building(x, z, w, h, yaw, i)));
-  // minaret + mosque dome, far
-  const stone = toon("#b9c4c8");
-  g.add(cyl(1.0, 1.4, 30, stone, -16, 15, -48), cyl(1.9, 1.9, 0.6, stone, -16, 23, -48), cyl(1.2, 1.2, 0.5, toon("#9aa7ad"), -16, 30.2, -48));
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(1.15, 5, 16), toon("#8f9ca3")); cone.position.set(-16, 33, -48); g.add(cone);
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(7, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), stone); dome.position.set(-4, 7, -50); g.add(dome, cyl(7.2, 7.2, 7, stone, -4, 3.5, -50));
+  // mosque skyline: dome + two minarets, far and fogged
+  const mq = mosque(); mq.position.set(5, 6, -40); g.add(mq);
   // plane tree
   const tree = new THREE.Group();
   const bark = toon("#8a8574"), leaf = [toon("#56745a"), toon("#668a5e"), toon("#4a6a55")];
@@ -124,26 +162,37 @@ export const buildSquare = (): Square => {
   for (const s of [-1, 1]) cart.add(cyl(0.3, 0.3, 0.08, toon("#2a2d33"), s * 0.7, 0.3, 0.5)), (cart.children[cart.children.length - 1] as THREE.Mesh).rotation.x = Math.PI / 2;
   const um = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.5, 8), toon("#d9a521")); um.position.set(0, 2.5, 0); cart.add(um, cyl(0.03, 0.03, 1.2, iron, 0, 1.9, 0));
   cart.position.set(6.8, 0, -2.2); cart.rotation.y = rad(-20); g.add(cart);
+  kiosk(g, -9.5, 1.6);
   // tram stop
   const stop = new THREE.Group();
   stop.add(box(3.2, 0.12, 1.4, toon("#3b4249"), 0, 2.5, 0), box(0.1, 2.5, 0.1, iron, -1.5, 1.25, 0.6), box(0.1, 2.5, 0.1, iron, 1.5, 1.25, 0.6), box(3.0, 1.9, 0.05, glow("#8fb6c4", 1, { transparent: true, opacity: 0.3 }), 0, 1.3, -0.6), box(2.0, 0.07, 0.4, toon("#6b5238"), 0, 0.5, -0.35));
   stop.add(box(0.5, 0.5, 0.05, toon("#2f7fe0"), 1.9, 2.3, 0.6), cyl(0.04, 0.04, 2.6, iron, 1.9, 1.3, 0.6));
   stop.position.set(-9, 0, -6.2); g.add(stop);
   // street lamps with sodium bulbs
-  const lampGlows: THREE.Mesh[] = [];
+  const lampGlows: THREE.Mesh[] = [], halos: THREE.Mesh[] = [];
+  const haloTex = canvasTex(128, 128, (c, w, h) => { const gr = c.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, "rgba(255,190,110,.95)"); gr.addColorStop(0.35, "rgba(255,170,90,.3)"); gr.addColorStop(1, "rgba(255,160,80,0)"); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
   [[3.4, -0.8], [-7, 3], [12, -4], [-14, -4.5], [9, 9]].forEach(([x, z], i) => {
     g.add(cyl(0.06, 0.09, 4.2, iron, x, 2.1, z));
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), glow("#ffb25a", 2.6)); bulb.position.set(x, 4.35, z); g.add(bulb); lampGlows.push(bulb);
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: true }));
+    halo.position.set(x, 4.35, z); halo.layers.set(NOINK); halos.push(halo); g.add(halo);
     g.add(cyl(0.25, 0.1, 0.18, iron, x, 4.55, z));
     if (i === 0) { const pl = new THREE.PointLight("#ffb25a", 5, 9, 1.6); pl.position.set(x, 3.8, z + 0.4); g.add(pl); }
   });
   // pigeons
   const pigeons: THREE.Group[] = [];
-  for (let i = 0; i < 9; i++) { const p = pigeon(i); p.position.set(-3 + rnd(i, 1) * 8, 0, 1.5 + rnd(i, 2) * 5); p.rotation.y = rnd(i, 3) * 6.28; g.add(p); pigeons.push(p); }
+  for (let i = 0; i < 9; i++) { const p = pigeon(i); p.position.set(-3 + rnd(i, 1) * 8, 0, 1.5 + rnd(i, 2) * 5); p.rotation.y = rnd(i, 3) * 6.28; p.userData.base = p.position.clone(); g.add(p); pigeons.push(p); }
+  // street extras: simit seller at his cart, a commuter at the tram stop, one more walking along the rails
+  const people = [
+    { card: new EmreCard(SIMITCI), pos: [5.5, 0, -1.4] as V3, mode: "stand" as const, seed: 11 },
+    { card: new EmreCard(PASSERBY), pos: [-9.6, 0, -5.2] as V3, mode: "stand" as const, seed: 12 },
+    { card: new EmreCard(PASSERBY2), pos: [-14, 0, -3.6] as V3, mode: "stroll" as const, seed: 13 },
+  ];
+  people.forEach((q) => g.add(q.card.root));
   // morning mist: soft translucent cards at several depths
   const mt = canvasTex(256, 128, (c, w, h) => { const gr = c.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); gr.addColorStop(0, "rgba(200,222,228,.9)"); gr.addColorStop(1, "rgba(200,222,228,0)"); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
   const mist: THREE.Mesh[] = [];
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 20; i++) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(14 + rnd(i, 4) * 10, 3 + rnd(i, 5) * 2), new THREE.MeshBasicMaterial({ map: mt, transparent: true, opacity: 0.17, depthWrite: false, toneMapped: true }));
     m.position.set(-24 + rnd(i, 1) * 48, 0.6 + rnd(i, 2) * 1.2, -14 + rnd(i, 3) * 28); m.layers.set(NOINK); g.add(m); mist.push(m);
   }
@@ -156,12 +205,29 @@ export const buildSquare = (): Square => {
 
   const sq: Square = {
     group: g, bench, bag, pigeons, mist, lampGlows, tree,
-    update: (f) => {
+    update: (f, camPos) => {
       mist.forEach((m, i) => { m.position.x += 0; m.position.x = ((-24 + rnd(i, 1) * 48 + f * (0.012 + 0.01 * rnd(i, 6)) + 60) % 48) - 24; });
       pigeons.forEach((p, i) => {
+        const base = p.userData.base as THREE.Vector3, wing = p.userData.wing as THREE.Mesh;
+        const to = i % 3 === 0 ? 70 + i * 14 : 1e9, t = Math.max(0, (f - to) / 60); // every third pigeon bursts into flight
+        if (t > 0) {
+          const e = Math.min(t, 1.4), dir = i % 2 ? 1 : -1;
+          p.position.set(base.x + dir * e * 5.5, 0.1 + e * e * 4.2, base.z - e * 3.2);
+          p.rotation.y = dir > 0 ? 0 : Math.PI; wing.rotation.x = Math.sin(f * 1.3 + i) * 1.0; wing.scale.z = 1.9; p.visible = t < 1.4;
+          p.children[1].position.y = 0.18; return;
+        }
         const peck = Math.max(0, Math.sin(f * 0.35 + i * 2.1)), hop = Math.max(0, Math.sin(f * 0.09 + i * 1.7)) ** 8;
         p.position.y = 0.05 * hop; p.children[1].position.y = 0.18 - 0.07 * peck; p.children[1].position.x = 0.1 + 0.03 * peck;
         p.rotation.y += Math.sin(f * 0.02 + i) * 0.004;
+      });
+      const cp = camPos ?? new THREE.Vector3(0, 2, 20);
+      halos.forEach((h, i) => { h.lookAt(cp); (h.material as THREE.MeshBasicMaterial).opacity = 0.5 + 0.06 * Math.sin(f * 0.2 + i); });
+      people.forEach((q, i) => {
+        const walk = q.mode === "stroll", ph = walk ? Math.floor(((f * 0.045) % 1) * 12) / 12 : 0;
+        const pos: V3 = walk ? [q.pos[0] + f * 0.05, 0, q.pos[2]] : q.pos;
+        q.card.set({ mode: q.mode, phase: ph, expr: i === 0 ? "smile" : "neutral", blink: blinkAt(f, q.seed), look: 0, headTilt: walk ? 0 : 2 * Math.sin(f * 0.04 + i), shirt: "hoodie" }, undefined, [300, 975], 1.2, 0.97);
+        q.card.place([pos[0], pos[1] + (walk ? 0 : 0.01 * Math.sin(f * 0.1 + i)), pos[2]], cp, 0);
+        q.card.tint("#d9e4ea", 1.0);
       });
       lampGlows.forEach((b, i) => (b.material as THREE.MeshBasicMaterial).color.set("#ffb25a").multiplyScalar(2.3 + 0.2 * Math.sin(f * 0.2 + i)));
     },
