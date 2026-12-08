@@ -1,0 +1,62 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Telefonunu",
+   "start": 0,
+   "end": 0.627
+  },
+  {
+   "text": "siyah",
+   "start": 0.685,
+   "end": 0.917
+  },
+  {
+   "text": "bir",
+   "start": 0.964,
+   "end": 1.115
+  },
+  {
+   "text": "çantaya",
+   "start": 1.161,
+   "end": 1.544
+  },
+  {
+   "text": "koy",
+   "start": 1.591,
+   "end": 1.776
+  },
+  {
+   "text": "ve",
+   "start": 1.823,
+   "end": 1.927
+  },
+  {
+   "text": "meydandaki",
+   "start": 1.997,
+   "end": 2.566
+  },
+  {
+   "text": "kırmızı",
+   "start": 2.624,
+   "end": 2.995
+  },
+  {
+   "text": "bankın",
+   "start": 3.03,
+   "end": 3.344
+  },
+  {
+   "text": "altına",
+   "start": 3.413,
+   "end": 3.715
+  },
+  {
+   "text": "bırak.",
+   "start": 3.762,
+   "end": 4.319
+  }
+ ]
+}

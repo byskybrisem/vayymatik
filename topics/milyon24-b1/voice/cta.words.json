@@ -1,0 +1,22 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Kararını",
+   "start": 0,
+   "end": 0.511
+  },
+  {
+   "text": "yorumlara",
+   "start": 0.546,
+   "end": 0.952
+  },
+  {
+   "text": "yaz.",
+   "start": 0.987,
+   "end": 1.486
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "A:",
+   "start": 0,
+   "end": 0.174
+  },
+  {
+   "text": "Görevi",
+   "start": 0.197,
+   "end": 0.488
+  },
+  {
+   "text": "yerine",
+   "start": 0.522,
+   "end": 0.789
+  },
+  {
+   "text": "getir.",
+   "start": 0.824,
+   "end": 1.115
+  },
+  {
+   "text": "B:",
+   "start": 1.138,
+   "end": 1.3
+  },
+  {
+   "text": "Polisi",
+   "start": 1.324,
+   "end": 1.649
+  },
+  {
+   "text": "ara.",
+   "start": 1.695,
+   "end": 2.183
+  }
+ ]
+}

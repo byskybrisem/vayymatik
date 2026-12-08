@@ -1,0 +1,22 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "İlk",
+   "start": 0,
+   "end": 0.197
+  },
+  {
+   "text": "görevin",
+   "start": 0.255,
+   "end": 0.58
+  },
+  {
+   "text": "basit.",
+   "start": 0.639,
+   "end": 1.3
+  }
+ ]
+}

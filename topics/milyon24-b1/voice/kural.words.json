@@ -1,0 +1,72 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Bu",
+   "start": 0,
+   "end": 0.163
+  },
+  {
+   "text": "para",
+   "start": 0.209,
+   "end": 0.395
+  },
+  {
+   "text": "senin.",
+   "start": 0.441,
+   "end": 0.824
+  },
+  {
+   "text": "Ama",
+   "start": 1.103,
+   "end": 1.312
+  },
+  {
+   "text": "önümüzdeki",
+   "start": 1.347,
+   "end": 1.858
+  },
+  {
+   "text": "yirmi",
+   "start": 1.892,
+   "end": 2.125
+  },
+  {
+   "text": "dört",
+   "start": 2.159,
+   "end": 2.334
+  },
+  {
+   "text": "saat",
+   "start": 2.368,
+   "end": 2.577
+  },
+  {
+   "text": "boyunca,",
+   "start": 2.635,
+   "end": 3.1
+  },
+  {
+   "text": "söylediğim",
+   "start": 3.17,
+   "end": 3.634
+  },
+  {
+   "text": "her",
+   "start": 3.692,
+   "end": 3.796
+  },
+  {
+   "text": "şeyi",
+   "start": 3.866,
+   "end": 4.04
+  },
+  {
+   "text": "yapacaksın.",
+   "start": 4.063,
+   "end": 4.876
+  }
+ ]
+}

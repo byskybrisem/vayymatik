@@ -1,0 +1,32 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Az",
+   "start": 0,
+   "end": 0.186
+  },
+  {
+   "text": "önce",
+   "start": 0.267,
+   "end": 0.453
+  },
+  {
+   "text": "uyuduğun",
+   "start": 0.499,
+   "end": 0.859
+  },
+  {
+   "text": "odanın",
+   "start": 0.917,
+   "end": 1.184
+  },
+  {
+   "text": "fotoğrafı.",
+   "start": 1.219,
+   "end": 2.09
+  }
+ ]
+}

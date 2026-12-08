@@ -1,0 +1,47 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Sabah",
+   "start": 0,
+   "end": 0.337
+  },
+  {
+   "text": "uyandığında",
+   "start": 0.36,
+   "end": 0.894
+  },
+  {
+   "text": "banka",
+   "start": 0.952,
+   "end": 1.207
+  },
+  {
+   "text": "hesabına",
+   "start": 1.242,
+   "end": 1.649
+  },
+  {
+   "text": "on",
+   "start": 1.707,
+   "end": 1.834
+  },
+  {
+   "text": "milyon",
+   "start": 1.881,
+   "end": 2.159
+  },
+  {
+   "text": "lira",
+   "start": 2.206,
+   "end": 2.368
+  },
+  {
+   "text": "yatırılmıştı.",
+   "start": 2.403,
+   "end": 3.344
+  }
+ ]
+}

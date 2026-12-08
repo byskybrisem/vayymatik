@@ -1,0 +1,52 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Tam",
+   "start": 0,
+   "end": 0.255
+  },
+  {
+   "text": "parayı",
+   "start": 0.325,
+   "end": 0.604
+  },
+  {
+   "text": "kimin",
+   "start": 0.639,
+   "end": 0.894
+  },
+  {
+   "text": "gönderdiğini",
+   "start": 0.929,
+   "end": 1.521
+  },
+  {
+   "text": "düşünürken,",
+   "start": 1.556,
+   "end": 2.229
+  },
+  {
+   "text": "telefonuna",
+   "start": 2.276,
+   "end": 2.786
+  },
+  {
+   "text": "bir",
+   "start": 2.833,
+   "end": 2.937
+  },
+  {
+   "text": "mesaj",
+   "start": 2.984,
+   "end": 3.332
+  },
+  {
+   "text": "geldi.",
+   "start": 3.379,
+   "end": 3.994
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Şimdi",
+   "start": 0,
+   "end": 0.313
+  },
+  {
+   "text": "karar",
+   "start": 0.36,
+   "end": 0.639
+  },
+  {
+   "text": "senin.",
+   "start": 0.697,
+   "end": 1.254
+  }
+ ]
+}
