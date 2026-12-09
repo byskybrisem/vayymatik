@@ -18,3 +18,8 @@ Bu kısa kayıt yalnız geliştirmeye devam ederken okunur. Tam geçmiş, kaynak
 ## V2.1 performans dalı
 
 Temel 957b27b. Doğal Full HD teslim kapısı, ayrı Three.js klipleri, Chromium oturumu, fizik ve sahne cache’i ile 34 kayıtlık varlık indeksi eklendi. [Ölçüm yöntemi ve sonuçlar](docs/performance-v2-1.md). Ham günlükler yalnız ilgili build veya CI artifact içindedir.
+
+## 2026-12-09 — 24 Saatte 10 Milyon B1 (`topics/milyon24-b1`)
+- Cartoon motoru, Furkan sesi (10 satır + ElevenLabs kelime zaman sidecar'ları), seri kitabı `series/24-saatte-10-milyon/SERIES.md`.
+- Motor: `vayy/voice.py` sidecar kelime zamanları; SFX `notify`, `fabric`, `city`; QA için sahne düzeyi `beats`; konu bazlı `qa.duration_range`.
+- Final QA GEÇTİ 21/22 (isteğe bağlı döngü benzerliği kaldı). İlk build 4.504 sn (plate 4.181 sn), cache'li yeniden build 215–427 sn.

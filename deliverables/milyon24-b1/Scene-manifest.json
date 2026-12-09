@@ -1,0 +1,1573 @@
+{
+  "schema": 1,
+  "topic": "milyon24-b1",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "bakiye",
+      "from_frame": 0,
+      "until_frame": 73,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Bakiye.tsx",
+        "seed": 11,
+        "renderCost": 1.2,
+        "src": "current/2c637cea4722ed706caa0c7d9a4796f6fe74ac406a43065a038f68c46f07a17d.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.12,
+          "end": 3.464,
+          "text": "Sabah uyandığında banka hesabına on milyon lira yatırılmıştı.",
+          "tts": "Sabah uyandığında banka hesabına on milyon lira yatırılmıştı.",
+          "words": [
+            {
+              "text": "Sabah",
+              "start": 0.12,
+              "end": 0.457
+            },
+            {
+              "text": "uyandığında",
+              "start": 0.48,
+              "end": 1.014
+            },
+            {
+              "text": "banka",
+              "start": 1.072,
+              "end": 1.327
+            },
+            {
+              "text": "hesabına",
+              "start": 1.362,
+              "end": 1.769
+            },
+            {
+              "text": "on",
+              "start": 1.827,
+              "end": 1.954
+            },
+            {
+              "text": "milyon",
+              "start": 2.001,
+              "end": 2.279
+            },
+            {
+              "text": "lira",
+              "start": 2.326,
+              "end": 2.488
+            },
+            {
+              "text": "yatırılmıştı.",
+              "start": 2.523,
+              "end": 3.464
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 30,
+          "words": [
+            {
+              "text": "Sabah",
+              "from": 4,
+              "to": 14,
+              "style": "plain"
+            },
+            {
+              "text": "uyandığında",
+              "from": 14,
+              "to": 30,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 30,
+          "to": 67,
+          "words": [
+            {
+              "text": "banka",
+              "from": 32,
+              "to": 40,
+              "style": "plain"
+            },
+            {
+              "text": "hesabına",
+              "from": 41,
+              "to": 53,
+              "style": "plain"
+            },
+            {
+              "text": "on",
+              "from": 55,
+              "to": 59,
+              "style": "gold"
+            },
+            {
+              "text": "milyon",
+              "from": 60,
+              "to": 68,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 67,
+          "to": 111,
+          "words": [
+            {
+              "text": "lira",
+              "from": 70,
+              "to": 75,
+              "style": "gold"
+            },
+            {
+              "text": "yatırılmıştı.",
+              "from": 76,
+              "to": 104,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "notify",
+          "t": 0.08
+        },
+        {
+          "type": "cash",
+          "t": 0.5
+        },
+        {
+          "type": "impact",
+          "t": 0.5
+        },
+        {
+          "type": "whoosh",
+          "t": 1.97
+        },
+        {
+          "type": "fabric",
+          "t": 2.27
+        },
+        {
+          "type": "city",
+          "t": 2.22
+        }
+      ]
+    },
+    {
+      "id": "uyanis",
+      "from_frame": 65,
+      "until_frame": 186,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Uyanis.tsx",
+        "seed": 12,
+        "renderCost": 1.3,
+        "src": "current/0ee9e68bc527894937041b3a27a2ba8ff5d486672e8a4e72610ffc9fe15afbae.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.12,
+          "end": 3.464,
+          "text": "Sabah uyandığında banka hesabına on milyon lira yatırılmıştı.",
+          "tts": "Sabah uyandığında banka hesabına on milyon lira yatırılmıştı.",
+          "words": [
+            {
+              "text": "Sabah",
+              "start": 0.12,
+              "end": 0.457
+            },
+            {
+              "text": "uyandığında",
+              "start": 0.48,
+              "end": 1.014
+            },
+            {
+              "text": "banka",
+              "start": 1.072,
+              "end": 1.327
+            },
+            {
+              "text": "hesabına",
+              "start": 1.362,
+              "end": 1.769
+            },
+            {
+              "text": "on",
+              "start": 1.827,
+              "end": 1.954
+            },
+            {
+              "text": "milyon",
+              "start": 2.001,
+              "end": 2.279
+            },
+            {
+              "text": "lira",
+              "start": 2.326,
+              "end": 2.488
+            },
+            {
+              "text": "yatırılmıştı.",
+              "start": 2.523,
+              "end": 3.464
+            }
+          ]
+        },
+        {
+          "id": "mesaj",
+          "start": 3.764,
+          "end": 7.758,
+          "text": "Tam parayı kimin gönderdiğini düşünürken, telefonuna bir mesaj geldi.",
+          "tts": "Tam parayı kimin gönderdiğini düşünürken, telefonuna bir mesaj geldi.",
+          "words": [
+            {
+              "text": "Tam",
+              "start": 3.764,
+              "end": 4.019
+            },
+            {
+              "text": "parayı",
+              "start": 4.089,
+              "end": 4.368
+            },
+            {
+              "text": "kimin",
+              "start": 4.403,
+              "end": 4.658
+            },
+            {
+              "text": "gönderdiğini",
+              "start": 4.693,
+              "end": 5.285
+            },
+            {
+              "text": "düşünürken,",
+              "start": 5.32,
+              "end": 5.993
+            },
+            {
+              "text": "telefonuna",
+              "start": 6.04,
+              "end": 6.55
+            },
+            {
+              "text": "bir",
+              "start": 6.597,
+              "end": 6.701
+            },
+            {
+              "text": "mesaj",
+              "start": 6.748,
+              "end": 7.096
+            },
+            {
+              "text": "geldi.",
+              "start": 7.143,
+              "end": 7.758
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 30,
+          "to": 67,
+          "words": [
+            {
+              "text": "banka",
+              "from": 32,
+              "to": 40,
+              "style": "plain"
+            },
+            {
+              "text": "hesabına",
+              "from": 41,
+              "to": 53,
+              "style": "plain"
+            },
+            {
+              "text": "on",
+              "from": 55,
+              "to": 59,
+              "style": "gold"
+            },
+            {
+              "text": "milyon",
+              "from": 60,
+              "to": 68,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 67,
+          "to": 111,
+          "words": [
+            {
+              "text": "lira",
+              "from": 70,
+              "to": 75,
+              "style": "gold"
+            },
+            {
+              "text": "yatırılmıştı.",
+              "from": 76,
+              "to": 104,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 111,
+          "to": 138,
+          "words": [
+            {
+              "text": "Tam",
+              "from": 113,
+              "to": 121,
+              "style": "plain"
+            },
+            {
+              "text": "parayı",
+              "from": 123,
+              "to": 131,
+              "style": "plain"
+            },
+            {
+              "text": "kimin",
+              "from": 132,
+              "to": 140,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 138,
+          "to": 157,
+          "words": [
+            {
+              "text": "gönderdiğini",
+              "from": 141,
+              "to": 159,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 157,
+          "to": 179,
+          "words": [
+            {
+              "text": "düşünürken,",
+              "from": 160,
+              "to": 180,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 179,
+          "to": 200,
+          "words": [
+            {
+              "text": "telefonuna",
+              "from": 181,
+              "to": 196,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 198,
+              "to": 201,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "fabric",
+          "t": 2.27
+        },
+        {
+          "type": "city",
+          "t": 2.22
+        },
+        {
+          "type": "glitch",
+          "t": 5.89
+        }
+      ]
+    },
+    {
+      "id": "mesaj",
+      "from_frame": 177,
+      "until_frame": 403,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Mesaj.tsx",
+        "seed": 13,
+        "renderCost": 1.1,
+        "src": "current/be5c460200b22b9352b81baa747559bc024f3a9985321c6b6469da0199ee6f3a.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "mesaj",
+          "start": 3.764,
+          "end": 7.758,
+          "text": "Tam parayı kimin gönderdiğini düşünürken, telefonuna bir mesaj geldi.",
+          "tts": "Tam parayı kimin gönderdiğini düşünürken, telefonuna bir mesaj geldi.",
+          "words": [
+            {
+              "text": "Tam",
+              "start": 3.764,
+              "end": 4.019
+            },
+            {
+              "text": "parayı",
+              "start": 4.089,
+              "end": 4.368
+            },
+            {
+              "text": "kimin",
+              "start": 4.403,
+              "end": 4.658
+            },
+            {
+              "text": "gönderdiğini",
+              "start": 4.693,
+              "end": 5.285
+            },
+            {
+              "text": "düşünürken,",
+              "start": 5.32,
+              "end": 5.993
+            },
+            {
+              "text": "telefonuna",
+              "start": 6.04,
+              "end": 6.55
+            },
+            {
+              "text": "bir",
+              "start": 6.597,
+              "end": 6.701
+            },
+            {
+              "text": "mesaj",
+              "start": 6.748,
+              "end": 7.096
+            },
+            {
+              "text": "geldi.",
+              "start": 7.143,
+              "end": 7.758
+            }
+          ]
+        },
+        {
+          "id": "kural",
+          "start": 8.058,
+          "end": 12.934000000000001,
+          "text": "Bu para senin. Ama önümüzdeki yirmi dört saat boyunca, söylediğim her şeyi yapacaksın.",
+          "tts": "Bu para senin. Ama önümüzdeki yirmi dört saat boyunca, söylediğim her şeyi yapacaksın.",
+          "words": [
+            {
+              "text": "Bu",
+              "start": 8.058,
+              "end": 8.221
+            },
+            {
+              "text": "para",
+              "start": 8.267,
+              "end": 8.453
+            },
+            {
+              "text": "senin.",
+              "start": 8.499,
+              "end": 8.882
+            },
+            {
+              "text": "Ama",
+              "start": 9.161,
+              "end": 9.37
+            },
+            {
+              "text": "önümüzdeki",
+              "start": 9.405,
+              "end": 9.916
+            },
+            {
+              "text": "yirmi",
+              "start": 9.95,
+              "end": 10.183
+            },
+            {
+              "text": "dört",
+              "start": 10.217,
+              "end": 10.392
+            },
+            {
+              "text": "saat",
+              "start": 10.426,
+              "end": 10.635
+            },
+            {
+              "text": "boyunca,",
+              "start": 10.693,
+              "end": 11.158
+            },
+            {
+              "text": "söylediğim",
+              "start": 11.228,
+              "end": 11.692
+            },
+            {
+              "text": "her",
+              "start": 11.75,
+              "end": 11.854
+            },
+            {
+              "text": "şeyi",
+              "start": 11.924,
+              "end": 12.098
+            },
+            {
+              "text": "yapacaksın.",
+              "start": 12.121,
+              "end": 12.934
+            }
+          ]
+        },
+        {
+          "id": "gorev",
+          "start": 13.284,
+          "end": 14.584000000000001,
+          "text": "İlk görevin basit.",
+          "tts": "İlk görevin basit.",
+          "words": [
+            {
+              "text": "İlk",
+              "start": 13.284,
+              "end": 13.481
+            },
+            {
+              "text": "görevin",
+              "start": 13.539,
+              "end": 13.864
+            },
+            {
+              "text": "basit.",
+              "start": 13.923,
+              "end": 14.584
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 157,
+          "to": 179,
+          "words": [
+            {
+              "text": "düşünürken,",
+              "from": 160,
+              "to": 180,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 179,
+          "to": 200,
+          "words": [
+            {
+              "text": "telefonuna",
+              "from": 181,
+              "to": 196,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 198,
+              "to": 201,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 200,
+          "to": 239,
+          "words": [
+            {
+              "text": "mesaj",
+              "from": 202,
+              "to": 213,
+              "style": "accent"
+            },
+            {
+              "text": "geldi.",
+              "from": 214,
+              "to": 233,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 239,
+          "to": 272,
+          "words": [
+            {
+              "text": "Bu",
+              "from": 242,
+              "to": 247,
+              "style": "plain"
+            },
+            {
+              "text": "para",
+              "from": 248,
+              "to": 254,
+              "style": "plain"
+            },
+            {
+              "text": "senin.",
+              "from": 255,
+              "to": 266,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 272,
+          "to": 296,
+          "words": [
+            {
+              "text": "Ama",
+              "from": 275,
+              "to": 281,
+              "style": "plain"
+            },
+            {
+              "text": "önümüzdeki",
+              "from": 282,
+              "to": 297,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 296,
+          "to": 318,
+          "words": [
+            {
+              "text": "yirmi",
+              "from": 298,
+              "to": 305,
+              "style": "accent"
+            },
+            {
+              "text": "dört",
+              "from": 307,
+              "to": 312,
+              "style": "accent"
+            },
+            {
+              "text": "saat",
+              "from": 313,
+              "to": 319,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 318,
+          "to": 334,
+          "words": [
+            {
+              "text": "boyunca,",
+              "from": 321,
+              "to": 335,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 334,
+          "to": 361,
+          "words": [
+            {
+              "text": "söylediğim",
+              "from": 337,
+              "to": 351,
+              "style": "plain"
+            },
+            {
+              "text": "her",
+              "from": 352,
+              "to": 356,
+              "style": "accent"
+            },
+            {
+              "text": "şeyi",
+              "from": 358,
+              "to": 363,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 361,
+          "to": 396,
+          "words": [
+            {
+              "text": "yapacaksın.",
+              "from": 364,
+              "to": 388,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 396,
+          "to": 441,
+          "words": [
+            {
+              "text": "İlk",
+              "from": 399,
+              "to": 404,
+              "style": "plain"
+            },
+            {
+              "text": "görevin",
+              "from": 406,
+              "to": 416,
+              "style": "plain"
+            },
+            {
+              "text": "basit.",
+              "from": 418,
+              "to": 438,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "notify",
+          "t": 6.748
+        },
+        {
+          "type": "pop",
+          "t": 8.108
+        },
+        {
+          "type": "pop",
+          "t": 9.161
+        },
+        {
+          "type": "ticks",
+          "t": 10.426
+        },
+        {
+          "type": "heartbeat",
+          "t": 12.05
+        },
+        {
+          "type": "whoosh",
+          "t": 12.934
+        },
+        {
+          "type": "city",
+          "t": 13.134
+        }
+      ]
+    },
+    {
+      "id": "gorev",
+      "from_frame": 394,
+      "until_frame": 593,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Meydan.tsx",
+        "seed": 14,
+        "renderCost": 1.6,
+        "src": "current/a9349ac30c31ede6b4d21f688d94a044c1fd2f82d0a5060544ed168fd9466cc3.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "gorev",
+          "start": 13.284,
+          "end": 14.584000000000001,
+          "text": "İlk görevin basit.",
+          "tts": "İlk görevin basit.",
+          "words": [
+            {
+              "text": "İlk",
+              "start": 13.284,
+              "end": 13.481
+            },
+            {
+              "text": "görevin",
+              "start": 13.539,
+              "end": 13.864
+            },
+            {
+              "text": "basit.",
+              "start": 13.923,
+              "end": 14.584
+            }
+          ]
+        },
+        {
+          "id": "canta",
+          "start": 14.784,
+          "end": 19.103,
+          "text": "Telefonunu siyah bir çantaya koy ve meydandaki kırmızı bankın altına bırak.",
+          "tts": "Telefonunu siyah bir çantaya koy ve meydandaki kırmızı bankın altına bırak.",
+          "words": [
+            {
+              "text": "Telefonunu",
+              "start": 14.784,
+              "end": 15.411
+            },
+            {
+              "text": "siyah",
+              "start": 15.469,
+              "end": 15.701
+            },
+            {
+              "text": "bir",
+              "start": 15.748,
+              "end": 15.899
+            },
+            {
+              "text": "çantaya",
+              "start": 15.945,
+              "end": 16.328
+            },
+            {
+              "text": "koy",
+              "start": 16.375,
+              "end": 16.56
+            },
+            {
+              "text": "ve",
+              "start": 16.607,
+              "end": 16.711
+            },
+            {
+              "text": "meydandaki",
+              "start": 16.781,
+              "end": 17.35
+            },
+            {
+              "text": "kırmızı",
+              "start": 17.408,
+              "end": 17.779
+            },
+            {
+              "text": "bankın",
+              "start": 17.814,
+              "end": 18.128
+            },
+            {
+              "text": "altına",
+              "start": 18.197,
+              "end": 18.499
+            },
+            {
+              "text": "bırak.",
+              "start": 18.546,
+              "end": 19.103
+            }
+          ]
+        },
+        {
+          "id": "foto",
+          "start": 19.553,
+          "end": 21.829,
+          "text": "Ama mesajın sonunda bir fotoğraf vardı.",
+          "tts": "Ama mesajın sonunda bir fotoğraf vardı.",
+          "words": [
+            {
+              "text": "Ama",
+              "start": 19.553,
+              "end": 19.797
+            },
+            {
+              "text": "mesajın",
+              "start": 19.832,
+              "end": 20.203
+            },
+            {
+              "text": "sonunda",
+              "start": 20.25,
+              "end": 20.598
+            },
+            {
+              "text": "bir",
+              "start": 20.621,
+              "end": 20.714
+            },
+            {
+              "text": "fotoğraf",
+              "start": 20.737,
+              "end": 21.144
+            },
+            {
+              "text": "vardı.",
+              "start": 21.19,
+              "end": 21.829
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 361,
+          "to": 396,
+          "words": [
+            {
+              "text": "yapacaksın.",
+              "from": 364,
+              "to": 388,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 396,
+          "to": 441,
+          "words": [
+            {
+              "text": "İlk",
+              "from": 399,
+              "to": 404,
+              "style": "plain"
+            },
+            {
+              "text": "görevin",
+              "from": 406,
+              "to": 416,
+              "style": "plain"
+            },
+            {
+              "text": "basit.",
+              "from": 418,
+              "to": 438,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 441,
+          "to": 476,
+          "words": [
+            {
+              "text": "Telefonunu",
+              "from": 444,
+              "to": 462,
+              "style": "plain"
+            },
+            {
+              "text": "siyah",
+              "from": 464,
+              "to": 471,
+              "style": "accent"
+            },
+            {
+              "text": "bir",
+              "from": 472,
+              "to": 477,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 476,
+          "to": 501,
+          "words": [
+            {
+              "text": "çantaya",
+              "from": 478,
+              "to": 490,
+              "style": "accent"
+            },
+            {
+              "text": "koy",
+              "from": 491,
+              "to": 497,
+              "style": "plain"
+            },
+            {
+              "text": "ve",
+              "from": 498,
+              "to": 501,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 501,
+          "to": 544,
+          "words": [
+            {
+              "text": "meydandaki",
+              "from": 503,
+              "to": 520,
+              "style": "plain"
+            },
+            {
+              "text": "kırmızı",
+              "from": 522,
+              "to": 533,
+              "style": "accent"
+            },
+            {
+              "text": "bankın",
+              "from": 534,
+              "to": 544,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 544,
+          "to": 584,
+          "words": [
+            {
+              "text": "altına",
+              "from": 546,
+              "to": 555,
+              "style": "plain"
+            },
+            {
+              "text": "bırak.",
+              "from": 556,
+              "to": 573,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 584,
+          "to": 605,
+          "words": [
+            {
+              "text": "Ama",
+              "from": 587,
+              "to": 594,
+              "style": "plain"
+            },
+            {
+              "text": "mesajın",
+              "from": 595,
+              "to": 606,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "city",
+          "t": 13.134
+        },
+        {
+          "type": "footstep",
+          "t": 16.375
+        },
+        {
+          "type": "light",
+          "t": 18.546
+        },
+        {
+          "type": "glitch",
+          "t": 19.453
+        }
+      ]
+    },
+    {
+      "id": "fotograf",
+      "from_frame": 584,
+      "until_frame": 743,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Fotograf.tsx",
+        "seed": 15,
+        "renderCost": 1.3,
+        "src": "current/66c7f92fd245d307fc7e1eb8ee7ed68f0bc0cbd989bbde897c4708e0dd09b071.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "foto",
+          "start": 19.553,
+          "end": 21.829,
+          "text": "Ama mesajın sonunda bir fotoğraf vardı.",
+          "tts": "Ama mesajın sonunda bir fotoğraf vardı.",
+          "words": [
+            {
+              "text": "Ama",
+              "start": 19.553,
+              "end": 19.797
+            },
+            {
+              "text": "mesajın",
+              "start": 19.832,
+              "end": 20.203
+            },
+            {
+              "text": "sonunda",
+              "start": 20.25,
+              "end": 20.598
+            },
+            {
+              "text": "bir",
+              "start": 20.621,
+              "end": 20.714
+            },
+            {
+              "text": "fotoğraf",
+              "start": 20.737,
+              "end": 21.144
+            },
+            {
+              "text": "vardı.",
+              "start": 21.19,
+              "end": 21.829
+            }
+          ]
+        },
+        {
+          "id": "oda",
+          "start": 22.079,
+          "end": 24.169,
+          "text": "Az önce uyuduğun odanın fotoğrafı.",
+          "tts": "Az önce uyuduğun odanın fotoğrafı.",
+          "words": [
+            {
+              "text": "Az",
+              "start": 22.079,
+              "end": 22.265
+            },
+            {
+              "text": "önce",
+              "start": 22.346,
+              "end": 22.532
+            },
+            {
+              "text": "uyuduğun",
+              "start": 22.578,
+              "end": 22.938
+            },
+            {
+              "text": "odanın",
+              "start": 22.996,
+              "end": 23.263
+            },
+            {
+              "text": "fotoğrafı.",
+              "start": 23.298,
+              "end": 24.169
+            }
+          ]
+        },
+        {
+          "id": "karar",
+          "start": 24.669,
+          "end": 25.923000000000002,
+          "text": "Şimdi karar senin.",
+          "tts": "Şimdi karar senin.",
+          "words": [
+            {
+              "text": "Şimdi",
+              "start": 24.669,
+              "end": 24.982
+            },
+            {
+              "text": "karar",
+              "start": 25.029,
+              "end": 25.308
+            },
+            {
+              "text": "senin.",
+              "start": 25.366,
+              "end": 25.923
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 584,
+          "to": 605,
+          "words": [
+            {
+              "text": "Ama",
+              "from": 587,
+              "to": 594,
+              "style": "plain"
+            },
+            {
+              "text": "mesajın",
+              "from": 595,
+              "to": 606,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 605,
+          "to": 620,
+          "words": [
+            {
+              "text": "sonunda",
+              "from": 608,
+              "to": 618,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 619,
+              "to": 621,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 620,
+          "to": 660,
+          "words": [
+            {
+              "text": "fotoğraf",
+              "from": 622,
+              "to": 634,
+              "style": "accent"
+            },
+            {
+              "text": "vardı.",
+              "from": 636,
+              "to": 655,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 660,
+          "to": 697,
+          "words": [
+            {
+              "text": "Az",
+              "from": 662,
+              "to": 668,
+              "style": "plain"
+            },
+            {
+              "text": "önce",
+              "from": 670,
+              "to": 676,
+              "style": "plain"
+            },
+            {
+              "text": "uyuduğun",
+              "from": 677,
+              "to": 688,
+              "style": "accent"
+            },
+            {
+              "text": "odanın",
+              "from": 690,
+              "to": 698,
+              "style": "accent"
+            }
+          ]
+        },
+        {
+          "from": 697,
+          "to": 736,
+          "words": [
+            {
+              "text": "fotoğrafı.",
+              "from": 699,
+              "to": 725,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 738,
+          "to": 788,
+          "words": [
+            {
+              "text": "Şimdi",
+              "from": 740,
+              "to": 749,
+              "style": "plain"
+            },
+            {
+              "text": "karar",
+              "from": 751,
+              "to": 759,
+              "style": "accent"
+            },
+            {
+              "text": "senin.",
+              "from": 761,
+              "to": 778,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "notify",
+          "t": 20.637
+        },
+        {
+          "type": "shutter",
+          "t": 20.937
+        },
+        {
+          "type": "heartbeat",
+          "t": 22.179
+        },
+        {
+          "type": "heartbeat",
+          "t": 23.029
+        },
+        {
+          "type": "wind",
+          "t": 22.079
+        },
+        {
+          "type": "impact",
+          "t": 23.298
+        },
+        {
+          "type": "riser",
+          "t": 23.769
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "from_frame": 734,
+      "until_frame": 950,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Karar.tsx",
+        "seed": 16,
+        "renderCost": 1.4,
+        "src": "current/603694753f383f98530c3c6c9746edf6e573c7a8aab164bced3f2a64cb36ef08.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "karar",
+          "start": 24.669,
+          "end": 25.923000000000002,
+          "text": "Şimdi karar senin.",
+          "tts": "Şimdi karar senin.",
+          "words": [
+            {
+              "text": "Şimdi",
+              "start": 24.669,
+              "end": 24.982
+            },
+            {
+              "text": "karar",
+              "start": 25.029,
+              "end": 25.308
+            },
+            {
+              "text": "senin.",
+              "start": 25.366,
+              "end": 25.923
+            }
+          ]
+        },
+        {
+          "id": "secim",
+          "start": 26.273000000000003,
+          "end": 28.456000000000003,
+          "text": "A: Görevi yerine getir. B: Polisi ara.",
+          "tts": "A: Görevi yerine getir. B: Polisi ara.",
+          "words": [
+            {
+              "text": "A:",
+              "start": 26.273,
+              "end": 26.447
+            },
+            {
+              "text": "Görevi",
+              "start": 26.47,
+              "end": 26.761
+            },
+            {
+              "text": "yerine",
+              "start": 26.795,
+              "end": 27.062
+            },
+            {
+              "text": "getir.",
+              "start": 27.097,
+              "end": 27.388
+            },
+            {
+              "text": "B:",
+              "start": 27.411,
+              "end": 27.573
+            },
+            {
+              "text": "Polisi",
+              "start": 27.597,
+              "end": 27.922
+            },
+            {
+              "text": "ara.",
+              "start": 27.968,
+              "end": 28.456
+            }
+          ]
+        },
+        {
+          "id": "cta",
+          "start": 28.856,
+          "end": 30.342000000000002,
+          "text": "Kararını yorumlara yaz.",
+          "tts": "Kararını yorumlara yaz.",
+          "words": [
+            {
+              "text": "Kararını",
+              "start": 28.856,
+              "end": 29.367
+            },
+            {
+              "text": "yorumlara",
+              "start": 29.402,
+              "end": 29.808
+            },
+            {
+              "text": "yaz.",
+              "start": 29.843,
+              "end": 30.342
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 697,
+          "to": 736,
+          "words": [
+            {
+              "text": "fotoğrafı.",
+              "from": 699,
+              "to": 725,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 738,
+          "to": 788,
+          "words": [
+            {
+              "text": "Şimdi",
+              "from": 740,
+              "to": 749,
+              "style": "plain"
+            },
+            {
+              "text": "karar",
+              "from": 751,
+              "to": 759,
+              "style": "accent"
+            },
+            {
+              "text": "senin.",
+              "from": 761,
+              "to": 778,
+              "style": "accent"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "impact",
+          "t": 26.273
+        },
+        {
+          "type": "impact",
+          "t": 27.411
+        },
+        {
+          "type": "tick",
+          "t": 28.856
+        }
+      ]
+    }
+  ]
+}

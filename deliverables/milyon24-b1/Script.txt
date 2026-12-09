@@ -1,0 +1,40 @@
+Hesabına 10 Milyon Yattı… Sonra Bu Fotoğraf Geldi 😨 | 24 Saatte 10 Milyon #1
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 31.7 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.12 – 00:03.46]  Sabah uyandığında banka hesabına on milyon lira yatırılmıştı.
+      sahne: bakiye — 0-2 sn: karanlık yatak odası, komodindeki telefon ekranı aniden 10.000.000 TL bakiye gösterir, hızlı push-in ve vuruş
+[00:03.76 – 00:07.76]  Tam parayı kimin gönderdiğini düşünürken, telefonuna bir mesaj geldi.
+      sahne: uyanis — Emre yatakta doğrulur, şaşkınlık, telefona tekrar bakar; sabah ışığı panjurdan
+[00:08.06 – 00:12.93]  Bu para senin. Ama önümüzdeki yirmi dört saat boyunca, söylediğim her şeyi yapacaksın.
+      sahne: mesaj — Bilinmeyen numaradan mesaj, 24:00:00 geri sayım başlar; omuz üstü çekim
+[00:13.28 – 00:14.58]  İlk görevin basit.
+      sahne: gorev — Sabah sisi içinde Türk şehir meydanı, kırmızı bank, siyah çanta; vinç çekimi
+[00:14.78 – 00:19.10]  Telefonunu siyah bir çantaya koy ve meydandaki kırmızı bankın altına bırak.
+      sahne: gorev — Sabah sisi içinde Türk şehir meydanı, kırmızı bank, siyah çanta; vinç çekimi
+[00:19.55 – 00:21.83]  Ama mesajın sonunda bir fotoğraf vardı.
+      sahne: fotograf — Telefona uyurken çekilmiş oda fotoğrafı gelir; kamera yavaşça karanlık pencereye döner
+[00:22.08 – 00:24.17]  Az önce uyuduğun odanın fotoğrafı.
+      sahne: fotograf — Telefona uyurken çekilmiş oda fotoğrafı gelir; kamera yavaşça karanlık pencereye döner
+[00:24.67 – 00:25.92]  Şimdi karar senin.
+      sahne: karar — Bölünmüş ekran: A çanta ile meydana yürüyüş / B 155 arama, mavi-kırmızı ışık; büyük A ve B
+[00:26.27 – 00:28.46]  A: Görevi yerine getir. B: Polisi ara.
+      sahne: karar — Bölünmüş ekran: A çanta ile meydana yürüyüş / B 155 arama, mavi-kırmızı ışık; büyük A ve B
+[00:28.86 – 00:30.34]  Kararını yorumlara yaz.
+      sahne: karar — Bölünmüş ekran: A çanta ile meydana yürüyüş / B 155 arama, mavi-kırmızı ışık; büyük A ve B
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:02.43  bakiye          [cartoon]  geçiş: cut  0-2 sn: karanlık yatak odası, komodindeki telefon ekranı aniden 10.000.000 TL bakiye gösterir, hızlı push-in ve vuruş
+00:02.17 – 00:06.20  uyanis          [cartoon]  geçiş: whip  Emre yatakta doğrulur, şaşkınlık, telefona tekrar bakar; sabah ışığı panjurdan
+00:05.90 – 00:13.43  mesaj           [cartoon]  geçiş: glitch  Bilinmeyen numaradan mesaj, 24:00:00 geri sayım başlar; omuz üstü çekim
+00:13.13 – 00:19.77  gorev           [cartoon]  geçiş: whip  Sabah sisi içinde Türk şehir meydanı, kırmızı bank, siyah çanta; vinç çekimi
+00:19.47 – 00:24.77  fotograf        [cartoon]  geçiş: glitch  Telefona uyurken çekilmiş oda fotoğrafı gelir; kamera yavaşça karanlık pencereye döner
+00:24.47 – 00:31.67  karar           [cartoon]  geçiş: flash  Bölünmüş ekran: A çanta ile meydana yürüyüş / B 155 arama, mavi-kırmızı ışık; büyük A ve B
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 92 BPM · Re minör
+Miks: {"integrated_lufs": -14.01, "true_peak_dbtp": -1.71, "voice_lufs": -16.0, "music_under_voice_db": 10.5}

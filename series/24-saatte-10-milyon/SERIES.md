@@ -57,7 +57,8 @@ en çok seçilen yol bir sonraki bölümün hikâyesidir. Seçim kaydedilmeden y
 | B2 | izleyici seçimine göre | | | | |
 
 ## İzleyici seçimleri
-- B1: (yayın sonrası yorum sayımı buraya yazılır — henüz yayınlanmadı)
+- B1 (render 2026-12-09, QA GEÇTİ 21/22, 31,7 sn; yayınlanmadı): yorum sayımı yayından sonra buraya yazılır.
+- B1 teknik: plate render 4.181 sn (6 sahne, CPU swangle, 4 çekirdek); A/B ve CTA satırlarında altyazı kapalı (ekrandaki etiketler taşır); sahne içi kesmeler topic `beats` alanında.
 
 ## Sonraki bölüm için yeniden kullanım
 - Yeni bölüm: `topics/milyon24-bN/` oluştur, `cartoon/lib/` klasörünü B1'den kopyala (sahne cache'i konu
