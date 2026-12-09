@@ -54,11 +54,13 @@
     {
       "id": "secim",
       "text": "{g:A:} Görevi yerine getir. {B:} Polisi ara.",
-      "pause_after": 0.4
+      "pause_after": 0.4,
+      "captions": false
     },
     {
       "id": "cta",
-      "text": "Kararını {yorumlara} yaz."
+      "text": "Kararını {yorumlara} yaz.",
+      "captions": false
     }
   ],
   "scenes": [
