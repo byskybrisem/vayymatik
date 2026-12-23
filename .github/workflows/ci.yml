@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        module: [test_voice_words, test_cartoon, test_cartoon_parallel, test_composite_parallel, test_qa_audit_reuse, test_scene_deps, test_ci_contract]
+        module: [test_voice_words, test_scene_beats, test_cartoon, test_cartoon_parallel, test_composite_parallel, test_qa_audit_reuse, test_scene_deps, test_ci_contract]
     steps:
       - uses: actions/checkout@v5
         with:
