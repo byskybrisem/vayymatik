@@ -97,6 +97,8 @@ def build_scenes(topic: dict, res: Resolver, fps: int) -> list[dict]:
             "transitionIn": tr,
             "props": _convert(copy.deepcopy(s.get("props", {})), res, start, fps),
         })
+        if s.get("beats"):  # yazarın bildirdiği sahne içi kesme/vurgu kareleri (yerel kare); yalnız QA, plate'e girmez
+            out[-1]["beats"] = [int(b) for b in s["beats"]]
     # geçiş sırasında önceki sahne alttan görünmeye devam etsin
     for a, b in zip(out, out[1:]):
         need = b["from"] + max(0, b["transitionIn"]["dur"]) - a["from"]
@@ -112,7 +114,7 @@ def visual_events(scenes: list[dict], fps: int) -> list[float]:
     ev = set()
     for s in scenes:
         ev.add(s["from"] / fps)
-        for k in s["props"].get("beats", []):
+        for k in list(s["props"].get("beats", [])) + list(s.get("beats", [])):
             ev.add((s["from"] + k) / fps)
         for t in s["props"].get("titles", []):
             ev.add((s["from"] + t["from"]) / fps)

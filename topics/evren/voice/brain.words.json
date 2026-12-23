@@ -1,0 +1,37 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_v4",
+ "voice_id": "WxzalgG0j2cVO7dNY5bf",
+ "words": [
+  {
+   "text": "Sonra",
+   "start": 0.19,
+   "end": 0.39
+  },
+  {
+   "text": "hepsini,",
+   "start": 0.47,
+   "end": 1.19
+  },
+  {
+   "text": "tek",
+   "start": 1.31,
+   "end": 1.43
+  },
+  {
+   "text": "bir",
+   "start": 1.51,
+   "end": 1.59
+  },
+  {
+   "text": "beyne",
+   "start": 1.63,
+   "end": 1.91
+  },
+  {
+   "text": "bağladın.",
+   "start": 1.95,
+   "end": 2.57
+  }
+ ]
+}

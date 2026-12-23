@@ -1,0 +1,47 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_v4",
+ "voice_id": "WxzalgG0j2cVO7dNY5bf",
+ "words": [
+  {
+   "text": "Bir",
+   "start": 0.06,
+   "end": 0.14
+  },
+  {
+   "text": "fikir",
+   "start": 0.18,
+   "end": 0.46
+  },
+  {
+   "text": "düşündün;",
+   "start": 0.5,
+   "end": 1.02
+  },
+  {
+   "text": "sahneler",
+   "start": 1.26,
+   "end": 1.74
+  },
+  {
+   "text": "kuruldu,",
+   "start": 1.82,
+   "end": 2.46
+  },
+  {
+   "text": "kameralar",
+   "start": 2.54,
+   "end": 3.02
+  },
+  {
+   "text": "döndü:",
+   "start": 3.1,
+   "end": 3.74
+  },
+  {
+   "text": "Vayymatik.",
+   "start": 3.82,
+   "end": 4.78
+  }
+ ]
+}

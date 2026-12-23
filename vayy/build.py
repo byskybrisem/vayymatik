@@ -34,6 +34,8 @@ def load_topic(topic_id: str) -> tuple[dict, dict]:
         brand["render"].update(width=1920, height=1080)
         brand["safe"].update(top=90, bottom=88, left=110, right=110)
         brand["captions"].update(centerY=870, maxWidth=1440, fontSize=60)
+    if "fps" in topic:  # konu bazında 30 veya 60
+        brand["render"]["fps"] = topic["fps"]
     v = dict(brand["voice"])
     v.update(topic.get("voice", {}))
     topic["voice"] = v
@@ -110,11 +112,11 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
     bdir = build_dir(topic_id)
     ddir = deliver_dir(topic_id)
 
-    if fps != 30 or (W,H) != ((1920,1080) if topic_id.endswith("@wide") else (1080,1920)):
-        raise ValueError("Üretim yalnızca Full HD / 30 FPS destekler")
+    if fps not in (30, 60) or (W,H) != ((1920,1080) if topic_id.endswith("@wide") else (1080,1920)):
+        raise ValueError("Üretim yalnızca Full HD / 30 veya 60 FPS destekler")
     # 1) Seslendirme
     log("1/8 Seslendirme")
-    if topic_id.removesuffix("@wide") not in {"atolye","rotor-benchmark","redbull","zirve"} and (topic["voice"].get("provider")!="external" or "Dzgub2SzfGvifooR4JMV" not in topic["voice"].get("name","")):
+    if topic_id.removesuffix("@wide") not in {"atolye","rotor-benchmark","redbull","zirve"} and (topic["voice"].get("provider")!="external" or ("Dzgub2SzfGvifooR4JMV" not in topic["voice"].get("name","") and not topic["voice"].get("user_approved_voice"))):
         raise ValueError("Furkan ElevenLabs ses kaydı gerekli")
     with stage(bdir,"voice"):
         lines = synth_lines(topic, bdir / "voice", log=log)
@@ -325,7 +327,7 @@ def mux(topic_id: str) -> Path:
         "-metadata", "artist=VAYYMATİK", str(candidate),
             ], check=True)
         with stage(bdir,"delivery-qa"):
-            validate(candidate, topic_id.endswith("@wide"),round(json.loads((bdir/"build_meta.json").read_text())["total"]*30))
+            validate(candidate, topic_id.endswith("@wide"),round(json.loads((bdir/"build_meta.json").read_text())["total"]*fps), fps)
         with stage(bdir,"delivery"):
             candidate.replace(final)
     return final

@@ -1,0 +1,62 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_v4",
+ "voice_id": "WxzalgG0j2cVO7dNY5bf",
+ "words": [
+  {
+   "text": "Elinde",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "sadece",
+   "start": 0.48,
+   "end": 0.88
+  },
+  {
+   "text": "bir",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "text": "telefon",
+   "start": 1.16,
+   "end": 1.44
+  },
+  {
+   "text": "var.",
+   "start": 1.52,
+   "end": 1.96
+  },
+  {
+   "text": "Kafanın",
+   "start": 2.16,
+   "end": 2.48
+  },
+  {
+   "text": "içinde",
+   "start": 2.56,
+   "end": 2.88
+  },
+  {
+   "text": "ise...",
+   "start": 3.08,
+   "end": 3.6
+  },
+  {
+   "text": "koca",
+   "start": 3.64,
+   "end": 4
+  },
+  {
+   "text": "bir",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "text": "evren.",
+   "start": 4.24,
+   "end": 4.82
+  }
+ ]
+}

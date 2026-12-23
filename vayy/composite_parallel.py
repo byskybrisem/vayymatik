@@ -72,8 +72,8 @@ def plan(topic, workers):
     timeline = json.loads((ENGINE_PUBLIC/"current/timeline.json").read_text())
     if timeline["topic"] != topic or not all(s["type"] == "cartoon" and s["props"].get("src") for s in timeline["scenes"]):
         raise ValueError("Expected prepared native cartoon timeline")
-    if timeline["fps"] != 30 or (timeline["width"],timeline["height"]) not in {(1080,1920),(1920,1080)}:
-        raise ValueError("Expected native full HD, 30 FPS")
+    if timeline["fps"] not in (30, 60) or (timeline["width"],timeline["height"]) not in {(1080,1920),(1920,1080)}:
+        raise ValueError("Expected native full HD, 30 or 60 FPS")
     rngs = ranges(timeline["durationInFrames"], workers)
     crf, preset = brand["render"]["crf"], brand["render"].get("preset", "slow")
     code, keys = identities(timeline, rngs, crf, preset)

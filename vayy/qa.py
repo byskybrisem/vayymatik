@@ -241,7 +241,7 @@ def run_qa(topic_id: str, asr_model: str = "medium") -> bool:
         {"codec": a and a["codec_name"], "sample_rate": a and a["sample_rate"], "channels": a and a["channels"]})
     from .studio.delivery import validate
     try:
-        validate(video, topic_id.endswith("@wide"), expected_frames)
+        validate(video, topic_id.endswith("@wide"), expected_frames, fps)
         add("Full HD, CFR paket zamanları, faststart ve tam decode", True, {})
     except (ValueError, subprocess.CalledProcessError) as error:
         add("Final teslim sözleşmesi", False, {"error": str(error)})

@@ -1,0 +1,42 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_v4",
+ "voice_id": "WxzalgG0j2cVO7dNY5bf",
+ "words": [
+  {
+   "text": "Bir",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "text": "fabrika",
+   "start": 0.28,
+   "end": 0.56
+  },
+  {
+   "text": "hayal",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "text": "ettin,",
+   "start": 0.96,
+   "end": 1.44
+  },
+  {
+   "text": "oyuna",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "text": "dönüştü:",
+   "start": 1.92,
+   "end": 2.56
+  },
+  {
+   "text": "Fabrikatör.",
+   "start": 2.68,
+   "end": 3.51
+  }
+ ]
+}

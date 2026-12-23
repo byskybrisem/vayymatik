@@ -1,0 +1,32 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_v4",
+ "voice_id": "WxzalgG0j2cVO7dNY5bf",
+ "words": [
+  {
+   "text": "Emeğin",
+   "start": 0.07,
+   "end": 0.47
+  },
+  {
+   "text": "her",
+   "start": 0.55,
+   "end": 0.71
+  },
+  {
+   "text": "dakikasını",
+   "start": 0.75,
+   "end": 1.35
+  },
+  {
+   "text": "saydın:",
+   "start": 1.43,
+   "end": 2.07
+  },
+  {
+   "text": "Paytime.",
+   "start": 2.19,
+   "end": 2.78
+  }
+ ]
+}

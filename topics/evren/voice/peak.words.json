@@ -1,0 +1,57 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_v4",
+ "voice_id": "WxzalgG0j2cVO7dNY5bf",
+ "words": [
+  {
+   "text": "Kimse",
+   "start": 0.16,
+   "end": 0.36
+  },
+  {
+   "text": "sana",
+   "start": 0.44,
+   "end": 0.6
+  },
+  {
+   "text": "hazır",
+   "start": 0.68,
+   "end": 0.92
+  },
+  {
+   "text": "bir",
+   "start": 0.96,
+   "end": 1.0
+  },
+  {
+   "text": "dünya",
+   "start": 1.08,
+   "end": 1.4
+  },
+  {
+   "text": "vermedi.",
+   "start": 1.52,
+   "end": 2.28
+  },
+  {
+   "text": "Sen,",
+   "start": 2.44,
+   "end": 2.84
+  },
+  {
+   "text": "kendi",
+   "start": 2.88,
+   "end": 3.08
+  },
+  {
+   "text": "dünyanı",
+   "start": 3.16,
+   "end": 3.56
+  },
+  {
+   "text": "kurdun.",
+   "start": 3.6,
+   "end": 4.11
+  }
+ ]
+}

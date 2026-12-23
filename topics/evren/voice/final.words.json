@@ -1,0 +1,32 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_v4",
+ "voice_id": "WxzalgG0j2cVO7dNY5bf",
+ "words": [
+  {
+   "text": "Ve",
+   "start": 0.15,
+   "end": 0.23
+  },
+  {
+   "text": "bu...",
+   "start": 0.31,
+   "end": 0.87
+  },
+  {
+   "text": "daha",
+   "start": 0.95,
+   "end": 1.11
+  },
+  {
+   "text": "ilk",
+   "start": 1.27,
+   "end": 1.43
+  },
+  {
+   "text": "bölüm.",
+   "start": 1.51,
+   "end": 2.02
+  }
+ ]
+}
