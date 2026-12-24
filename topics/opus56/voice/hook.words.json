@@ -5,7 +5,7 @@
  "words": [
   {
    "text": "Bu",
-   "start": 0.0,
+   "start": 0.065,
    "end": 0.174
   },
   {
@@ -48,5 +48,6 @@
    "start": 2.577,
    "end": 3.251
   }
- ]
+ ],
+ "first_word_onset": "ölçülen ses başlangıcı (-38 dBFS)"
 }

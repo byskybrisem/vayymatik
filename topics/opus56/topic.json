@@ -5,7 +5,7 @@
  "voice": {
   "provider": "external",
   "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
-  "lead_in": 0.3,
+  "lead_in": 0.365,
   "tail": 1.7
  },
  "foreign_words": [
@@ -16,52 +16,52 @@
  "lines": [
   {
    "id": "hook",
-   "text": "Bu yapbozu bir {yapay zekâ} çözdü. Fareyle, {tek başına}.",
-   "pause_after": 0.35
+   "text": "Bu yapbozu bir {g:yapay zekâ} çözdü. Fareyle, {g:tek başına}.",
+   "pause_after": 0.414
   },
   {
    "id": "skor",
-   "text": "{g:Beş} denemenin {g:beşinde} de bitirdi. Önceki sürüm ise {hiç} bitiremedi.",
-   "pause_after": 0.6
+   "text": "{g:Beş} denemenin {g:beşinde} de bitirdi. Önceki sürüm ise {g:hiç} bitiremedi.",
+   "pause_after": 0.664
   },
   {
    "id": "isim",
-   "text": "Karşında {g:Claude Opus 5.6|Claude Opus beş nokta altı}! Anthropic'in yeni modeli, {21 Aralık'ta|yirmi bir Aralık'ta} çıktı.",
-   "pause_after": 0.5
+   "text": "Karşında {g:Claude Opus 5.6|Claude Opus beş nokta altı}! Anthropic'in yeni modeli, {g:21 Aralık'ta|yirmi bir Aralık'ta} çıktı.",
+   "pause_after": 0.53
   },
   {
    "id": "kod",
-   "text": "Zorlu bir {kodlama} testinde, selefini {g:on puan} geride bıraktı.",
-   "pause_after": 0.5
+   "text": "Zorlu bir {g:kodlama} testinde, selefini {g:on puan} geride bıraktı.",
+   "pause_after": 0.526
   },
   {
    "id": "devre",
-   "text": "Simülasyonda, {motor} gibi dönen bir {devre kartı} tasarladı.",
-   "pause_after": 0.5
+   "text": "Simülasyonda, {g:motor} gibi dönen bir {g:devre kartı} tasarladı.",
+   "pause_after": 0.542
   },
   {
    "id": "sekoya",
-   "text": "Dev bir sekoyadan {atoma} inen yolculuğu, satır satır {g:kodla} çizdi.",
-   "pause_after": 0.5
+   "text": "Dev bir sekoyadan {g:atoma} inen yolculuğu, satır satır {g:kodla} çizdi.",
+   "pause_after": 0.574
   },
   {
    "id": "pankek",
-   "text": "Kendi {sıvı simülatörünü} yazıp, {g:pankek reklamı} bile çekti.",
-   "pause_after": 0.55
+   "text": "Kendi {g:sıvı simülatörünü} yazıp, {g:pankek reklamı} bile çekti.",
+   "pause_after": 0.626
   },
   {
    "id": "fiyat",
    "text": "Fiyatı mı? {w:Opus 5.5|Opus beş nokta beş} ile {g:aynı}.",
-   "pause_after": 0.55
+   "pause_after": 0.643
   },
   {
    "id": "final",
-   "text": "Peki ya {izlediğin bu video}? Sahnelerini de {g:o kodladı}.",
-   "pause_after": 0.45
+   "text": "Peki ya {g:izlediğin bu video}? Sahnelerini de {g:o kodladı}.",
+   "pause_after": 0.471
   },
   {
    "id": "cta",
-   "text": "Sen ilk {ne yaptırırdın}? {g:Yorumlara} yaz."
+   "text": "Sen ilk {g:ne yaptırırdın}? {g:Yorumlara} yaz."
   }
  ],
  "scenes": [
@@ -1105,37 +1105,47 @@
   {
    "claim": "Opus 5.6 fareyle yapboz testini 5 denemenin 5'inde bitirdi; Opus 5.5 hiç bitiremedi",
    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "accessed": "2026-12-24"
+   "accessed": "2026-12-24",
+   "title": "Anthropic: Claude Opus 5.6 ve Sonnet 5.6 duyurusu"
   },
   {
    "claim": "Opus 5.6 21 Aralık 2026'da duyuruldu",
    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "accessed": "2026-12-24"
+   "accessed": "2026-12-24",
+   "title": "Anthropic: Claude Opus 5.6 ve Sonnet 5.6 duyurusu"
   },
   {
    "claim": "FrontierCode 2.0 Main: Opus 5.6 %57,6; Opus 5.5 %47,3",
    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "accessed": "2026-12-24"
+   "accessed": "2026-12-24",
+   "title": "Anthropic: Claude Opus 5.6 ve Sonnet 5.6 duyurusu"
   },
   {
    "claim": "Motor işlevi gören devre kartı simülasyonda, 5 denemenin 3'ünde tüm kontrolleri geçti",
    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "accessed": "2026-12-24"
+   "accessed": "2026-12-24",
+   "title": "Anthropic: Claude Opus 5.6 ve Sonnet 5.6 duyurusu"
   },
   {
    "claim": "Sekoyadan atoma yakınlaşma ve kendi sıvı simülatörüyle pankek reklamı kodla üretildi",
    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "accessed": "2026-12-24"
+   "accessed": "2026-12-24",
+   "title": "Anthropic: Claude Opus 5.6 ve Sonnet 5.6 duyurusu"
   },
   {
    "claim": "Fiyat Opus 5.5 ile aynı: 1M token için $4 giriş / $20 çıkış",
    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "accessed": "2026-12-24"
+   "accessed": "2026-12-24",
+   "title": "Anthropic: Claude Opus 5.6 ve Sonnet 5.6 duyurusu"
   }
  ],
  "assets_credits": [
   "Inter Display / JetBrains Mono (SIL OFL 1.1)",
   "Yapboz resmi, sıvı simülasyonu, müzik ve efektler: VAYYMATİK için özgün",
   "Cartoon 3D Short skill (MIT)"
- ]
+ ],
+ "overlay": {
+  "vignette": 0.16,
+  "tagsTop": 1346
+ }
 }

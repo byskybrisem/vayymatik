@@ -54,6 +54,7 @@ export type Timeline = {
 	captions: CaptionPage[];
 	disclaimer?: {text: string; from: number; to: number}[];
 	foreignWords?: string[];
+	overlay?: {vignette?: number; tagsTop?: number};
 };
 
 export type ShortProps = {

@@ -94,9 +94,9 @@ const Kod: React.FC<{ data?: Record<string, unknown> }> = () => {
         // difference marker, exact heights
         const k = pop(ff, 85, 9), yo = OLD * U, yn = NEW * U; u.bracket.visible = u.dash.visible = ff >= 85; u.bracket.position.set(0, (yo + yn) / 2, 0.7);
         const [v, h1, h2] = u.bracket.children as THREE.Mesh[]; v.scale.y = Math.max(0.01, (yn - yo) * k); h1.position.set(0.12, ((yn - yo) / 2) * k, 0); h2.position.set(0.12, (-(yn - yo) / 2) * k, 0); u.dash.position.set(0.1, yo, 0.7); u.dash.visible = false;
-        popLetters(u.plus, ff, 80, 1.2, 10, 0.6); u.plus.position.set(-X - 0.05, yn + 0.62, 0.9); u.plus.rotation.y = 0.12 * Math.sin(ff * 0.1);
+        popLetters(u.plus, ff, 80, 1.2, 10, 0.6); u.plus.scale.setScalar(0.86); u.plus.position.set(X - 0.02, yn * 0.5, 1.35); u.plus.rotation.y = 0.12 * Math.sin(ff * 0.1);
         u.puan.visible = false;
-        const p = hop(ff), d = hop(ff + 0.7).sub(hop(ff - 0.7)), tap = B.reduce((z, r) => z + (ff >= r.t ? Math.exp(-(ff - r.t) / 2) : 0), 0);
+        const p = hop(ff); p.y = lerp(p.y, yn + 0.1, smooth((ff - 86) / 10)); p.x += 0.12 * smooth((ff - 86) / 10); const d = hop(ff + 0.7).sub(hop(ff - 0.7)), tap = B.reduce((z, r) => z + (ff >= r.t ? Math.exp(-(ff - r.t) / 2) : 0), 0);
         u.cur.position.copy(p); u.cur.scale.set(1.15, 1.15 * (1 - 0.2 * Math.min(1, tap)), 1.15); u.cur.rotation.set(0.1 - d.y * 0.2, -0.25, 0.12); u.trail.pose(ff, hop, 0.55, ff < 100);
         u.conf.burst(ff, B[B.length - 1].t, [X, yn + 0.2, 0.6], 8, [1, 1, 0.7], 6);
         void easeOutBack;

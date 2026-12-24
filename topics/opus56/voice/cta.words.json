@@ -5,7 +5,7 @@
  "words": [
   {
    "text": "Sen",
-   "start": 0.0,
+   "start": 0.021,
    "end": 0.244
   },
   {
@@ -33,5 +33,6 @@
    "start": 1.73,
    "end": 2.276
   }
- ]
+ ],
+ "first_word_onset": "ölçülen ses başlangıcı (-38 dBFS)"
 }

@@ -160,6 +160,8 @@ def build(topic_id: str, render: bool = True, stills: list[int] | None = None, c
         "disclaimer": disclaimers,
         "foreignWords": topic.get("foreign_words", []),
     }
+    if topic.get("overlay"):  # isteğe bağlı: {"vignette": 0..1, "tagsTop": px}; yoksa eski görünüm
+        timeline["overlay"] = {k: topic["overlay"][k] for k in ("vignette", "tagsTop") if k in topic["overlay"]}
 
     if render:
         for scene in scenes:

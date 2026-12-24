@@ -5,7 +5,7 @@
  "words": [
   {
    "text": "Fiyatı",
-   "start": 0.0,
+   "start": 0.076,
    "end": 0.406
   },
   {
@@ -43,5 +43,6 @@
    "start": 1.927,
    "end": 2.508
   }
- ]
+ ],
+ "first_word_onset": "ölçülen ses başlangıcı (-38 dBFS)"
 }

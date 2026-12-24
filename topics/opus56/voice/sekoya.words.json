@@ -5,7 +5,7 @@
  "words": [
   {
    "text": "Dev",
-   "start": 0.0,
+   "start": 0.042,
    "end": 0.302
   },
   {
@@ -53,5 +53,6 @@
    "start": 3.738,
    "end": 4.458
   }
- ]
+ ],
+ "first_word_onset": "ölçülen ses başlangıcı (-38 dBFS)"
 }

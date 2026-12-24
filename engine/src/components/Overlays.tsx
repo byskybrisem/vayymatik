@@ -29,7 +29,8 @@ export const GlobalFX: React.FC<{grain?: number; vignette?: number}> = ({grain =
 	);
 };
 
-export const Watermark: React.FC = () => {
+// tagsTop: konu bazlı dikey konum (topic.overlay.tagsTop); sahne başlığı üst şeritteyse etiketler çakışmasın.
+export const Watermark: React.FC<{tagsTop?: number}> = ({tagsTop}) => {
 	const brand = useBrand();
 	if (!brand.watermark.show) return null;
 	return (
@@ -37,7 +38,7 @@ export const Watermark: React.FC = () => {
 			style={{
 				position: 'absolute',
 				left: brand.safe.left,
-				top: brand.safe.top - 42,
+				top: tagsTop ?? brand.safe.top - 42,
 				display: 'flex',
 				alignItems: 'center',
 				gap: 12,
@@ -61,7 +62,7 @@ export const Watermark: React.FC = () => {
 };
 
 // "TEMSİLİ CANLANDIRMA" gibi şeffaflık etiketleri
-export const Disclaimers: React.FC<{items?: {text: string; from: number; to: number}[]}> = ({items}) => {
+export const Disclaimers: React.FC<{items?: {text: string; from: number; to: number}[]; tagsTop?: number}> = ({items, tagsTop}) => {
 	const frame = useCurrentFrame();
 	const brand = useBrand();
 	const it = (items ?? []).find((d) => frame >= d.from && frame < d.to);
@@ -73,7 +74,7 @@ export const Disclaimers: React.FC<{items?: {text: string; from: number; to: num
 			style={{
 				position: 'absolute',
 				right: brand.safe.right + 10,
-				top: brand.safe.top - 40,
+				top: tagsTop === undefined ? brand.safe.top - 40 : tagsTop + 2,
 				opacity: a * 0.9,
 				fontFamily: FONTS.ui,
 				fontWeight: 700,

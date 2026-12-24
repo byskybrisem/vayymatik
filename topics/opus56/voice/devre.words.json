@@ -5,7 +5,7 @@
  "words": [
   {
    "text": "Simülasyonda,",
-   "start": 0.0,
+   "start": 0.026,
    "end": 0.778
   },
   {
@@ -43,5 +43,6 @@
    "start": 2.415,
    "end": 3.344
   }
- ]
+ ],
+ "first_word_onset": "ölçülen ses başlangıcı (-38 dBFS)"
 }

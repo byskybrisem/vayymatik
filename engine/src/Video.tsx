@@ -29,9 +29,9 @@ export const Short: React.FC<ShortProps> = ({timeline, audit}) => {
 						</Sequence>
 					);
 				})}
-				<GlobalFX />
-				<Watermark />
-				<Disclaimers items={timeline.disclaimer} />
+				<GlobalFX vignette={timeline.overlay?.vignette} />
+				<Watermark tagsTop={timeline.overlay?.tagsTop} />
+				<Disclaimers items={timeline.disclaimer} tagsTop={timeline.overlay?.tagsTop} />
 				<Captions pages={timeline.captions} />
 				<FlashLayer scenes={timeline.scenes} />
 				{timeline.audioSrc ? <Audio src={staticFile(timeline.audioSrc)} /> : null}

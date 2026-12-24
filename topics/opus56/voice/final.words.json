@@ -5,7 +5,7 @@
  "words": [
   {
    "text": "Peki",
-   "start": 0.0,
+   "start": 0.093,
    "end": 0.36
   },
   {
@@ -48,5 +48,6 @@
    "start": 2.659,
    "end": 3.437
   }
- ]
+ ],
+ "first_word_onset": "ölçülen ses başlangıcı (-38 dBFS)"
 }
