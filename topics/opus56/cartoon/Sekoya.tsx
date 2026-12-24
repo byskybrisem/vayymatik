@@ -19,7 +19,7 @@ const camZ = (f: number) => {
   return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * m(i) + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * m(i + 1);
 };
 const ATOM = -76;
-const STOPS: [number, string][] = [[41, "#ffd98a"], [16, "#e8b45c"], [5, "#7a3a1c"], [1, "#6a5a1c"], [-10, "#2f6b2a"], [-24, "#0f5a52"], [-34, "#1b2c78"], [-58, "#241a5e"], [-80, "#150f3d"]];
+const STOPS: [number, string][] = [[41, "#ffd98a"], [16, "#e8b45c"], [6, "#c08a3a"], [3, "#3f6b22"], [-10, "#2f6b2a"], [-24, "#0f5a52"], [-34, "#1b2c78"], [-58, "#241a5e"], [-80, "#150f3d"]];
 const colAt = (z: number) => { let i = 0; while (i < STOPS.length - 2 && z < STOPS[i + 1][0]) i++; return new THREE.Color(STOPS[i][1]).lerp(new THREE.Color(STOPS[i + 1][1]), clamp01((STOPS[i][0] - z) / (STOPS[i][0] - STOPS[i + 1][0]))); };
 
 const tint = (g: THREE.BufferGeometry, c: THREE.Color) => { const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; } g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; };
@@ -135,7 +135,7 @@ const Sekoya: React.FC<{ data?: Record<string, unknown> }> = () => {
       update={(root, ff, camera, scene) => {
         const u = root.userData, zz = camera.position.z, c = colAt(zz); (scene.background as THREE.Color).copy(c); const fog = scene.fog as THREE.Fog; fog.color.copy(c);
         const inside = clamp01((5 - zz) / 5); fog.near = lerp(26, 5, inside); fog.far = lerp(110, 30, inside);
-        u.forest.visible = zz > 0.6; u.bark.visible = zz > -0.5; u.cells.visible = zz < 16 && zz > -34; u.mol.visible = zz < 4; u.atom.visible = zz < -28;
+        u.forest.visible = zz > 0.6; u.bark.visible = zz > -0.5; u.cells.visible = zz < 7.5 && zz > -34; u.mol.visible = zz < 4; u.atom.visible = zz < -28;
         const open = easeInCubic(clamp01((ff - 31) / 11));
         (u.bark.children as THREE.Mesh[]).forEach((m) => { const { a, y, r, rz } = m.userData as { a: number; y: number; r: number; rz: number }; const x = Math.sin(a) * r, dy = y - AY, d = Math.hypot(x, dy) || 0.2, k = open * (2.6 + 0.8 / (0.4 + d)); m.position.set(x + (x / d) * k, y + (dy / d) * k, Math.cos(a) * r + open * 0.7); m.rotation.set(-(dy / d) * open * 1.1, a + (x / d) * open * 1.1, rz); });
         u.cells.rotation.z = 0; u.head.position.set(camera.position.x, camera.position.y + 0.3, zz - 1.5); u.head.intensity = 26 * inside;
