@@ -351,6 +351,113 @@ class Music:
             self.riser(t_end, dur, -6)
         self.arc = [(S["dark"], -3.0), (S["build"], -2.0), (S["peak"], 1.0), (S["end"] - 0.6, 0.0), (S["end"], -2.0)]
 
+    # ---- parlak pop/kutlama ----
+    def stab(self, t, notes, gain=0.0, dur=0.16):
+        """Kısa üflemeli benzeri akor vuruşu."""
+        n = n_of(dur + 0.25)
+        x = np.zeros(n, np.float32)
+        for m in notes:
+            f = dsp.midi_hz(m)
+            x += dsp.saw(f, n) + 0.7 * dsp.saw(f * 1.007, n)
+        env = dsp.adsr(n, 0.006, 0.07, 0.6, 0.12, hold=dur)
+        x = dsp.sweep_lp(x * env, 900 + 4200 * dsp.expdec(n, 0.09), block=128) * (0.16 / max(1, len(notes)) ** 0.5)
+        dsp.place(self.stems["lead"], dsp.reverb(x, wet=0.2, decay=1.2, seed=17), t, gain)
+
+    def arrange_festive(self, sections: dict[str, float], hits: list[tuple[float, str]], risers: list[tuple[float, float]]):
+        """Lansman/kutlama: Re majör I–V–vi–IV, dört vuruş kick, el çırpma, funk bas, çan melodisi.
+        sections = {'hook', 'groove', 'drop', 'play', 'lift', 'party', 'end'}; döngü için son ölçü başa bağlanır."""
+        S, B, b = sections, self.bar, self.beat
+        prog = [(38, [62, 66, 69]), (45, [61, 64, 69]), (47, [62, 66, 71]), (43, [62, 67, 71])]  # D A Bm G
+        riff = [74, None, 78, 81, None, 78, 76, 74, None, 78, 81, 83, 81, None, 78, None]  # onaltılık, D majör pentatonik
+        order = ["hook", "groove", "drop", "play", "lift", "party", "end"]
+        chord = lambda t: prog[int((t + 1e-6) // B) % 4]
+
+        def drums(a, e, kick=-4.0, clap=-5.0, hats=-11.0, four=True):
+            for i, tt in enumerate(self.grid(a, e, b)):
+                k = int(round(tt / b)) % 4
+                if four or k in (0, 2):
+                    self.kick(tt, kick)
+                if k in (1, 3):
+                    self.clap(tt, clap)
+            for tt in self.grid(a, e, b / 2):
+                off = int(round(tt / (b / 2))) % 2
+                self.hat(tt, hats + (3 if off else -3), open_=bool(off) and hats > -11)
+            for tt in self.grid(a, e, b / 4):
+                self.shaker(tt, -13 if int(round(tt / (b / 4))) % 2 else -9)
+
+        def bass(a, e, g=-6.0):
+            pat = [0, None, 0, 12, None, 0, 7, 12]  # sekizlik
+            for tt in self.grid(a, e, b / 2):
+                st = pat[int(round(tt / (b / 2))) % 8]
+                if st is not None:
+                    self.pulse(tt, b / 2 * 0.8, chord(tt)[0] + st, g, cutoff=1150)
+
+        def chords(a, e, g=-7.0, bright=2600):
+            for tt in self.grid(a, e, B):
+                self.pad(tt, min(B, e - tt), chord(tt)[1], g, bright=bright, attack=0.05)
+            for tt in self.grid(a, e, b / 2):  # senkoplu pluck akor
+                if int(round(tt / (b / 2))) % 8 in (0, 3, 6):
+                    for j, m in enumerate(chord(tt)[1]):
+                        self.pluck(tt + j * 0.008, m + 12, -11, decay=0.28, pan_=(j - 1) * 0.35)
+
+        def melody(a, e, g=-9.0, bells=False):
+            for tt in self.grid(a, e, b / 4):
+                k = int(round(tt / (b / 4)))
+                m = riff[k % 16]
+                if m is not None and (k // 16) % 4 != 3:
+                    self.pluck(tt, m + 12, g, decay=0.22, pan_=0.3 if k % 2 else -0.3)
+                    if bells and k % 8 == 0:
+                        self.bell(tt, m + 12, g - 3)
+
+        a, e = S["hook"], S["groove"]
+        drums(a, e, kick=-5, clap=-8, hats=-13)
+        bass(a, e, -8)
+        melody(a, e, -8)
+        a, e = S["groove"], S["drop"]
+        drums(a, e, kick=-5, clap=-6, hats=-12)
+        bass(a, e, -7)
+        chords(a, e - b, -9, 1800)
+        a, e = S["drop"], S["play"]
+        self.sub(a, 1.2, 38, -5)
+        for tt in self.grid(a, e, B):
+            for off, g in ((0, -4), (1.5, -7), (3, -6)):
+                if tt + off * b < e:
+                    self.stab(tt + off * b, [m for m in chord(tt)[1]] + [chord(tt)[1][0] + 12], g)
+        drums(a, e, kick=-3, clap=-4, hats=-10)
+        bass(a, e, -5)
+        chords(a, e, -7)
+        melody(a, e, -9, bells=True)
+        a, e = S["play"], S["lift"]
+        drums(a, e, kick=-4, clap=-6, hats=-12)
+        bass(a, e, -6)
+        chords(a, e, -9, 2000)
+        for tt in self.grid(a, e, B * 2):
+            self.bell(tt, chord(tt)[1][2] + 12, -12)
+        a, e = S["lift"], S["party"]
+        drums(a, e, kick=-6, clap=-8, hats=-14, four=False)
+        bass(a, e, -8)
+        chords(a, e, -6, 2300)
+        melody(a, e, -11)
+        a, e = S["party"], S["end"]
+        drums(a, e, kick=-3, clap=-4, hats=-10)
+        bass(a, e, -5)
+        chords(a, e, -6)
+        melody(a, e, -8, bells=True)
+        for tt in self.grid(a, e, B):
+            self.stab(tt, [m for m in chord(tt)[1]], -6)
+
+        for t, kind in hits:
+            if kind == "impact":
+                self.impact(t, -4)
+            elif kind == "stab":
+                self.stab(t, [62, 66, 69, 74], -2, dur=0.35)
+            elif kind == "boom":
+                self.kick(t, -1, big=True)
+                self.tom(t, -5, pitch=1.2)
+        for t_end, dur in risers:
+            self.riser(t_end, dur, -8)
+        self.arc = [(S[k], g) for k, g in zip(order, (-1.0, -2.0, 1.0, -1.0, -2.0, 1.0, 1.0))]
+
     def mix(self) -> np.ndarray:
         g = {"drums": 0.0, "bass": -1.0, "pads": 0.0, "keys": -1.0, "fx": 0.0, "lead": 0.0}
         out = sum(self.stems[k] * 10 ** (g[k] / 20) for k in self.stems)
@@ -373,7 +480,8 @@ class Music:
 
 
 def compose(total: float, sections: dict[str, float], hits, risers, bpm=120.0, seed=7, style: str = "story") -> np.ndarray:
-    """style: 'story' (8 bölümlü anlatı, 30–60 sn) · 'rise' (kısa sinematik yükseliş: dark/build/peak/end)."""
+    """style: 'story' (8 bölümlü anlatı, 30–60 sn) · 'rise' (kısa sinematik yükseliş: dark/build/peak/end)
+    · 'festive' (majör lansman/kutlama: hook/groove/drop/play/lift/party/end)."""
     m = Music(total, bpm=bpm, seed=seed)
-    (m.arrange_rise if style == "rise" else m.arrange)(sections, hits, risers)
+    {"rise": m.arrange_rise, "festive": m.arrange_festive}.get(style, m.arrange)(sections, hits, risers)
     return m.mix()

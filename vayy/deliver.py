@@ -48,7 +48,7 @@ def deliver(topic_id: str, thumbnail: bool = True) -> None:
                 f"Piper TTS · {v['model']} · length {v['length_scale']} · noise {v['noise_scale']} · noise_w {v['noise_w']}")
     out += ["", "SES", "=" * 60,
             f"Anlatıcı: {narrator}",
-            f"Müzik: özgün prosedürel kompozisyon · {topic['music'].get('bpm', 120)} BPM · Re minör",
+            f"Müzik: özgün prosedürel kompozisyon · {topic['music'].get('bpm', 120)} BPM · {'Re majör' if topic['music'].get('style') == 'festive' else 'Re minör'}",
             f"Miks: {json.dumps(meta['audio'], ensure_ascii=False)}"]
     (ddir / "Script.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
 

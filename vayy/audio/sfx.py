@@ -283,7 +283,73 @@ def city(dur=4.0, seed=23):
     return dsp.fade(x, min(0.6, dur / 3), min(0.8, dur / 3))
 
 
+def snap(seed=24, pitch=1.0):
+    """Yapboz parçası yerine oturur: kısa karton tıkı + minik ton."""
+    n = n_of(0.14)
+    x = dsp.bp(dsp.noise(n, seed), 900 * pitch, 5200 * pitch) * dsp.expdec(n, 0.009) * 0.9
+    x += dsp.sine((420 + 260 * np.exp(-dsp.tvec(n) / 0.012)) * pitch, n) * dsp.expdec(n, 0.03) * 0.5
+    return dsp.stereo(dsp.fade(x.astype(np.float32), 0.0005, 0.02) * 0.6)
+
+
+def party(seed=25):
+    """Konfeti patlaması: pof + havada süzülen kâğıt hışırtısı."""
+    n = n_of(1.5)
+    pof = dsp.lp(dsp.noise(n, seed), 1400) * dsp.expdec(n, 0.035) * 1.6 + dsp.sine(95 + 120 * np.exp(-dsp.tvec(n) / 0.02), n) * dsp.expdec(n, 0.07)
+    r = dsp.rng(seed)
+    rain = np.zeros(n, np.float32)
+    for _ in range(90):
+        k = int(r.uniform(0.04, 1.2) * SR)
+        m = n_of(0.02)
+        rain[k:k + m] += dsp.hp(dsp.noise(m, int(r.integers(1, 9999))), 3500) * dsp.expdec(m, 0.004) * r.uniform(0.05, 0.3) * np.exp(-k / SR / 0.6)
+    return dsp.reverb(dsp.stereo(dsp.fade((pof + rain).astype(np.float32), 0.0005, 0.1) * 0.55), wet=0.18, decay=0.9, seed=seed)[:n]
+
+
+def sparkle(seed=26, up=True):
+    """Yükselen parıltı: sekiz kısa çan."""
+    n = n_of(1.1)
+    x = np.zeros(n, np.float32)
+    notes = [86, 90, 93, 98, 102, 105, 110, 114]
+    for i, m in enumerate(notes if up else notes[::-1]):
+        k = n_of(i * 0.045)
+        f = dsp.midi_hz(m)
+        x[k:] += dsp.sine(f, n - k) * dsp.expdec(n - k, 0.16) * 0.16
+    return dsp.reverb(dsp.pan(dsp.fade(x, 0.001, 0.1), np.linspace(-0.5, 0.5, n)), wet=0.3, decay=1.3, seed=seed)[:n]
+
+
+def motor(dur=2.5, seed=27, f0=60.0, f1=520.0, spin=0.9):
+    """Fırçasız motorun kalkışı: yükselen elektriksel ıslık + hava."""
+    n = n_of(dur)
+    t = dsp.tvec(n)
+    k = np.clip(t / max(spin, 1e-3), 0, 1) ** 1.6
+    f = f0 + (f1 - f0) * k
+    x = dsp.sine(f, n) * 0.35 + dsp.sine(f * 2.01, n) * 0.22 + dsp.sine(f * 6.0, n) * 0.07
+    x = x * (0.8 + 0.2 * np.sin(2 * np.pi * np.cumsum(f / 12) / SR)) + dsp.bp(dsp.noise(n, seed), 700, 3800) * 0.12 * k
+    x = (x * (0.25 + 0.75 * k)).astype(np.float32)
+    return dsp.stereo(dsp.fade(x, 0.05, min(0.35, dur / 3)) * 0.35)
+
+
+def pour(dur=3.0, seed=28):
+    """Koyu sıvının dökülüşü: pes akış + rastgele kabarcıklar."""
+    n = n_of(dur)
+    r = dsp.rng(seed)
+    x = dsp.bp(dsp.pink(n, seed), 180, 900) * (0.75 + 0.25 * np.sin(2 * np.pi * 2.3 * dsp.tvec(n))) * 0.5
+    for _ in range(int(dur * 11)):
+        m = n_of(r.uniform(0.05, 0.12))
+        k = int(r.integers(0, max(1, n - m)))
+        f = r.uniform(230, 520) * (1 + 0.9 * np.linspace(0, 1, m) ** 2)
+        x[k:k + m] += (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.hanning(m) * r.uniform(0.08, 0.3)).astype(np.float32)
+    return dsp.stereo(dsp.fade(x.astype(np.float32), 0.15, min(0.5, dur / 3)) * 0.55)
+
+
+def thud(seed=29, pitch=1.0):
+    """Tok, kısa vuruş (kaşe / blok)."""
+    n = n_of(0.35)
+    x = dsp.sine((70 + 110 * np.exp(-dsp.tvec(n) / 0.02)) * pitch, n) * dsp.expdec(n, 0.07) + dsp.lp(dsp.noise(n, seed), 1800 * pitch) * dsp.expdec(n, 0.012) * 0.7
+    return dsp.stereo(dsp.fade(dsp.saturate(x * 0.9, 1.5).astype(np.float32), 0.0005, 0.05) * 0.6)
+
+
 SFX = {
+    "snap": snap, "party": party, "sparkle": sparkle, "motor": motor, "pour": pour, "thud": thud,
     "notify": notify, "fabric": fabric, "city": city,
     "tile_impact": tile_impact, "water_baffle": water_baffle, "ignition": ignition,
     "footstep": footstep,
