@@ -1,0 +1,45 @@
+Bu Videoyu Claude Opus 5.6 Kodladı 🤯 Yapay Zekâ Fareyle Yapboz Çözdü
+VAYYMATİK · Türkçe · 1080×1920 · 30 fps · 43.9 sn
+
+SENARYO (zaman kodlu, seslendirme ile birebir)
+============================================================
+[00:00.30 – 00:03.55]  Bu yapbozu bir yapay zekâ çözdü. Fareyle, tek başına.
+      sahne: yapboz — 0-2 sn: fare imleci yapbozu bitirir, son parça çakar
+[00:03.90 – 00:08.08]  Beş denemenin beşinde de bitirdi. Önceki sürüm ise hiç bitiremedi.
+      sahne: skor — Üst raf 5/5 (Opus 5.6), alt raf 0/5 (Opus 5.5)
+[00:08.68 – 00:15.09]  Karşında Claude Opus 5.6! Anthropic'in yeni modeli, 21 Aralık'ta çıktı.
+      sahne: isim — Yapboz fırtınası dev 5.6'ya kilitlenir; takvim 21 Aralık
+      okunuş (TTS): Karşında Claude Opus beş nokta altı! Anthropicin yeni modeli, yirmi bir Aralıkta çıktı.
+[00:15.59 – 00:19.58]  Zorlu bir kodlama testinde, selefini on puan geride bıraktı.
+      sahne: kod — FrontierCode 2.0: ortak sıfır çizgisi, %47,3 ve %57,6
+[00:20.08 – 00:23.43]  Simülasyonda, motor gibi dönen bir devre kartı tasarladı.
+      sahne: devre — Motor gibi dönen devre kartı, simülasyon etiketiyle
+[00:23.93 – 00:28.39]  Dev bir sekoyadan atoma inen yolculuğu, satır satır kodla çizdi.
+      sahne: sekoya — Kesintisiz tek uçuş: orman, kabuk, hücre, molekül, atom
+[00:28.89 – 00:32.37]  Kendi sıvı simülatörünü yazıp, pankek reklamı bile çekti.
+      sahne: pankek — Gerçek parçacık sıvı simülasyonu, sonra reklam seti
+[00:32.92 – 00:35.43]  Fiyatı mı? Opus 5.5 ile aynı.
+      sahne: fiyat — Etikette ad değişir, fiyat aynı kalır
+      okunuş (TTS): Fiyatı mı? Opus beş nokta beş ile aynı.
+[00:35.98 – 00:39.41]  Peki ya izlediğin bu video? Sahnelerini de o kodladı.
+      sahne: final — Filmin kendi sahneleri kart olur, arkasını dönünce kodları görünür; ilk kareye dalış
+[00:39.86 – 00:42.14]  Sen ilk ne yaptırırdın? Yorumlara yaz.
+      sahne: final — Filmin kendi sahneleri kart olur, arkasını dönünce kodları görünür; ilk kareye dalış
+
+SAHNE LİSTESİ
+============================================================
+00:00.00 – 00:03.93  yapboz          [cartoon]  geçiş: cut  0-2 sn: fare imleci yapbozu bitirir, son parça çakar
+00:03.73 – 00:08.60  skor            [cartoon]  geçiş: whip  Üst raf 5/5 (Opus 5.6), alt raf 0/5 (Opus 5.5)
+00:08.40 – 00:15.53  isim            [cartoon]  geçiş: flash  Yapboz fırtınası dev 5.6'ya kilitlenir; takvim 21 Aralık
+00:15.33 – 00:20.03  kod             [cartoon]  geçiş: zoom  FrontierCode 2.0: ortak sıfır çizgisi, %47,3 ve %57,6
+00:19.83 – 00:23.90  devre           [cartoon]  geçiş: glitch  Motor gibi dönen devre kartı, simülasyon etiketiyle
+00:23.70 – 00:28.87  sekoya          [cartoon]  geçiş: whip  Kesintisiz tek uçuş: orman, kabuk, hücre, molekül, atom
+00:28.67 – 00:32.87  pankek          [cartoon]  geçiş: blur  Gerçek parçacık sıvı simülasyonu, sonra reklam seti
+00:32.67 – 00:35.90  fiyat           [cartoon]  geçiş: whip  Etikette ad değişir, fiyat aynı kalır
+00:35.70 – 00:43.87  final           [cartoon]  geçiş: zoom  Filmin kendi sahneleri kart olur, arkasını dönünce kodları görünür; ilk kareye dalış
+
+SES
+============================================================
+Anlatıcı: ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)
+Müzik: özgün prosedürel kompozisyon · 118 BPM · Re majör
+Miks: {"integrated_lufs": -14.01, "true_peak_dbtp": -1.52, "voice_lufs": -16.0, "music_under_voice_db": 10.6}

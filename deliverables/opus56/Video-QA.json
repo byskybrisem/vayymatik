@@ -1,0 +1,285 @@
+{
+  "video": "ClaudeOpus56_Lansman_VAYYMATIK_Shorts.mp4",
+  "generated_at": "2026-12-24T15:32:20Z",
+  "overall_pass": false,
+  "summary": {
+    "total": 22,
+    "passed": 21,
+    "critical_failed": [
+      "Satır başı zamanları ses enerjisiyle uyumlu (≤ 100 ms)"
+    ]
+  },
+  "specs": {
+    "duration_s": 43.867,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_bitrate_kbps": 14960,
+    "size_mb": 83.92
+  },
+  "checks": [
+    {
+      "check": "Format ile çözünürlük eşleşiyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    {
+      "check": "Süre 40–45 sn",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "seconds": 43.867
+      }
+    },
+    {
+      "check": "FPS konu ayarıyla eşleşiyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "fps": 30.0
+      }
+    },
+    {
+      "check": "Beklenen kare sayısı ve ortalama FPS",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "expected": 1316,
+        "encoded": "1316",
+        "duration_s": "43.866667"
+      }
+    },
+    {
+      "check": "Video codec H.264 yuv420p",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High"
+      }
+    },
+    {
+      "check": "Ses akışı AAC 48 kHz stereo",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "Full HD, CFR paket zamanları, faststart ve tam decode",
+      "pass": true,
+      "critical": true,
+      "detail": {}
+    },
+    {
+      "check": "Siyah kare yok",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "black_segments": []
+      }
+    },
+    {
+      "check": "Donmuş görüntü yok (>1,2 sn)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "freezes": []
+      }
+    },
+    {
+      "check": "Statik slayt değil (her 1 sn'de hareket)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "mean_frame_diff": 24.67,
+        "min_1s_window": 3.99,
+        "windows_below_0.6": 0,
+        "windows": 43
+      }
+    },
+    {
+      "check": "Anlamlı görsel değişim aralığı ≤ 4 sn (zaman çizelgesi)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "max_gap_s": 1.83,
+        "events": 59
+      }
+    },
+    {
+      "check": "Ölçülen sahne kesmeleri (ffmpeg scene>0.18)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "cuts": 17,
+        "max_gap_s": 6.93
+      }
+    },
+    {
+      "check": "Loudness −14 LUFS ±1",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "integrated_lufs": -14.0,
+        "lra_lu": 2.3,
+        "true_peak_dbfs": -1.5
+      }
+    },
+    {
+      "check": "Gerçek tepe ≤ −1,0 dBTP",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "true_peak_dbtp": -1.5
+      }
+    },
+    {
+      "check": "Müzik konuşmanın en az 8 dB altında",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "music_under_voice_db": 10.6
+      }
+    },
+    {
+      "check": "Altyazı–ses senkronu (ASR: medyan |sapma| ≤ 80 ms, p90 ≤ 400 ms)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "script_tokens": 90,
+        "asr_tokens": 91,
+        "matched_tokens": 83,
+        "match_ratio": 0.917,
+        "wer": 0.111,
+        "sync_pairs": 82,
+        "offset_median_ms": 28.0,
+        "offset_abs_median_ms": 43.5,
+        "offset_abs_p90_ms": 175.4
+      }
+    },
+    {
+      "check": "Seslendirme anlaşılırlığı (ASR WER ≤ %25, kuru ses)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer": 0.111,
+        "match_ratio": 0.917
+      }
+    },
+    {
+      "check": "Müzik altında anlaşılırlık (ASR WER, final miks)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "wer_mix": 0.133,
+        "wer_dry": 0.111
+      }
+    },
+    {
+      "check": "Satır başı zamanları ses enerjisiyle uyumlu (≤ 100 ms)",
+      "pass": false,
+      "critical": true,
+      "detail": {
+        "max_abs_ms": 111.0,
+        "median_abs_ms": 69.0,
+        "lines": 10
+      }
+    },
+    {
+      "check": "Altyazı sayfaları kelime zamanlarını kapsıyor",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "words": 85,
+        "outside": 0
+      }
+    },
+    {
+      "check": "Taşan/güvenli alan dışı metin yok (yerleşmiş karelerde)",
+      "pass": true,
+      "critical": true,
+      "detail": {
+        "frames_checked": 439,
+        "issues": 0,
+        "frames": [],
+        "examples": []
+      }
+    },
+    {
+      "check": "Tekrar izleme döngüsü (ilk/son kare benzerliği)",
+      "pass": true,
+      "critical": false,
+      "detail": {
+        "mean_abs_diff": 1.25
+      }
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Opus 5.6 fareyle yapboz testini 5 denemenin 5'inde bitirdi; Opus 5.5 hiç bitiremedi",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "accessed": "2026-12-24",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Opus 5.6 21 Aralık 2026'da duyuruldu",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "accessed": "2026-12-24",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "FrontierCode 2.0 Main: Opus 5.6 %57,6; Opus 5.5 %47,3",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "accessed": "2026-12-24",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Motor işlevi gören devre kartı simülasyonda, 5 denemenin 3'ünde tüm kontrolleri geçti",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "accessed": "2026-12-24",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Sekoyadan atoma yakınlaşma ve kendi sıvı simülatörüyle pankek reklamı kodla üretildi",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "accessed": "2026-12-24",
+      "status": "doğrulandı"
+    },
+    {
+      "claim": "Fiyat Opus 5.5 ile aynı: 1M token için $4 giriş / $20 çıkış",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "accessed": "2026-12-24",
+      "status": "doğrulandı"
+    }
+  ],
+  "frame_samples_s": [
+    1.22,
+    3.66,
+    6.09,
+    8.53,
+    10.97,
+    13.4,
+    15.84,
+    18.28,
+    20.71,
+    23.15,
+    25.59,
+    28.03,
+    30.46,
+    32.9,
+    35.34,
+    37.77,
+    40.21,
+    42.65
+  ],
+  "qa_seconds": 152.0
+}

@@ -1,0 +1,16 @@
+Claude Opus 5.6 çıktı ve bu videonun 3D sahnelerini de o kodladı. 🤯
+Yapay zekâ bir yapbozu fareyle, tek başına çözdü: beş denemede beş. Sen ilk ne yaptırırdın? Yorumlara yaz 👇
+
+🧩 Yapboz testi: Opus 5.6 5/5, Opus 5.5 0/5
+💻 FrontierCode 2.0 (Main): %57,6 (Opus 5.5: %47,3)
+⚙️ Motor gibi dönen devre kartı: yalnızca simülasyonda doğrulandı, 5 denemenin 3'ünde tüm kontrolleri geçti; fiziksel olarak üretilmedi
+🌲 Sekoyadan atoma inen yolculuk ve 🥞 pankek reklamı: tamamen kodla üretildi
+💰 API fiyatı Opus 5.5 ile aynı: 1 milyon token için 4 $ giriş, 20 $ çıkış
+
+Sonuçlar Anthropic'in 21 Aralık 2026 tarihli duyurusundan alınmıştır; bağımsız olarak tekrarlanmadı. Opus 5.6 her testte birinci değildir (ör. AutomationBench'te Gemini 4 Neon önde).
+Kaynak: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+
+Bu videodaki sahneler, yapılanların VAYYMATİK için kodla hazırlanmış 3D canlandırmasıdır; Anthropic'in kendi görüntüleri değildir. Pankek sahnesindeki şurup, bu video için yazılan gerçek bir parçacık sıvı simülasyonudur.
+Resmî reklam değildir; Anthropic ile bağlantımız yoktur. Ses: ElevenLabs (Furkan). Müzik ve efektler özgündür.
+
+#Shorts #ClaudeOpus #YapayZeka #Claude #Anthropic #VAYYMATİK
