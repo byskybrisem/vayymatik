@@ -1,21 +1,19 @@
 {
   "video": "ClaudeOpus56_Lansman_VAYYMATIK_Shorts.mp4",
-  "generated_at": "2026-12-24T15:32:20Z",
-  "overall_pass": false,
+  "generated_at": "2026-12-24T15:55:01Z",
+  "overall_pass": true,
   "summary": {
     "total": 22,
-    "passed": 21,
-    "critical_failed": [
-      "Satır başı zamanları ses enerjisiyle uyumlu (≤ 100 ms)"
-    ]
+    "passed": 22,
+    "critical_failed": []
   },
   "specs": {
     "duration_s": 43.867,
     "width": 1080,
     "height": 1920,
     "fps": 30.0,
-    "video_bitrate_kbps": 14960,
-    "size_mb": 83.92
+    "video_bitrate_kbps": 15065,
+    "size_mb": 84.5
   },
   "checks": [
     {
@@ -100,8 +98,8 @@
       "pass": true,
       "critical": true,
       "detail": {
-        "mean_frame_diff": 24.67,
-        "min_1s_window": 3.99,
+        "mean_frame_diff": 26.26,
+        "min_1s_window": 4.41,
         "windows_below_0.6": 0,
         "windows": 43
       }
@@ -120,7 +118,7 @@
       "pass": true,
       "critical": false,
       "detail": {
-        "cuts": 17,
+        "cuts": 19,
         "max_gap_s": 6.93
       }
     },
@@ -163,7 +161,7 @@
         "sync_pairs": 82,
         "offset_median_ms": 28.0,
         "offset_abs_median_ms": 43.5,
-        "offset_abs_p90_ms": 175.4
+        "offset_abs_p90_ms": 138.1
       }
     },
     {
@@ -186,11 +184,11 @@
     },
     {
       "check": "Satır başı zamanları ses enerjisiyle uyumlu (≤ 100 ms)",
-      "pass": false,
+      "pass": true,
       "critical": true,
       "detail": {
-        "max_abs_ms": 111.0,
-        "median_abs_ms": 69.0,
+        "max_abs_ms": 35.0,
+        "median_abs_ms": 5.0,
         "lines": 10
       }
     },
@@ -219,7 +217,7 @@
       "pass": true,
       "critical": false,
       "detail": {
-        "mean_abs_diff": 1.25
+        "mean_abs_diff": 1.29
       }
     }
   ],
@@ -281,5 +279,5 @@
     40.21,
     42.65
   ],
-  "qa_seconds": 152.0
+  "qa_seconds": 128.4
 }

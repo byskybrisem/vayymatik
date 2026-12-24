@@ -1,0 +1,2150 @@
+{
+  "schema": 1,
+  "topic": "opus56",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": "yapboz",
+      "from_frame": 0,
+      "until_frame": 118,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Yapboz.tsx",
+        "renderCost": 1.0,
+        "src": "current/a609dc3236d8b6da8bf7dcfcb079dd72661586c21162130c1c76e6d82be44bdd.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "hook",
+          "start": 0.365,
+          "end": 3.5509999999999997,
+          "text": "Bu yapbozu bir yapay zekâ çözdü. Fareyle, tek başına.",
+          "tts": "Bu yapbozu bir yapay zekâ çözdü. Fareyle, tek başına.",
+          "words": [
+            {
+              "text": "Bu",
+              "start": 0.365,
+              "end": 0.474
+            },
+            {
+              "text": "yapbozu",
+              "start": 0.532,
+              "end": 0.927
+            },
+            {
+              "text": "bir",
+              "start": 0.95,
+              "end": 1.066
+            },
+            {
+              "text": "yapay",
+              "start": 1.113,
+              "end": 1.38
+            },
+            {
+              "text": "zekâ",
+              "start": 1.415,
+              "end": 1.658
+            },
+            {
+              "text": "çözdü.",
+              "start": 1.728,
+              "end": 2.088
+            },
+            {
+              "text": "Fareyle,",
+              "start": 2.111,
+              "end": 2.622
+            },
+            {
+              "text": "tek",
+              "start": 2.657,
+              "end": 2.819
+            },
+            {
+              "text": "başına.",
+              "start": 2.877,
+              "end": 3.551
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 9,
+          "to": 31,
+          "words": [
+            {
+              "text": "Bu",
+              "from": 11,
+              "to": 14,
+              "style": "plain"
+            },
+            {
+              "text": "yapbozu",
+              "from": 16,
+              "to": 28,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 28,
+              "to": 32,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 31,
+          "to": 61,
+          "words": [
+            {
+              "text": "yapay",
+              "from": 33,
+              "to": 41,
+              "style": "gold"
+            },
+            {
+              "text": "zekâ",
+              "from": 42,
+              "to": 50,
+              "style": "gold"
+            },
+            {
+              "text": "çözdü.",
+              "from": 52,
+              "to": 63,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 61,
+          "to": 77,
+          "words": [
+            {
+              "text": "Fareyle,",
+              "from": 63,
+              "to": 79,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 77,
+          "to": 117,
+          "words": [
+            {
+              "text": "tek",
+              "from": 80,
+              "to": 85,
+              "style": "gold"
+            },
+            {
+              "text": "başına.",
+              "from": 86,
+              "to": 107,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 117,
+          "to": 139,
+          "words": [
+            {
+              "text": "Beş",
+              "from": 119,
+              "to": 124,
+              "style": "gold"
+            },
+            {
+              "text": "denemenin",
+              "from": 126,
+              "to": 139,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "snap",
+          "t": 0.133
+        },
+        {
+          "type": "snap",
+          "t": 0.205
+        },
+        {
+          "type": "snap",
+          "t": 0.277
+        },
+        {
+          "type": "snap",
+          "t": 0.348
+        },
+        {
+          "type": "snap",
+          "t": 0.42
+        },
+        {
+          "type": "snap",
+          "t": 0.492
+        },
+        {
+          "type": "snap",
+          "t": 0.563
+        },
+        {
+          "type": "snap",
+          "t": 0.635
+        },
+        {
+          "type": "snap",
+          "t": 0.707
+        },
+        {
+          "type": "snap",
+          "t": 0.778
+        },
+        {
+          "type": "snap",
+          "t": 0.85
+        },
+        {
+          "type": "snap",
+          "t": 0.922
+        },
+        {
+          "type": "snap",
+          "t": 0.993
+        },
+        {
+          "type": "snap",
+          "t": 1.065
+        },
+        {
+          "type": "snap",
+          "t": 1.137
+        },
+        {
+          "type": "snap",
+          "t": 1.208
+        },
+        {
+          "type": "thud",
+          "t": 1.733
+        },
+        {
+          "type": "party",
+          "t": 1.733
+        },
+        {
+          "type": "sparkle",
+          "t": 1.8
+        },
+        {
+          "type": "whoosh",
+          "t": 3.633
+        },
+        {
+          "type": "snap",
+          "t": 3.933
+        },
+        {
+          "type": "tick",
+          "t": 3.933
+        }
+      ]
+    },
+    {
+      "id": "skor",
+      "from_frame": 112,
+      "until_frame": 258,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Skor.tsx",
+        "renderCost": 1.1,
+        "src": "current/b55e0c9a2b3538bd8f7314fc19b7e5d30fc50ef3cd144e21514e78e6e6133574.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "skor",
+          "start": 3.965,
+          "end": 8.081,
+          "text": "Beş denemenin beşinde de bitirdi. Önceki sürüm ise hiç bitiremedi.",
+          "tts": "Beş denemenin beşinde de bitirdi. Önceki sürüm ise hiç bitiremedi.",
+          "words": [
+            {
+              "text": "Beş",
+              "start": 3.965,
+              "end": 4.145
+            },
+            {
+              "text": "denemenin",
+              "start": 4.214,
+              "end": 4.644
+            },
+            {
+              "text": "beşinde",
+              "start": 4.702,
+              "end": 5.074
+            },
+            {
+              "text": "de",
+              "start": 5.108,
+              "end": 5.166
+            },
+            {
+              "text": "bitirdi.",
+              "start": 5.213,
+              "end": 5.747
+            },
+            {
+              "text": "Önceki",
+              "start": 5.956,
+              "end": 6.409
+            },
+            {
+              "text": "sürüm",
+              "start": 6.467,
+              "end": 6.745
+            },
+            {
+              "text": "ise",
+              "start": 6.78,
+              "end": 6.943
+            },
+            {
+              "text": "hiç",
+              "start": 6.989,
+              "end": 7.152
+            },
+            {
+              "text": "bitiremedi.",
+              "start": 7.221,
+              "end": 8.081
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 77,
+          "to": 117,
+          "words": [
+            {
+              "text": "tek",
+              "from": 80,
+              "to": 85,
+              "style": "gold"
+            },
+            {
+              "text": "başına.",
+              "from": 86,
+              "to": 107,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 117,
+          "to": 139,
+          "words": [
+            {
+              "text": "Beş",
+              "from": 119,
+              "to": 124,
+              "style": "gold"
+            },
+            {
+              "text": "denemenin",
+              "from": 126,
+              "to": 139,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 139,
+          "to": 154,
+          "words": [
+            {
+              "text": "beşinde",
+              "from": 141,
+              "to": 152,
+              "style": "gold"
+            },
+            {
+              "text": "de",
+              "from": 153,
+              "to": 155,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 154,
+          "to": 176,
+          "words": [
+            {
+              "text": "bitirdi.",
+              "from": 156,
+              "to": 172,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 176,
+          "to": 207,
+          "words": [
+            {
+              "text": "Önceki",
+              "from": 179,
+              "to": 192,
+              "style": "plain"
+            },
+            {
+              "text": "sürüm",
+              "from": 194,
+              "to": 202,
+              "style": "plain"
+            },
+            {
+              "text": "ise",
+              "from": 203,
+              "to": 208,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 207,
+          "to": 253,
+          "words": [
+            {
+              "text": "hiç",
+              "from": 210,
+              "to": 215,
+              "style": "gold"
+            },
+            {
+              "text": "bitiremedi.",
+              "from": 217,
+              "to": 242,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "snap",
+          "t": 3.933
+        },
+        {
+          "type": "tick",
+          "t": 3.933
+        },
+        {
+          "type": "snap",
+          "t": 4.2
+        },
+        {
+          "type": "tick",
+          "t": 4.2
+        },
+        {
+          "type": "snap",
+          "t": 4.467
+        },
+        {
+          "type": "tick",
+          "t": 4.467
+        },
+        {
+          "type": "snap",
+          "t": 4.733
+        },
+        {
+          "type": "tick",
+          "t": 4.733
+        },
+        {
+          "type": "snap",
+          "t": 5.0
+        },
+        {
+          "type": "tick",
+          "t": 5.0
+        },
+        {
+          "type": "party",
+          "t": 5.2
+        },
+        {
+          "type": "pop",
+          "t": 5.133
+        },
+        {
+          "type": "whoosh",
+          "t": 5.633
+        },
+        {
+          "type": "tile_impact",
+          "t": 6.8
+        },
+        {
+          "type": "tile_impact",
+          "t": 7.0
+        },
+        {
+          "type": "tile_impact",
+          "t": 7.267
+        },
+        {
+          "type": "tile_impact",
+          "t": 7.467
+        },
+        {
+          "type": "tile_impact",
+          "t": 7.667
+        },
+        {
+          "type": "thud",
+          "t": 7.267
+        },
+        {
+          "type": "wind",
+          "t": 8.4
+        }
+      ]
+    },
+    {
+      "id": "isim",
+      "from_frame": 252,
+      "until_frame": 466,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Isim.tsx",
+        "renderCost": 1.0,
+        "src": "current/b53ddffca18315c1934298734e2a0a63318b1d09cd292a86b78d51ad0b6b7146.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "isim",
+          "start": 8.745,
+          "end": 15.09,
+          "text": "Karşında Claude Opus 5.6! Anthropic'in yeni modeli, 21 Aralık'ta çıktı.",
+          "tts": "Karşında Claude Opus beş nokta altı! Anthropicin yeni modeli, yirmi bir Aralıkta çıktı.",
+          "words": [
+            {
+              "text": "Karşında",
+              "start": 8.745,
+              "end": 9.273
+            },
+            {
+              "text": "Claude",
+              "start": 9.32,
+              "end": 9.61
+            },
+            {
+              "text": "Opus",
+              "start": 9.656,
+              "end": 9.946
+            },
+            {
+              "text": "beş",
+              "start": 10.039,
+              "end": 10.248
+            },
+            {
+              "text": "nokta",
+              "start": 10.318,
+              "end": 10.62
+            },
+            {
+              "text": "altı!",
+              "start": 10.643,
+              "end": 11.096
+            },
+            {
+              "text": "Anthropicin",
+              "start": 11.537,
+              "end": 12.28
+            },
+            {
+              "text": "yeni",
+              "start": 12.396,
+              "end": 12.582
+            },
+            {
+              "text": "modeli,",
+              "start": 12.617,
+              "end": 13.104
+            },
+            {
+              "text": "yirmi",
+              "start": 13.348,
+              "end": 13.65
+            },
+            {
+              "text": "bir",
+              "start": 13.697,
+              "end": 13.836
+            },
+            {
+              "text": "Aralıkta",
+              "start": 13.882,
+              "end": 14.323
+            },
+            {
+              "text": "çıktı.",
+              "start": 14.37,
+              "end": 15.09
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 207,
+          "to": 253,
+          "words": [
+            {
+              "text": "hiç",
+              "from": 210,
+              "to": 215,
+              "style": "gold"
+            },
+            {
+              "text": "bitiremedi.",
+              "from": 217,
+              "to": 242,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 260,
+          "to": 343,
+          "words": [
+            {
+              "text": "Karşında",
+              "from": 262,
+              "to": 278,
+              "style": "plain"
+            },
+            {
+              "text": "Claude",
+              "from": 280,
+              "to": 298,
+              "style": "gold"
+            },
+            {
+              "text": "Opus",
+              "from": 301,
+              "to": 307,
+              "style": "gold"
+            },
+            {
+              "text": "5.6!",
+              "from": 310,
+              "to": 333,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 344,
+          "to": 376,
+          "words": [
+            {
+              "text": "Anthropic'in",
+              "from": 346,
+              "to": 368,
+              "style": "plain"
+            },
+            {
+              "text": "yeni",
+              "from": 372,
+              "to": 377,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 376,
+          "to": 398,
+          "words": [
+            {
+              "text": "modeli,",
+              "from": 379,
+              "to": 393,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 398,
+          "to": 429,
+          "words": [
+            {
+              "text": "21",
+              "from": 400,
+              "to": 415,
+              "style": "gold"
+            },
+            {
+              "text": "Aralık'ta",
+              "from": 416,
+              "to": 430,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 429,
+          "to": 463,
+          "words": [
+            {
+              "text": "çıktı.",
+              "from": 431,
+              "to": 453,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "wind",
+          "t": 8.4
+        },
+        {
+          "type": "thud",
+          "t": 10.033
+        },
+        {
+          "type": "thud",
+          "t": 10.333
+        },
+        {
+          "type": "thud",
+          "t": 10.633
+        },
+        {
+          "type": "party",
+          "t": 10.633
+        },
+        {
+          "type": "sparkle",
+          "t": 10.733
+        },
+        {
+          "type": "whoosh",
+          "t": 12.467
+        },
+        {
+          "type": "shutter",
+          "t": 13.333
+        },
+        {
+          "type": "shutter",
+          "t": 13.5
+        },
+        {
+          "type": "shutter",
+          "t": 13.667
+        },
+        {
+          "type": "thud",
+          "t": 13.867
+        }
+      ]
+    },
+    {
+      "id": "kod",
+      "from_frame": 460,
+      "until_frame": 601,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Kod.tsx",
+        "renderCost": 1.0,
+        "src": "current/d500310fe62601ef8e08b1625077e299920a81da44d38ed4122a4ca504ffe05e.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "kod",
+          "start": 15.62,
+          "end": 19.584,
+          "text": "Zorlu bir kodlama testinde, selefini on puan geride bıraktı.",
+          "tts": "Zorlu bir kodlama testinde, selefini on puan geride bıraktı.",
+          "words": [
+            {
+              "text": "Zorlu",
+              "start": 15.62,
+              "end": 15.95
+            },
+            {
+              "text": "bir",
+              "start": 15.985,
+              "end": 16.089
+            },
+            {
+              "text": "kodlama",
+              "start": 16.147,
+              "end": 16.519
+            },
+            {
+              "text": "testinde,",
+              "start": 16.565,
+              "end": 17.227
+            },
+            {
+              "text": "selefini",
+              "start": 17.401,
+              "end": 17.924
+            },
+            {
+              "text": "on",
+              "start": 18.005,
+              "end": 18.167
+            },
+            {
+              "text": "puan",
+              "start": 18.249,
+              "end": 18.458
+            },
+            {
+              "text": "geride",
+              "start": 18.516,
+              "end": 18.783
+            },
+            {
+              "text": "bıraktı.",
+              "start": 18.829,
+              "end": 19.584
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 429,
+          "to": 463,
+          "words": [
+            {
+              "text": "çıktı.",
+              "from": 431,
+              "to": 453,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 466,
+          "to": 495,
+          "words": [
+            {
+              "text": "Zorlu",
+              "from": 469,
+              "to": 478,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 480,
+              "to": 483,
+              "style": "plain"
+            },
+            {
+              "text": "kodlama",
+              "from": 484,
+              "to": 496,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 495,
+          "to": 520,
+          "words": [
+            {
+              "text": "testinde,",
+              "from": 497,
+              "to": 517,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 520,
+          "to": 553,
+          "words": [
+            {
+              "text": "selefini",
+              "from": 522,
+              "to": 538,
+              "style": "plain"
+            },
+            {
+              "text": "on",
+              "from": 540,
+              "to": 545,
+              "style": "gold"
+            },
+            {
+              "text": "puan",
+              "from": 547,
+              "to": 554,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 553,
+          "to": 598,
+          "words": [
+            {
+              "text": "geride",
+              "from": 555,
+              "to": 563,
+              "style": "plain"
+            },
+            {
+              "text": "bıraktı.",
+              "from": 565,
+              "to": 588,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "snap",
+          "t": 15.567
+        },
+        {
+          "type": "snap",
+          "t": 15.68
+        },
+        {
+          "type": "snap",
+          "t": 15.793
+        },
+        {
+          "type": "snap",
+          "t": 15.907
+        },
+        {
+          "type": "snap",
+          "t": 16.02
+        },
+        {
+          "type": "snap",
+          "t": 16.133
+        },
+        {
+          "type": "snap",
+          "t": 16.247
+        },
+        {
+          "type": "snap",
+          "t": 16.36
+        },
+        {
+          "type": "snap",
+          "t": 16.473
+        },
+        {
+          "type": "snap",
+          "t": 16.587
+        },
+        {
+          "type": "snap",
+          "t": 16.7
+        },
+        {
+          "type": "snap",
+          "t": 16.813
+        },
+        {
+          "type": "snap",
+          "t": 16.927
+        },
+        {
+          "type": "snap",
+          "t": 17.04
+        },
+        {
+          "type": "snap",
+          "t": 17.467
+        },
+        {
+          "type": "snap",
+          "t": 17.667
+        },
+        {
+          "type": "snap",
+          "t": 17.867
+        },
+        {
+          "type": "snap",
+          "t": 18.067
+        },
+        {
+          "type": "sparkle",
+          "t": 18.2
+        },
+        {
+          "type": "party",
+          "t": 18.067
+        },
+        {
+          "type": "glitch",
+          "t": 19.767
+        }
+      ]
+    },
+    {
+      "id": "devre",
+      "from_frame": 595,
+      "until_frame": 717,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Devre.tsx",
+        "renderCost": 1.1,
+        "src": "current/1b942b35870b9849e3e41291e6124b24da827e1b5bb576f5bdb8734111ab51b1.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "devre",
+          "start": 20.11,
+          "end": 23.428,
+          "text": "Simülasyonda, motor gibi dönen bir devre kartı tasarladı.",
+          "tts": "Simülasyonda, motor gibi dönen bir devre kartı tasarladı.",
+          "words": [
+            {
+              "text": "Simülasyonda,",
+              "start": 20.11,
+              "end": 20.862
+            },
+            {
+              "text": "motor",
+              "start": 20.885,
+              "end": 21.175
+            },
+            {
+              "text": "gibi",
+              "start": 21.222,
+              "end": 21.373
+            },
+            {
+              "text": "dönen",
+              "start": 21.408,
+              "end": 21.663
+            },
+            {
+              "text": "bir",
+              "start": 21.709,
+              "end": 21.825
+            },
+            {
+              "text": "devre",
+              "start": 21.884,
+              "end": 22.127
+            },
+            {
+              "text": "kartı",
+              "start": 22.185,
+              "end": 22.452
+            },
+            {
+              "text": "tasarladı.",
+              "start": 22.499,
+              "end": 23.428
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 553,
+          "to": 598,
+          "words": [
+            {
+              "text": "geride",
+              "from": 555,
+              "to": 563,
+              "style": "plain"
+            },
+            {
+              "text": "bıraktı.",
+              "from": 565,
+              "to": 588,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 601,
+          "to": 624,
+          "words": [
+            {
+              "text": "Simülasyonda,",
+              "from": 603,
+              "to": 626,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 624,
+          "to": 649,
+          "words": [
+            {
+              "text": "motor",
+              "from": 627,
+              "to": 635,
+              "style": "gold"
+            },
+            {
+              "text": "gibi",
+              "from": 637,
+              "to": 641,
+              "style": "plain"
+            },
+            {
+              "text": "dönen",
+              "from": 642,
+              "to": 650,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 649,
+          "to": 673,
+          "words": [
+            {
+              "text": "bir",
+              "from": 651,
+              "to": 655,
+              "style": "plain"
+            },
+            {
+              "text": "devre",
+              "from": 657,
+              "to": 664,
+              "style": "gold"
+            },
+            {
+              "text": "kartı",
+              "from": 666,
+              "to": 674,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 673,
+          "to": 713,
+          "words": [
+            {
+              "text": "tasarladı.",
+              "from": 675,
+              "to": 703,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "light",
+          "t": 20.767
+        },
+        {
+          "type": "motor",
+          "t": 20.9
+        },
+        {
+          "type": "whoosh",
+          "t": 21.833
+        },
+        {
+          "type": "light",
+          "t": 22.833
+        },
+        {
+          "type": "wind",
+          "t": 23.7
+        }
+      ]
+    },
+    {
+      "id": "sekoya",
+      "from_frame": 711,
+      "until_frame": 866,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Sekoya.tsx",
+        "renderCost": 1.3,
+        "src": "current/ffa0c6418f3c087f7273ba5f9116d6c929ca7b6a35f5134d652d9f72918b5a31.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "sekoya",
+          "start": 23.970000000000002,
+          "end": 28.386000000000003,
+          "text": "Dev bir sekoyadan atoma inen yolculuğu, satır satır kodla çizdi.",
+          "tts": "Dev bir sekoyadan atoma inen yolculuğu, satır satır kodla çizdi.",
+          "words": [
+            {
+              "text": "Dev",
+              "start": 23.97,
+              "end": 24.23
+            },
+            {
+              "text": "bir",
+              "start": 24.3,
+              "end": 24.45
+            },
+            {
+              "text": "sekoyadan",
+              "start": 24.497,
+              "end": 25.077
+            },
+            {
+              "text": "atoma",
+              "start": 25.147,
+              "end": 25.484
+            },
+            {
+              "text": "inen",
+              "start": 25.519,
+              "end": 25.728
+            },
+            {
+              "text": "yolculuğu,",
+              "start": 25.809,
+              "end": 26.459
+            },
+            {
+              "text": "satır",
+              "start": 26.633,
+              "end": 26.947
+            },
+            {
+              "text": "satır",
+              "start": 27.005,
+              "end": 27.283
+            },
+            {
+              "text": "kodla",
+              "start": 27.341,
+              "end": 27.632
+            },
+            {
+              "text": "çizdi.",
+              "start": 27.666,
+              "end": 28.386
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 673,
+          "to": 713,
+          "words": [
+            {
+              "text": "tasarladı.",
+              "from": 675,
+              "to": 703,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 717,
+          "to": 752,
+          "words": [
+            {
+              "text": "Dev",
+              "from": 719,
+              "to": 727,
+              "style": "plain"
+            },
+            {
+              "text": "bir",
+              "from": 729,
+              "to": 734,
+              "style": "plain"
+            },
+            {
+              "text": "sekoyadan",
+              "from": 735,
+              "to": 752,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 752,
+          "to": 772,
+          "words": [
+            {
+              "text": "atoma",
+              "from": 754,
+              "to": 765,
+              "style": "gold"
+            },
+            {
+              "text": "inen",
+              "from": 766,
+              "to": 772,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 772,
+          "to": 797,
+          "words": [
+            {
+              "text": "yolculuğu,",
+              "from": 774,
+              "to": 794,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 797,
+          "to": 828,
+          "words": [
+            {
+              "text": "satır",
+              "from": 799,
+              "to": 808,
+              "style": "plain"
+            },
+            {
+              "text": "satır",
+              "from": 810,
+              "to": 818,
+              "style": "plain"
+            },
+            {
+              "text": "kodla",
+              "from": 820,
+              "to": 829,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 828,
+          "to": 862,
+          "words": [
+            {
+              "text": "çizdi.",
+              "from": 830,
+              "to": 852,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "wind",
+          "t": 23.7
+        },
+        {
+          "type": "tile_impact",
+          "t": 24.833
+        },
+        {
+          "type": "whoosh",
+          "t": 24.967
+        },
+        {
+          "type": "whoosh",
+          "t": 25.767
+        },
+        {
+          "type": "sparkle",
+          "t": 26.5
+        },
+        {
+          "type": "tick",
+          "t": 26.5
+        },
+        {
+          "type": "tick",
+          "t": 26.867
+        },
+        {
+          "type": "tick",
+          "t": 27.233
+        },
+        {
+          "type": "pour",
+          "t": 28.667
+        }
+      ]
+    },
+    {
+      "id": "pankek",
+      "from_frame": 860,
+      "until_frame": 986,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Pankek.tsx",
+        "renderCost": 1.4,
+        "src": "current/4d66040742b405dd5547f7c0b11a522196359e6db1fea3bb32d989a25e78996d.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "pankek",
+          "start": 28.960000000000004,
+          "end": 32.369,
+          "text": "Kendi sıvı simülatörünü yazıp, pankek reklamı bile çekti.",
+          "tts": "Kendi sıvı simülatörünü yazıp, pankek reklamı bile çekti.",
+          "words": [
+            {
+              "text": "Kendi",
+              "start": 28.96,
+              "end": 29.199
+            },
+            {
+              "text": "sıvı",
+              "start": 29.246,
+              "end": 29.42
+            },
+            {
+              "text": "simülatörünü",
+              "start": 29.466,
+              "end": 30.105
+            },
+            {
+              "text": "yazıp,",
+              "start": 30.14,
+              "end": 30.465
+            },
+            {
+              "text": "pankek",
+              "start": 30.616,
+              "end": 30.999
+            },
+            {
+              "text": "reklamı",
+              "start": 31.069,
+              "end": 31.405
+            },
+            {
+              "text": "bile",
+              "start": 31.44,
+              "end": 31.591
+            },
+            {
+              "text": "çekti.",
+              "start": 31.638,
+              "end": 32.369
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 828,
+          "to": 862,
+          "words": [
+            {
+              "text": "çizdi.",
+              "from": 830,
+              "to": 852,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 866,
+          "to": 902,
+          "words": [
+            {
+              "text": "Kendi",
+              "from": 869,
+              "to": 876,
+              "style": "plain"
+            },
+            {
+              "text": "sıvı",
+              "from": 877,
+              "to": 883,
+              "style": "gold"
+            },
+            {
+              "text": "simülatörünü",
+              "from": 884,
+              "to": 903,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 902,
+          "to": 916,
+          "words": [
+            {
+              "text": "yazıp,",
+              "from": 904,
+              "to": 914,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 916,
+          "to": 941,
+          "words": [
+            {
+              "text": "pankek",
+              "from": 918,
+              "to": 930,
+              "style": "gold"
+            },
+            {
+              "text": "reklamı",
+              "from": 932,
+              "to": 942,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 941,
+          "to": 982,
+          "words": [
+            {
+              "text": "bile",
+              "from": 943,
+              "to": 948,
+              "style": "plain"
+            },
+            {
+              "text": "çekti.",
+              "from": 949,
+              "to": 971,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "pour",
+          "t": 28.667
+        },
+        {
+          "type": "sparkle",
+          "t": 30.133
+        },
+        {
+          "type": "whoosh",
+          "t": 30.2
+        },
+        {
+          "type": "tile_impact",
+          "t": 31.067
+        },
+        {
+          "type": "shutter",
+          "t": 31.067
+        },
+        {
+          "type": "pop",
+          "t": 32.2
+        },
+        {
+          "type": "whoosh",
+          "t": 32.6
+        }
+      ]
+    },
+    {
+      "id": "fiyat",
+      "from_frame": 980,
+      "until_frame": 1077,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Fiyat.tsx",
+        "renderCost": 0.7,
+        "src": "current/f3461db527b5545173864c46c5b1b1eeffcf394ddca8fae511adf109cccce483.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "fiyat",
+          "start": 32.995,
+          "end": 35.427,
+          "text": "Fiyatı mı? Opus 5.5 ile aynı.",
+          "tts": "Fiyatı mı? Opus beş nokta beş ile aynı.",
+          "words": [
+            {
+              "text": "Fiyatı",
+              "start": 32.995,
+              "end": 33.325
+            },
+            {
+              "text": "mı?",
+              "start": 33.372,
+              "end": 33.546
+            },
+            {
+              "text": "Opus",
+              "start": 33.639,
+              "end": 33.929
+            },
+            {
+              "text": "beş",
+              "start": 33.999,
+              "end": 34.184
+            },
+            {
+              "text": "nokta",
+              "start": 34.254,
+              "end": 34.475
+            },
+            {
+              "text": "beş",
+              "start": 34.51,
+              "end": 34.684
+            },
+            {
+              "text": "ile",
+              "start": 34.719,
+              "end": 34.823
+            },
+            {
+              "text": "aynı.",
+              "start": 34.846,
+              "end": 35.427
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 941,
+          "to": 982,
+          "words": [
+            {
+              "text": "bile",
+              "from": 943,
+              "to": 948,
+              "style": "plain"
+            },
+            {
+              "text": "çekti.",
+              "from": 949,
+              "to": 971,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 987,
+          "to": 1007,
+          "words": [
+            {
+              "text": "Fiyatı",
+              "from": 990,
+              "to": 1000,
+              "style": "plain"
+            },
+            {
+              "text": "mı?",
+              "from": 1001,
+              "to": 1006,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1007,
+          "to": 1043,
+          "words": [
+            {
+              "text": "Opus",
+              "from": 1009,
+              "to": 1026,
+              "style": "white"
+            },
+            {
+              "text": "5.5",
+              "from": 1028,
+              "to": 1041,
+              "style": "white"
+            },
+            {
+              "text": "ile",
+              "from": 1042,
+              "to": 1045,
+              "style": "plain"
+            }
+          ]
+        },
+        {
+          "from": 1043,
+          "to": 1073,
+          "words": [
+            {
+              "text": "aynı.",
+              "from": 1045,
+              "to": 1063,
+              "style": "gold"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "whoosh",
+          "t": 34.0
+        },
+        {
+          "type": "thud",
+          "t": 34.833
+        },
+        {
+          "type": "cash",
+          "t": 34.867
+        },
+        {
+          "type": "whoosh",
+          "t": 35.7
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "from_frame": 1071,
+      "until_frame": 1316,
+      "backend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f",
+      "direction": {},
+      "props": {
+        "entry": "Final.tsx",
+        "renderCost": 1.5,
+        "src": "current/cf8f08cfa2302fc3b7e5d41fc5a00b2522ca900a61b003eed93b9ff340857b53.mp4",
+        "plateTitles": null,
+        "sourceSize": [
+          1080,
+          1920
+        ],
+        "renderProfile": "PRODUCTION",
+        "renderBackend": "cartoon-skill@772f51f425fcc9e17f205d454946efe035134e6f"
+      },
+      "narration": [
+        {
+          "id": "final",
+          "start": 36.07,
+          "end": 39.413999999999994,
+          "text": "Peki ya izlediğin bu video? Sahnelerini de o kodladı.",
+          "tts": "Peki ya izlediğin bu video? Sahnelerini de o kodladı.",
+          "words": [
+            {
+              "text": "Peki",
+              "start": 36.07,
+              "end": 36.337
+            },
+            {
+              "text": "ya",
+              "start": 36.395,
+              "end": 36.476
+            },
+            {
+              "text": "izlediğin",
+              "start": 36.534,
+              "end": 36.964
+            },
+            {
+              "text": "bu",
+              "start": 37.01,
+              "end": 37.103
+            },
+            {
+              "text": "video?",
+              "start": 37.126,
+              "end": 37.556
+            },
+            {
+              "text": "Sahnelerini",
+              "start": 37.765,
+              "end": 38.392
+            },
+            {
+              "text": "de",
+              "start": 38.438,
+              "end": 38.485
+            },
+            {
+              "text": "o",
+              "start": 38.531,
+              "end": 38.554
+            },
+            {
+              "text": "kodladı.",
+              "start": 38.636,
+              "end": 39.414
+            }
+          ]
+        },
+        {
+          "id": "cta",
+          "start": 39.88499999999999,
+          "end": 42.139999999999986,
+          "text": "Sen ilk ne yaptırırdın? Yorumlara yaz.",
+          "tts": "Sen ilk ne yaptırırdın? Yorumlara yaz.",
+          "words": [
+            {
+              "text": "Sen",
+              "start": 39.885,
+              "end": 40.108
+            },
+            {
+              "text": "ilk",
+              "start": 40.201,
+              "end": 40.328
+            },
+            {
+              "text": "ne",
+              "start": 40.398,
+              "end": 40.468
+            },
+            {
+              "text": "yaptırırdın?",
+              "start": 40.491,
+              "end": 41.083
+            },
+            {
+              "text": "Yorumlara",
+              "start": 41.118,
+              "end": 41.571
+            },
+            {
+              "text": "yaz.",
+              "start": 41.594,
+              "end": 42.14
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "from": 1043,
+          "to": 1073,
+          "words": [
+            {
+              "text": "aynı.",
+              "from": 1045,
+              "to": 1063,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 1080,
+          "to": 1111,
+          "words": [
+            {
+              "text": "Peki",
+              "from": 1082,
+              "to": 1090,
+              "style": "plain"
+            },
+            {
+              "text": "ya",
+              "from": 1092,
+              "to": 1094,
+              "style": "plain"
+            },
+            {
+              "text": "izlediğin",
+              "from": 1096,
+              "to": 1109,
+              "style": "gold"
+            },
+            {
+              "text": "bu",
+              "from": 1110,
+              "to": 1113,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 1111,
+          "to": 1131,
+          "words": [
+            {
+              "text": "video?",
+              "from": 1114,
+              "to": 1127,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 1131,
+          "to": 1193,
+          "words": [
+            {
+              "text": "Sahnelerini",
+              "from": 1133,
+              "to": 1152,
+              "style": "plain"
+            },
+            {
+              "text": "de",
+              "from": 1153,
+              "to": 1155,
+              "style": "plain"
+            },
+            {
+              "text": "o",
+              "from": 1156,
+              "to": 1157,
+              "style": "gold"
+            },
+            {
+              "text": "kodladı.",
+              "from": 1159,
+              "to": 1182,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 1194,
+          "to": 1231,
+          "words": [
+            {
+              "text": "Sen",
+              "from": 1197,
+              "to": 1203,
+              "style": "plain"
+            },
+            {
+              "text": "ilk",
+              "from": 1206,
+              "to": 1210,
+              "style": "plain"
+            },
+            {
+              "text": "ne",
+              "from": 1212,
+              "to": 1214,
+              "style": "gold"
+            },
+            {
+              "text": "yaptırırdın?",
+              "from": 1215,
+              "to": 1232,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "from": 1231,
+          "to": 1275,
+          "words": [
+            {
+              "text": "Yorumlara",
+              "from": 1234,
+              "to": 1247,
+              "style": "gold"
+            },
+            {
+              "text": "yaz.",
+              "from": 1248,
+              "to": 1264,
+              "style": "plain"
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "type": "whoosh",
+          "t": 35.7
+        },
+        {
+          "type": "shutter",
+          "t": 36.033
+        },
+        {
+          "type": "shutter",
+          "t": 36.433
+        },
+        {
+          "type": "shutter",
+          "t": 36.833
+        },
+        {
+          "type": "shutter",
+          "t": 37.233
+        },
+        {
+          "type": "whoosh",
+          "t": 37.7
+        },
+        {
+          "type": "snap",
+          "t": 38.567
+        },
+        {
+          "type": "snap",
+          "t": 38.62
+        },
+        {
+          "type": "snap",
+          "t": 38.673
+        },
+        {
+          "type": "snap",
+          "t": 38.727
+        },
+        {
+          "type": "snap",
+          "t": 38.78
+        },
+        {
+          "type": "snap",
+          "t": 38.833
+        },
+        {
+          "type": "snap",
+          "t": 38.887
+        },
+        {
+          "type": "snap",
+          "t": 38.94
+        },
+        {
+          "type": "snap",
+          "t": 38.993
+        },
+        {
+          "type": "sparkle",
+          "t": 38.7
+        },
+        {
+          "type": "pop",
+          "t": 39.867
+        },
+        {
+          "type": "pop",
+          "t": 40.133
+        },
+        {
+          "type": "pop",
+          "t": 40.4
+        },
+        {
+          "type": "pop",
+          "t": 40.667
+        },
+        {
+          "type": "tick",
+          "t": 41.133
+        },
+        {
+          "type": "notify",
+          "t": 41.2
+        },
+        {
+          "type": "riser",
+          "t": 42.033
+        },
+        {
+          "type": "whoosh",
+          "t": 43.1
+        }
+      ]
+    }
+  ]
+}

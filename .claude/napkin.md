@@ -9,6 +9,10 @@
 ## Execution & Validation (Highest Priority)
 1. **[2026-11-30] Viral ölçümünde test çalıştır**
    Do instead: `python3 -m unittest discover -s research/yt-viral/tests` çalışmadan commit etme.
+2. **[2026-12-24] ElevenLabs hizalaması ilk kelimeyi 0,00 sn yazar, ses 20–90 ms sonra başlar**
+   Do instead: `<satır>.words.json` ilk kelime `start` değerini ölçülen ses başlangıcına çek, aynı farkı `lead_in`/`pause_after` alanına ekle (ses yerinde kalır).
+3. **[2026-12-24] Sahne başlığı üst şeritteyse marka ve uyarı etiketi üstüne biner**
+   Do instead: konuya `"overlay": {"tagsTop": 1346, "vignette": 0.16}` ekle; `sources` öğelerinde `claim`, `title`, `url`, `accessed` zorunlu.
 
 ## Domain Behavior Guardrails
 1. **[2026-11-30] Formül eşitliği dil sırasıyla kırılır**

@@ -1,5 +1,5 @@
 1
-00:00:00,300 --> 00:00:02,091
+00:00:00,365 --> 00:00:02,091
 Bu yapbozu bir yapay zekâ çözdü.
 
 2
@@ -7,7 +7,7 @@ Bu yapbozu bir yapay zekâ çözdü.
 Fareyle, tek başına.
 
 3
-00:00:03,901 --> 00:00:05,936
+00:00:03,965 --> 00:00:05,936
 Beş denemenin beşinde de bitirdi.
 
 4
@@ -15,7 +15,7 @@ Beş denemenin beşinde de bitirdi.
 Önceki sürüm ise hiç bitiremedi.
 
 5
-00:00:08,681 --> 00:00:13,328
+00:00:08,745 --> 00:00:13,328
 Karşında Claude Opus 5.6!
 Anthropic'in yeni modeli,
 
@@ -24,17 +24,17 @@ Anthropic'in yeni modeli,
 21 Aralık'ta çıktı.
 
 7
-00:00:15,590 --> 00:00:19,884
+00:00:15,620 --> 00:00:19,884
 Zorlu bir kodlama testinde,
 selefini on puan geride bıraktı.
 
 8
-00:00:20,084 --> 00:00:23,728
+00:00:20,110 --> 00:00:23,728
 Simülasyonda, motor gibi dönen
 bir devre kartı tasarladı.
 
 9
-00:00:23,928 --> 00:00:26,613
+00:00:23,970 --> 00:00:26,613
 Dev bir sekoyadan atoma inen yolculuğu,
 
 10
@@ -42,7 +42,7 @@ Dev bir sekoyadan atoma inen yolculuğu,
 satır satır kodla çizdi.
 
 11
-00:00:28,886 --> 00:00:30,596
+00:00:28,960 --> 00:00:30,596
 Kendi sıvı simülatörünü yazıp,
 
 12
@@ -50,14 +50,14 @@ Kendi sıvı simülatörünü yazıp,
 pankek reklamı bile çekti.
 
 13
-00:00:32,919 --> 00:00:35,727
+00:00:32,995 --> 00:00:35,727
 Fiyatı mı? Opus 5.5 ile aynı.
 
 14
-00:00:35,977 --> 00:00:39,714
+00:00:36,070 --> 00:00:39,714
 Peki ya izlediğin bu video?
 Sahnelerini de o kodladı.
 
 15
-00:00:39,864 --> 00:00:42,440
+00:00:39,885 --> 00:00:42,440
 Sen ilk ne yaptırırdın? Yorumlara yaz.
