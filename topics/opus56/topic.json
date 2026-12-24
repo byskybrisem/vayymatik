@@ -270,13 +270,872 @@
   "style": "festive",
   "bpm": 118,
   "seed": 56,
-  "sections": {}
+  "sections": {
+   "hook": 0,
+   "groove": 3.7333,
+   "drop": 10.6333,
+   "play": 15.3333,
+   "lift": 32.6667,
+   "party": 39.6667,
+   "end": "@end"
+  },
+  "hits": [
+   {
+    "at": 1.7333,
+    "kind": "boom"
+   },
+   {
+    "at": 5.2667,
+    "kind": "stab"
+   },
+   {
+    "at": 10.6333,
+    "kind": "impact"
+   },
+   {
+    "at": 18.2333,
+    "kind": "stab"
+   },
+   {
+    "at": 30.1333,
+    "kind": "boom"
+   },
+   {
+    "at": 34.8333,
+    "kind": "stab"
+   },
+   {
+    "at": 38.6333,
+    "kind": "boom"
+   }
+  ],
+  "risers": [
+   {
+    "to": 10.6333,
+    "dur": 1.9
+   },
+   {
+    "to": 30.1333,
+    "dur": 1.0
+   },
+   {
+    "to": 39.6667,
+    "dur": 1.0
+   },
+   {
+    "to": 43.8667,
+    "dur": 1.6
+   }
+  ]
  },
- "sfx": [],
+ "sfx": [
+  {
+   "type": "snap",
+   "at": 0.1333,
+   "gain": -12,
+   "pitch": 0.9,
+   "seed": 100
+  },
+  {
+   "type": "snap",
+   "at": 0.205,
+   "gain": -12,
+   "pitch": 0.93,
+   "seed": 101
+  },
+  {
+   "type": "snap",
+   "at": 0.2767,
+   "gain": -12,
+   "pitch": 0.96,
+   "seed": 102
+  },
+  {
+   "type": "snap",
+   "at": 0.3483,
+   "gain": -12,
+   "pitch": 0.99,
+   "seed": 103
+  },
+  {
+   "type": "snap",
+   "at": 0.42,
+   "gain": -12,
+   "pitch": 1.02,
+   "seed": 104
+  },
+  {
+   "type": "snap",
+   "at": 0.4917,
+   "gain": -12,
+   "pitch": 1.05,
+   "seed": 105
+  },
+  {
+   "type": "snap",
+   "at": 0.5633,
+   "gain": -12,
+   "pitch": 1.08,
+   "seed": 106
+  },
+  {
+   "type": "snap",
+   "at": 0.635,
+   "gain": -12,
+   "pitch": 1.11,
+   "seed": 107
+  },
+  {
+   "type": "snap",
+   "at": 0.7067,
+   "gain": -12,
+   "pitch": 1.14,
+   "seed": 108
+  },
+  {
+   "type": "snap",
+   "at": 0.7783,
+   "gain": -12,
+   "pitch": 1.17,
+   "seed": 109
+  },
+  {
+   "type": "snap",
+   "at": 0.85,
+   "gain": -12,
+   "pitch": 1.2,
+   "seed": 110
+  },
+  {
+   "type": "snap",
+   "at": 0.9217,
+   "gain": -12,
+   "pitch": 1.23,
+   "seed": 111
+  },
+  {
+   "type": "snap",
+   "at": 0.9933,
+   "gain": -12,
+   "pitch": 1.26,
+   "seed": 112
+  },
+  {
+   "type": "snap",
+   "at": 1.065,
+   "gain": -12,
+   "pitch": 1.29,
+   "seed": 113
+  },
+  {
+   "type": "snap",
+   "at": 1.1367,
+   "gain": -12,
+   "pitch": 1.32,
+   "seed": 114
+  },
+  {
+   "type": "snap",
+   "at": 1.2083,
+   "gain": -12,
+   "pitch": 1.35,
+   "seed": 115
+  },
+  {
+   "type": "thud",
+   "at": 1.7333,
+   "gain": -3
+  },
+  {
+   "type": "party",
+   "at": 1.7333,
+   "gain": -7
+  },
+  {
+   "type": "sparkle",
+   "at": 1.8,
+   "gain": -12
+  },
+  {
+   "type": "whoosh",
+   "at": 3.6333,
+   "gain": -8
+  },
+  {
+   "type": "snap",
+   "at": 3.9333,
+   "gain": -7,
+   "pitch": 1.0
+  },
+  {
+   "type": "tick",
+   "at": 3.9333,
+   "gain": -12,
+   "pitch": 1.0
+  },
+  {
+   "type": "snap",
+   "at": 4.2,
+   "gain": -7,
+   "pitch": 1.08
+  },
+  {
+   "type": "tick",
+   "at": 4.2,
+   "gain": -12,
+   "pitch": 1.12
+  },
+  {
+   "type": "snap",
+   "at": 4.4667,
+   "gain": -7,
+   "pitch": 1.16
+  },
+  {
+   "type": "tick",
+   "at": 4.4667,
+   "gain": -12,
+   "pitch": 1.24
+  },
+  {
+   "type": "snap",
+   "at": 4.7333,
+   "gain": -7,
+   "pitch": 1.24
+  },
+  {
+   "type": "tick",
+   "at": 4.7333,
+   "gain": -12,
+   "pitch": 1.3599999999999999
+  },
+  {
+   "type": "snap",
+   "at": 5.0,
+   "gain": -7,
+   "pitch": 1.32
+  },
+  {
+   "type": "tick",
+   "at": 5.0,
+   "gain": -12,
+   "pitch": 1.48
+  },
+  {
+   "type": "party",
+   "at": 5.2,
+   "gain": -8
+  },
+  {
+   "type": "pop",
+   "at": 5.1333,
+   "gain": -8
+  },
+  {
+   "type": "whoosh",
+   "at": 5.6333,
+   "gain": -9
+  },
+  {
+   "type": "tile_impact",
+   "at": 6.8,
+   "gain": -20,
+   "seed": 60
+  },
+  {
+   "type": "tile_impact",
+   "at": 7.0,
+   "gain": -20,
+   "seed": 61
+  },
+  {
+   "type": "tile_impact",
+   "at": 7.2667,
+   "gain": -20,
+   "seed": 62
+  },
+  {
+   "type": "tile_impact",
+   "at": 7.4667,
+   "gain": -20,
+   "seed": 63
+  },
+  {
+   "type": "tile_impact",
+   "at": 7.6667,
+   "gain": -20,
+   "seed": 64
+  },
+  {
+   "type": "thud",
+   "at": 7.2667,
+   "gain": -5,
+   "pitch": 0.8
+  },
+  {
+   "type": "wind",
+   "at": 8.4,
+   "gain": -14,
+   "dur": 2.2
+  },
+  {
+   "type": "thud",
+   "at": 10.0333,
+   "gain": -6,
+   "pitch": 1.1
+  },
+  {
+   "type": "thud",
+   "at": 10.3333,
+   "gain": -6,
+   "pitch": 1.1
+  },
+  {
+   "type": "thud",
+   "at": 10.6333,
+   "gain": -3,
+   "pitch": 1.1
+  },
+  {
+   "type": "party",
+   "at": 10.6333,
+   "gain": -3
+  },
+  {
+   "type": "sparkle",
+   "at": 10.7333,
+   "gain": -9
+  },
+  {
+   "type": "whoosh",
+   "at": 12.4667,
+   "gain": -12
+  },
+  {
+   "type": "shutter",
+   "at": 13.3333,
+   "gain": -13
+  },
+  {
+   "type": "shutter",
+   "at": 13.5,
+   "gain": -13
+  },
+  {
+   "type": "shutter",
+   "at": 13.6667,
+   "gain": -13
+  },
+  {
+   "type": "thud",
+   "at": 13.8667,
+   "gain": -6
+  },
+  {
+   "type": "snap",
+   "at": 15.5667,
+   "gain": -15,
+   "pitch": 0.8,
+   "seed": 130
+  },
+  {
+   "type": "snap",
+   "at": 15.68,
+   "gain": -15,
+   "pitch": 0.83,
+   "seed": 131
+  },
+  {
+   "type": "snap",
+   "at": 15.7933,
+   "gain": -15,
+   "pitch": 0.86,
+   "seed": 132
+  },
+  {
+   "type": "snap",
+   "at": 15.9067,
+   "gain": -15,
+   "pitch": 0.89,
+   "seed": 133
+  },
+  {
+   "type": "snap",
+   "at": 16.02,
+   "gain": -15,
+   "pitch": 0.92,
+   "seed": 134
+  },
+  {
+   "type": "snap",
+   "at": 16.1333,
+   "gain": -15,
+   "pitch": 0.95,
+   "seed": 135
+  },
+  {
+   "type": "snap",
+   "at": 16.2467,
+   "gain": -15,
+   "pitch": 0.98,
+   "seed": 136
+  },
+  {
+   "type": "snap",
+   "at": 16.36,
+   "gain": -15,
+   "pitch": 1.01,
+   "seed": 137
+  },
+  {
+   "type": "snap",
+   "at": 16.4733,
+   "gain": -15,
+   "pitch": 1.04,
+   "seed": 138
+  },
+  {
+   "type": "snap",
+   "at": 16.5867,
+   "gain": -15,
+   "pitch": 1.07,
+   "seed": 139
+  },
+  {
+   "type": "snap",
+   "at": 16.7,
+   "gain": -15,
+   "pitch": 1.1,
+   "seed": 140
+  },
+  {
+   "type": "snap",
+   "at": 16.8133,
+   "gain": -15,
+   "pitch": 1.13,
+   "seed": 141
+  },
+  {
+   "type": "snap",
+   "at": 16.9267,
+   "gain": -15,
+   "pitch": 1.16,
+   "seed": 142
+  },
+  {
+   "type": "snap",
+   "at": 17.04,
+   "gain": -15,
+   "pitch": 1.19,
+   "seed": 143
+  },
+  {
+   "type": "snap",
+   "at": 17.4667,
+   "gain": -8,
+   "pitch": 1.2
+  },
+  {
+   "type": "snap",
+   "at": 17.6667,
+   "gain": -8,
+   "pitch": 1.3
+  },
+  {
+   "type": "snap",
+   "at": 17.8667,
+   "gain": -8,
+   "pitch": 1.4
+  },
+  {
+   "type": "snap",
+   "at": 18.0667,
+   "gain": -8,
+   "pitch": 1.5
+  },
+  {
+   "type": "sparkle",
+   "at": 18.2,
+   "gain": -9
+  },
+  {
+   "type": "party",
+   "at": 18.0667,
+   "gain": -10
+  },
+  {
+   "type": "glitch",
+   "at": 19.7667,
+   "gain": -12
+  },
+  {
+   "type": "light",
+   "at": 20.7667,
+   "gain": -5
+  },
+  {
+   "type": "motor",
+   "at": 20.9,
+   "gain": -13,
+   "dur": 2.9
+  },
+  {
+   "type": "whoosh",
+   "at": 21.8333,
+   "gain": -13
+  },
+  {
+   "type": "light",
+   "at": 22.8333,
+   "gain": -9
+  },
+  {
+   "type": "wind",
+   "at": 23.7,
+   "gain": -12,
+   "dur": 3.2
+  },
+  {
+   "type": "tile_impact",
+   "at": 24.8333,
+   "gain": -12
+  },
+  {
+   "type": "whoosh",
+   "at": 24.9667,
+   "gain": -8
+  },
+  {
+   "type": "whoosh",
+   "at": 25.7667,
+   "gain": -10
+  },
+  {
+   "type": "sparkle",
+   "at": 26.5,
+   "gain": -10
+  },
+  {
+   "type": "tick",
+   "at": 26.5,
+   "gain": -10,
+   "pitch": 1.3
+  },
+  {
+   "type": "tick",
+   "at": 26.8667,
+   "gain": -10,
+   "pitch": 1.3
+  },
+  {
+   "type": "tick",
+   "at": 27.2333,
+   "gain": -10,
+   "pitch": 1.3
+  },
+  {
+   "type": "pour",
+   "at": 28.6667,
+   "gain": -9,
+   "dur": 3.3
+  },
+  {
+   "type": "sparkle",
+   "at": 30.1333,
+   "gain": -10
+  },
+  {
+   "type": "whoosh",
+   "at": 30.2,
+   "gain": -10
+  },
+  {
+   "type": "tile_impact",
+   "at": 31.0667,
+   "gain": -6,
+   "seed": 5
+  },
+  {
+   "type": "shutter",
+   "at": 31.0667,
+   "gain": -4
+  },
+  {
+   "type": "pop",
+   "at": 32.2,
+   "gain": -6,
+   "pitch": 0.7
+  },
+  {
+   "type": "whoosh",
+   "at": 32.6,
+   "gain": -10
+  },
+  {
+   "type": "whoosh",
+   "at": 34.0,
+   "gain": -12
+  },
+  {
+   "type": "thud",
+   "at": 34.8333,
+   "gain": 0
+  },
+  {
+   "type": "cash",
+   "at": 34.8667,
+   "gain": -9
+  },
+  {
+   "type": "whoosh",
+   "at": 35.7,
+   "gain": -11
+  },
+  {
+   "type": "shutter",
+   "at": 36.0333,
+   "gain": -18
+  },
+  {
+   "type": "shutter",
+   "at": 36.4333,
+   "gain": -18
+  },
+  {
+   "type": "shutter",
+   "at": 36.8333,
+   "gain": -18
+  },
+  {
+   "type": "shutter",
+   "at": 37.2333,
+   "gain": -18
+  },
+  {
+   "type": "whoosh",
+   "at": 37.7,
+   "gain": -9
+  },
+  {
+   "type": "snap",
+   "at": 38.5667,
+   "gain": -10,
+   "pitch": 0.9
+  },
+  {
+   "type": "snap",
+   "at": 38.62,
+   "gain": -10,
+   "pitch": 0.96
+  },
+  {
+   "type": "snap",
+   "at": 38.6733,
+   "gain": -10,
+   "pitch": 1.02
+  },
+  {
+   "type": "snap",
+   "at": 38.7267,
+   "gain": -10,
+   "pitch": 1.08
+  },
+  {
+   "type": "snap",
+   "at": 38.78,
+   "gain": -10,
+   "pitch": 1.1400000000000001
+  },
+  {
+   "type": "snap",
+   "at": 38.8333,
+   "gain": -10,
+   "pitch": 1.2
+  },
+  {
+   "type": "snap",
+   "at": 38.8867,
+   "gain": -10,
+   "pitch": 1.26
+  },
+  {
+   "type": "snap",
+   "at": 38.94,
+   "gain": -10,
+   "pitch": 1.32
+  },
+  {
+   "type": "snap",
+   "at": 38.9933,
+   "gain": -10,
+   "pitch": 1.38
+  },
+  {
+   "type": "sparkle",
+   "at": 38.7,
+   "gain": -9
+  },
+  {
+   "type": "pop",
+   "at": 39.8667,
+   "gain": -8,
+   "pitch": 1.0
+  },
+  {
+   "type": "pop",
+   "at": 40.1333,
+   "gain": -8,
+   "pitch": 1.1
+  },
+  {
+   "type": "pop",
+   "at": 40.4,
+   "gain": -8,
+   "pitch": 1.2
+  },
+  {
+   "type": "pop",
+   "at": 40.6667,
+   "gain": -8,
+   "pitch": 1.3
+  },
+  {
+   "type": "tick",
+   "at": 41.1333,
+   "gain": -4
+  },
+  {
+   "type": "notify",
+   "at": 41.2,
+   "gain": -9
+  },
+  {
+   "type": "riser",
+   "at": 42.0333,
+   "gain": -12,
+   "dur": 1.8
+  },
+  {
+   "type": "whoosh",
+   "at": 43.1,
+   "gain": -8
+  }
+ ],
  "qa": {
   "duration_range": [
    40,
    45
   ]
- }
+ },
+ "metadata": {
+  "title": "Bu Videoyu Claude Opus 5.6 Kodladı 🤯 Yapay Zekâ Fareyle Yapboz Çözdü",
+  "title_alternatives": [
+   "Claude Opus 5.6 Çıktı: Bu Videonun Sahnelerini de O Yazdı 🤯",
+   "Claude Yapay Zekâ Bunu Yaptı: Yapboz, Motor, Pankek Reklamı"
+  ],
+  "description": [
+   "Claude Opus 5.6 çıktı ve bu videonun 3D sahnelerini de o kodladı. 🤯",
+   "Yapay zekâ bir yapbozu fareyle, tek başına çözdü: beş denemede beş. Sen ilk ne yaptırırdın? Yorumlara yaz 👇",
+   "",
+   "🧩 Yapboz testi: Opus 5.6 5/5, Opus 5.5 0/5",
+   "💻 FrontierCode 2.0 (Main): %57,6 (Opus 5.5: %47,3)",
+   "⚙️ Motor gibi dönen devre kartı: yalnızca simülasyonda doğrulandı, 5 denemenin 3'ünde tüm kontrolleri geçti; fiziksel olarak üretilmedi",
+   "🌲 Sekoyadan atoma inen yolculuk ve 🥞 pankek reklamı: tamamen kodla üretildi",
+   "💰 API fiyatı Opus 5.5 ile aynı: 1 milyon token için 4 $ giriş, 20 $ çıkış",
+   "",
+   "Sonuçlar Anthropic'in 21 Aralık 2026 tarihli duyurusundan alınmıştır; bağımsız olarak tekrarlanmadı. Opus 5.6 her testte birinci değildir (ör. AutomationBench'te Gemini 4 Neon önde).",
+   "Kaynak: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "",
+   "Bu videodaki sahneler, yapılanların VAYYMATİK için kodla hazırlanmış 3D canlandırmasıdır; Anthropic'in kendi görüntüleri değildir. Pankek sahnesindeki şurup, bu video için yazılan gerçek bir parçacık sıvı simülasyonudur.",
+   "Resmî reklam değildir; Anthropic ile bağlantımız yoktur. Ses: ElevenLabs (Furkan). Müzik ve efektler özgündür."
+  ],
+  "hashtags": [
+   "#Shorts",
+   "#ClaudeOpus",
+   "#YapayZeka",
+   "#Claude",
+   "#Anthropic",
+   "#VAYYMATİK"
+  ],
+  "tags": [
+   "claude opus 5.6",
+   "claude yapay zeka",
+   "claude",
+   "opus 5.6",
+   "anthropic",
+   "yapay zeka",
+   "yapay zeka video",
+   "yapay zeka ile animasyon",
+   "yapay zeka kodlama",
+   "claude nedir",
+   "yeni yapay zeka modeli",
+   "claude opus 5.5",
+   "3d animasyon",
+   "sıvı simülasyonu",
+   "VAYYMATİK"
+  ],
+  "tiktok": {
+   "title": "Bu videoyu Claude Opus 5.6 kodladı",
+   "description": "Yapay zekâ yapbozu fareyle tek başına çözdü 🧩 Motor gibi dönen devre kartı, atoma inen yolculuk, pankek reklamı… Üstelik bu videonun 3D sahnelerini de Claude Opus 5.6 kodladı 🤯 Sen ilk ne yaptırırdın? 👇 (Resmî reklam değildir)",
+   "hashtags": [
+    "#claude",
+    "#yapayzeka",
+    "#claudeopus",
+    "#ai",
+    "#anthropic",
+    "#teknoloji",
+    "#animasyon",
+    "#keşfet",
+    "#fyp",
+    "#vayymatik"
+   ]
+  },
+  "seo_queries": [
+   "claude opus 5.6",
+   "claude yapay zeka",
+   "yapay zeka video"
+  ],
+  "research_sources": [
+   "skill:youtube-agent:yt-viral — vidIQ youtube_search TR 'Claude Opus 5.6 yapay zeka' 2026-12-20+ kısa video (15 sonuç); sıralama vidIQ outlierScore ile (kanal başına 4 video toplanmadığı için swipe.py çalıştırılmadı). Riley Brown 'Claude Opus 5.6 Edited This Video' 29,06x; DIY Smart Code 205x; Cuprio 54x",
+   "skill:youtube-agent:yt-seo — sorgu testi başlık + ilk iki satırda geçti; voice.md yok",
+   "vidIQ keyword_research TR: 'claude yapay zeka' hacim 76, rekabet 26, ~121 bin/ay (%90 TR)"
+  ]
+ },
+ "sources": [
+  {
+   "claim": "Opus 5.6 fareyle yapboz testini 5 denemenin 5'inde bitirdi; Opus 5.5 hiç bitiremedi",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "accessed": "2026-12-24"
+  },
+  {
+   "claim": "Opus 5.6 21 Aralık 2026'da duyuruldu",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "accessed": "2026-12-24"
+  },
+  {
+   "claim": "FrontierCode 2.0 Main: Opus 5.6 %57,6; Opus 5.5 %47,3",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "accessed": "2026-12-24"
+  },
+  {
+   "claim": "Motor işlevi gören devre kartı simülasyonda, 5 denemenin 3'ünde tüm kontrolleri geçti",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "accessed": "2026-12-24"
+  },
+  {
+   "claim": "Sekoyadan atoma yakınlaşma ve kendi sıvı simülatörüyle pankek reklamı kodla üretildi",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "accessed": "2026-12-24"
+  },
+  {
+   "claim": "Fiyat Opus 5.5 ile aynı: 1M token için $4 giriş / $20 çıkış",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "accessed": "2026-12-24"
+  }
+ ],
+ "assets_credits": [
+  "Inter Display / JetBrains Mono (SIL OFL 1.1)",
+  "Yapboz resmi, sıvı simülasyonu, müzik ve efektler: VAYYMATİK için özgün",
+  "Cartoon 3D Short skill (MIT)"
+ ]
 }
