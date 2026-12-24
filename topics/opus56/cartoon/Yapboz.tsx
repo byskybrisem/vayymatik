@@ -68,7 +68,7 @@ const Yapboz: React.FC<{ data?: Record<string, unknown> }> = () => {
         // the rest of the box: neutral pieces lying around the board
         const extra = new THREE.Group();
         const spare = picturePuzzle(4, 4, 0.8, canvasTex(8, 8, (q) => { q.fillStyle = "#d9b98c"; q.fillRect(0, 0, 8, 8); }), paint("#e9cfa6"), 9);
-        spare.pieces.slice(0, 14).forEach((m, k) => { const a = (k / 14) * Math.PI * 2 + 0.3; m.position.set(Math.cos(a) * (5.4 + hash(k, 1)), Math.sin(a) * (6.6 + hash(k, 2) * 1.2), -0.05); m.rotation.z = hash(k, 3) * 6; extra.add(m); });
+        spare.pieces.slice(0, 14).forEach((m, k) => { const a = (k / 14) * Math.PI * 2 + 0.3; m.position.set(Math.cos(a) * (5.9 + 0.8 * hash(k, 1)), Math.sin(a) * (7.2 + hash(k, 2) * 1.2), -0.05 + 0.02 * k); m.rotation.z = hash(k, 3) * 6; extra.add(m); });
         shadowed(extra);
         const cur = buildCursor(); cur.scale.setScalar(1.25);
         const trail = buildTrail(18, "#ff9a4d", 0.15);
@@ -105,8 +105,8 @@ const Yapboz: React.FC<{ data?: Record<string, unknown> }> = () => {
         const p = cursorPos(ff), v = cursorPos(ff + 0.7).sub(cursorPos(ff - 0.7));
         cur.position.copy(p);
         const click = Math.exp(-Math.max(0, ff - SLAM) / 4) * (ff >= SLAM ? 1 : 0), click2 = ff >= 66 ? Math.exp(-(ff - 66) / 3.5) : 0;
-        cur.rotation.set(0.35 + v.y * 0.25, THREE.MathUtils.clamp(v.x * 0.35, -0.7, 0.7) + (ff > 60 ? 0.35 * Math.sin((ff - 60) * 0.09) : 0), THREE.MathUtils.clamp(-v.x * 0.3, -0.5, 0.5) + 0.1);
-        const big = lerp(1.25, 1.9, smooth((ff - 57) / 14)) * lerp(1, 0.82, smooth((ff - 78) / 20));
+        cur.rotation.set(0.35 + v.y * 0.25, THREE.MathUtils.clamp(v.x * 0.35, -0.7, 0.7) + (ff > 60 ? 0.2 * Math.sin((ff - 60) * 0.09) : 0), THREE.MathUtils.clamp(-v.x * 0.3, -0.5, 0.5) + 0.1);
+        const big = lerp(1.25, 1.7, smooth((ff - 57) / 14)) * lerp(1, 0.82, smooth((ff - 78) / 20));
         cur.scale.set(big * (1 + 0.18 * click), big * (1 - 0.25 * click - 0.22 * click2), big);
         trail.pose(ff, cursorPos, 0.55, ff < SLAM + 22);
         conf.burst(ff, SLAM, [hole.x, hole.y, 0.4], 9, [1, 1, 0.9], 3);

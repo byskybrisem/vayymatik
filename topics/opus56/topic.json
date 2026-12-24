@@ -1,24 +1,282 @@
 {
-  "id": "opus56",
-  "output_name": "ClaudeOpus56_Lansman_VAYYMATIK_Shorts",
-  "language": "tr",
-  "voice": {"provider": "external", "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)", "lead_in": 0.3, "tail": 1.7},
-  "foreign_words": ["Claude", "Opus", "Anthropic'in"],
-  "lines": [
-    {"id": "hook", "text": "Bu yapbozu bir {yapay zekâ} çözdü. Fareyle, {tek başına}.", "pause_after": 0.35},
-    {"id": "skor", "text": "{g:Beş} denemenin {g:beşinde} de bitirdi. Önceki sürüm ise {hiç} bitiremedi.", "pause_after": 0.6},
-    {"id": "isim", "text": "Karşında {g:Claude Opus 5.6|Claude Opus beş nokta altı}! Anthropic'in yeni modeli, {21 Aralık'ta|yirmi bir Aralık'ta} çıktı.", "pause_after": 0.5},
-    {"id": "kod", "text": "Zorlu bir {kodlama} testinde, selefini {g:on puan} geride bıraktı.", "pause_after": 0.5},
-    {"id": "devre", "text": "Simülasyonda, {motor} gibi dönen bir {devre kartı} tasarladı.", "pause_after": 0.5},
-    {"id": "sekoya", "text": "Dev bir sekoyadan {atoma} inen yolculuğu, satır satır {g:kodla} çizdi.", "pause_after": 0.5},
-    {"id": "pankek", "text": "Kendi {sıvı simülatörünü} yazıp, {g:pankek reklamı} bile çekti.", "pause_after": 0.55},
-    {"id": "fiyat", "text": "Fiyatı mı? {w:Opus 5.5|Opus beş nokta beş} ile {g:aynı}.", "pause_after": 0.55},
-    {"id": "final", "text": "Peki ya {izlediğin bu video}? Sahnelerini de {g:o kodladı}.", "pause_after": 0.45},
-    {"id": "cta", "text": "Sen ilk {ne yaptırırdın}? {g:Yorumlara} yaz."}
-  ],
-  "scenes": [],
-  "disclaimers": [{"text": "Resmî reklam değildir", "start": "@start", "end": "@end"}],
-  "music": {"style": "festive", "bpm": 118, "seed": 56, "sections": {}},
-  "sfx": [],
-  "qa": {"duration_range": [40, 45]}
+ "id": "opus56",
+ "output_name": "ClaudeOpus56_Lansman_VAYYMATIK_Shorts",
+ "language": "tr",
+ "voice": {
+  "provider": "external",
+  "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)",
+  "lead_in": 0.3,
+  "tail": 1.7
+ },
+ "foreign_words": [
+  "Claude",
+  "Opus",
+  "Anthropic'in"
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Bu yapbozu bir {yapay zekâ} çözdü. Fareyle, {tek başına}.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "skor",
+   "text": "{g:Beş} denemenin {g:beşinde} de bitirdi. Önceki sürüm ise {hiç} bitiremedi.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "isim",
+   "text": "Karşında {g:Claude Opus 5.6|Claude Opus beş nokta altı}! Anthropic'in yeni modeli, {21 Aralık'ta|yirmi bir Aralık'ta} çıktı.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "kod",
+   "text": "Zorlu bir {kodlama} testinde, selefini {g:on puan} geride bıraktı.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "devre",
+   "text": "Simülasyonda, {motor} gibi dönen bir {devre kartı} tasarladı.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "sekoya",
+   "text": "Dev bir sekoyadan {atoma} inen yolculuğu, satır satır {g:kodla} çizdi.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "pankek",
+   "text": "Kendi {sıvı simülatörünü} yazıp, {g:pankek reklamı} bile çekti.",
+   "pause_after": 0.55
+  },
+  {
+   "id": "fiyat",
+   "text": "Fiyatı mı? {w:Opus 5.5|Opus beş nokta beş} ile {g:aynı}.",
+   "pause_after": 0.55
+  },
+  {
+   "id": "final",
+   "text": "Peki ya {izlediğin bu video}? Sahnelerini de {g:o kodladı}.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "cta",
+   "text": "Sen ilk {ne yaptırırdın}? {g:Yorumlara} yaz."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "yapboz",
+   "type": "cartoon",
+   "start": 0,
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   },
+   "note": "0-2 sn: fare imleci yapbozu bitirir, son parça çakar",
+   "props": {
+    "entry": "Yapboz.tsx",
+    "renderCost": 1.0
+   },
+   "beats": [
+    16,
+    52,
+    66,
+    100
+   ]
+  },
+  {
+   "id": "skor",
+   "type": "cartoon",
+   "start": 3.7333,
+   "transition": {
+    "type": "whip",
+    "dur": 0.2
+   },
+   "note": "Üst raf 5/5 (Opus 5.6), alt raf 0/5 (Opus 5.5)",
+   "props": {
+    "entry": "Skor.tsx",
+    "renderCost": 1.1
+   },
+   "beats": [
+    6,
+    14,
+    22,
+    30,
+    44,
+    69,
+    102
+   ]
+  },
+  {
+   "id": "isim",
+   "type": "cartoon",
+   "start": 8.4,
+   "transition": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "note": "Yapboz fırtınası dev 5.6'ya kilitlenir; takvim 21 Aralık",
+   "props": {
+    "entry": "Isim.tsx",
+    "renderCost": 1.0
+   },
+   "beats": [
+    25,
+    36,
+    49,
+    58,
+    67,
+    122,
+    134,
+    164
+   ]
+  },
+  {
+   "id": "kod",
+   "type": "cartoon",
+   "start": 15.3333,
+   "transition": {
+    "type": "zoom",
+    "dur": 0.2
+   },
+   "note": "FrontierCode 2.0: ortak sıfır çizgisi, %47,3 ve %57,6",
+   "props": {
+    "entry": "Kod.tsx",
+    "renderCost": 1.0
+   },
+   "beats": [
+    14,
+    40,
+    64,
+    87
+   ]
+  },
+  {
+   "id": "devre",
+   "type": "cartoon",
+   "start": 19.8333,
+   "transition": {
+    "type": "glitch",
+    "dur": 0.2
+   },
+   "note": "Motor gibi dönen devre kartı, simülasyon etiketiyle",
+   "props": {
+    "entry": "Devre.tsx",
+    "renderCost": 1.1
+   },
+   "beats": [
+    8,
+    28,
+    47,
+    62,
+    88
+   ]
+  },
+  {
+   "id": "sekoya",
+   "type": "cartoon",
+   "start": 23.7,
+   "transition": {
+    "type": "whip",
+    "dur": 0.2
+   },
+   "note": "Kesintisiz tek uçuş: orman, kabuk, hücre, molekül, atom",
+   "props": {
+    "entry": "Sekoya.tsx",
+    "renderCost": 1.3
+   },
+   "beats": [
+    24,
+    43,
+    66,
+    90,
+    106
+   ]
+  },
+  {
+   "id": "pankek",
+   "type": "cartoon",
+   "start": 28.6667,
+   "transition": {
+    "type": "blur",
+    "dur": 0.2
+   },
+   "note": "Gerçek parçacık sıvı simülasyonu, sonra reklam seti",
+   "props": {
+    "entry": "Pankek.tsx",
+    "renderCost": 1.4
+   },
+   "beats": [
+    17,
+    44,
+    58,
+    72,
+    106
+   ]
+  },
+  {
+   "id": "fiyat",
+   "type": "cartoon",
+   "start": 32.6667,
+   "transition": {
+    "type": "whip",
+    "dur": 0.2
+   },
+   "note": "Etikette ad değişir, fiyat aynı kalır",
+   "props": {
+    "entry": "Fiyat.tsx",
+    "renderCost": 0.7
+   },
+   "beats": [
+    12,
+    40,
+    65
+   ]
+  },
+  {
+   "id": "final",
+   "type": "cartoon",
+   "start": 35.7,
+   "transition": {
+    "type": "zoom",
+    "dur": 0.2
+   },
+   "note": "Filmin kendi sahneleri kart olur, arkasını dönünce kodları görünür; ilk kareye dalış",
+   "props": {
+    "entry": "Final.tsx",
+    "renderCost": 1.5
+   },
+   "beats": [
+    25,
+    62,
+    88,
+    112,
+    125,
+    163,
+    190,
+    225
+   ]
+  }
+ ],
+ "disclaimers": [
+  {
+   "text": "Resmî reklam değildir",
+   "start": "@start",
+   "end": "@end"
+  }
+ ],
+ "music": {
+  "style": "festive",
+  "bpm": 118,
+  "seed": 56,
+  "sections": {}
+ },
+ "sfx": [],
+ "qa": {
+  "duration_range": [
+   40,
+   45
+  ]
+ }
 }
