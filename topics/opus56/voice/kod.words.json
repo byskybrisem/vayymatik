@@ -1,0 +1,52 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Zorlu",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "text": "bir",
+   "start": 0.395,
+   "end": 0.499
+  },
+  {
+   "text": "kodlama",
+   "start": 0.557,
+   "end": 0.929
+  },
+  {
+   "text": "testinde,",
+   "start": 0.975,
+   "end": 1.637
+  },
+  {
+   "text": "selefini",
+   "start": 1.811,
+   "end": 2.334
+  },
+  {
+   "text": "on",
+   "start": 2.415,
+   "end": 2.577
+  },
+  {
+   "text": "puan",
+   "start": 2.659,
+   "end": 2.868
+  },
+  {
+   "text": "geride",
+   "start": 2.926,
+   "end": 3.193
+  },
+  {
+   "text": "bıraktı.",
+   "start": 3.239,
+   "end": 3.994
+  }
+ ]
+}

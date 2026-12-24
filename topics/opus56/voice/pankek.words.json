@@ -1,0 +1,47 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Kendi",
+   "start": 0.0,
+   "end": 0.313
+  },
+  {
+   "text": "sıvı",
+   "start": 0.36,
+   "end": 0.534
+  },
+  {
+   "text": "simülatörünü",
+   "start": 0.58,
+   "end": 1.219
+  },
+  {
+   "text": "yazıp,",
+   "start": 1.254,
+   "end": 1.579
+  },
+  {
+   "text": "pankek",
+   "start": 1.73,
+   "end": 2.113
+  },
+  {
+   "text": "reklamı",
+   "start": 2.183,
+   "end": 2.519
+  },
+  {
+   "text": "bile",
+   "start": 2.554,
+   "end": 2.705
+  },
+  {
+   "text": "çekti.",
+   "start": 2.752,
+   "end": 3.483
+  }
+ ]
+}

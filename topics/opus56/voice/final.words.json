@@ -1,0 +1,52 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Peki",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "text": "ya",
+   "start": 0.418,
+   "end": 0.499
+  },
+  {
+   "text": "izlediğin",
+   "start": 0.557,
+   "end": 0.987
+  },
+  {
+   "text": "bu",
+   "start": 1.033,
+   "end": 1.126
+  },
+  {
+   "text": "video?",
+   "start": 1.149,
+   "end": 1.579
+  },
+  {
+   "text": "Sahnelerini",
+   "start": 1.788,
+   "end": 2.415
+  },
+  {
+   "text": "de",
+   "start": 2.461,
+   "end": 2.508
+  },
+  {
+   "text": "o",
+   "start": 2.554,
+   "end": 2.577
+  },
+  {
+   "text": "kodladı.",
+   "start": 2.659,
+   "end": 3.437
+  }
+ ]
+}

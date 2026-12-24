@@ -1,0 +1,72 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Karşında",
+   "start": 0.0,
+   "end": 0.592
+  },
+  {
+   "text": "Claude",
+   "start": 0.639,
+   "end": 0.929
+  },
+  {
+   "text": "Opus",
+   "start": 0.975,
+   "end": 1.265
+  },
+  {
+   "text": "beş",
+   "start": 1.358,
+   "end": 1.567
+  },
+  {
+   "text": "nokta",
+   "start": 1.637,
+   "end": 1.939
+  },
+  {
+   "text": "altı!",
+   "start": 1.962,
+   "end": 2.415
+  },
+  {
+   "text": "Anthropicin",
+   "start": 2.856,
+   "end": 3.599
+  },
+  {
+   "text": "yeni",
+   "start": 3.715,
+   "end": 3.901
+  },
+  {
+   "text": "modeli,",
+   "start": 3.936,
+   "end": 4.423
+  },
+  {
+   "text": "yirmi",
+   "start": 4.667,
+   "end": 4.969
+  },
+  {
+   "text": "bir",
+   "start": 5.016,
+   "end": 5.155
+  },
+  {
+   "text": "Aralıkta",
+   "start": 5.201,
+   "end": 5.642
+  },
+  {
+   "text": "çıktı.",
+   "start": 5.689,
+   "end": 6.409
+  }
+ ]
+}

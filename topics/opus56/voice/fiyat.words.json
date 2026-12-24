@@ -1,0 +1,47 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Fiyatı",
+   "start": 0.0,
+   "end": 0.406
+  },
+  {
+   "text": "mı?",
+   "start": 0.453,
+   "end": 0.627
+  },
+  {
+   "text": "Opus",
+   "start": 0.72,
+   "end": 1.01
+  },
+  {
+   "text": "beş",
+   "start": 1.08,
+   "end": 1.265
+  },
+  {
+   "text": "nokta",
+   "start": 1.335,
+   "end": 1.556
+  },
+  {
+   "text": "beş",
+   "start": 1.591,
+   "end": 1.765
+  },
+  {
+   "text": "ile",
+   "start": 1.8,
+   "end": 1.904
+  },
+  {
+   "text": "aynı.",
+   "start": 1.927,
+   "end": 2.508
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "opus56",
+  "output_name": "ClaudeOpus56_Lansman_VAYYMATIK_Shorts",
+  "language": "tr",
+  "voice": {"provider": "external", "name": "ElevenLabs · Furkan - Bilingual Turkish Narrator (Dzgub2SzfGvifooR4JMV)", "lead_in": 0.3, "tail": 1.7},
+  "foreign_words": ["Claude", "Opus", "Anthropic'in"],
+  "lines": [
+    {"id": "hook", "text": "Bu yapbozu bir {yapay zekâ} çözdü. Fareyle, {tek başına}.", "pause_after": 0.35},
+    {"id": "skor", "text": "{g:Beş} denemenin {g:beşinde} de bitirdi. Önceki sürüm ise {hiç} bitiremedi.", "pause_after": 0.6},
+    {"id": "isim", "text": "Karşında {g:Claude Opus 5.6|Claude Opus beş nokta altı}! Anthropic'in yeni modeli, {21 Aralık'ta|yirmi bir Aralık'ta} çıktı.", "pause_after": 0.5},
+    {"id": "kod", "text": "Zorlu bir {kodlama} testinde, selefini {g:on puan} geride bıraktı.", "pause_after": 0.5},
+    {"id": "devre", "text": "Simülasyonda, {motor} gibi dönen bir {devre kartı} tasarladı.", "pause_after": 0.5},
+    {"id": "sekoya", "text": "Dev bir sekoyadan {atoma} inen yolculuğu, satır satır {g:kodla} çizdi.", "pause_after": 0.5},
+    {"id": "pankek", "text": "Kendi {sıvı simülatörünü} yazıp, {g:pankek reklamı} bile çekti.", "pause_after": 0.55},
+    {"id": "fiyat", "text": "Fiyatı mı? {w:Opus 5.5|Opus beş nokta beş} ile {g:aynı}.", "pause_after": 0.55},
+    {"id": "final", "text": "Peki ya {izlediğin bu video}? Sahnelerini de {g:o kodladı}.", "pause_after": 0.45},
+    {"id": "cta", "text": "Sen ilk {ne yaptırırdın}? {g:Yorumlara} yaz."}
+  ],
+  "scenes": [],
+  "disclaimers": [{"text": "Resmî reklam değildir", "start": "@start", "end": "@end"}],
+  "music": {"style": "festive", "bpm": 118, "seed": 56, "sections": {}},
+  "sfx": [],
+  "qa": {"duration_range": [40, 45]}
+}

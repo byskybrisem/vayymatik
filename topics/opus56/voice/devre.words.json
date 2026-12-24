@@ -1,0 +1,47 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Simülasyonda,",
+   "start": 0.0,
+   "end": 0.778
+  },
+  {
+   "text": "motor",
+   "start": 0.801,
+   "end": 1.091
+  },
+  {
+   "text": "gibi",
+   "start": 1.138,
+   "end": 1.289
+  },
+  {
+   "text": "dönen",
+   "start": 1.324,
+   "end": 1.579
+  },
+  {
+   "text": "bir",
+   "start": 1.625,
+   "end": 1.741
+  },
+  {
+   "text": "devre",
+   "start": 1.8,
+   "end": 2.043
+  },
+  {
+   "text": "kartı",
+   "start": 2.101,
+   "end": 2.368
+  },
+  {
+   "text": "tasarladı.",
+   "start": 2.415,
+   "end": 3.344
+  }
+ ]
+}

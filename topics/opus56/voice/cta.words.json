@@ -1,0 +1,37 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Sen",
+   "start": 0.0,
+   "end": 0.244
+  },
+  {
+   "text": "ilk",
+   "start": 0.337,
+   "end": 0.464
+  },
+  {
+   "text": "ne",
+   "start": 0.534,
+   "end": 0.604
+  },
+  {
+   "text": "yaptırırdın?",
+   "start": 0.627,
+   "end": 1.219
+  },
+  {
+   "text": "Yorumlara",
+   "start": 1.254,
+   "end": 1.707
+  },
+  {
+   "text": "yaz.",
+   "start": 1.73,
+   "end": 2.276
+  }
+ ]
+}

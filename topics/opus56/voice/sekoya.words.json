@@ -1,0 +1,57 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Dev",
+   "start": 0.0,
+   "end": 0.302
+  },
+  {
+   "text": "bir",
+   "start": 0.372,
+   "end": 0.522
+  },
+  {
+   "text": "sekoyadan",
+   "start": 0.569,
+   "end": 1.149
+  },
+  {
+   "text": "atoma",
+   "start": 1.219,
+   "end": 1.556
+  },
+  {
+   "text": "inen",
+   "start": 1.591,
+   "end": 1.8
+  },
+  {
+   "text": "yolculuğu,",
+   "start": 1.881,
+   "end": 2.531
+  },
+  {
+   "text": "satır",
+   "start": 2.705,
+   "end": 3.019
+  },
+  {
+   "text": "satır",
+   "start": 3.077,
+   "end": 3.355
+  },
+  {
+   "text": "kodla",
+   "start": 3.413,
+   "end": 3.704
+  },
+  {
+   "text": "çizdi.",
+   "start": 3.738,
+   "end": 4.458
+  }
+ ]
+}

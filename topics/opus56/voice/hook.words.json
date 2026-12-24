@@ -1,0 +1,52 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Bu",
+   "start": 0.0,
+   "end": 0.174
+  },
+  {
+   "text": "yapbozu",
+   "start": 0.232,
+   "end": 0.627
+  },
+  {
+   "text": "bir",
+   "start": 0.65,
+   "end": 0.766
+  },
+  {
+   "text": "yapay",
+   "start": 0.813,
+   "end": 1.08
+  },
+  {
+   "text": "zekâ",
+   "start": 1.115,
+   "end": 1.358
+  },
+  {
+   "text": "çözdü.",
+   "start": 1.428,
+   "end": 1.788
+  },
+  {
+   "text": "Fareyle,",
+   "start": 1.811,
+   "end": 2.322
+  },
+  {
+   "text": "tek",
+   "start": 2.357,
+   "end": 2.519
+  },
+  {
+   "text": "başına.",
+   "start": 2.577,
+   "end": 3.251
+  }
+ ]
+}

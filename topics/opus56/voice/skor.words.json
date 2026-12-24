@@ -1,0 +1,57 @@
+{
+ "source": "elevenlabs-alignment",
+ "model": "eleven_multilingual_v2",
+ "voice_id": "Dzgub2SzfGvifooR4JMV",
+ "words": [
+  {
+   "text": "Beş",
+   "start": 0.0,
+   "end": 0.244
+  },
+  {
+   "text": "denemenin",
+   "start": 0.313,
+   "end": 0.743
+  },
+  {
+   "text": "beşinde",
+   "start": 0.801,
+   "end": 1.173
+  },
+  {
+   "text": "de",
+   "start": 1.207,
+   "end": 1.265
+  },
+  {
+   "text": "bitirdi.",
+   "start": 1.312,
+   "end": 1.846
+  },
+  {
+   "text": "Önceki",
+   "start": 2.055,
+   "end": 2.508
+  },
+  {
+   "text": "sürüm",
+   "start": 2.566,
+   "end": 2.844
+  },
+  {
+   "text": "ise",
+   "start": 2.879,
+   "end": 3.042
+  },
+  {
+   "text": "hiç",
+   "start": 3.088,
+   "end": 3.251
+  },
+  {
+   "text": "bitiremedi.",
+   "start": 3.32,
+   "end": 4.18
+  }
+ ]
+}
